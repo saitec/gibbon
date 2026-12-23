@@ -1,5 +1,5 @@
 """Plays the part of a chat: asks Gibbon for a film over MCP and answers its questions from test/answers.
-Run: python3 test/mcp.py [agentic|immersive]   (after ./build.sh debug)
+Run: python3 test/mcp.py [agentic|immersive]   (after zsh build.sh debug)
 It starts the debug Gibbon in the menu bar, and closes only that one afterwards."""
 import atexit, base64, json, subprocess, sys, time
 from pathlib import Path

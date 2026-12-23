@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Every check that needs no account. About five minutes. Needs uv. The first run also fetches a test browser.
 set -e; cd "$(dirname "$0")/.."
-./build.sh debug
+zsh build.sh debug
 G=build/debug/Gibbon.app/Contents/MacOS/Gibbon
 python3 test/sync.py
 $G --shell-check

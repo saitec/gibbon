@@ -1,7 +1,7 @@
 # Checking the monkey
 
 ```bash
-test/run.sh
+zsh test/run.sh
 ```
 
 Every check that needs no account, in about ten minutes. It needs uv, Node and ffmpeg (set `FFMPEG` if yours isn't on the path).

@@ -1,7 +1,7 @@
 # Swing by and help
 
-1. `./build.sh debug` makes the app in about a minute.
-2. `test/run.sh` runs every check. No account needed, about ten minutes. It wants [uv](https://docs.astral.sh/uv/), Node and ffmpeg.
+1. `zsh build.sh debug` makes the app in about a minute.
+2. `zsh test/run.sh` runs every check. No account needed, about ten minutes. It wants [uv](https://docs.astral.sh/uv/), Node and ffmpeg.
 3. Change the thing. Run it again. Then **watch the film**, because a test can't tell you it's ugly.
 
 ## Easy first branches

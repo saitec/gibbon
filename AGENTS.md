@@ -21,8 +21,8 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 
 ## Before you change anything
 
-- Build with `./build.sh debug`. Command Line Tools only, no Xcode, no packages.
-- Prove it with `test/run.sh`. Then look at the film. Green tests don't mean it looks good.
+- Build with `zsh build.sh debug`. Command Line Tools only, no Xcode, no packages.
+- Prove it with `zsh test/run.sh`. Then look at the film. Green tests don't mean it looks good.
 - `python3 test/sync.py` keeps the lists that live in both Swift and JavaScript equal.
 
 ## Rules that aren't obvious from the code

@@ -14,6 +14,6 @@ Files changed by hand outside `App/Cut/`: `GibbonApp.swift`, `AgentTools.swift`,
 
 1. Copy its app folder next to this repo as `App/`, in an empty folder.
 2. Run `python3 tools/from_screendrop.py` there. It renames things and swaps the parts that need Xcode.
-3. Compare with ours and take what you like. Then run `test/run.sh`.
+3. Compare with ours and take what you like. Then run `zsh test/run.sh`.
 
 Link sharing still sets up the original [screendrop-worker](https://github.com/fayazara/screendrop-worker), on the person's own Cloudflare account.

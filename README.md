@@ -49,7 +49,7 @@ Then save it, copy a link, restyle it, or open it up and fix things by hand.
 You need a Mac with Apple silicon on macOS 26.4 or newer. Build the DMG with Apple's Command Line Tools. No Xcode.
 
 ```bash
-./package.sh
+zsh package.sh
 ```
 
 Open `dist/Gibbon.dmg` and drag the monkey into Applications. It isn't signed with a paid Apple ID yet, so the first time you'll have to allow it in System Settings, under Privacy & Security.
