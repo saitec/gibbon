@@ -1,0 +1,15 @@
+{"title": "The tab jungle", "template": "field", "pace": "medium",
+ "art": "Your browser is a jungle, made by hand from clay and card. Every leaf is a tab. A small clay gibbon crosses it, then tidies it into a wooden cabinet. Warm beams of sun, deep leaf green, white card, small spots of colour. The real screen sits between the jungle and the cabinet, plain and still.",
+ "shots": [
+  {"name": "canopy", "type": "image", "prompt": "A black clay gibbon with a cream fur ring round its face hangs by one long arm from a vine in a deep miniature jungle handmade from clay and painted card. The leaves are dozens of blank white paper cards, each with one small coloured round sticker. Soft warm sunbeams. Open space in the lower middle for words. Practical miniature photography, 35mm lens. No text, no letters, no logos."},
+  {"name": "swing", "type": "video", "from": "canopy", "seconds": 6, "prompt": "Stop-motion clay miniature. The gibbon looks round calmly, then swings hand over hand along the vine to the right. The paper leaves sway as it passes. The camera tracks gently with it. No text, no letters, no cuts."},
+  {"name": "desk", "type": "image", "prompt": "The same clay gibbon behind a small wooden cabinet with tidy pigeonholes full of blank white cards, holding the last one in front of the one empty hole. A clearing in the same miniature jungle, soft morning light, clear space above for words. Practical miniature photography, 50mm lens. No text, no letters, no logos."},
+  {"name": "tidy", "type": "video", "from": "desk", "seconds": 5, "prompt": "Stop-motion clay miniature. The gibbon slides the last white card into the empty pigeonhole, pats the cabinet, then looks up at the camera with a small satisfied smile and a slow blink. Slow push in. No text, no letters, no cuts."}
+ ],
+ "scenes": [
+  {"kind": "media", "media": "swing", "move": "still", "say": [[12, 15], [16, 20]], "text": "40 tabs open", "big": true},
+  {"kind": "made", "depth": "2.5d", "say": [[22, 28], [30, 34]], "text": "You will never find it", "idea": "The swing goes on, darker. One white card hangs in front and hops to a beat, with a note coming off it. The line lands under it as it is said. Uses swing."},
+  {"kind": "screen", "say": [[42, 52]], "crop": [0.0417, 0.0518, 0.9166, 0.8926], "focus": [0.9, 0.1], "zoom": 1.9, "zoomOut": true},
+  {"kind": "media", "media": "tidy", "move": "still", "say": [[53, 54], [60, 67]], "text": "Everything has a home now."},
+  {"kind": "end", "text": "That's the whole trick.", "say": [[55, 58]], "line": "Made with Gibbon"}
+ ]}

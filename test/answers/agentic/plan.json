@@ -1,0 +1,11 @@
+{"title": "Forty tabs", "template": "pop", "pace": "medium",
+ "art": "A sunny yellow desk. Ink black, white card and one leaf green for the thing that fixes it. Tabs are thick little cards with a round of colour in the corner, and the same cards come back in every scene: first a heap, then a crowd, then a shelf where each has its place. Things drop and settle with weight. The gibbon is cut out of its room, so words can stand behind it.",
+ "scenes": [
+  {"kind": "made", "depth": "2.5d", "say": [[2, 4], [7, 9]], "text": "I'm Gibbon", "idea": "The gibbon sits at the bottom edge, cut out. GIBBON stands behind its head, huge. On I edit videos, a small tilted card with those words lands in front."},
+  {"kind": "made", "depth": "3d", "say": [[16, 20], [21, 21]], "text": "40 tabs open", "idea": "Forty thick cards rain onto the desk behind a solid 40, on the word."},
+  {"kind": "made", "depth": "2.5d", "say": [[22, 28], [30, 34]], "text": "One of them is playing music", "idea": "The camera slides through a crowd of tabs. One, far back, hops to a beat nobody can place."},
+  {"kind": "made", "depth": "3d", "say": [[42, 52]], "text": "Click this one button", "idea": "The real screen on a laptop. The camera goes in on the button as it is named, then back as every tab lands."},
+  {"kind": "made", "depth": "3d", "say": [[59, 67]], "text": "Everything has a home now", "idea": "A shelf with a hole for each card. They slide home one after another."},
+  {"kind": "made", "depth": "2.5d", "say": [[77, 84]], "text": "I just cut it out", "idea": "The gibbon again. The words I RAMBLE TOO are cut clean through on cut, and the halves drop."},
+  {"kind": "end", "text": "That's the whole trick.", "say": [[55, 58]], "line": "Made with Gibbon"}
+ ]}
