@@ -1,0 +1,231 @@
+<div align="center">
+
+<img src="Mascot/swing.webp" width="260" alt="A clay gibbon swinging from one arm">
+
+# Gibbon
+
+**Gibbon is a monkey that is your video editor,<br>so that you never make a boring recording ever again.**
+
+![macOS](https://img.shields.io/badge/macOS-26.4%2B-FECC15?labelColor=0A0A0A) ![Apple silicon](https://img.shields.io/badge/Apple-silicon-FECC15?labelColor=0A0A0A) ![DMG](https://img.shields.io/badge/DMG-14%20MB-FECC15?labelColor=0A0A0A) ![Works with](https://img.shields.io/badge/works%20with-Claude%20%26%20ChatGPT-FECC15?labelColor=0A0A0A) ![Bananas](https://img.shields.io/badge/bananas-required-FECC15?labelColor=0A0A0A)
+
+[Watch the films](#three-ways-to-swing) · [Install](#get-it-on-your-mac) · [Add it to Claude or ChatGPT](#hand-it-to-your-favourite-agent) · [How it works](docs/how-it-works.md) · [What's next](docs/roadmap.md)
+
+</div>
+
+Pick up the camera. Talk. Ramble a bit, it's fine. Press the key again and Gibbon takes the recording, throws out the ums, and hands you back a film.
+
+You don't touch a timeline. You barely touch the mouse.
+
+## Three ways to swing
+
+Same 34-second ramble, three different edits. Click a picture for the full film, with sound.
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="docs/films/quick.mp4"><img src="docs/images/quick.webp" alt="Quick edit"></a><br><b>Quick</b><br>Ums out, zooms in, captions on. It all happens on your Mac. No account, no internet, no cost.</td>
+<td width="33%" valign="top"><a href="docs/films/agentic.mp4"><img src="docs/images/agentic.webp" alt="Agentic edit"></a><br><b>Agentic</b><br>Claude or ChatGPT takes the scissors and draws brand new motion scenes, in 2D, 2.5D and proper 3D.</td>
+<td width="33%" valign="top"><a href="docs/films/immersive.mp4"><img src="docs/images/immersive.webp" alt="Immersive edit"></a><br><b>Immersive</b><br>All of that, plus new pictures and clips from models like Seedance and Muse Video, made through Sloosh.</td>
+</tr>
+</table>
+
+**Wide like a Loom, tall like a Reel, or square.** The [tall one](docs/films/quick-tall.mp4) is 15 seconds, cut from the same take.
+
+<img src="docs/images/quick-tall.webp" width="200" alt="The same recording as a tall Reel">
+
+<sub>The host is a clay gibbon because he works for bananas. His voice, the jungle and the cabinet were made on Sloosh. The scenes in the Agentic and Immersive films were written by Claude, working through Gibbon's own questions, in a test that plays the chat's part.</sub>
+
+## How to use it
+
+1. Press **⌥1** to record your screen, or **⌥2** for just your face. Press it again to stop.
+2. Pick an edit, and a look you like. Hover on any card and it plays.
+3. Press **Make it**. Go get a banana.
+
+Then save it, copy a link, restyle it, or open it up and fix things by hand.
+
+<img src="docs/images/window.png" alt="Gibbon's little window: picking an edit, handing over to Claude, watching drafts arrive">
+
+## Get it on your Mac
+
+You need a Mac with Apple silicon on macOS 26.4 or newer. Build the DMG with Apple's Command Line Tools. No Xcode.
+
+```bash
+./package.sh
+```
+
+Open `dist/Gibbon.dmg` and drag the monkey into Applications. It isn't signed with a paid Apple ID yet, so the first time you'll have to allow it in System Settings, under Privacy & Security.
+
+## Hand it to your favourite agent
+
+Gibbon is also an MCP server that lives on your Mac. So the assistant you already pay for does the thinking, on your plan, in your own chat. Gibbon never sees a password or a token.
+
+1. In Gibbon, pick **Agentic** and press **Use Claude** or **Use ChatGPT**. That adds Gibbon to it, once.
+2. Record something.
+3. Say this in your chat:
+
+> Use Gibbon to edit my last recording.
+
+Your agent gets your words, a sheet of stills and a manual on how to draw. It answers one question at a time, and rough drafts land in Gibbon's window as it goes. The video itself never leaves your Mac.
+
+Got the Sloosh connector in the same chat? Then it can make the pictures and clips for an Immersive edit too. [All the details are here](docs/mcp.md), including how to add Claude Code, Codex or anything else that speaks MCP.
+
+## Sixteen looks
+
+<table>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/stage.webp" alt="Black stage"><br><b>Black stage</b><br><sub>One big claim, a product people have not seen.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/daylight.webp" alt="Daylight"><br><b>Daylight</b><br><sub>Everyday software, a friendly walkthrough.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/lab.webp" alt="Quiet lab"><br><b>Quiet lab</b><br><sub>AI features and research.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/field.webp" alt="Field notes"><br><b>Field notes</b><br><sub>Ideas, essays, a founder explaining why.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/grid.webp" alt="Hard grid"><br><b>Hard grid</b><br><sub>Developer tools and speed.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/midnight.webp" alt="Midnight tool"><br><b>Midnight tool</b><br><sub>Detailed product work.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/blocks.webp" alt="Config day"><br><b>Config day</b><br><sub>Design news, many small features.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/sessions.webp" alt="Sessions"><br><b>Sessions</b><br><sub>Business results and money.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/arena.webp" alt="Arena"><br><b>Arena</b><br><sub>Scale, benchmarks, a crowd.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/classic.webp" alt="Classic keynote"><br><b>Classic keynote</b><br><sub>Three things, one device, a wink.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/press.webp" alt="Front page"><br><b>Front page</b><br><sub>Announcements with facts.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/blueprint.webp" alt="Blueprint"><br><b>Blueprint</b><br><sub>How something works, step by step.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/terminal.webp" alt="Terminal"><br><b>Terminal</b><br><sub>Code, agents, anything typed.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/pop.webp" alt="Halftone pop"><br><b>Halftone pop</b><br><sub>Social posts, consumer launches, jokes.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/scrap.webp" alt="Scrapbook"><br><b>Scrapbook</b><br><sub>Personal stories and thank-yous.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/fireside.webp" alt="Fireside"><br><b>Fireside</b><br><sub>You talking, with the screen as proof.</sub></td>
+</tr>
+</table>
+
+## Ten ways to be a talking head
+
+Each one is a recipe: where you sit, how the words behave, how fast it cuts. They were studied shot by shot from films in the [Refs Video](https://refs.video) library. Structure only. We didn't take anybody's footage.
+
+<table>
+<tr>
+<td width="20%" valign="top"><img src="Previews/talking/calm-chapters.webp" alt="Calm Chapters"><br><b>Calm Chapters</b><br><sub>Wide seat, quiet big titles</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/cutout-proof.webp" alt="Cutout Over Proof"><br><b>Cutout Over Proof</b><br><sub>Speaker stands in the evidence</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/demo-tour.webp" alt="Presenter Product Tour"><br><b>Presenter Product Tour</b><br><sub>Speaker, then clean screens</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/giant-words.webp" alt="Giant Words Behind"><br><b>Giant Words Behind</b><br><sub>Huge type tucked behind a head</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/grid-card.webp" alt="Framed Grid Card"><br><b>Framed Grid Card</b><br><sub>Video card on a paper grid</sub></td>
+</tr>
+<tr>
+<td width="20%" valign="top"><img src="Previews/talking/growing-diagram.webp" alt="Growing Diagram"><br><b>Growing Diagram</b><br><sub>Speaker below, chart above</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/marked-page.webp" alt="Marked-Up Page"><br><b>Marked-Up Page</b><br><sub>Real pages, yellow marker</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/object-lab.webp" alt="3D Object Lab"><br><b>3D Object Lab</b><br><sub>Floating objects answer it</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/step-cards.webp" alt="Big Step Cards"><br><b>Big Step Cards</b><br><sub>One take, bright step cards</sub></td>
+<td width="20%" valign="top"><img src="Previews/talking/torn-paper.webp" alt="Torn Paper Collage"><br><b>Torn Paper Collage</b><br><sub>Newsprint, tape, torn colour</sub></td>
+</tr>
+</table>
+
+## Or cut it like a channel you love
+
+Pace and grammar, never their logo, music or face. These are our own notes, and none of these channels had anything to do with Gibbon.
+
+<table>
+<tr>
+<td width="25%" valign="top"><img src="Previews/channels/3blue1brown.webp" alt="3Blue1Brown"><br><b>3Blue1Brown</b><br><sub>One canvas, slowly built</sub></td>
+<td width="25%" valign="top"><img src="Previews/channels/bill-wurtz.webp" alt="bill wurtz"><br><b>bill wurtz</b><br><sub>Quick, odd, word by word</sub></td>
+<td width="25%" valign="top"><img src="Previews/channels/fireship.webp" alt="Fireship"><br><b>Fireship</b><br><sub>Fast, dry, proof on screen</sub></td>
+<td width="25%" valign="top"><img src="Previews/channels/johnny-harris.webp" alt="Johnny Harris"><br><b>Johnny Harris</b><br><sub>Evidence first, then the map</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/channels/kurzgesagt.webp" alt="Kurzgesagt"><br><b>Kurzgesagt</b><br><sub>Flat shapes that explain</sub></td>
+<td width="25%" valign="top"><img src="Previews/channels/oversimplified.webp" alt="OverSimplified"><br><b>OverSimplified</b><br><sub>A cartoon of the argument</sub></td>
+<td width="25%" valign="top"><img src="Previews/channels/reallifelore.webp" alt="RealLifeLore"><br><b>RealLifeLore</b><br><sub>Maps, one fact at a time</sub></td>
+<td width="25%" valign="top"><img src="Previews/channels/vox.webp" alt="Vox"><br><b>Vox</b><br><sub>Real thing, then graphic</sub></td>
+</tr>
+</table>
+
+And if none of that is you, drop in a `SKILL.md`, a skill zip, or any video whose cutting you like. Gibbon studies it. [Make your own style](docs/styles.md).
+
+## For people who like terminals
+
+```bash
+build/release/Gibbon.app/Contents/MacOS/Gibbon --make talk.mp4 --type quick --look pop --shape 9:16 --seconds 30 --out reel.mp4
+```
+
+There's more: `--type agentic`, `--type immersive --credits 20`, `--style vox`, `--depth 3d`, `--wish "make it funnier"`, `--4k`.
+
+## Climb around the code
+
+| Folder | What lives there |
+|---|---|
+| [`App/Cut`](App/Cut) | The film maker, the agent desk and the little window. Start here |
+| [`Film`](Film) | The looks and scenes, drawn by the Mac's own web view |
+| [`Styles`](Styles) | Talking heads and channels, one small file each |
+| [`Previews`](Previews) | The moving thumbnails |
+| [`Mascot`](Mascot) | The gibbon, in clay and in ASCII |
+| [`Sound`](Sound) | Music and tiny noises. No whooshes, ever |
+| [`test`](test) | Checks you can run without any account |
+| [`App`](App), the rest | The recorder and hand editor, from [Screendrop](https://github.com/fayazara/Screendrop) |
+
+Want to change something? [CONTRIBUTING.md](CONTRIBUTING.md) is short. If your agent is doing the changing, point it at [AGENTS.md](AGENTS.md).
+
+## Thank you
+
+To [Fayaz Ahmed](https://github.com/fayazara), whose Screendrop is the branch Gibbon hangs from. To [three.js](https://threejs.org), for the third dimension. The full list is in [NOTICE.md](NOTICE.md).
+
+```text
+ =+==-===:..
+ -::.::::::
+  =:::::::
+ %##%+**=#
+ #%%%####*
+ #%%##*#*+
+ #%%##*#**
+ %%%##****
+ #%%##***+
+ #%%*****+
+ %%%*+++*+
+#%%##*+***
+#%%###**#*
+#%%%##*##*
+#%%%#**##*
+#%%##*###*
+%%%#%%*+**          *******++++++=
+ %%%###+**+      #*==:::::++*++++++*+
+ #%%%##****+   #-:..:::::...:......:=++
+  #%%###**#*+%+:.:-+*##*+=-:.::::::...:+=
+  #%%%####%@%+:.-##%#####*++++++++++-..:=
+   #%%%%%##@#:::##%#*+=+#%#***#*****++:.:+
+   #%%%%@##%*:.=%#+=%%#-+#***%#*==+***-..+***
+    #%%%@@@%=:::#%+:=+-:*+===*-#%*=+**-..-%%#+
+     #%%%@@@=::.:+#%#**###++++=--::=*+:.:++**
+      %%%%@@+-:::.:*##****++=-+****+:...-#**
+      #%%%@@@+:-:::##%%#**++=++**:.....:-
+       *%%@@@%=:::-%%%%%%####*##=:....:*
+        #%%%%@@#=::=*%%%%%%%##*-:..::-+
+         ##%%@@@@%=--=+*##**+::.::-+##
+         %#%%%@@@@@@%*=-::-:::=**%%#*++
+         ##%%%%%%@@@@@@@%%@@@@@%%#*+++**
+         ###%%%%%%%%%%%%@%%%##***********
+         #%%%%%%%%#%##%#####***####%#****+
+        *%%%%%%%%%#%##%%#******###@%###*#*
+       *##%%%%%%%%#########*#####%@@%###**+
+       ##%%%%%######*****########%@@%###*#*
+       #%%%%%%%%####***+****#####%@@@%#****+
+       *%%%%%%%%#####*****+***##%# @@%%#****
+       #%%%%%%%%#%%########**###%#  @@%##*#*+
+      #%%%%%%%%%%#%%###########%%*  %%%%##***
+     *#%%%@@%%%%%%%%%#########%#*    @@%##+**
+    *##***%@@%%%%%%%%##%%%%%%%%*+    @%%#*=+**
+   *##**++*%@@@%%%%%%%%%%%%#****+    %%#%#++**
+  ###**++*##%%%%###%%%%@@%##*++**    %%%%#++**
+  #%#+++*####     ####%@%%#%*++*#    %%%#*+=**
+ ##%%*+**##*           %@%##*++**+    %%##++#*
+ *#%%#####*            #%%%**++*#*    %%##**#*
+  #%%#####*             #%%#*==+#*    %%#*+*#*
+  *#######*             %%%%#**##     %%#*=*#+
+   *#%#####+           #%%%%%#%#*     %%#*+**+
+    *#%#%%%*          #%%%%##%#*      %%#*+**
+     *##*#=::        #%%%#####*       @%#++#*
+    -:::::...      -*%%%%##**         +:++*#*
+    :::...::.      ::=**##*          :....:::
+   :::::.: :.     :....::::         :........
+   :::::.        :.:-:....:        :.:::.....
+    ::::..       :: -:.:...        :: =:....
+      :::           :.:::..           ::::::
+                   :::::::         :::::::
+                    ::::           :::::
+```

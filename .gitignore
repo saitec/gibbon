@@ -1,0 +1,10 @@
+build/
+vendor/
+dist/
+samples/
+test/work/
+test/fixture/Demo.gibbonrec/cut/
+test/answers/**/*.txt
+__pycache__/
+.DS_Store
+node_modules/

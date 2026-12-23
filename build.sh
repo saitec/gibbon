@@ -1,0 +1,39 @@
+#!/bin/zsh
+# Builds the app with Apple's Command Line Tools alone. ./build.sh [debug|release]
+set -e; cd "$(dirname "$0")"
+NAME=Gibbon ID=ai.sloosh.gibbon SCHEME=gibbon VERSION=$(<VERSION)
+M=${1:-release}; B=build/$M; mkdir -p $B
+
+# The 26 SDK on purpose: from 27 on, SwiftUI's @State is a macro that only a full Xcode can expand.
+SDK=${SDKROOT:-$(ls -d /Library/Developer/CommandLineTools/SDKs/MacOSX26*.sdk(NOn) 2>/dev/null | head -1)}
+[[ -d $SDK ]] || { echo "Gibbon needs the macOS 26 SDK. Install the Command Line Tools for Xcode 26, or set SDKROOT to one."; exit 1 }
+FLAGS=(-sdk "$SDK" -swift-version 5 -target arm64-apple-macos26.4 -module-name $NAME -default-isolation MainActor -parse-as-library ${${WARN:+}:--suppress-warnings})
+for f in MemberImportVisibility DisableOutwardActorInference InferSendableFromCaptures GlobalActorIsolatedTypesUsability InferIsolatedConformances NonisolatedNonsendingByDefault; do
+  FLAGS+=(-enable-upcoming-feature $f)
+done
+[[ $M = debug ]] && FLAGS+=(-Onone -D DEBUG -g) || FLAGS+=(-O -wmo -gnone)
+find App -name '*.swift' | sort > $B/files
+swiftc $FLAGS -num-threads 10 -o $B/$NAME @$B/files
+
+A=$B/$NAME.app; R=$A/Contents/Resources; I=$A/Contents/Info.plist
+rm -rf $A; mkdir -p $A/Contents/MacOS $R/{Film,Sound,Mascot,Previews,Styles}
+cp $B/$NAME $A/Contents/MacOS/
+[[ $M = release ]] && strip -rSTx $A/Contents/MacOS/$NAME
+cp Film/*.{js,html,md,txt} $R/Film/
+cp Sound/*.m4a $R/Sound/
+cp -R Previews/* $R/Previews/
+cp -R Styles/* $R/Styles/
+cp Fonts/Outfit.ttf $R/
+cp Mascot/app/* $R/Mascot/
+cp Looks/MenuBarIcon*.png Looks/$NAME.icns LICENSE NOTICE.md LICENSE-Screendrop-CC0 $R/
+cp -R App/InputSounds $R/
+find App -name '*.metal' -exec cp {} $R/ \;
+
+sed "s/\\\$(PRODUCT_BUNDLE_IDENTIFIER)/$ID/g; s/\\\$([A-Z_]*URL_SCHEME)/$SCHEME/g" App/Info.plist > $I
+for kv in "CFBundleExecutable string $NAME" "CFBundleIdentifier string $ID" "CFBundleName string $NAME" "CFBundlePackageType string APPL" \
+  "CFBundleShortVersionString string $VERSION" "CFBundleVersion string 1" "CFBundleIconFile string $NAME" "LSMinimumSystemVersion string 26.4" \
+  "LSUIElement bool true" "NSHighResolutionCapable bool true" "LSApplicationCategoryType string public.app-category.video"; do
+  /usr/libexec/PlistBuddy -c "Add :$kv" $I
+done
+codesign --force --sign - --options runtime --entitlements App/$NAME.entitlements $A 2>&1 | grep -v replacing || true
+du -sh $A
