@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(SCREENDROP_URL_SCHEME)</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.image</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSEnvironment</key>
+	<dict>
+		<key>MallocLargeCache</key>
+		<string>0</string>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Gibbon records your camera alongside the screen so you can add a camera bubble to recordings.</string>
+	<key>NSInputMonitoringUsageDescription</key>
+	<string>Gibbon needs input monitoring permission to show key press captions while recording.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Gibbon captures your microphone so recordings can include narration.</string>
+	<key>NSQuitAlwaysKeepsWindows</key>
+	<false/>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Gibbon needs screen recording permission to capture screenshots.</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Gibbon Screenshot Preset</string>
+			<key>UTTypeIdentifier</key>
+			<string>ai.sloosh.gibbon.preset</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>gibbonpreset</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/vnd.gibbon.preset+json</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
