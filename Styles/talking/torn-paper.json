@@ -1,0 +1,129 @@
+{
+ "id": "torn-paper",
+ "group": "talking",
+ "name": "Torn Paper Collage",
+ "line": "Newsprint, tape, torn colour",
+ "pace": "fast",
+ "shot": 1.1,
+ "best": "Opinions, manifestos and quick announcements that need attitude.",
+ "grammar": [
+  "Measured on a 14.17 s film with no hard camera cut: about 13 different collage plates by the half-second sheet, so a new plate roughly every 1.1 s, at 237 words a minute.",
+  "Cut the speaker out, turn them into high-contrast black and white with a print-dot grain, and leave a rough white paper edge around the body.",
+  "Place them on one flat torn colour sheet over crumpled newsprint, and swap the colour sheet on a new clause.",
+  "Stick each spoken word on as a separate paper strip, held in place once it lands, so the sentence builds up as an object.",
+  "Every second or third plate, remove the speaker and let one old engraving style object act out the noun.",
+  "Animate the paper on twos at about 12 pictures a second, while the speaker's mouth keeps full frame rate so speech stays in sync."
+ ],
+ "stage": {
+  "speaker": "Centred cutout from head to forearms, about 85% of frame width and 75% of frame height, anchored to the bottom edge. Black and white, thick uneven white outline. Room removed.",
+  "captions": "One to three words at a time, added strip by strip, up to six words held. Cap height 4 to 5% of frame height, across the chest at 55 to 65% down. Heavy sans, mixed case, black on white paper; one word on an accent strip.",
+  "graphics": "Torn colour sheets, newsprint edges, dot print patches, drawn arrows, stars and scribbles, one cut-out object per idea (camera, pen, typewriter, eyes, speech bubble). Drop shadows about 6 px so each layer sits above the last.",
+  "colour": "Black and white for people and objects. One flat accent per plate from red or acid yellow, both together only on the busiest plate. Newsprint grey as rest.",
+  "wide": "Speaker cutout on the right 45%, word strips stacked on the left 50%, newsprint running full width behind both.",
+  "tall": "Speaker centred at the bottom, strips on the chest. On object plates, words sit in the top half and the object in the lower half."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "hook",
+   "cut": "Cutout on a yellow sheet; two word strips land on the chest, the second on red tape",
+   "in": "starts on the plate, already speaking",
+   "out": "colour sheet is replaced",
+   "sound": "tape pulled off a roll"
+  },
+  {
+   "from": 0.1,
+   "to": 0.18,
+   "job": "name it",
+   "cut": "Same cutout, sheet turns red; the subject lands as one strip",
+   "in": "sheet swaps in 2 frames",
+   "out": "hard plate change",
+   "sound": "none"
+  },
+  {
+   "from": 0.18,
+   "to": 0.28,
+   "job": "show object",
+   "cut": "Speaker gone; one engraved object on grey newsprint, words stacked above it",
+   "in": "object drops 3% and settles in steps",
+   "out": "hard plate change",
+   "sound": "old camera shutter"
+  },
+  {
+   "from": 0.28,
+   "to": 0.33,
+   "job": "big word",
+   "cut": "One word grows until it nearly fills the width; a small object enters a corner",
+   "in": "size jumps in two steps",
+   "out": "hard plate change",
+   "sound": "typewriter key"
+  },
+  {
+   "from": 0.33,
+   "to": 0.4,
+   "job": "energy",
+   "cut": "One tilted word in the middle, arrows circling it on red and yellow",
+   "in": "word stamps in at 105% then 100%",
+   "out": "hard plate change",
+   "sound": "rubber stamp"
+  },
+  {
+   "from": 0.4,
+   "to": 0.6,
+   "job": "doubt",
+   "cut": "Cutout returns; a full short sentence holds on the chest while the sheet colour changes behind",
+   "in": "strips added per phrase",
+   "out": "colour sheet is replaced",
+   "sound": "paper crumple"
+  },
+  {
+   "from": 0.6,
+   "to": 0.78,
+   "job": "turn",
+   "cut": "Cutout on a split red, yellow and black sheet; single words replace each other",
+   "in": "word swap on the beat of speech",
+   "out": "hard plate change",
+   "sound": "none"
+  },
+  {
+   "from": 0.78,
+   "to": 0.98,
+   "job": "ask",
+   "cut": "No speaker; the request is built as a ladder of strips with drawn arrows pointing at the last one",
+   "in": "one strip per spoken word",
+   "out": "hold for a breath",
+   "sound": "scissors snip"
+  },
+  {
+   "from": 0.98,
+   "to": 1,
+   "job": "button",
+   "cut": "Cutout back on a flat red sheet with one closing word",
+   "in": "hard plate change",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Dry voice up front. Optional dusty upright bass or brushed drums, about 16 dB under the voice. Paper sounds only where paper really moves.",
+ "avoid": [
+  "Smooth easing on the paper, which kills the handmade feel",
+  "Fake newspaper headlines that look like real reporting",
+  "Generated lettering with spelling errors: set every word as real type"
+ ],
+ "references": [
+  {
+   "ref": "REF-13638",
+   "title": "A talking head becomes a living newspaper collage",
+   "by": "@neuro_ver (listed under Google Gemini)",
+   "source": "https://www.tiktok.com/@neuro_ver/video/7651614439015206151",
+   "refs": "https://refs.video/v/tt-7651614439015206151",
+   "measured": {
+    "seconds": 14,
+    "shots": 1,
+    "cuts_per_min": 0,
+    "wpm": 237
+   }
+  }
+ ]
+}

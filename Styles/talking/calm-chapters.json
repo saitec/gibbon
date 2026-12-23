@@ -1,0 +1,129 @@
+{
+ "id": "calm-chapters",
+ "group": "talking",
+ "name": "Calm Chapters",
+ "line": "Wide seat, quiet big titles",
+ "pace": "slow",
+ "shot": 8.89,
+ "best": "Founder updates and launches where trust matters more than speed.",
+ "grammar": [
+  "Measured on a 142 s film: 16 shots, 8.89 s average between cuts, 6.3 cuts a minute, longest single hold 30.7 s, 170 words a minute, words over only 73% of the runtime.",
+  "Open with three or four quick views of the person arriving and sitting down, all inside 5 s, then slow right down.",
+  "Hold the wide seated shot for whole thoughts, and cut to the close view only for the sentence that matters most in each part.",
+  "Mark each part with a thin oversized title that passes behind the speaker, then let it leave before the detail starts.",
+  "Keep full-sentence subtitles low and small, in one style, all the way through.",
+  "Leave real pauses, and finish on a plain dark card with an address and then a mark."
+ ],
+ "stage": {
+  "speaker": "Wide: seated in the middle, head to thighs, about 75% of frame height, real room with depth behind. Close: shoulders up, set left of centre, about 40% of the width, soft background. From one camera, make the close view with a 160% crop.",
+  "captions": "One full phrase of 3 to 8 words on one line, cap height 4 to 5% of frame height, centred at 86 to 88% down, sentence case, light or regular sans, white, no box.",
+  "graphics": "A part number about 20% of frame height beside the shoulder with a tiny icon; then a two-line title at 20% of frame height behind the speaker; one small pill naming the feature.",
+  "colour": "Dark natural room, white type, one muted accent taken from an object in the room. Title and end cards are near-black.",
+  "wide": "As described: speaker centred, titles running across the full width behind, subtitles at the bottom.",
+  "tall": "Crop the wide shot to waist up and centre it; stack titles on two or three lines behind the head; subtitles at 72% down on two lines."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.034,
+   "job": "arrive",
+   "cut": "Four short views: walking in, sitting, settling, slate or a ready nod",
+   "in": "natural sound, no title yet",
+   "out": "cut to black",
+   "sound": "room tone and a chair creak"
+  },
+  {
+   "from": 0.034,
+   "to": 0.065,
+   "job": "title",
+   "cut": "Dark card; the film's name in large thin letters, slow then quick push",
+   "in": "fades up over 10 frames",
+   "out": "3 frame white flash into the wide shot",
+   "sound": "single low bell"
+  },
+  {
+   "from": 0.065,
+   "to": 0.28,
+   "job": "why now",
+   "cut": "Wide shot held; subtitles only. The problem, then the promise of three parts",
+   "in": "after the flash",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.28,
+   "to": 0.309,
+   "job": "roadmap",
+   "cut": "Close view for the three names",
+   "in": "hard cut, soft to sharp over about 2 s",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.309,
+   "to": 0.471,
+   "job": "part 1",
+   "cut": "Wide with number, then title behind the speaker, then a clear picture; close view for the benefit",
+   "in": "number fades in beside the shoulder",
+   "out": "title drifts sideways and out",
+   "sound": "soft felt piano note"
+  },
+  {
+   "from": 0.471,
+   "to": 0.653,
+   "job": "part 2",
+   "cut": "Same pattern, new title; one small pill names the feature",
+   "in": "title behind the speaker within 12 s",
+   "out": "close view, slight blur out",
+   "sound": "none"
+  },
+  {
+   "from": 0.653,
+   "to": 0.797,
+   "job": "part 3",
+   "cut": "Same pattern again so the viewer feels the count finish",
+   "in": "number, then title",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.797,
+   "to": 0.95,
+   "job": "belief",
+   "cut": "Clean wide shot, no graphics; the principle and the thank you",
+   "in": "hard cut",
+   "out": "blurs out over 14 frames",
+   "sound": "none"
+  },
+  {
+   "from": 0.95,
+   "to": 1,
+   "job": "end card",
+   "cut": "Address on black, then the mark",
+   "in": "address types or fades, mark slides in over 6 frames",
+   "out": "holds still to the end",
+   "sound": "final low string note"
+  }
+ ],
+ "sound": "Restrained warm pad under speech with no steady beat, small accents only on the title and the part changes. Voice about -16 LUFS.",
+ "avoid": [
+  "Trimming every breath: the pauses are the style",
+  "Adding pop-up captions or emoji to fill a long hold",
+  "Titles crossing the face instead of passing behind it"
+ ],
+ "references": [
+  {
+   "ref": "REF-3304",
+   "title": "Three-Part Summer Release Film",
+   "by": "Brex",
+   "source": "https://x.com/brexHQ/status/1942604250825027818",
+   "refs": "https://refs.video/v/1942604250825027818",
+   "measured": {
+    "seconds": 142.267,
+    "shots": 16,
+    "cuts_per_min": 6.3,
+    "wpm": 170
+   }
+  }
+ ]
+}

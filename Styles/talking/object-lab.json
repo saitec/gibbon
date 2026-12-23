@@ -1,0 +1,138 @@
+{
+ "id": "object-lab",
+ "group": "talking",
+ "name": "3D Object Lab",
+ "line": "Floating objects answer it",
+ "pace": "fast",
+ "shot": 2.33,
+ "best": "Explaining how something physical works, from a question.",
+ "grammar": [
+  "Measured on a 62 s film: 24 shots, median 2.33 s between cuts, 22.3 cuts a minute, 219 words a minute, first cut at 0.46 s.",
+  "Show the speaker for about half a second with the question, then cut straight to the object filling half the frame.",
+  "Use the speaker only as punctuation, at the start, at the turn and at the end; objects hold the screen in between.",
+  "Build one thing step by step in front of the camera: fold it, cut its corners, light up its edges, and let it become the finished object in the same spot.",
+  "Set up an answer that seems perfect, then break it with a real test, and only then show the true answer in close-up.",
+  "Hold construction shots for 4 to 7 s and make proof shots 1 to 2 s."
+ ],
+ "stage": {
+  "speaker": "Full frame, chest up, natural room, hands toward the lens. On screen for only the first half second, about 0.7 s in the middle and the last second. Voice continues everywhere else.",
+  "captions": "One phrase of 3 to 6 words, cap height about 1.8% of frame height (2% is safer), centred at 78 to 80% down, uppercase, bold sans, white, no box.",
+  "graphics": "Isolated 3D or cut-out objects 35 to 65% of the width with a soft floor shadow; name tags on solid colour bars at 4% of frame height; one thick hand-drawn arrow; seams traced in thin bright lines; small source credit top left.",
+  "colour": "Muted grey objects on deep green or a blurred real place. One loud lime for arrows, edges and main tags; blue and red only to tell objects apart.",
+  "wide": "Object in the middle, name tags to the left and right on thin lines, caption low; use the width to line up before, during and after.",
+  "tall": "Object centred at 45% down, arrow from the top right, caption at 78%."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.007,
+   "job": "question",
+   "cut": "Speaker leans in and asks",
+   "in": "mid-gesture, no pause",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.007,
+   "to": 0.06,
+   "job": "the thing",
+   "cut": "Real object floats against a soft place; arrow draws to the odd detail; a plain version slides in to compare",
+   "in": "arrow draws in 8 frames",
+   "out": "hard cut",
+   "sound": "object tapped once"
+  },
+  {
+   "from": 0.06,
+   "to": 0.153,
+   "job": "why care",
+   "cut": "Real use with a source line; then a third, hidden version blurred out",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "ball kick or the object's own real sound"
+  },
+  {
+   "from": 0.153,
+   "to": 0.28,
+   "job": "the puzzle",
+   "cut": "Flat pieces try to become the round thing; basic solids line up with name tags",
+   "in": "tags type on as they are said",
+   "out": "hard cut",
+   "sound": "wooden blocks on a table"
+  },
+  {
+   "from": 0.28,
+   "to": 0.465,
+   "job": "build it",
+   "cut": "One long making shot: pieces curve, join and become the finished object, then a second method on a grid floor",
+   "in": "camera turns slowly while pieces join",
+   "out": "finished object holds half a second",
+   "sound": "three small clicks as parts lock"
+  },
+  {
+   "from": 0.465,
+   "to": 0.62,
+   "job": "false win",
+   "cut": "The hidden version revealed as the smartest one; quick recap of its parts",
+   "in": "blur clears in 6 frames",
+   "out": "speaker reacts for about 0.7 s",
+   "sound": "none"
+  },
+  {
+   "from": 0.62,
+   "to": 0.63,
+   "job": "react",
+   "cut": "Speaker, hands wide, one line",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.63,
+   "to": 0.86,
+   "job": "it fails",
+   "cut": "Outline runs round the object; air or force lines show the problem; two or three real clips prove it",
+   "in": "outline draws round in 10 frames",
+   "out": "hard cut",
+   "sound": "low air hum"
+  },
+  {
+   "from": 0.86,
+   "to": 0.93,
+   "job": "answer",
+   "cut": "Close view of the real surface; arrow points at the feature",
+   "in": "slow push in",
+   "out": "hard cut",
+   "sound": "fingertip on texture"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "one more",
+   "cut": "A hidden detail teased, then the speaker signs off",
+   "in": "hard cut",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Quiet curious bed with no strong beat. Let the objects make the sound: taps, clicks, real use.",
+ "avoid": [
+  "Objects shown only as decoration while the voice explains something else",
+  "Camera flying around: move the object, keep the view steady",
+  "Real clips without a visible source line"
+ ],
+ "references": [
+  {
+   "ref": "REF-3943",
+   "title": "Why a World Cup Ball Has Grooves",
+   "by": "CleoAbram",
+   "source": "https://www.youtube.com/watch?v=Y4dzIWxFqp8",
+   "refs": "https://refs.video/v/yt-Y4dzIWxFqp8",
+   "measured": {
+    "seconds": 62,
+    "shots": 24,
+    "cuts_per_min": 22.3,
+    "wpm": 219
+   }
+  }
+ ]
+}

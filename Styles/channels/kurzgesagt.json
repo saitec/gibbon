@@ -1,0 +1,16 @@
+{
+ "id": "kurzgesagt",
+ "group": "channels",
+ "name": "Kurzgesagt",
+ "line": "Flat shapes that explain",
+ "pace": "medium",
+ "shot": 3.73,
+ "best": "A big idea that needs a picture for every sentence.",
+ "grammar": [
+  "Measured on a 67 second film: 16 shots, a median of 3.7 seconds, 14 hard cuts, the camera still in most shots, about 200 words a minute.",
+  "Build scenes from flat, saturated, rounded vector shapes with two or three tones each. No outlines, no photographs unless the recording is the proof.",
+  "Keep the camera still and let the objects act: they grow, multiply, split, arrive, react.",
+  "Put one giant word on the first frame. Name new things with a small plate when they first appear.",
+  "Go to a dark field for danger or doubt and return to colour for the answer. Show scale by placing the tiny thing beside the huge one."
+ ]
+}

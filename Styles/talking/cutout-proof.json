@@ -1,0 +1,151 @@
+{
+ "id": "cutout-proof",
+ "group": "talking",
+ "name": "Cutout Over Proof",
+ "line": "Speaker stands in the evidence",
+ "pace": "medium",
+ "shot": 2.89,
+ "best": "News, reactions and rules, where every line has a picture.",
+ "grammar": [
+  "Measured on a 28.9 s explainer: 10 shots, 2.89 s average between cuts, 18.7 cuts a minute, first cut at 4.67 s, 250 words a minute. A second film of 58.4 s averaged 3.89 s.",
+  "Never cut the speaker: keep one cutout anchored to the lower left from start to finish, and hard cut only the full-screen picture behind them.",
+  "Give each sentence exactly one literal picture, and change it on the first word of the sentence.",
+  "Open with the real document or product next to the speaker in the first quarter second, so the claim comes with proof.",
+  "Highlight the words that matter on a document line by line as they are spoken, and let the document stay while the picture behind it changes.",
+  "If the film is long, move the cutout to the other lower corner every few cuts so the space above can hold a new shape."
+ ],
+ "stage": {
+  "speaker": "Cutout from waist up, lower left, about 50% of frame width and 59% of frame height, bottom edge flush with the frame. Background removed, clean edge, faint shadow. Do not zoom the cutout.",
+  "captions": "One phrase of 5 to 9 words on two lines, held for the whole shot. Cap height about 1.8 to 2% of frame height, above or beside the head at 24 to 45% down, sentence case, bold sans, white with a dark outline.",
+  "graphics": "Full-screen real footage or stills behind; a document card about 50% wide in the upper right; a yellow marker line; one drawn arrow; small black label pills.",
+  "colour": "Pictures carry the colour. White cards, yellow for highlight and arrow only, black pills. The cutout stays naturally graded in every shot.",
+  "wide": "Cutout in the lower right 35% of the width, evidence fills the frame with its subject on the left, captions along the lower left.",
+  "tall": "Cutout lower left, evidence subject placed in the top 55% or right half, captions between the two."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.16,
+   "job": "hook",
+   "cut": "Place shot behind, document card beside the speaker, headline above; a drawn arrow points to the card at about 60% of the shot",
+   "in": "everything on screen by 0.25 s",
+   "out": "hard cut, background only",
+   "sound": "sheet of paper set down"
+  },
+  {
+   "from": 0.16,
+   "to": 0.32,
+   "job": "first effect",
+   "cut": "New full-screen example; label pills land on it one by one",
+   "in": "hard cut, first caption already up",
+   "out": "hard cut",
+   "sound": "small label press click"
+  },
+  {
+   "from": 0.32,
+   "to": 0.435,
+   "job": "read it",
+   "cut": "Close quote card upper right; marker runs along the exact words",
+   "in": "hard cut, marker starts within 3 frames",
+   "out": "card stays, background changes",
+   "sound": "felt marker on paper"
+  },
+  {
+   "from": 0.435,
+   "to": 0.51,
+   "job": "second effect",
+   "cut": "Same quote card, new picture behind it",
+   "in": "background hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.51,
+   "to": 0.57,
+   "job": "scale",
+   "cut": "One symbol picture, short caption",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.57,
+   "to": 0.65,
+   "job": "who it helps",
+   "cut": "A person in the exact situation being described",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.65,
+   "to": 0.725,
+   "job": "light moment",
+   "cut": "Two stacked pictures, one of them funny but on topic",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.725,
+   "to": 0.78,
+   "job": "what if",
+   "cut": "Building or object picture; one small cut-out crosses the frame",
+   "in": "cut-out travels right to left across the shot",
+   "out": "leaves the frame",
+   "sound": "door buzzer"
+  },
+  {
+   "from": 0.78,
+   "to": 0.86,
+   "job": "action",
+   "cut": "Hands doing the thing the viewer can do",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "keyboard keys"
+  },
+  {
+   "from": 0.86,
+   "to": 1,
+   "job": "question",
+   "cut": "Wide place shot; a second document card grows from small and soft to sharp in 7 frames",
+   "in": "hard cut then card",
+   "out": "hard stop on the smile",
+   "sound": "none"
+  }
+ ],
+ "sound": "Quiet tonal bed about 16 dB under the voice, as measured. No sound on plain picture changes; only on objects that land.",
+ "avoid": [
+  "Vague stock pictures that match a mood instead of the noun",
+  "A cutout that floats: its bottom edge must touch the frame",
+  "Word-by-word captions here, the pictures already move enough"
+ ],
+ "references": [
+  {
+   "ref": "REF-13581",
+   "title": "EU AI Act in 29 Seconds",
+   "by": "Sam | Sustainable Living",
+   "source": "https://www.instagram.com/reel/Dbvu3vEIY37/",
+   "refs": "https://refs.video/v/ig-Dbvu3vEIY37",
+   "measured": {
+    "seconds": 28.862,
+    "shots": 10,
+    "cuts_per_min": 18.7,
+    "wpm": 250
+   }
+  },
+  {
+   "ref": "REF-13559",
+   "title": "When Beauty Stops Signaling Status",
+   "by": "Oren John",
+   "source": "https://www.instagram.com/reel/DQuJYqAjWlB/",
+   "refs": "https://refs.video/v/ig-DQuJYqAjWlB",
+   "measured": {
+    "seconds": 58.375,
+    "shots": 15,
+    "cuts_per_min": 14.4,
+    "wpm": 249
+   }
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "demo-tour",
+ "group": "talking",
+ "name": "Presenter Product Tour",
+ "line": "Speaker, then clean screens",
+ "pace": "medium",
+ "shot": 29.96,
+ "best": "Launching or walking through software, with a person fronting it.",
+ "grammar": [
+  "Measured on a 210 s launch: 7 shots, 29.96 s average between cuts and only 1.7 cuts a minute, but 66 changes inside the shots, about one every 3 s, at 186 words a minute.",
+  "Open on the pain: speaker cut out at the lower right, one word at a time in the middle, and real error windows piling up behind until the frame is full.",
+  "Cut to the plain room for the announcement and name the speaker, so the mess ends when the person arrives.",
+  "While the speaker explains, add one graphic beside the shoulder at a time and take it away before the next.",
+  "Then leave the speaker and run the real product full screen for about a third of the film: a two or three word headline, one screen action, next.",
+  "Come back to the person for results and thanks, with one large figure at a time."
+ ],
+ "stage": {
+  "speaker": "Hook: cutout at the lower right, 29% of frame width, 57% of height. Main: seated, chest up, centre or slightly left, about 90% of frame height, real room. Tour: off screen, voice continues.",
+  "captions": "Hook and closing lines: one word at a time, cap height about 8% of frame height, centre (hook) or on the chest (closing), sentence case, bold sans, white. No captions during the tour; headlines do that job.",
+  "graphics": "Tilted app windows that grow from small and stack; round badges beside the shoulder; clean crops of the real screen with a visible pointer; horizontal bars; one big number with a small noun.",
+  "colour": "Near-black background for tour and hook, white type, one brand accent for the pointer target and the winning bar. Room footage left natural.",
+  "wide": "Tour headline on the left 40%, screen crop entering from the right edge and bleeding off it. Badges and figures sit in the empty side of the room.",
+  "tall": "Tour headline on top, screen crop below at full width and enlarged two to three times on the active area. Hook windows stack in the upper 60%, speaker at the bottom centre."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.025,
+   "job": "pain",
+   "cut": "Word by word in the centre while error windows grow in and pile up round the cutout",
+   "in": "first word and speaker on frame one; windows grow over about 8 frames each",
+   "out": "hard cut to the clean room",
+   "sound": "error beep, one only"
+  },
+  {
+   "from": 0.025,
+   "to": 0.05,
+   "job": "arrive",
+   "cut": "Room shot, name line lower left, the announcement",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.05,
+   "to": 0.075,
+   "job": "where we were",
+   "cut": "The earlier version on a dark stage, speaker small in its corner",
+   "in": "screen slides up as one piece",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.075,
+   "to": 0.33,
+   "job": "the gap",
+   "cut": "Room shot held; one round badge right, then one left, then both, as the two sides are compared",
+   "in": "badge scales 90 to 100%",
+   "out": "badges leave before the turn",
+   "sound": "two soft clicks"
+  },
+  {
+   "from": 0.33,
+   "to": 0.45,
+   "job": "tour 1",
+   "cut": "Dark stage; headline rises line by line out of a hidden edge, the real input slides in from the right, pointer clicks it",
+   "in": "brief dark pause, then headline in about 10 frames",
+   "out": "crossfade to the next headline",
+   "sound": "mouse click"
+  },
+  {
+   "from": 0.45,
+   "to": 0.65,
+   "job": "tour 2 to 5",
+   "cut": "Same pattern per feature: headline, screen, one action, one visible result",
+   "in": "headline first, screen 4 to 8 frames later",
+   "out": "both leave together",
+   "sound": "typing, only while text is typed"
+  },
+  {
+   "from": 0.65,
+   "to": 0.76,
+   "job": "who made it",
+   "cut": "Room shot, single words on the chest, then a bar chart beside the shoulder with one bar passing the rest",
+   "in": "hard cut",
+   "out": "bars slide away",
+   "sound": "none"
+  },
+  {
+   "from": 0.76,
+   "to": 0.9,
+   "job": "results",
+   "cut": "One large figure at a time beside the speaker, small noun under it",
+   "in": "digits roll for about 12 frames",
+   "out": "rolls out",
+   "sound": "mechanical counter"
+  },
+  {
+   "from": 0.9,
+   "to": 0.985,
+   "job": "invite",
+   "cut": "Speaker names who it is for; short role words appear at the side",
+   "in": "words swap on speech",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.985,
+   "to": 1,
+   "job": "card",
+   "cut": "Dark card, one line and the mark",
+   "in": "hard cut",
+   "out": "holds still",
+   "sound": "closing chord"
+  }
+ ],
+ "sound": "Low steady bed under brisk speech, lifted 3 dB during the tour and pulled back when the person returns.",
+ "avoid": [
+  "Shrinking a whole desktop into the frame: crop to the part in use",
+  "Rebuilding the product as a pretend screen: use the real recording",
+  "Two graphics beside the speaker with no comparison between them"
+ ],
+ "references": [
+  {
+   "ref": "REF-2792",
+   "title": "Bolt v2 founder-led product launch",
+   "by": "Bolt",
+   "source": "https://x.com/boltdotnew/status/1973063093849567591",
+   "refs": "https://refs.video/v/1973063093849567591",
+   "measured": {
+    "seconds": 209.666,
+    "shots": 7,
+    "cuts_per_min": 1.7,
+    "wpm": 186
+   }
+  }
+ ]
+}

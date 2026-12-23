@@ -1,0 +1,16 @@
+{
+ "id": "fireship",
+ "group": "channels",
+ "name": "Fireship",
+ "line": "Fast, dry, proof on screen",
+ "pace": "fast",
+ "shot": 5.4,
+ "best": "News and hot takes for people who build things.",
+ "grammar": [
+  "Measured on three films of about six minutes: a cut every 4.6 to 6.2 seconds, narration near 205 words a minute covering almost nine tenths of the film, a quiet bed.",
+  "Open on a bare card with two or three words, then switch hard to proof within the first second or two.",
+  "Show the source of every claim: the page, the code, the terminal. Pan across it or push in on the line that matters.",
+  "Between proofs, put a very short dry visual joke that reads in one second. Let a sceptical turn arrive early: the claim, then what is wrong with it.",
+  "Even in a long shot something changes every two seconds: a crop, a highlight, a new line."
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "id": "giant-words",
+ "group": "talking",
+ "name": "Giant Words Behind",
+ "line": "Huge type tucked behind a head",
+ "pace": "fast",
+ "shot": 2.1,
+ "best": "Short punchy claims with a confident speaker and a dark room.",
+ "grammar": [
+  "Measured on a 12.3 s film: 6 shots, median 2.10 s between cuts, 24.3 cuts a minute, 192 words a minute, first large word on screen by 0.5 s.",
+  "Split every line in two: small white joining words, and one huge accent word that carries the meaning.",
+  "Set the largest words behind a cutout of the head and shoulders, in front of the room, so face and mouth are never covered.",
+  "Cut hard on clauses between a front view and a closer or turned view; from one camera, fake it with a 115 to 130% crop moved sideways.",
+  "Push in slowly inside each shot, about 13 to 17% over its length, and keep mask and footage locked together.",
+  "Clear the screen between thoughts, and finish on one word near the bottom that tells the viewer what to do."
+ ],
+ "stage": {
+  "speaker": "Centred, chest up, about 80% of frame height, eyes at 25 to 30% down. Every other shot 115 to 130% closer. Real room kept but darkened; the same person cut out again on a top layer.",
+  "captions": "One to three words. Hero words 8 to 17% of frame height in cap height, uppercase, heavy condensed, accent colour. Joining words 4 to 7%, lowercase, bold sans, white, set off to one side.",
+  "graphics": "Type only. An outlined copy of the hero word can trail behind the solid one. Enter with blur to sharp and a short rise over 4 to 8 frames.",
+  "colour": "Dark warm room about 85% of the picture, one saturated warm accent for hero words, white for the rest. No boxes behind the text.",
+  "wide": "Speaker on the right third; the hero word runs across the full width behind them; joining words on the left.",
+  "tall": "Hero words across 70 to 90% of the width at head height (behind) or 66 to 80% down (in front)."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "hook",
+   "cut": "Front view; small word at the shoulder, then the hero phrase across the chest",
+   "in": "first word at 0.25 s, hero by 0.5 s",
+   "out": "blurs out in 4 frames",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.17,
+   "job": "depth",
+   "cut": "Same shot; one giant word rises behind the head, about 70% of the width",
+   "in": "rises 4% behind the mask in 6 frames",
+   "out": "hard cut",
+   "sound": "low drum hit, soft"
+  },
+  {
+   "from": 0.17,
+   "to": 0.37,
+   "job": "show it",
+   "cut": "Closer turned view; three hero words replace each other across the chest",
+   "in": "blur to sharp in 4 frames",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.37,
+   "to": 0.5,
+   "job": "objection",
+   "cut": "Front view; a word repeats, one copy behind the head and one in front",
+   "in": "second copy lands on the repeat",
+   "out": "both clear on the next clause",
+   "sound": "none"
+  },
+  {
+   "from": 0.5,
+   "to": 0.68,
+   "job": "number",
+   "cut": "One figure at about 16% of frame height, a small noun under it, then smaller supporting words",
+   "in": "scales 94 to 100% in 6 frames",
+   "out": "hard cut",
+   "sound": "single coin on wood"
+  },
+  {
+   "from": 0.68,
+   "to": 0.75,
+   "job": "question",
+   "cut": "Slightly wider crop; two stacked hero lines low in frame",
+   "in": "second line follows after 4 frames",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.75,
+   "to": 0.92,
+   "job": "set up",
+   "cut": "Closer view; the hero phrase stacks at the top behind the hair while small words change in front",
+   "in": "rises from blur in 6 frames",
+   "out": "blurs out",
+   "sound": "none"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "ask",
+   "cut": "Front view, still; one word fills the lower third with a small label by the cheek",
+   "in": "slides up about 15% in 12 frames",
+   "out": "hard stop",
+   "sound": "wooden block knock"
+  }
+ ],
+ "sound": "Voice first, about -14 LUFS. If you add music, use a sparse low pulse that leaves gaps for the hero words.",
+ "avoid": [
+  "Letters crossing the eyes or mouth, even for a few frames",
+  "Making every word huge, so none of them matters",
+  "A loose cutout edge around the hair"
+ ],
+ "references": [
+  {
+   "ref": "REF-13523",
+   "title": "Face-safe kinetic type on a presenter",
+   "by": "INZA",
+   "source": "https://www.instagram.com/reel/DYv1o6hJcjt/",
+   "refs": "https://refs.video/v/ig-DYv1o6hJcjt",
+   "measured": {
+    "seconds": 12.333,
+    "shots": 6,
+    "cuts_per_min": 24.3,
+    "wpm": 192
+   }
+  },
+  {
+   "ref": "REF-13572",
+   "title": "Talking Video Tips Demonstrated in the Edit",
+   "by": "Wacky Pixels",
+   "source": "https://www.instagram.com/reel/DZ-qPbquKFx/",
+   "refs": "https://refs.video/v/ig-DZ-qPbquKFx",
+   "measured": {
+    "seconds": 34.64,
+    "shots": 9,
+    "cuts_per_min": 13.9,
+    "wpm": 202
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "oversimplified",
+ "group": "channels",
+ "name": "OverSimplified",
+ "line": "A cartoon of the argument",
+ "pace": "medium",
+ "shot": 3.24,
+ "best": "A long story that would be funnier acted out.",
+ "grammar": [
+  "Measured on 20 minutes: 291 shots, a median of 3.2 seconds, about 184 words a minute.",
+  "Stage each point as a tiny play with simple cutout figures in a plain room. Round heads, dot eyes, no likeness of any real person.",
+  "A number becomes the picture: seven logins are seven doors, a hundred tools are a hundred tools.",
+  "Go from an ordinary setting to an absurd amount of it, and then ask the question.",
+  "The room holds still while figures and props pop about. After each diagram, cut to someone's reaction."
+ ]
+}

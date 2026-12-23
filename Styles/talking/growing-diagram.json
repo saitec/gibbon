@@ -1,0 +1,138 @@
+{
+ "id": "growing-diagram",
+ "group": "talking",
+ "name": "Growing Diagram",
+ "line": "Speaker below, chart above",
+ "pace": "medium",
+ "shot": 4.8,
+ "best": "Teaching a method, framework or process with named parts.",
+ "grammar": [
+  "Measured on a 38.8 s lesson: 6 shots, median 4.80 s and up to 13.68 s between cuts, 7.7 cuts a minute, 236 words a minute, first cut at 5.72 s.",
+  "Stack the frame: one diagram on top, the speaker in a wide rounded strip below, a short caption in the gap between them.",
+  "Show the empty diagram on frame one and fill it quickly during the promise, so the viewer sees how big the answer is.",
+  "Then teach it for real: add one coloured row on each part's name, and never remove a row that has been drawn.",
+  "Use the full-frame close-up as punctuation only, for the overlooked point and for the offer.",
+  "Once the diagram is full, shrink it to one side and let outcomes slide in next to it."
+ ],
+ "stage": {
+  "speaker": "In a rounded strip at the bottom, 86% of frame width and 27% of frame height, chest up, room kept but dim. Hands should reach into the strip's upper edge. Close-ups are full frame, head at the centre.",
+  "captions": "One to three words, cap height about 1.9% of frame height, centred at 66 to 68% down in the gap, sentence case, bold sans, white. On naming beats the caption is the part's name.",
+  "graphics": "A sheet with a thin light border, 60% wide and 45% high; rows made of a small marker, a label and three or four lines that draw left to right in 4 to 8 frames; a headline above with one line on a solid accent block.",
+  "colour": "Near-black field with a faint dot pattern, white type, one distinct colour per part of the method, reused every time that part is mentioned.",
+  "wide": "Speaker in a tall rounded panel on the left 32%; diagram on the right 60%; captions under the diagram.",
+  "tall": "Headline at 6 to 11% down, diagram 15 to 60%, caption 66%, speaker strip from 73% to the bottom."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.065,
+   "job": "hook",
+   "cut": "Empty sheet fills with every coloured row at speed while the promise is spoken",
+   "in": "sheet is already on screen, rows draw in under 1.5 s",
+   "out": "diagram swaps for examples",
+   "sound": "pencil run on paper"
+  },
+  {
+   "from": 0.065,
+   "to": 0.08,
+   "job": "examples",
+   "cut": "Six small real examples replace the sheet; speaker strip does not move",
+   "in": "grid fades in over 3 frames",
+   "out": "sheet returns",
+   "sound": "none"
+  },
+  {
+   "from": 0.08,
+   "to": 0.147,
+   "job": "part one",
+   "cut": "Blank sheet; first two rows draw as they are named",
+   "in": "rows wipe left to right",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.147,
+   "to": 0.248,
+   "job": "missed point",
+   "cut": "Full-frame close-up for the step people skip",
+   "in": "hard cut",
+   "out": "hard cut back to the stack",
+   "sound": "none"
+  },
+  {
+   "from": 0.248,
+   "to": 0.5,
+   "job": "walkthrough",
+   "cut": "Remaining rows added one by one, each with its colour, label and caption; the sheet grows slightly",
+   "in": "one row per spoken name",
+   "out": "full sheet holds for half a second",
+   "sound": "soft marimba note, rising one step per row"
+  },
+  {
+   "from": 0.5,
+   "to": 0.557,
+   "job": "why it works",
+   "cut": "Full-frame close-up, one plain sentence",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.557,
+   "to": 0.763,
+   "job": "proof",
+   "cut": "Sheet moves aside; short outcome bars slide in at the edge, then one real result replaces the sheet",
+   "in": "sheet slides in about 12 frames",
+   "out": "slides out sideways",
+   "sound": "drawer closing"
+  },
+  {
+   "from": 0.763,
+   "to": 0.83,
+   "job": "offer",
+   "cut": "Close-up, eye contact, the ask",
+   "in": "hard cut, soft to sharp over about 1 s",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.83,
+   "to": 0.93,
+   "job": "what you get",
+   "cut": "Pages of the real resource laid out three over two, headline above",
+   "in": "pages drop 3% and settle",
+   "out": "hard cut",
+   "sound": "page turn"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "last reason",
+   "cut": "Close-up, one closing line",
+   "in": "hard cut",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Low continuous pad with no strong beat, far under a fast voice. Cut on phrases, not on music.",
+ "avoid": [
+  "Redrawing the diagram from scratch at each step",
+  "Labels too small to read on a phone: keep caps above 1.2% of height",
+  "Reusing one colour for two different parts"
+ ],
+ "references": [
+  {
+   "ref": "REF-13585",
+   "title": "A Script Framework Drawn as a Color-Coded Diagram",
+   "by": "Kallaway",
+   "source": "https://www.instagram.com/reel/DcqiQesO_R9/",
+   "refs": "https://refs.video/v/ig-DcqiQesO_R9",
+   "measured": {
+    "seconds": 38.8,
+    "shots": 6,
+    "cuts_per_min": 7.7,
+    "wpm": 236
+   }
+  }
+ ]
+}

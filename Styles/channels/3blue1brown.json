@@ -1,0 +1,16 @@
+{
+ "id": "3blue1brown",
+ "group": "channels",
+ "name": "3Blue1Brown",
+ "line": "One canvas, slowly built",
+ "pace": "slow",
+ "shot": 21.9,
+ "best": "One idea that builds up, step by step.",
+ "grammar": [
+  "Measured on a 44 second film: two shots in all, a median of 22 seconds, about 218 words a minute, a near black field.",
+  "Keep one canvas for as long as possible. New ideas grow out of the shapes already there; almost nothing is cut away.",
+  "Each quantity has one colour for the whole film, and the word on screen wears the same colour.",
+  "Move one thing at a time, and move it exactly while it is named. Turn a shape into the next one instead of swapping it.",
+  "Line figures up neatly, in a monospaced face. Leave a lot of empty dark space."
+ ]
+}

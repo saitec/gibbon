@@ -1,0 +1,16 @@
+{
+ "id": "vox",
+ "group": "channels",
+ "name": "Vox",
+ "line": "Real thing, then graphic",
+ "pace": "medium",
+ "shot": 3.91,
+ "best": "A thing people use every day and never think about.",
+ "grammar": [
+  "Measured on a six minute film: 92 shots, 3.9 seconds on average, about 172 words a minute, a soft bed.",
+  "Start with a real object or the real screen and let the viewer see the problem before it is named.",
+  "Then move to a clean graphic with the same outline and scale, so the eye knows it is the same thing.",
+  "Mark up evidence by hand: a circle, an arrow, one highlighted line. Label only what is being said.",
+  "Put two versions side by side at the same size for the central point, and bring the real object back near the end."
+ ]
+}

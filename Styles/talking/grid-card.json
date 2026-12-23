@@ -1,0 +1,129 @@
+{
+ "id": "grid-card",
+ "group": "talking",
+ "name": "Framed Grid Card",
+ "line": "Video card on a paper grid",
+ "pace": "medium",
+ "shot": 3.5,
+ "best": "Business ideas and lists, when the footage is plain or badly lit.",
+ "grammar": [
+  "Measured on a 17 s film: 5 shots, 3.5 s average between cuts, 13.7 cuts a minute, first cut at 1.83 s, 208 words a minute.",
+  "Keep a pale grid page, a card with a soft shadow and one small accent tag on its top edge on screen from first frame to last; only the inside of the card changes.",
+  "Alternate the speaker card with a diagram card, so an abstract claim gets a picture within two seconds.",
+  "In the middle, shrink the speaker into a circle that slides to the left edge, and build the list beside the face one line per spoken item.",
+  "Bring new cards in with a brief wash of light, about 6 frames, and bring list lines in with a small blur to sharp.",
+  "End on one simple picture of the outcome instead of another shot of the speaker."
+ ],
+ "stage": {
+  "speaker": "Inside a card about 62% of frame width and 63% of frame height, centred, original background kept. Later in a circle about 45% of the card's width, partly cropped by the card's left edge.",
+  "captions": "Two to three words at a time, cap height about 1.6% of frame height inside the card (raise to 2% for phones), centred on the chest, lowercase, medium sans, white. One stressed word larger, in accent italics.",
+  "graphics": "Mini cards of real screenshots or stills with drop shadows, joined by curved hand-drawn arrows; a dark label bar with one highlighted word; bullet lines with a small accent marker.",
+  "colour": "White page, pale grey grid lines, near-black text, one warm accent (orange in the reference) for tag, arrows and markers. Footage supplies all other colour.",
+  "wide": "Card becomes a 16:9 window on the left 58%; list and diagrams build on the grid itself to the right, joined by arrows.",
+  "tall": "One tall card in the centre with 18% margins left and right; everything happens inside it."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "hook",
+   "cut": "Speaker card, title phrase builds on the chest in two sizes",
+   "in": "footage goes from soft to sharp in about 10 frames",
+   "out": "hard cut on the last word",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.2,
+   "job": "picture it",
+   "cut": "Pale card with three mini cards and one below; a label pops over the middle one",
+   "in": "light wash clears in about 6 frames",
+   "out": "stays",
+   "sound": "two cards set down on a table"
+  },
+  {
+   "from": 0.2,
+   "to": 0.29,
+   "job": "connect",
+   "cut": "Arrows draw between the mini cards; a dark bar types the key phrase and one word gets a highlight",
+   "in": "arrows draw in 8 frames each",
+   "out": "hard cut",
+   "sound": "marker pen stroke"
+  },
+  {
+   "from": 0.29,
+   "to": 0.42,
+   "job": "claim",
+   "cut": "Speaker card again, small captions, one stressed word in accent italics",
+   "in": "hard cut",
+   "out": "stays",
+   "sound": "none"
+  },
+  {
+   "from": 0.42,
+   "to": 0.49,
+   "job": "name parts",
+   "cut": "Small round icons fan out over the speaker's hands",
+   "in": "scale from 80% one after another",
+   "out": "card edges close into a circle",
+   "sound": "light wooden click"
+  },
+  {
+   "from": 0.49,
+   "to": 0.55,
+   "job": "shrink",
+   "cut": "Speaker becomes a circle and slides to the left edge over blank grid",
+   "in": "circle mask closes in 10 frames",
+   "out": "settles at the left edge",
+   "sound": "none"
+  },
+  {
+   "from": 0.55,
+   "to": 0.8,
+   "job": "list",
+   "cut": "Speaker keeps talking in the circle; four lines build to the right, one per item",
+   "in": "each line fades from blur in 6 frames",
+   "out": "hard cut",
+   "sound": "soft pencil tick on the first line only"
+  },
+  {
+   "from": 0.8,
+   "to": 0.88,
+   "job": "value",
+   "cut": "Speaker card full size, short captions",
+   "in": "thin line pattern clears in 5 frames",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "outcome",
+   "cut": "White card, one cut-out picture of the result, two small speech labels",
+   "in": "picture rises 2% and settles",
+   "out": "hard stop",
+   "sound": "small desk bell"
+  }
+ ],
+ "sound": "Voice only in most of the film, or a light plucked bed 18 dB below it. Keep one sound per new kind of object.",
+ "avoid": [
+  "Changing the page, tag or card shape halfway through",
+  "Filling the grid: leave at least 40% of the card empty",
+  "List lines that arrive before the speaker says them"
+ ],
+ "references": [
+  {
+   "ref": "REF-13645",
+   "title": "Framed Talking-Head Motion Edit",
+   "by": "@thefinaledit1",
+   "source": "https://www.tiktok.com/@thefinaledit1/video/7688779590935891221",
+   "refs": "https://refs.video/v/tt-7688779590935891221",
+   "measured": {
+    "seconds": 17,
+    "shots": 5,
+    "cuts_per_min": 13.7,
+    "wpm": 208
+   }
+  }
+ ]
+}

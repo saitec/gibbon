@@ -1,0 +1,138 @@
+{
+ "id": "step-cards",
+ "group": "talking",
+ "name": "Big Step Cards",
+ "line": "One take, bright step cards",
+ "pace": "slow",
+ "shot": 14.65,
+ "best": "A how-to with three to five steps, filmed in one sitting.",
+ "grammar": [
+  "Measured on a 143 s lesson: 10 shots, median 14.65 s between cuts, 3.8 cuts a minute, 247 words a minute, and the first cut only at 25.2 s.",
+  "Let one continuous take run and keep it busy with one caption word at a time over the chest, changed on the spoken word.",
+  "Give each step a full-screen flat colour card that slides up from the bottom in about 6 frames, holds 2 to 3 s, and shows a small step label, progress dots and one short sentence.",
+  "For the main thought, blur the same footage by about 12 px, darken it, and set the sentence large on top; snap back to the sharp picture when the thought ends.",
+  "Put one small helper above the head at a time: a counter, a chip row, a handwritten note, a meter that fills as steps are done.",
+  "Carry one example through every step so each card adds to the last instead of starting again."
+ ],
+ "stage": {
+  "speaker": "Centred and seated, head to knees, about 70% of frame height with clear space above the head. Keep the real room. Same crop all the way, with at most a 5 to 8% closer crop after a card.",
+  "captions": "One word at a time, cap height about 4% of frame height, over the chest at 60% down, lowercase, heavy rounded sans, white with a soft dark shadow. Turn one key word in a sentence into accent italic serif.",
+  "graphics": "Step cards: cap heights 6 to 8% of frame height, one word in thin italic serif against heavy sans. Helpers in the top 12 to 24%: number tiles, a filling meter, a counting timer, a struck-out phrase, small handwriting.",
+  "colour": "One bright flat accent (soft yellow in the reference) for cards and key words, near-black type on it, white type on footage. The room stays warm and untouched.",
+  "wide": "Speaker on the right third, helpers on the left at eye height, captions under the helpers. Step cards stay full frame with type set left.",
+  "tall": "Speaker centred, helpers above the head, captions on the chest. Step cards fill the frame with type starting at 21% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.035,
+   "job": "hook",
+   "cut": "Speaker already talking; the promise sits above the head with its key word in the accent colour",
+   "in": "hard start on the first word",
+   "out": "title fades in 6 frames",
+   "sound": "none"
+  },
+  {
+   "from": 0.035,
+   "to": 0.077,
+   "job": "credit",
+   "cut": "Same take; a small row of real logos or proof appears under the hands",
+   "in": "row fades up as it is named",
+   "out": "fades out",
+   "sound": "none"
+  },
+  {
+   "from": 0.077,
+   "to": 0.103,
+   "job": "thesis",
+   "cut": "Footage blurs and darkens; the main sentence builds phrase by phrase, last word large and italic",
+   "in": "blur over 6 frames",
+   "out": "snap back to sharp footage",
+   "sound": "soft low piano note"
+  },
+  {
+   "from": 0.103,
+   "to": 0.159,
+   "job": "map",
+   "cut": "Number tiles for all the steps pop in above the head, one per count",
+   "in": "each tile scales 90 to 100%",
+   "out": "fade together",
+   "sound": "four light pen taps"
+  },
+  {
+   "from": 0.159,
+   "to": 0.35,
+   "job": "step 1",
+   "cut": "Card slides up, holds, then back to the take for the worked example with one chip above the head",
+   "in": "card rises in about 6 frames",
+   "out": "card slides off over the next picture",
+   "sound": "paper card laid on a desk"
+  },
+  {
+   "from": 0.35,
+   "to": 0.51,
+   "job": "step 2",
+   "cut": "Second card, dots move on; the example gains a cost, shown as a counting timer",
+   "in": "card rises in about 6 frames",
+   "out": "hard cut under the card",
+   "sound": "single clock tick"
+  },
+  {
+   "from": 0.51,
+   "to": 0.69,
+   "job": "step 3",
+   "cut": "Third card; then a blurred thesis moment where the wrong cause is struck out and the right one appears",
+   "in": "card rises in about 6 frames",
+   "out": "snap back to sharp footage",
+   "sound": "pencil line on paper"
+  },
+  {
+   "from": 0.69,
+   "to": 0.8,
+   "job": "step 4",
+   "cut": "Last card with an empty checkbox that ticks; the meter above the head fills",
+   "in": "card rises in about 6 frames",
+   "out": "hard cut under the card",
+   "sound": "checkbox click"
+  },
+  {
+   "from": 0.8,
+   "to": 0.91,
+   "job": "recap",
+   "cut": "Steps return as four small chips; then one blurred thesis line, its last word about 16% of frame height",
+   "in": "chips land one per phrase",
+   "out": "6 frame dissolve",
+   "sound": "none"
+  },
+  {
+   "from": 0.91,
+   "to": 1,
+   "job": "ask",
+   "cut": "Clean take, one request, small profile card under the caption",
+   "in": "card fades up",
+   "out": "hard stop on the last word",
+   "sound": "none"
+  }
+ ],
+ "sound": "Voice carries it, words cover 91% of the film. Optional very quiet warm bed, at least 18 dB under the voice, dropped out under step cards.",
+ "avoid": [
+  "Captions that cover the mouth or the microphone",
+  "More than one helper above the head at once",
+  "Step cards with a paragraph on them, or a new card style per step"
+ ],
+ "references": [
+  {
+   "ref": "REF-13613",
+   "title": "Four Steps to Make a Boring Topic Engaging",
+   "by": "Hilary Zuckerman",
+   "source": "https://www.instagram.com/reel/DfWHPChtG_d/",
+   "refs": "https://refs.video/v/ig-DfWHPChtG_d",
+   "measured": {
+    "seconds": 143.01,
+    "shots": 10,
+    "cuts_per_min": 3.8,
+    "wpm": 247
+   }
+  }
+ ]
+}

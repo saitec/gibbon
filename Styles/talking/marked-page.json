@@ -1,0 +1,151 @@
+{
+ "id": "marked-page",
+ "group": "talking",
+ "name": "Marked-Up Page",
+ "line": "Real pages, yellow marker",
+ "pace": "medium",
+ "shot": 2.65,
+ "best": "News, research and job posts, when the source is the story.",
+ "grammar": [
+  "Measured on a 29.1 s explainer: 11 shots, 2.65 s average between cuts, 20.6 cuts a minute, first cut at 2.13 s, 240 words a minute. A 606 s wide film in the same family averaged 4.24 s.",
+  "Rotate three layouts with hard cuts: speaker full frame, page above with speaker below, and page alone.",
+  "Bring in the source before the first sentence is finished, and always show the real page, never a retyped version.",
+  "Run a yellow marker across the exact words as they are spoken, starting 4 to 6 frames after the page appears, and keep old marks visible when the page comes back.",
+  "When one line matters more than the rest, put a thin yellow box around it and let everything else stay plain.",
+  "Go back to the full-frame speaker for opinion and for the ask, so proof and view never blur together."
+ ],
+ "stage": {
+  "speaker": "Three positions. Full frame, chest up, eyes at 38% down. Lower 44% of the frame with a thin yellow line drawn round the panel, head slightly above its top edge. Or off screen while the page fills the frame.",
+  "captions": "One phrase of 2 to 4 words, cap height about 1.5 to 2% of frame height, sentence case, semibold sans, white on a small dark box over pages, no box over footage. Sits at the join between page and speaker, or 67% down when full frame.",
+  "graphics": "Real pages on white rounded cards about 91% wide, scrolled so the key line sits in the middle; marker strokes; one thin box; for figures, a plain dark list card.",
+  "colour": "White page, near-black surround, yellow for marker, panel line and one headline line. Nothing else gets colour.",
+  "wide": "Page on the left 60%, speaker panel on the right 34%, caption under the page. For longer films, set the quote on a soft pale gradient with the publication's name on top.",
+  "tall": "Page in the top 54%, speaker in the bottom 44%, caption across the join."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.073,
+   "job": "hook",
+   "cut": "Speaker full frame, two-line promise at the top, second line in yellow",
+   "in": "on the first word",
+   "out": "hard cut mid-sentence",
+   "sound": "none"
+  },
+  {
+   "from": 0.073,
+   "to": 0.14,
+   "job": "proof",
+   "cut": "Page above, speaker below; marker runs over the first key fact, then the next",
+   "in": "hard cut, marker after about 5 frames",
+   "out": "hard cut",
+   "sound": "felt marker on paper"
+  },
+  {
+   "from": 0.14,
+   "to": 0.2,
+   "job": "name it",
+   "cut": "Page alone; a thin box draws round the title",
+   "in": "hard cut, box draws in 10 frames",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.2,
+   "to": 0.347,
+   "job": "who it is for",
+   "cut": "Page and speaker; page scrolls to a second passage and gets marked",
+   "in": "hard cut, scroll at the midpoint",
+   "out": "hard cut",
+   "sound": "mouse wheel ticks"
+  },
+  {
+   "from": 0.347,
+   "to": 0.43,
+   "job": "when",
+   "cut": "Page alone, date marked",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.43,
+   "to": 0.525,
+   "job": "in plain words",
+   "cut": "Speaker full frame, no graphics",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.525,
+   "to": 0.634,
+   "job": "result",
+   "cut": "Page fades to black at its lower edge into the speaker below; the outcome figure is marked",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "single paper tap"
+  },
+  {
+   "from": 0.634,
+   "to": 0.67,
+   "job": "aside",
+   "cut": "Speaker full frame, quick remark",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.67,
+   "to": 0.828,
+   "job": "numbers",
+   "cut": "Dark list card, first with the speaker, then alone; box round the rows that matter",
+   "in": "hard cut, box draws",
+   "out": "hard cut",
+   "sound": "calculator key"
+  },
+  {
+   "from": 0.828,
+   "to": 1,
+   "job": "view and ask",
+   "cut": "Speaker full frame to the end",
+   "in": "hard cut",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Mostly dry voice at about -14 LUFS. If the film runs past a minute, add a restrained bed 18 dB below it.",
+ "avoid": [
+  "Marking whole paragraphs: 3 to 8 words at a time",
+  "Mock-up headlines or numbers that are not in the source",
+  "Leaving a page up after its point is made"
+ ],
+ "references": [
+  {
+   "ref": "REF-13621",
+   "title": "A Paid Fellowship Explained With Highlighted Proof",
+   "by": "Instagram creator (listed under Anthropic)",
+   "source": "https://www.instagram.com/reel/Df4x8rlkZ1J/",
+   "refs": "https://refs.video/v/ig-Df4x8rlkZ1J",
+   "measured": {
+    "seconds": 29.141,
+    "shots": 11,
+    "cuts_per_min": 20.6,
+    "wpm": 240
+   }
+  },
+  {
+   "ref": "REF-4486",
+   "title": "The rise and reversal of boAt",
+   "by": "backstagewithmillionaires",
+   "source": "https://www.youtube.com/watch?v=AKylomlPymY",
+   "refs": "https://refs.video/v/yt-AKylomlPymY",
+   "measured": {
+    "seconds": 606,
+    "shots": 85,
+    "cuts_per_min": 14,
+    "wpm": 194
+   }
+  }
+ ]
+}
