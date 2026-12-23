@@ -1,0 +1,1 @@
+export default k => { let n=0; k.words('Off the edge of the whole frame',{x:1700,y:900,size:90,w:900}); const e=k.div('left:100px;top:100px;font-size:12px',k.stage,'tiny'); return t=>{ n++; e.style.left=n*10+'px'; if(t>2)nope() } }

@@ -1,0 +1,427 @@
+[
+{
+"text": "Hi,",
+"start": 0.02,
+"end": 0.22
+},
+{
+"text": "Um,",
+"start": 0.4,
+"end": 0.62
+},
+{
+"text": "so",
+"start": 0.66,
+"end": 0.92
+},
+{
+"text": "I'm",
+"start": 1.25,
+"end": 1.5
+},
+{
+"text": "Gibbon.",
+"start": 1.52,
+"end": 2.02
+},
+{
+"text": "I",
+"start": 2.2,
+"end": 2.28
+},
+{
+"text": "edit,",
+"start": 2.3,
+"end": 2.5
+},
+{
+"text": "I",
+"start": 2.65,
+"end": 2.74
+},
+{
+"text": "edit",
+"start": 2.76,
+"end": 2.98
+},
+{
+"text": "videos.",
+"start": 3.0,
+"end": 3.66
+},
+{
+"start": 4.8,
+"text": "Okay,",
+"end": 5.34
+},
+{
+"start": 5.34,
+"text": "so",
+"end": 5.46
+},
+{
+"start": 5.46,
+"text": "this",
+"end": 6.42
+},
+{
+"start": 6.42,
+"text": "is",
+"end": 6.54
+},
+{
+"start": 6.54,
+"text": "your",
+"end": 6.66
+},
+{
+"start": 6.66,
+"text": "screen.",
+"end": 7.08
+},
+{
+"start": 7.2,
+"text": "You",
+"end": 7.5
+},
+{
+"start": 7.5,
+"text": "have",
+"end": 7.74
+},
+{
+"start": 7.74,
+"text": "40",
+"end": 8.22
+},
+{
+"start": 8.22,
+"text": "tabs",
+"end": 8.7
+},
+{
+"start": 8.7,
+"text": "open.",
+"end": 9.06
+},
+{
+"start": 9.72,
+"text": "40.",
+"end": 10.14
+},
+{
+"start": 10.62,
+"text": "One",
+"end": 10.92
+},
+{
+"start": 10.92,
+"text": "of",
+"end": 11.1
+},
+{
+"start": 11.1,
+"text": "them",
+"end": 11.16
+},
+{
+"start": 11.16,
+"text": "is",
+"end": 11.28
+},
+{
+"start": 11.28,
+"text": "playing",
+"end": 11.58
+},
+{
+"start": 11.58,
+"text": "music",
+"end": 11.7
+},
+{
+"start": 11.7,
+"text": "and",
+"end": 11.84
+},
+{
+"text": "uh,",
+"start": 11.87,
+"end": 12.24
+},
+{
+"start": 12.3,
+"text": "you",
+"end": 12.42
+},
+{
+"start": 12.42,
+"text": "will",
+"end": 12.6
+},
+{
+"start": 12.6,
+"text": "never",
+"end": 12.78
+},
+{
+"start": 12.78,
+"text": "find",
+"end": 12.96
+},
+{
+"start": 12.96,
+"text": "it.",
+"end": 13.2
+},
+{
+"start": 14.76,
+"text": "So",
+"end": 15.06
+},
+{
+"start": 15.06,
+"text": "here",
+"end": 16.08
+},
+{
+"start": 16.08,
+"text": "is",
+"end": 16.32
+},
+{
+"start": 16.32,
+"text": "what",
+"end": 16.5
+},
+{
+"start": 16.5,
+"text": "I",
+"end": 16.62
+},
+{
+"start": 16.62,
+"text": "would",
+"end": 16.74
+},
+{
+"start": 16.74,
+"text": "do.",
+"end": 16.92
+},
+{
+"start": 18.84,
+"text": "Click",
+"end": 19.32
+},
+{
+"start": 19.32,
+"text": "this",
+"end": 19.44
+},
+{
+"start": 19.44,
+"text": "one",
+"end": 19.56
+},
+{
+"start": 19.56,
+"text": "button",
+"end": 19.74
+},
+{
+"start": 19.74,
+"text": "and",
+"end": 20.64
+},
+{
+"start": 20.64,
+"text": "every",
+"end": 21
+},
+{
+"start": 21,
+"text": "tab",
+"end": 21.24
+},
+{
+"start": 21.24,
+"text": "lands",
+"end": 21.66
+},
+{
+"start": 21.66,
+"text": "in",
+"end": 21.78
+},
+{
+"start": 21.78,
+"text": "one",
+"end": 21.9
+},
+{
+"start": 21.9,
+"text": "place.",
+"end": 22.2
+},
+{
+"start": 22.92,
+"text": "That's",
+"end": 23.34
+},
+{
+"start": 23.34,
+"text": "it.",
+"end": 23.58
+},
+{
+"start": 23.76,
+"text": "That's",
+"end": 24.18
+},
+{
+"start": 24.18,
+"text": "the",
+"end": 24.36
+},
+{
+"start": 24.36,
+"text": "whole",
+"end": 24.48
+},
+{
+"start": 24.48,
+"text": "trick.",
+"end": 24.84
+},
+{
+"start": 25.68,
+"text": "No",
+"end": 25.98
+},
+{
+"start": 25.98,
+"text": "more",
+"end": 26.16
+},
+{
+"start": 26.16,
+"text": "hunting",
+"end": 26.52
+},
+{
+"start": 26.52,
+"text": "because",
+"end": 26.76
+},
+{
+"start": 26.76,
+"text": "everything",
+"end": 27.06
+},
+{
+"start": 27.06,
+"text": "has",
+"end": 27.3
+},
+{
+"start": 27.3,
+"text": "a",
+"end": 27.42
+},
+{
+"start": 27.42,
+"text": "home",
+"end": 27.48
+},
+{
+"start": 27.48,
+"text": "now.",
+"end": 27.78
+},
+{
+"start": 29.52,
+"text": "Right.",
+"end": 30
+},
+{
+"start": 30.18,
+"text": "And",
+"end": 30.48
+},
+{
+"start": 30.48,
+"text": "if",
+"end": 30.78
+},
+{
+"start": 30.78,
+"text": "you",
+"end": 30.84
+},
+{
+"start": 30.84,
+"text": "ramble",
+"end": 31.08
+},
+{
+"start": 31.08,
+"text": "a",
+"end": 31.2
+},
+{
+"start": 31.2,
+"text": "bit,",
+"end": 31.38
+},
+{
+"start": 31.38,
+"text": "that's",
+"end": 31.68
+},
+{
+"start": 31.68,
+"text": "fine.",
+"end": 31.86
+},
+{
+"start": 31.92,
+"text": "I",
+"end": 32.16
+},
+{
+"start": 32.16,
+"text": "ramble",
+"end": 32.52
+},
+{
+"start": 32.52,
+"text": "too.",
+"end": 32.82
+},
+{
+"start": 32.88,
+"text": "I",
+"end": 33.06
+},
+{
+"start": 33.06,
+"text": "just",
+"end": 33.18
+},
+{
+"start": 33.18,
+"text": "cut",
+"end": 33.48
+},
+{
+"start": 33.48,
+"text": "it",
+"end": 33.6
+},
+{
+"start": 33.6,
+"text": "out.",
+"end": 33.84
+}
+]

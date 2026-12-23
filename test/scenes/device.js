@@ -1,0 +1,2 @@
+export default k => { const r=k.space({distance:11}), a=k.device('laptop',k.screen({parent:null,crop:[.07,.16,.58,.66],start:20}),{width:5.4}), b=k.device('phone',k.face({parent:null,crop:[.70,.16,.2,.67],start:20}),{width:1.25}); r.add(a,b); r.floor(-.14); b.position.set(3.7,1.2,2.2); k.sound('land',.5); k.sound('click',1.4);
+ return t=>{ a.lid.rotation.x=k.mix(1.5,-.24,k.out(k.seg(t,0,1.2))); const p=k.out(k.seg(t,.7,.9)); b.position.y=k.mix(-3,1.28,p); b.rotation.y=k.mix(-1.4,-.42,p); r.look(k.mix(-3.2,2,t/k.dur),k.mix(3.8,2.3,t/k.dur),11,.7,1.35,0) } }
