@@ -1,0 +1,1454 @@
+//
+//  RecordingStudioInspector.swift
+//  Gibbon
+//
+//  Every setting of one tool, or of the one thing picked on the timeline or
+//  the picture, in a glass panel floating over the stage. The tool row holds
+//  the controls used most; this opens from it for the rest, and by itself
+//  for things whose settings don't fit a row, such as text. It is only as
+//  tall as what it holds.
+//
+
+import AppKit
+import ImageIO
+import SwiftUI
+import UniformTypeIdentifiers
+
+enum StudioInspectorMetrics {
+    static let width: CGFloat = 300
+    /// From the panel to the stage's edges.
+    static let margin: CGFloat = 12
+    static let radius: CGFloat = 20
+}
+
+struct StudioInspector: View {
+    @Bindable var model: RecordingStudioModel
+    let focus: StudioFocus
+    /// The room the stage has for it; past this it scrolls.
+    let maxHeight: CGFloat
+    let onClose: () -> Void
+
+    @State private var wallpaperStore = AnnotationWallpaperStore.shared
+    @State private var stylePresetStore = RecordingStudioStylePresetStore.shared
+    @State private var isAudioExportOptionsPresented = false
+    @State private var contentHeight: CGFloat = 0
+
+    @AppStorage(StudioScriptPaneMetrics.openKey) private var isScriptPaneOpen = false
+
+    /// Cards inside the glass, or plain sections. Settings → Experimental.
+    @AppStorage(GibbonPreferences.studioCardInspectorKey) private var usesCards = false
+
+    var body: some View {
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 0) {
+                switch focus {
+                case .clip:
+                    clipPage
+                case .tool(let tool):
+                    toolPage(tool)
+                case .zoom:
+                    if let cue = model.selectedCue { selectedZoomPage(for: cue) }
+                case .layout:
+                    if let cue = model.selectedLayoutCue { selectedLayoutPage(for: cue) }
+                case .text:
+                    if let text = model.selectedText { selectedTextPage(for: text) }
+                case .redaction:
+                    if let redaction = model.selectedRedaction { selectedRedactionPage(for: redaction) }
+                case .image:
+                    if let image = model.selectedImage { selectedImagePage(for: image) }
+                case .audio:
+                    if let clip = model.selectedAudioClip { selectedAudioPage(for: clip) }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .padding(.bottom, 14)
+            .environment(\.inspectorUsesCards, usesCards)
+            .environment(\.inspectorUsesListHeaders, !usesCards)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+        }
+        // Each page opens at its top.
+        .id(focus)
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollContentBackground(.hidden)
+        .frame(width: StudioInspectorMetrics.width, height: min(max(contentHeight, 60), max(maxHeight, 120)))
+        .clipShape(.rect(cornerRadius: StudioInspectorMetrics.radius))
+        .glassEffect(.regular, in: .rect(cornerRadius: StudioInspectorMetrics.radius))
+        .task { await wallpaperStore.reload() }
+    }
+
+    // MARK: Tools
+
+    /// A tool's own settings first, then what goes with it.
+    @ViewBuilder
+    private func toolPage(_ tool: StudioTool) -> some View {
+        switch tool {
+        case .backdrop:
+            toolHeader(tool)
+            pageBody {
+                VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+                    RecordingStudioStyleStrip(model: model, presetStore: stylePresetStore)
+                    InspectorBackgroundRow(
+                        style: $model.style.background,
+                        wallpaperStore: wallpaperStore,
+                        onPickWallpaper: { model.pickBackgroundWallpaper(into: wallpaperStore) },
+                        onPreview: { model.previewBackground($0, isHovering: $1) },
+                        onEndPreview: { model.previewBackground = nil }
+                    )
+                    canvasControls
+                }
+            }
+        case .frame:
+            toolHeader(tool) {
+                if !usesDefaultLayout {
+                    InspectorResetButton(help: "Reset margin, corners and shadow") {
+                        withAnimation(.morphIfAllowed) {
+                            model.style.padding = 0.06
+                            model.style.cornerRadius = 0.02
+                            model.style.shadow = 0.45
+                        }
+                    }
+                }
+            }
+            pageBody { frameControls }
+            borderSection
+        case .camera:
+            toolHeader(tool, isOn: $model.style.camera.isVisible)
+            pageBody(isActive: model.style.camera.isVisible) { cameraControls }
+        case .zoom:
+            toolHeader(tool, isOn: $model.zoomEnabled)
+            pageBody(isActive: model.zoomEnabled) { zoomControls }
+        case .cursor:
+            if model.pointerIsSynthesized {
+                toolHeader(tool, isOn: Binding(
+                    get: { !model.style.hidesCursor },
+                    set: { model.style.hidesCursor = !$0 }
+                )) {
+                    if model.style.cursorScale != RecordingStudioStyle.defaultCursorScale, !model.style.hidesCursor {
+                        InspectorResetButton(help: "Reset cursor size") {
+                            withAnimation(.morphIfAllowed) {
+                                model.style.cursorScale = RecordingStudioStyle.defaultCursorScale
+                            }
+                        }
+                    }
+                }
+                pageBody(isActive: !model.style.hidesCursor) { cursorControls }
+            } else {
+                toolHeader(tool)
+            }
+            if model.hasKeystrokes { keystrokesSection }
+        case .captions:
+            toolHeader(tool, isOn: captionsToggle)
+            pageBody { captionsBody }
+        case .sound:
+            toolHeader(tool) { replacementAudioAccessory }
+            pageBody { audioControls }
+            if model.hasTypingForSounds || model.hasClicksForSounds { inputSoundsSection }
+        }
+    }
+
+    @ViewBuilder
+    private var clipPage: some View {
+        pageHeader("Clip", systemImage: "film", onBack: onClose) {
+            if model.canDeleteSelectedClip {
+                InspectorIconButton(systemName: "trash", help: "Delete Clip") {
+                    withAnimation(.morphIfAllowed) { model.deleteSelectedClip() }
+                }
+            }
+        }
+        if let clip = model.selectedClip {
+            pageBody { clipControls(for: clip) }
+        }
+        // Only offered once some clip plays faster than recorded.
+        if model.hasSpedUpClips { speedBadgeSection }
+    }
+
+    private func toolHeader<Accessory: View>(
+        _ tool: StudioTool,
+        isOn: Binding<Bool>? = nil,
+        @ViewBuilder accessory: () -> Accessory = { EmptyView() }
+    ) -> some View {
+        pageHeader(tool.title, systemImage: tool.systemImage, isOn: isOn, onBack: onClose, accessory: accessory)
+    }
+
+    private var borderSection: some View {
+        let border = model.style.border
+        return InspectorSection(
+            "Border",
+            isOn: $model.style.border.isEnabled,
+            toggleTitle: "Enable border",
+            accessory: {
+                if border.isEnabled, border != AnnotationScreenshotBorderSettings(style: .glass, isEnabled: true) {
+                    InspectorResetButton(help: "Reset border") {
+                        model.style.border = .init(style: .glass, isEnabled: true)
+                    }
+                }
+            }
+        ) {
+            AnnotationScreenshotBorderInspector(settings: $model.style.border, onEditorAction: {})
+        }
+    }
+
+    private var keystrokesSection: some View {
+        InspectorSection("Keystrokes", isOn: $model.showsKeystrokes, toggleTitle: "Show keystrokes") {
+            keystrokeControls
+        }
+    }
+
+    private var inputSoundsSection: some View {
+        InspectorSection(
+            "Typing & Clicks",
+            isOn: Binding(
+                get: { model.inputSounds.isEnabled },
+                set: { if $0 != model.inputSounds.isEnabled { model.toggleInputSounds() } }
+            ),
+            toggleTitle: "Play typing and click sounds"
+        ) {
+            inputSoundControls
+        }
+    }
+
+    private var speedBadgeSection: some View {
+        InspectorSection("Speed Badge", isOn: $model.showsSpeedBadge, toggleTitle: "Show speed badge") {
+            speedBadgeControls
+        }
+    }
+
+    /// How the captions look, and a way into the words; before there are
+    /// any, the way to make them.
+    @ViewBuilder
+    private var captionsBody: some View {
+        switch model.transcriptionState {
+        case .transcribing:
+            InspectorHint("Transcribing narration on this Mac…")
+        case .failed(let failure):
+            VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+                StudioTranscriptionNotice(failure: failure)
+                if failure.canRetry {
+                    InspectorActionButton("Try Again", systemImage: "arrow.clockwise") {
+                        model.transcribe()
+                    }
+                }
+            }
+        case .idle:
+            if model.hasSubtitles {
+                VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+                    captionControls
+                    InspectorActionButton("Edit Script", systemImage: "text.quote") {
+                        withAnimation(.panelIfAllowed) { isScriptPaneOpen = true }
+                    }
+                    .help("Fix the words, or cut the video by its transcript, in the Script beside the preview")
+                }
+            } else {
+                InspectorActionButton("Transcribe Narration", systemImage: "waveform") {
+                    withAnimation(.morphIfAllowed) { model.transcribe() }
+                }
+                .help("Turn your microphone narration into subtitles, transcribed on this Mac")
+            }
+        }
+    }
+
+    /// Captions have a switch only once there is something to show.
+    private var captionsToggle: Binding<Bool>? {
+        guard model.hasSubtitles, case .idle = model.transcriptionState else { return nil }
+        return $model.showsSubtitles
+    }
+
+    @ViewBuilder
+    private var replacementAudioAccessory: some View {
+        if model.replacementAudio != nil {
+            if model.hasRecordedAudio {
+                InspectorResetButton(help: "Use the recorded audio again") {
+                    withAnimation(.morphIfAllowed) { model.removeReplacementAudio() }
+                }
+            } else {
+                InspectorClearButton(help: "Remove this audio") {
+                    withAnimation(.morphIfAllowed) { model.removeReplacementAudio() }
+                }
+            }
+        }
+    }
+
+    // MARK: Pages
+
+    /// The top of every page: what it's about, its switch, and Close.
+    private func pageHeader<Accessory: View>(
+        _ title: String,
+        systemImage: String,
+        isOn: Binding<Bool>? = nil,
+        toggleTitle: String = "",
+        onBack: @escaping () -> Void,
+        @ViewBuilder accessory: () -> Accessory = { EmptyView() }
+    ) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: systemImage)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(Palette.secondaryLabel)
+                .frame(width: 18)
+            Text(title)
+                .font(.dsHeadline)
+                .foregroundStyle(Palette.label)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            Spacer(minLength: 4)
+            accessory()
+            if let isOn {
+                InspectorToggle(toggleTitle.isEmpty ? title : toggleTitle, isOn: isOn)
+            }
+            InspectorIconButton(systemName: "xmark", help: "Close (Esc)", action: onBack)
+                // Escape belongs to the crop bar while cropping.
+                .keyboardShortcut(model.isCroppingVideo ? nil : .cancelAction)
+        }
+        .padding(.leading, InspectorMetrics.horizontalPadding - 2)
+        .padding(.trailing, 10)
+        .padding(.top, 10)
+        .padding(.bottom, 2)
+    }
+
+    /// A page's controls. A feature that is switched off keeps its controls
+    /// on show, dimmed, so the page still says what turning it on would do.
+    @ViewBuilder
+    private func pageBody<Content: View>(
+        isActive: Bool = true,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        content()
+            .padding(.horizontal, InspectorMetrics.horizontalPadding)
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .disabled(!isActive)
+            .opacity(isActive ? 1 : 0.45)
+    }
+
+    // MARK: Style
+
+    private var canvasControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            InspectorSegmented(
+                options: ExportAspectPreset.allCases,
+                isSelected: { $0 == model.exportAspect },
+                onTap: { aspect in
+                    withAnimation(.canvasMoveIfAllowed) { model.exportAspect = aspect }
+                },
+                label: { preset in
+                    Text(preset.title)
+                        .font(.inspectorSegment)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .help(preset.help)
+                }
+            )
+
+            if model.exportAspect != .original {
+                InspectorSegmented(
+                    options: ExportAspectContentMode.allCases,
+                    isSelected: { $0 == model.exportAspectMode },
+                    onTap: { mode in
+                        withAnimation(.canvasMoveIfAllowed) { model.exportAspectMode = mode }
+                    },
+                    label: { mode in
+                        Text(mode.title)
+                            .font(.inspectorSegment)
+                            .help(mode.help)
+                    }
+                )
+            }
+        }
+    }
+
+    private var frameControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            // A pair stacks as two rows in a card, and a half field fills it.
+            InspectorFieldPair {
+                InspectorSlider("Margin", value: $model.style.padding, range: 0...0.18, format: .percent())
+            } trailing: {
+                InspectorSlider("Corners", value: $model.style.cornerRadius, range: 0...0.08, format: .percent())
+            }
+            InspectorHalfField {
+                InspectorSlider("Shadow", value: $model.style.shadow, range: 0...1, format: .percent())
+                    // The shadow falls on the background; with none there
+                    // is nothing for it to fall on.
+                    .disabled(model.style.background == .none)
+                    .opacity(model.style.background == .none ? 0.4 : 1)
+            }
+        }
+    }
+
+    /// The default layout. Cues on the timeline's Layout lane switch to
+    /// another one for part of the video.
+    private var cameraControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.groupSpacing) {
+            StudioCameraLayoutPicker(model: model, layout: model.style.camera.layout) { layout, isContinuous in
+                if isContinuous {
+                    model.style.camera.layout = layout
+                } else {
+                    withAnimation(.morphQuickIfAllowed) { model.style.camera.layout = layout }
+                }
+            }
+
+            VStack(alignment: .leading, spacing: InspectorMetrics.groupLabelSpacing) {
+                InspectorGroupLabel("Touch up")
+                InspectorFieldPair {
+                    InspectorSlider(
+                        "Face light",
+                        value: $model.style.camera.beauty.faceLight,
+                        range: 0...1,
+                        format: .percent()
+                    )
+                    .help("Brightens the face's shadows and midtones, like a soft light in front of you")
+                } trailing: {
+                    InspectorSlider(
+                        "Smooth",
+                        value: $model.style.camera.beauty.skinSmoothing,
+                        range: 0...1,
+                        format: .percent()
+                    )
+                    .help("Heals blemishes first, then evens out skin, keeping eyes, brows and lips sharp")
+                }
+            }
+        }
+    }
+
+    // MARK: Layout cue
+
+    private func selectedLayoutPage(for selected: RecordingCameraLayoutCue) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            pageHeader(
+                "Layout",
+                systemImage: selected.layout.systemImage,
+                onBack: onClose
+            ) {
+                InspectorIconButton(systemName: "trash", help: "Remove Layout") {
+                    withAnimation(.morphIfAllowed) { model.removeLayoutCue(id: selected.id) }
+                }
+            }
+
+            pageBody(isActive: model.showsCameraLayer) {
+                VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+                    if !model.showsCameraLayer {
+                        InspectorHint("The camera is turned off for this recording.")
+                    }
+                    StudioCameraLayoutPicker(model: model, layout: selected.layout) { layout, isContinuous in
+                        var updated = selected
+                        updated.layout = layout
+                        if isContinuous {
+                            model.resizeLayoutCue(updated)
+                        } else {
+                            model.updateLayoutCue(updated, actionName: "Change Layout")
+                        }
+                    }
+                    InspectorHint("Morphs in at the start of this stretch and back to the default at its end.")
+                }
+            }
+        }
+    }
+
+    // MARK: Text and pixelate
+
+    private func selectedTextPage(for text: RecordingTextOverlay) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            pageHeader(
+                "Text",
+                systemImage: "textformat",
+                onBack: onClose
+            ) {
+                InspectorIconButton(systemName: "trash", help: "Remove Text") {
+                    withAnimation(.morphIfAllowed) { model.removeText(id: text.id) }
+                }
+            }
+
+            pageBody {
+                StudioTextInspectorControls(model: model, text: text)
+            }
+        }
+    }
+
+    private func selectedRedactionPage(for redaction: RecordingRedaction) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            pageHeader(
+                redaction.style.title,
+                systemImage: redaction.style.systemImage,
+                onBack: onClose
+            ) {
+                InspectorIconButton(systemName: "trash", help: "Remove \(redaction.style.title)") {
+                    withAnimation(.morphIfAllowed) { model.removeRedaction(id: redaction.id) }
+                }
+            }
+
+            pageBody {
+                StudioRedactionInspectorControls(model: model, redaction: redaction)
+            }
+        }
+    }
+
+    private func selectedImagePage(for image: RecordingImageOverlay) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            pageHeader(
+                image.isAnimated ? "GIF" : "Image",
+                systemImage: image.isAnimated ? "photo.stack" : "photo",
+                onBack: onClose
+            ) {
+                InspectorIconButton(systemName: "trash", help: "Remove Image") {
+                    withAnimation(.morphIfAllowed) { model.removeImage(id: image.id) }
+                }
+            }
+
+            pageBody {
+                StudioImageInspectorControls(model: model, image: image)
+            }
+        }
+    }
+
+    private func selectedAudioPage(for clip: RecordingAudioClip) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            pageHeader(
+                clip.displayName,
+                systemImage: "music.note",
+                onBack: onClose
+            ) {
+                InspectorIconButton(systemName: "trash", help: "Remove Audio") {
+                    withAnimation(.morphIfAllowed) { model.removeAudioClip(id: clip.id) }
+                }
+            }
+
+            pageBody {
+                StudioAudioClipInspectorControls(model: model, clip: clip)
+            }
+        }
+    }
+
+    // MARK: Motion
+
+    private var zoomControls: some View {
+        let pressCount = model.recordedPressTimes.count
+        return VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            HStack(spacing: InspectorMetrics.rowSpacing) {
+                InspectorActionButton("Auto Zoom", systemImage: "pointer.arrow.rays") {
+                    withAnimation(.morphIfAllowed) { model.resynthesizeZoomCues() }
+                }
+                .disabled(pressCount == 0)
+                .help(
+                    pressCount == 0
+                        ? "No clicks were recorded"
+                        : "Turn the \(pressCount == 1 ? "recorded click" : "\(pressCount) recorded clicks") into smooth camera moves"
+                )
+
+                InspectorActionButton("Add Zoom", systemImage: "plus.viewfinder") {
+                    withAnimation(.morphIfAllowed) { model.addZoomCue(at: model.currentTime) }
+                }
+                .help("Add a zoom at the playhead, or drag across the zoom lane")
+            }
+        }
+    }
+
+    private var cursorSizeSlider: some View {
+        InspectorSlider(
+            "Size",
+            value: $model.style.cursorScale,
+            range: 1...4,
+            format: .magnification(fractionDigits: 1)
+        )
+    }
+
+    private var cursorControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            StudioCursorStylePicker(
+                selection: $model.style.cursorStyle,
+                inverted: model.style.invertsCursor
+            )
+
+            if let shape = model.style.cursorStyle.shape, !shape.isCircle {
+                InspectorToggleRow("Invert colors", isOn: $model.style.invertsCursor)
+            }
+
+            if model.style.cursorStyle.shape?.isCircle != true {
+                InspectorSegmented(
+                    options: RecordingCursorTilt.allCases,
+                    isSelected: { $0 == model.style.cursorTilt },
+                    onTap: { model.style.cursorTilt = $0 },
+                    label: { tilt in
+                        Text(tilt.title)
+                            .font(.inspectorSegment)
+                            .help(tilt.help)
+                    }
+                )
+            }
+
+            InspectorToggleRow("Hide when still", isOn: $model.style.hidesIdleCursor)
+                .help("Fade the pointer out after it rests for a few seconds")
+
+            if model.hasTypingForSounds {
+                InspectorToggleRow("Hide while typing", isOn: $model.style.hidesCursorWhileTyping)
+                    .help("Fade the pointer out as you start typing, until it moves again")
+            }
+
+            if usesCards {
+                cursorSizeSlider
+                if model.canShowPressEffects {
+                    InspectorToggleRow("Highlight clicks", isOn: $model.showsClickEffects)
+                        .help("Highlight each click with a ring")
+                }
+            } else if model.canShowPressEffects {
+                InspectorFieldPair {
+                    cursorSizeSlider
+                } trailing: {
+                    InspectorSwitchField("Clicks", isOn: $model.showsClickEffects)
+                        .help("Highlight each click with a ring")
+                }
+            } else {
+                InspectorHalfField { cursorSizeSlider }
+            }
+        }
+    }
+
+    // MARK: Selection
+
+    /// A zoom clicked on the timeline. Its switch turns just this zoom on or
+    /// off; going back lets go of the selection and returns to wherever the
+    /// panel was, the Zoom page included.
+    @ViewBuilder
+    private func selectedZoomPage(for selected: ZoomCue) -> some View {
+        pageHeader(
+            "Zoom",
+            systemImage: selected.anchorMode == .pinnedAnchor ? "scope" : "viewfinder",
+            isOn: Binding(
+                get: { selected.isEnabled },
+                set: { isEnabled in
+                    var updated = selected
+                    updated.isEnabled = isEnabled
+                    model.updateZoomCue(updated)
+                }
+            ),
+            toggleTitle: "Use this zoom",
+            onBack: onClose
+        ) {
+            InspectorIconButton(systemName: "trash", help: "Remove Zoom") {
+                withAnimation(.morphIfAllowed) { model.removeZoomCue(id: selected.id) }
+            }
+        }
+
+        if !model.zoomEnabled {
+            pageBody {
+                HStack(spacing: InspectorMetrics.rowSpacing) {
+                    InspectorHint("Zooms are off for this recording.")
+                    Spacer(minLength: 0)
+                    Button("Turn On") {
+                        withAnimation(.morphIfAllowed) { model.zoomEnabled = true }
+                    }
+                    .buttonStyle(.plain)
+                    .font(.inspectorValue)
+                    .foregroundStyle(Palette.label)
+                }
+            }
+        } else {
+            pageBody(isActive: selected.isEnabled) {
+                selectedZoomControls(for: selected)
+            }
+        }
+    }
+
+    private func selectedZoomControls(for selected: ZoomCue) -> some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.groupSpacing) {
+            VStack(alignment: .leading, spacing: InspectorMetrics.groupLabelSpacing) {
+                InspectorGroupLabel("Camera focus")
+
+                InspectorSegmented(
+                    options: ZoomAnchorMode.allCases,
+                    isSelected: { $0 == selected.anchorMode },
+                    onTap: { anchorMode in
+                        var updated = selected
+                        updated.anchorMode = anchorMode
+                        if anchorMode == .pinnedAnchor,
+                           let pointer = model.pointerLocation(at: model.currentTime) {
+                            updated.pinnedPoint = pointer
+                        }
+                        withAnimation(.morphIfAllowed) { model.updateZoomCue(updated) }
+                    },
+                    label: { Text($0.focusTitle).font(.inspectorSegment) }
+                )
+            }
+
+            if selected.anchorMode == .pinnedAnchor {
+                VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+                    zoomAmountSlider(for: selected)
+
+                    VStack(alignment: .leading, spacing: InspectorMetrics.groupLabelSpacing) {
+                        HStack(spacing: 8) {
+                            InspectorGroupLabel("Target position")
+                            Spacer(minLength: 0)
+                            Text(zoomTargetPositionText(selected.pinnedPoint))
+                                .font(.inspectorNumeric)
+                                .foregroundStyle(.tertiary)
+                        }
+
+                        RecordingZoomFocusPad(
+                            position: Binding(
+                                get: { selected.pinnedPoint },
+                                set: { target in
+                                    var updated = selected
+                                    updated.pinnedPoint = target
+                                    model.updateZoomCue(updated)
+                                }
+                            ),
+                            magnification: selected.zoom
+                        )
+                    }
+
+                    InspectorActionButton("Target Pointer", systemImage: "scope") {
+                        guard let pointer = model.pointerLocation(at: model.currentTime) else { return }
+                        var updated = selected
+                        updated.pinnedPoint = pointer
+                        withAnimation(.morphIfAllowed) { model.updateZoomCue(updated) }
+                    }
+                    .help("Aim the zoom at the pointer's position under the playhead")
+                }
+                .transition(AnyTransition(.blurReplace))
+            } else {
+                InspectorFieldPair {
+                    zoomAmountSlider(for: selected)
+                } trailing: {
+                    InspectorSlider(
+                        "Edge",
+                        value: Binding(
+                            get: { CGFloat(selected.boundsBias) },
+                            set: { boundsBias in
+                                var updated = selected
+                                updated.boundsBias = Double(boundsBias)
+                                model.updateZoomCue(updated)
+                            }
+                        ),
+                        range: 0...1,
+                        format: .percent()
+                    )
+                    .help("How much of the frame's edge stays in view while zoomed")
+                }
+                .transition(AnyTransition(.blurReplace))
+            }
+        }
+    }
+
+    private func zoomAmountSlider(for selected: ZoomCue) -> some View {
+        InspectorSlider(
+            "Zoom",
+            value: Binding(
+                get: { CGFloat(selected.zoom) },
+                set: { newValue in
+                    var updated = selected
+                    updated.zoom = Double(newValue)
+                    model.updateZoomCue(updated)
+                }
+            ),
+            range: 1.1...3,
+            format: .magnification(fractionDigits: 1)
+        )
+    }
+
+    /// The clip's own sound: its level, muting it, and lifting it off the
+    /// picture onto an audio lane.
+    @ViewBuilder
+    private func clipSoundControls(for clip: RecordingClipSegment) -> some View {
+        let volume = InspectorSlider(
+            "Volume",
+            value: Binding(
+                get: { CGFloat(clip.volume) },
+                set: { value in
+                    model.editClipSound(id: clip.id, actionName: "Change Clip Volume") {
+                        $0.volume = Double(value)
+                    }
+                }
+            ),
+            range: 0...2,
+            format: .percent()
+        )
+        .disabled(clip.isMuted)
+
+        if usesCards {
+            volume
+
+            InspectorToggleRow("Mute", isOn: Binding(
+                get: { clip.isMuted },
+                set: { if $0 != clip.isMuted { model.toggleClipMuted(id: clip.id) } }
+            ))
+            .help("Silence this clip's own sound (V)")
+        } else {
+            InspectorFieldPair {
+                volume
+            } trailing: {
+                InspectorActionButton(
+                    clip.isMuted ? "Unmute" : "Mute",
+                    systemImage: clip.isMuted ? "speaker.slash.fill" : "speaker.wave.2"
+                ) {
+                    model.toggleClipMuted(id: clip.id)
+                }
+                .help("Silence this clip's own sound (V)")
+            }
+        }
+
+        InspectorActionButton("Detach Audio", systemImage: "waveform.badge.minus") {
+            withAnimation(.morphIfAllowed) { model.detachAudio(fromClipID: clip.id) }
+        }
+        .disabled(!model.canDetachAudio(fromClipID: clip.id))
+        .help("Move this clip's sound onto an audio lane, where it can be trimmed, moved and faded on its own. It stays linked to the video (⌥⌘B)")
+    }
+
+    private func zoomTargetPositionText(_ position: CGPoint) -> String {
+        let x = Int((position.x * 100).rounded())
+        let y = Int((position.y * 100).rounded())
+        return "\(x), \(y)"
+    }
+
+    /// The clip under the playhead: its speed, and deleting it.
+    private func clipControls(for clip: RecordingClipSegment) -> some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            StudioClipSpeedPicker(model: model, clip: clip)
+
+            if model.hasAudio {
+                clipSoundControls(for: clip)
+            }
+        }
+    }
+
+    // MARK: Text
+
+    private var keystrokeControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            StudioPlacementPicker(selection: $model.keystrokePlacement)
+                .help("Shortcuts you pressed while recording appear as a caption")
+
+            if model.hasPlainKeys {
+                InspectorToggleRow("Show single keys", isOn: $model.showsSingleKeys)
+                    .help("Also show keys pressed on their own, like game controls, not just shortcuts")
+            }
+        }
+    }
+
+    /// Picking a keyboard or a mouse plays a few seconds of it, so they
+    /// can be chosen by ear.
+    private var inputSoundControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            if model.hasTypingForSounds {
+                InspectorToggleRow("Typing", isOn: $model.inputSounds.typing)
+                if model.inputSounds.typing {
+                    InspectorSegmented(
+                        options: RecordingKeyboardSound.allCases,
+                        isSelected: { $0 == model.inputSounds.keyboard },
+                        onTap: { sound in
+                            model.inputSounds.keyboard = sound
+                            RecordingInputSoundPreview.shared.play(keyboard: sound, volume: model.inputSounds.volume)
+                        },
+                        label: { Text($0.title).font(.inspectorSegment) }
+                    )
+                    .help("Every key you pressed, at the pace you typed it")
+                    if model.pointerCapture.keyPresses.isEmpty {
+                        InspectorHint("This recording kept only shortcuts and special keys. New recordings keep the timing of all your typing.")
+                    }
+                }
+            }
+
+            if model.hasClicksForSounds {
+                InspectorToggleRow("Clicks", isOn: $model.inputSounds.clicks)
+                if model.inputSounds.clicks {
+                    InspectorSegmented(
+                        options: RecordingMouseSound.allCases,
+                        isSelected: { $0 == model.inputSounds.mouse },
+                        onTap: { sound in
+                            model.inputSounds.mouse = sound
+                            RecordingInputSoundPreview.shared.play(mouse: sound, volume: model.inputSounds.volume)
+                        },
+                        label: { Text($0.title).font(.inspectorSegment) }
+                    )
+                }
+            }
+
+            if model.inputSounds.isEnabled {
+                InspectorHalfField {
+                    InspectorSlider(
+                        "Volume",
+                        value: Binding(
+                            get: { CGFloat(model.inputSounds.volume) },
+                            set: { model.inputSounds.volume = Double($0) }
+                        ),
+                        range: 0...2,
+                        format: .percent()
+                    )
+                }
+            }
+        }
+    }
+
+    private var speedBadgeControls: some View {
+        StudioPlacementPicker(selection: $model.speedBadgePlacement)
+            .help("Sped-up clips carry a “2× ›››” badge while they play")
+    }
+
+    /// How the captions look. Their words live in the Script pane.
+    private var captionControls: some View {
+        let verticalRange = SubtitleBarStyle.verticalRange
+        let fontScaleRange = SubtitleBarStyle.fontScaleRange
+        return VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            InspectorFieldPair {
+                InspectorSlider(
+                    "Position",
+                    value: Binding(
+                        get: { CGFloat(model.subtitleStyle.verticalPosition) },
+                        set: { model.subtitleStyle.verticalPosition = Double($0) }
+                    ),
+                    range: CGFloat(verticalRange.lowerBound)...CGFloat(verticalRange.upperBound),
+                    format: .percent()
+                )
+            } trailing: {
+                InspectorSlider(
+                    "Size",
+                    value: Binding(
+                        get: { CGFloat(model.subtitleStyle.fontScale) },
+                        set: { model.subtitleStyle.fontScale = Double($0) }
+                    ),
+                    range: CGFloat(fontScaleRange.lowerBound)...CGFloat(fontScaleRange.upperBound),
+                    format: .magnification(fractionDigits: 1)
+                )
+            }
+
+            if model.hasTranscriptWords {
+                InspectorToggleRow(
+                    "Highlight spoken word",
+                    isOn: $model.subtitleStyle.highlightsSpokenWord
+                )
+            }
+        }
+    }
+
+    // MARK: Audio
+
+    /// The round trip around tools that clean up speech but offer no API:
+    /// write the cut's soundtrack out, run it through the tool, bring the
+    /// result back in as the project's audio. Two buttons and a file chip -
+    /// the explaining is left to tooltips.
+    private var audioControls: some View {
+        VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+            // The soundtrack in use comes first: the levels and actions
+            // below act on it.
+            if let replacement = model.replacementAudio {
+                replacementChip(for: replacement)
+                    .transition(.blurPop)
+            }
+
+            if usesCards {
+                if model.hasAudio {
+                    InspectorSlider("Master volume", value: $model.audioVolume, range: 0...2, format: .percent())
+                        .help("The level of the whole video's sound, on top of each clip's own volume")
+                }
+                if model.replacementAudio != nil { soundtrackSyncSlider }
+            } else if model.replacementAudio != nil {
+                // A replaced soundtrack's sync sits beside the volume: both
+                // are levels of the video's own sound.
+                InspectorFieldPair {
+                    InspectorSlider("Master", value: $model.audioVolume, range: 0...2, format: .percent())
+                        .help("The level of the whole video's sound, on top of each clip's own volume")
+                } trailing: {
+                    soundtrackSyncSlider
+                }
+            } else if model.hasAudio {
+                InspectorHalfField {
+                    InspectorSlider("Master", value: $model.audioVolume, range: 0...2, format: .percent())
+                        .help("The level of the whole video's sound, on top of each clip's own volume")
+                }
+            }
+
+            HStack(spacing: InspectorMetrics.rowSpacing) {
+                if model.hasAudio {
+                    audioExportButton
+                }
+
+                InspectorActionButton(
+                    model.hasRecordedAudio ? "Replace" : "Add",
+                    systemImage: "waveform.badge.plus"
+                ) {
+                    pickReplacementAudio()
+                }
+                .help(
+                    model.hasRecordedAudio
+                        ? "Swap in an audio file for the video's sound, lined up with the cut as it stands. Later cuts cut it with the video"
+                        : "Lay an audio file over this silent recording"
+                )
+            }
+
+            if model.replacementAudio != nil {
+                if model.replacementAudioDrift != nil {
+                    InspectorHint("It was made for a different cut. Export the audio again after your edits for a full-length replacement.")
+                }
+            }
+
+            let pastEndCount = model.audioClipsPastEnd.count
+            if pastEndCount > 0 {
+                HStack(spacing: InspectorMetrics.rowSpacing) {
+                    InspectorHint(
+                        pastEndCount == 1
+                            ? "1 audio clip starts after the video ends."
+                            : "\(pastEndCount) audio clips start after the video ends.",
+                        tint: .orange
+                    )
+                    InspectorActionButton("Remove", systemImage: "trash") {
+                        model.removeAudioClipsPastEnd()
+                    }
+                }
+            }
+
+            if let message = model.replacementAudioError {
+                InspectorHint(message, tint: .orange)
+                    .transition(AnyTransition(.blurReplace))
+            }
+        }
+        .motion(.morph, value: model.replacementAudio?.displayName)
+    }
+
+    /// One button carrying the whole export state, so progress and results
+    /// never cost the section an extra row. The format is asked for at export
+    /// time, the same way video export asks for its options.
+    @ViewBuilder
+    private var audioExportButton: some View {
+        Group {
+            switch model.audioExportState {
+            case .idle:
+                InspectorActionButton("Export Audio…", systemImage: "arrow.down.circle") {
+                    isAudioExportOptionsPresented = true
+                }
+                .help("Export just the soundtrack of the current cut")
+                .popover(isPresented: $isAudioExportOptionsPresented, arrowEdge: .bottom) {
+                    StudioAudioExportOptions(
+                        format: $model.audioExportFormat,
+                        includesAddedAudio: $model.audioExportIncludesClips
+                    ) {
+                        isAudioExportOptionsPresented = false
+                        model.exportAudio()
+                    }
+                }
+            case .exporting(let progress):
+                audioExportChrome(help: "Cancel") {
+                    model.cancelAudioExport()
+                } label: {
+                    StudioProgressRing(progress: progress, size: 12)
+                    Text("\(Int((progress * 100).rounded()))%")
+                        .font(.inspectorValue.monospacedDigit())
+                        .contentTransition(.numericText())
+                }
+            case .finished(let url):
+                audioExportChrome(help: "Reveal \(url.lastPathComponent) in Finder") {
+                    NSWorkspace.shared.activateFileViewerSelecting([url])
+                    model.audioExportState = .idle
+                } label: {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Palette.success)
+                    Text("Reveal")
+                        .font(.inspectorValue)
+                }
+            case .failed(let message):
+                audioExportChrome(help: message) {
+                    model.exportAudio()
+                } label: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Palette.warning)
+                    Text("Retry")
+                        .font(.inspectorValue)
+                }
+            }
+        }
+        .transition(AnyTransition(.blurReplace))
+        .motion(.morphQuick, value: model.audioExportState.phase)
+        // The result is a moment's offer, like the video export's flash:
+        // Reveal stands a few seconds, then the button is Export Audio again.
+        .task(id: model.audioExportState) {
+            guard case .finished = model.audioExportState else { return }
+            try? await Task.sleep(for: .seconds(4))
+            guard !Task.isCancelled, case .finished = model.audioExportState else { return }
+            model.audioExportState = .idle
+        }
+    }
+
+    /// Matches `InspectorActionButton`'s chrome for the export button's
+    /// non-idle states, which carry richer content than a symbol and a title.
+    private func audioExportChrome<Label: View>(
+        help: String,
+        action: @escaping () -> Void,
+        @ViewBuilder label: () -> Label
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                label()
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity)
+            .inspectorField()
+        }
+        .buttonStyle(.plain)
+        .help(help)
+    }
+
+    /// Slides the replaced soundtrack against the picture.
+    private var soundtrackSyncSlider: some View {
+        InspectorSlider(
+            "Sync",
+            value: Binding(
+                get: { CGFloat(model.replacementAudioSync?.offset ?? 0) },
+                set: { model.setReplacementAudioOffset(Double($0)) }
+            ),
+            range: CGFloat(-RecordingAudioSync.offsetLimit)...CGFloat(RecordingAudioSync.offsetLimit),
+            format: .seconds
+        )
+        .help("Slide the replaced audio against the picture, if it came back from a cleanup tool a little late or early")
+    }
+
+    private func replacementChip(for replacement: RecordingReplacementAudio) -> some View {
+        HStack(spacing: 7) {
+            Image(systemName: "waveform")
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Palette.highlight)
+
+            Text(Self.soundtrackTitle(replacement.displayName))
+                .font(.inspectorValue)
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+            Spacer(minLength: 4)
+
+            if let drift = model.replacementAudioDrift {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(Palette.warning)
+                    .help(
+                        drift > 0
+                            ? "Runs \(Self.spanText(drift)) longer than the cut it was added to - the tail is dropped"
+                            : "Runs \(Self.spanText(-drift)) shorter than the cut it was added to - the end plays the recorded audio"
+                    )
+            }
+
+            Text(Self.clockText(replacement.duration))
+                .font(.inspectorLabel.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .inspectorField()
+        .help(replacement.displayName)
+    }
+
+    private func pickReplacementAudio() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = RecordingAudioFormat.importContentTypes
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        panel.canChooseFiles = true
+        panel.title = "Choose Replacement Audio"
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            model.replaceAudio(with: url)
+        }
+    }
+
+    private static func clockText(_ seconds: TimeInterval) -> String {
+        studioClock(seconds)
+    }
+
+    /// A soundtrack's file name without the extension or the
+    /// `Gibbon_<timestamp>_<id>` stem a round trip through export leaves
+    /// on it, so the chip names what the file is rather than when it was
+    /// made. The full name stays in the tooltip.
+    static func soundtrackTitle(_ fileName: String) -> String {
+        let base = (fileName as NSString).deletingPathExtension
+        let pattern = #"^Gibbon_\d{4}-\d{2}-\d{2}-\d{2}-\d{2}-\d{2}(_[A-Za-z0-9]+)?"#
+        guard let range = base.range(of: pattern, options: .regularExpression) else {
+            return base.isEmpty ? fileName : base
+        }
+        let rest = base[range.upperBound...].trimmingCharacters(in: CharacterSet(charactersIn: "-_ ."))
+        return rest.isEmpty ? "Exported audio" : "Exported audio · \(rest.replacingOccurrences(of: "-", with: " "))"
+    }
+
+    /// Short spans read better in seconds than as 0:00 timecode.
+    private static func spanText(_ seconds: TimeInterval) -> String {
+        let value = max(0, seconds)
+        return value < 60 ? String(format: "%.1fs", value) : clockText(value)
+    }
+
+    // MARK: Helpers
+
+    private var usesDefaultLayout: Bool {
+        abs(model.style.padding - 0.06) < 0.0001
+            && abs(model.style.cornerRadius - 0.02) < 0.0001
+            && abs(model.style.shadow - 0.45) < 0.0001
+    }
+}
+
+extension RecordingStudioExportState {
+    /// The state's kind without its payload, so progress ticks don't count
+    /// as a change of state.
+    var phase: Int {
+        switch self {
+        case .idle: 0
+        case .exporting: 1
+        case .finished: 2
+        case .failed: 3
+        }
+    }
+}
+
+
+// MARK: - Audio export options
+
+/// Asks for the soundtrack format at export time.
+struct StudioAudioExportOptions: View {
+    @Binding var format: RecordingAudioFormat
+    @Binding var includesAddedAudio: Bool
+    let onExport: () -> Void
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        InspectorPopover(
+            title: "Export Audio",
+            confirmTitle: "Export",
+            width: 260,
+            onCancel: { dismiss() },
+            onConfirm: onExport
+        ) {
+            VStack(alignment: .leading, spacing: InspectorMetrics.rowSpacing) {
+                InspectorSegmented(
+                    options: RecordingAudioFormat.allCases,
+                    isSelected: { $0 == format },
+                    onTap: { format = $0 },
+                    label: { Text($0.title).font(.inspectorSegment) }
+                )
+
+                InspectorHint(
+                    format == .m4a
+                        ? "Compact AAC audio, accepted by most enhancement tools."
+                        : "Uncompressed, for tools that accept nothing else."
+                )
+
+                InspectorToggleRow("Include added audio", isOn: $includesAddedAudio)
+                InspectorHint(
+                    includesAddedAudio
+                        ? "Music and sound on the audio lanes are mixed in."
+                        : "Just the video's own sound, ready to clean up and bring back with Replace."
+                )
+            }
+        }
+    }
+}
+
+/// Studio's pointer styles in the shared pointer picker.
+struct StudioCursorStylePicker: View {
+    @Binding var selection: RecordingCursorStyle
+    /// Shows the vector arrows black inside a white outline.
+    let inverted: Bool
+
+    var body: some View {
+        PointerStylePicker(
+            options: RecordingCursorStyle.allCases,
+            selection: $selection,
+            title: \.title,
+            variant: inverted,
+            artwork: { style in
+                style.shape?.artwork(inverted: inverted) ?? PointerArtworkCapture.defaultArtwork()
+            }
+        )
+    }
+}
+
+extension RecordingKeystrokePlacement {
+    var positionTitle: String {
+        "\(isTop ? "Top" : "Bottom") \(title.lowercased())"
+    }
+}
+
+/// Where a caption-like badge sits: a row like every other, its value a
+/// small 3×2 grid of the spots along the video's top and bottom edges,
+/// the chosen one filled.
+struct StudioPlacementPicker: View {
+    @Binding var selection: RecordingKeystrokePlacement
+
+    @State private var hovered: RecordingKeystrokePlacement?
+
+    private static let rows: [[RecordingKeystrokePlacement]] = [
+        [.topLeft, .topCenter, .topRight],
+        [.bottomLeft, .bottomCenter, .bottomRight],
+    ]
+    /// Between the row's edge and the grid's well.
+    private static let inset: CGFloat = 4
+    /// Between the well's edge and its spots.
+    private static let wellPadding: CGFloat = 2
+    /// Each spot's click target; the drawn bar sits inside it.
+    private static let cell = CGSize(width: 20, height: 10)
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text("Position")
+                .font(.inspectorLabel)
+                .foregroundStyle(.secondary)
+            Spacer(minLength: 8)
+            grid
+        }
+        // Lines up with the labels of the switch and slider rows.
+        .padding(.leading, 8)
+        .padding(.trailing, Self.inset)
+        .frame(height: InspectorMetrics.sliderHeight)
+        .inspectorField()
+    }
+
+    private var grid: some View {
+        // Concentric with the row: its radius less the inset.
+        let well = RoundedRectangle(
+            cornerRadius: InspectorMetrics.fieldRadius - Self.inset,
+            style: .continuous
+        )
+        return VStack(spacing: 0) {
+            ForEach(Self.rows, id: \.self) { row in
+                HStack(spacing: 0) {
+                    ForEach(row) { spot($0) }
+                }
+            }
+        }
+        .padding(Self.wellPadding)
+        .background(well.fill(InspectorControlPalette.cardFill))
+    }
+
+    private func spot(_ placement: RecordingKeystrokePlacement) -> some View {
+        let isSelected = placement == selection
+        let opacity = isSelected ? 0.85 : hovered == placement ? 0.32 : 0.14
+        return Button {
+            selection = placement
+        } label: {
+            // Nested in the well: its radius less the padding and the gap
+            // around the bar.
+            RoundedRectangle(cornerRadius: 2, style: .continuous)
+                .fill(Color.primary.opacity(opacity))
+                .padding(.horizontal, 2)
+                .padding(.vertical, 2)
+                .frame(width: Self.cell.width, height: Self.cell.height)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .focusEffectDisabled()
+        .onHover { isHovering in
+            if isHovering {
+                hovered = placement
+            } else if hovered == placement {
+                hovered = nil
+            }
+        }
+        .help(placement.positionTitle)
+        .accessibilityLabel(placement.positionTitle)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// The clip's speed: five presets and a last segment for any other speed.
+/// That segment shows the custom speed when there is one (an ellipsis
+/// otherwise), and clicking it turns it into a small text box in place,
+/// so the row never changes height.
+struct StudioClipSpeedPicker: View {
+    let model: RecordingStudioModel
+    let clip: RecordingClipSegment
+
+    private enum Slot: Hashable {
+        case preset(Double)
+        case custom
+    }
+
+    private static let presets: [Double] = [1, 1.5, 2, 3, 4]
+    private static let customWidth: CGFloat = 54
+    private static let format = InspectorValueFormat.magnification(fractionDigits: 2)
+
+    @State private var isEditing = false
+    @State private var draft = ""
+    @State private var selection: TextSelection?
+    @FocusState private var isFieldFocused: Bool
+
+    private var customSpeed: Double? {
+        Self.presets.contains { abs($0 - clip.speed) < 0.001 } ? nil : clip.speed
+    }
+
+    var body: some View {
+        InspectorSegmented(
+            options: Self.presets.map(Slot.preset) + [.custom],
+            isSelected: { slot in
+                switch slot {
+                case .preset(let speed): !isEditing && abs(speed - clip.speed) < 0.001
+                case .custom: isEditing || customSpeed != nil
+                }
+            },
+            onTap: { slot in
+                switch slot {
+                case .preset(let speed):
+                    endEditing(commit: false)
+                    model.setClipSpeed(speed, forClipID: clip.id)
+                case .custom:
+                    beginEditing()
+                }
+            },
+            label: { slot in
+                switch slot {
+                case .preset(let speed):
+                    Text(RecordingClipSegment.speedTitle(speed))
+                        .font(.inspectorSegment)
+                case .custom:
+                    // Wider than the presets, and the same width in every
+                    // state, so "2.22×" has room and nothing shifts as it
+                    // turns into a text box and back.
+                    customLabel
+                        .frame(minWidth: Self.customWidth)
+                }
+            }
+        )
+        .help("Speed of the clip under the playhead. Audio speeds up with it. The last segment takes any speed from 1× to 8×.")
+        // Moving to another clip drops a half-typed speed rather than
+        // landing it on the wrong clip.
+        .onChange(of: clip.id) { _, _ in endEditing(commit: false) }
+        .onChange(of: isFieldFocused) { _, focused in
+            if !focused, isEditing { endEditing(commit: true) }
+        }
+    }
+
+    @ViewBuilder
+    private var customLabel: some View {
+        if isEditing {
+            TextField("Speed", text: $draft, selection: $selection)
+                .textFieldStyle(.plain)
+                .font(.inspectorSegment.monospacedDigit())
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 4)
+                .focused($isFieldFocused)
+                // Focused once it exists: asking before it's in the
+                // hierarchy does nothing.
+                .onAppear { isFieldFocused = true }
+                .onSubmit { endEditing(commit: true) }
+                .onExitCommand { endEditing(commit: false) }
+                .accessibilityLabel("Custom speed")
+        } else if let customSpeed {
+            Text(RecordingClipSegment.speedTitle(customSpeed))
+                .font(.inspectorSegment.monospacedDigit())
+                .accessibilityLabel("Custom speed, \(RecordingClipSegment.speedTitle(customSpeed))")
+        } else {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 11, weight: .semibold))
+                .accessibilityLabel("Custom speed")
+        }
+    }
+
+    private func beginEditing() {
+        guard !isEditing else { return }
+        let text = Self.format.editingString(for: CGFloat(clip.speed))
+        draft = text
+        selection = TextSelection(range: text.startIndex..<text.endIndex)
+        isEditing = true
+    }
+
+    private func endEditing(commit: Bool) {
+        guard isEditing else { return }
+        isEditing = false
+        isFieldFocused = false
+        guard commit, let parsed = Self.format.parse(draft) else { return }
+        let speed = (Double(parsed) * 100).rounded() / 100
+        guard speed.isFinite else { return }
+        model.setClipSpeed(speed, forClipID: clip.id)
+    }
+}
