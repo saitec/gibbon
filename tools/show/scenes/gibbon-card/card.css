@@ -1,0 +1,8 @@
+.gd-hang { position: absolute; left: 505px; top: -132px; height: 640px; }
+.gd-words { position: absolute; left: 72px; bottom: 70px; font-family: 'Outfit', sans-serif; color: #0a0a0a; }
+.gd-name { font-size: 132px; font-weight: 800; letter-spacing: -6px; line-height: 1; margin-left: -6px; }
+.gd-line { margin-top: 18px; font-size: 37px; font-weight: 500; letter-spacing: -.8px; line-height: 1.2; }
+.gd-win { position: absolute; left: 790px; top: 96px; width: 626px; height: 660px; }
+.gd-in { height: 100%; padding: 8px 18px; background: var(--ss-surface); }
+.gd-film { width: 590px; height: 332px; }
+.gd-t { margin: 26px 4px 0; font-size: 31px; }

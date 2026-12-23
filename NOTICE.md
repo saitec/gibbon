@@ -6,6 +6,7 @@ Gibbon's own code and words are MIT. See [LICENSE](LICENSE). The things below ca
 |---|---|---|---|
 | The recorder, hand editor and settings | `App/`, except `App/Cut/` | [Screendrop](https://github.com/fayazara/Screendrop), Fayaz Ahmed | CC0. Text in `LICENSE-Screendrop-CC0` |
 | three.js | `Film/three.js` | [three.js authors](https://threejs.org) | MIT. Text in `Film/LICENSE-three.txt` |
+| The kit the mock-ups are drawn with. Not in this repo, only our scenes for it | `tools/show/` | [Stageshow](https://github.com/benjitaylor/skills), Benji Taylor | MIT, at the source |
 | Outfit, and letter shapes traced from it | `Fonts/`, `Film/letters.js` | The Outfit Project Authors | SIL OFL 1.1. Text in `Film/OFL-Outfit.txt` |
 | Small sound effects | `Sound/`, all but the beds | Wyzowl sound kit | Marked CC0 in the kit. Not yet confirmed at the source |
 | Button sounds | `App/InputSounds` | Josh Comeau | MIT. Text in `App/InputSounds/ButtonSounds-LICENSE.txt` |

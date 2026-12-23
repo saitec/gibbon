@@ -59,3 +59,4 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 | The big test set | `App/Cut/Checks.swift` |
 | Folders, and what's open | `App/Cut/Home.swift` |
 | The icon | `tools/icon.swift`, `tools/icon.py` |
+| The mock-ups in the guide | `tools/show` |

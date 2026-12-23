@@ -8,13 +8,17 @@
 
 ![macOS](https://img.shields.io/badge/macOS-26.4%2B-FECC15?labelColor=0A0A0A) ![Apple silicon](https://img.shields.io/badge/Apple-silicon-FECC15?labelColor=0A0A0A) ![DMG](https://img.shields.io/badge/DMG-16%20MB-FECC15?labelColor=0A0A0A) ![Works with](https://img.shields.io/badge/works%20with-Claude%20%26%20ChatGPT-FECC15?labelColor=0A0A0A) ![Licence](https://img.shields.io/badge/licence-MIT-FECC15?labelColor=0A0A0A) ![Bananas](https://img.shields.io/badge/bananas-required-FECC15?labelColor=0A0A0A)
 
-[Watch the films](#three-ways-to-swing) · [Install](#get-it-on-your-mac) · [Start coding](docs/start-here.md) · [Add it to Claude or ChatGPT](#hand-it-to-your-favourite-agent) · [How it works](docs/how-it-works.md) · [What's next](docs/roadmap.md)
+[Watch the films](#three-ways-to-swing) · [Read the guide](docs/guide.md) · [Install](#get-it-on-your-mac) · [Start coding](docs/start-here.md) · [Add it to Claude or ChatGPT](#hand-it-to-your-favourite-agent) · [How it works](docs/how-it-works.md) · [What's next](docs/roadmap.md)
 
 </div>
 
 Pick up the camera. Talk. Ramble a bit, it's fine. Press the key again and Gibbon takes the recording, throws out the ums, and hands you back a film.
 
 You don't touch a timeline. You barely touch the mouse.
+
+<a href="docs/show/make.mp4"><img src="docs/show/make.gif" alt="A finished recording gets a style, a gibbon hangs about while the film is made, then the film plays"></a>
+
+<sub>A drawing of the app, sped up. [The guide](docs/guide.md) has one for every part.</sub>
 
 ## Three ways to swing
 
@@ -45,6 +49,8 @@ Same 34-second ramble, three different edits. Click a picture for the full film,
 
 Your film opens on its own page: watch it, jump by chapter, read every word, and share it. Drag recordings into folders on the left to keep things tidy. Want to fix something by hand? It's under the three dots.
 
+**New to it? [The guide](docs/guide.md) walks through everything**, with a moving picture for each step.
+
 <img src="docs/images/window.png" alt="Gibbon's window: folders on the left, everything you recorded, and one recording open to watch and share">
 
 ## Get it on your Mac
@@ -66,6 +72,8 @@ Gibbon is also an MCP server that lives on your Mac. So the assistant you alread
 3. Say this in your chat:
 
 > Use Gibbon to edit my last recording.
+
+<a href="docs/show/chat.mp4"><img src="docs/show/chat.gif" alt="Somebody asks Claude to use Gibbon on their last recording. Claude ticks off its steps and the film appears in Gibbon"></a>
 
 Your agent gets your words, a sheet of stills and a manual on how to draw. It answers one question at a time, and rough drafts land in Gibbon's window as it goes. The video itself never leaves your Mac.
 
@@ -159,6 +167,7 @@ There's more: `--type agentic` (that's Motion Video), `--type immersive --credit
 | [`Styles`](Styles) | Talking heads and channels, one small file each |
 | [`Previews`](Previews) | The moving thumbnails |
 | [`Mascot`](Mascot) | The gibbon, in clay and in ASCII |
+| [`docs/show`](docs/show) | Mock-ups as PNG, GIF and MP4, and a social card. Free to use. [How they're drawn](tools/show/README.md) |
 | [`Sound`](Sound) | Music and tiny noises. No whooshes, ever |
 | [`test`](test) | Checks you can run without any account |
 | [`App`](App), the rest | The recorder and hand editor, from [Screendrop](https://github.com/fayazara/Screendrop) |
