@@ -25,8 +25,9 @@ These are built. Nobody has done them for real yet.
 - [ ] More than one camera angle
 - [ ] Languages other than English
 
-## Decide before going public
+## Still to decide
 
 - [ ] The name. Is "Gibbon" free to use for software?
 - [ ] Real channel names on the Channels tab. Keep them, or describe the style instead
-- [ ] A licence for our own code. There isn't one yet
+- [x] A licence for our own code. It's [MIT](../LICENSE)
+- [ ] Trace the small sounds and typing sounds back to where they first came from

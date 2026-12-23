@@ -162,6 +162,10 @@ There's more: `--type agentic`, `--type immersive --credits 20`, `--style vox`, 
 
 Want to change something? [CONTRIBUTING.md](CONTRIBUTING.md) is short. If your agent is doing the changing, point it at [AGENTS.md](AGENTS.md).
 
+## Take it, it's yours
+
+Gibbon is [MIT](LICENSE). Use it, change it, sell it, just keep the notice. A few parts came from other kind people and keep their own terms. They're all in [NOTICE.md](NOTICE.md).
+
 ## Thank you
 
 To [Fayaz Ahmed](https://github.com/fayazara), whose Screendrop is the branch Gibbon hangs from. To [three.js](https://threejs.org), for the third dimension. The full list is in [NOTICE.md](NOTICE.md).

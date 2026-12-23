@@ -15,3 +15,5 @@
 Format Swift with `swift format -i --configuration .swift-format App/Cut/*.swift`, and the four files in `Film/` with Prettier. Leave the rest of `App/` close to Screendrop so newer versions are easy to pull in. The story of that is in [UPSTREAM.md](UPSTREAM.md).
 
 Write like you talk. No whooshes.
+
+Gibbon is [MIT](LICENSE), so what you add is MIT too. Only bring sounds, pictures and code you're allowed to share, and add them to [NOTICE.md](NOTICE.md).
