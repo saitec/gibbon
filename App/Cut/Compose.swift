@@ -34,7 +34,7 @@ extension Cutter {
         let generated = kind == .immersive
         let guide = Director.style(style, skills: skills, folder: folder)
         let brief =
-            Director.filmBrief(take: take, words: words, duration: duration, look: look, shape: shape, seconds: seconds, wish: wish)
+            Director.filmBrief(take: take, words: words, duration: duration, look: look, shape: shape, seconds: seconds, wish: asked)
             + Director.madeRules(depth: depth, media: generated, credits: credits, shape: shape, clips: clips) + (guide.isEmpty ? "" : "\n\n" + guide)
         let schema = Schema.film(made: true, media: generated)
         say("\(engine.name) is choosing the story")

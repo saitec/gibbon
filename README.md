@@ -6,9 +6,9 @@
 
 **Gibbon is a monkey that is your video editor,<br>so that you never make a boring recording ever again.**
 
-![macOS](https://img.shields.io/badge/macOS-26.4%2B-FECC15?labelColor=0A0A0A) ![Apple silicon](https://img.shields.io/badge/Apple-silicon-FECC15?labelColor=0A0A0A) ![DMG](https://img.shields.io/badge/DMG-14%20MB-FECC15?labelColor=0A0A0A) ![Works with](https://img.shields.io/badge/works%20with-Claude%20%26%20ChatGPT-FECC15?labelColor=0A0A0A) ![Bananas](https://img.shields.io/badge/bananas-required-FECC15?labelColor=0A0A0A)
+![macOS](https://img.shields.io/badge/macOS-26.4%2B-FECC15?labelColor=0A0A0A) ![Apple silicon](https://img.shields.io/badge/Apple-silicon-FECC15?labelColor=0A0A0A) ![DMG](https://img.shields.io/badge/DMG-16%20MB-FECC15?labelColor=0A0A0A) ![Works with](https://img.shields.io/badge/works%20with-Claude%20%26%20ChatGPT-FECC15?labelColor=0A0A0A) ![Licence](https://img.shields.io/badge/licence-MIT-FECC15?labelColor=0A0A0A) ![Bananas](https://img.shields.io/badge/bananas-required-FECC15?labelColor=0A0A0A)
 
-[Watch the films](#three-ways-to-swing) · [Install](#get-it-on-your-mac) · [Add it to Claude or ChatGPT](#hand-it-to-your-favourite-agent) · [How it works](docs/how-it-works.md) · [What's next](docs/roadmap.md)
+[Watch the films](#three-ways-to-swing) · [Install](#get-it-on-your-mac) · [Start coding](docs/start-here.md) · [Add it to Claude or ChatGPT](#hand-it-to-your-favourite-agent) · [How it works](docs/how-it-works.md) · [What's next](docs/roadmap.md)
 
 </div>
 
@@ -22,9 +22,9 @@ Same 34-second ramble, three different edits. Click a picture for the full film,
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="docs/films/quick.mp4"><img src="docs/images/quick.webp" alt="Quick edit"></a><br><b>Quick</b><br>Ums out, zooms in, captions on. It all happens on your Mac. No account, no internet, no cost.</td>
-<td width="33%" valign="top"><a href="docs/films/agentic.mp4"><img src="docs/images/agentic.webp" alt="Agentic edit"></a><br><b>Agentic</b><br>Claude or ChatGPT takes the scissors and draws brand new motion scenes, in 2D, 2.5D and proper 3D.</td>
-<td width="33%" valign="top"><a href="docs/films/immersive.mp4"><img src="docs/images/immersive.webp" alt="Immersive edit"></a><br><b>Immersive</b><br>All of that, plus new pictures and clips from models like Seedance and Muse Video, made through Sloosh.</td>
+<td width="33%" valign="top"><a href="docs/films/quick.mp4"><img src="docs/images/quick.webp" alt="Quick edit"></a><br><b>Quick Edit</b><br>Ums out, zooms in, captions on. It all happens on your Mac. No account, no internet, no cost.</td>
+<td width="33%" valign="top"><a href="docs/films/agentic.mp4"><img src="docs/images/agentic.webp" alt="Agentic edit"></a><br><b>Motion Video</b><br>Claude or ChatGPT takes the scissors and draws brand new motion scenes, in 2D, 2.5D and proper 3D.</td>
+<td width="33%" valign="top"><a href="docs/films/immersive.mp4"><img src="docs/images/immersive.webp" alt="Immersive edit"></a><br><b>Immersive Video</b><br>All of that, plus new pictures and clips from models like Seedance and Muse Video, made through Sloosh.</td>
 </tr>
 </table>
 
@@ -32,17 +32,20 @@ Same 34-second ramble, three different edits. Click a picture for the full film,
 
 <img src="docs/images/quick-tall.webp" width="200" alt="The same recording as a tall Reel">
 
-<sub>The host is a clay gibbon because he works for bananas. His voice, the jungle and the cabinet were made on Sloosh. The scenes in the Agentic and Immersive films were written by Claude, working through Gibbon's own questions, in a test that plays the chat's part.</sub>
+<sub>The host is a clay gibbon because he works for bananas. His voice, the jungle and the cabinet were made on Sloosh. The scenes in the Motion and Immersive films were written by Claude, working through Gibbon's own questions, in a test that plays the chat's part.</sub>
 
 ## How to use it
 
 1. Press **⌥1** to record your screen, or **⌥2** for just your face. Press it again to stop.
-2. Pick an edit, and a look you like. Hover on any card and it plays.
-3. Press **Make it**. Go get a banana.
+2. It opens right away, with three choices: **Quick Edit**, **Motion Video** or **Immersive Video**. Or keep it as it is.
+3. Pick a template. Hover on any card and it plays. Got a video you love? Drop it on the plus and Gibbon copies the style.
+4. Press **Make it**. Go get a banana. The gibbon keeps you company.
 
-Then save it, copy a link, restyle it, or open it up and fix things by hand.
+<img src="docs/images/choose.png" alt="Right after a recording: the take, and three cards that show what it could become">
 
-<img src="docs/images/window.png" alt="Gibbon's little window: picking an edit, handing over to Claude, watching drafts arrive">
+Your film opens on its own page: watch it, jump by chapter, read every word, and share it. Drag recordings into folders on the left to keep things tidy. Want to fix something by hand? It's under the three dots.
+
+<img src="docs/images/window.png" alt="Gibbon's window: folders on the left, everything you recorded, and one recording open to watch and share">
 
 ## Get it on your Mac
 
@@ -58,7 +61,7 @@ Open `dist/Gibbon.dmg` and drag the monkey into Applications. It isn't signed wi
 
 Gibbon is also an MCP server that lives on your Mac. So the assistant you already pay for does the thinking, on your plan, in your own chat. Gibbon never sees a password or a token.
 
-1. In Gibbon, pick **Agentic** and press **Use Claude** or **Use ChatGPT**. That adds Gibbon to it, once.
+1. In Gibbon, pick **Motion Video** and press **Use Claude** or **Use ChatGPT**. That adds Gibbon to it, once.
 2. Record something.
 3. Say this in your chat:
 
@@ -145,13 +148,13 @@ And if none of that is you, drop in a `SKILL.md`, a skill zip, or any video whos
 build/release/Gibbon.app/Contents/MacOS/Gibbon --make talk.mp4 --type quick --look pop --shape 9:16 --seconds 30 --out reel.mp4
 ```
 
-There's more: `--type agentic`, `--type immersive --credits 20`, `--style vox`, `--depth 3d`, `--wish "make it funnier"`, `--4k`.
+There's more: `--type agentic` (that's Motion Video), `--type immersive --credits 20`, `--style vox`, `--depth 3d`, `--wish "make it funnier"`, `--4k`.
 
 ## Climb around the code
 
 | Folder | What lives there |
 |---|---|
-| [`App/Cut`](App/Cut) | The film maker, the agent desk and the little window. Start here |
+| [`App/Cut`](App/Cut) | The film maker, the agent desk and the window. Start here |
 | [`Film`](Film) | The looks and scenes, drawn by the Mac's own web view |
 | [`Styles`](Styles) | Talking heads and channels, one small file each |
 | [`Previews`](Previews) | The moving thumbnails |
@@ -160,7 +163,7 @@ There's more: `--type agentic`, `--type immersive --credits 20`, `--style vox`, 
 | [`test`](test) | Checks you can run without any account |
 | [`App`](App), the rest | The recorder and hand editor, from [Screendrop](https://github.com/fayazara/Screendrop) |
 
-Want to change something? [CONTRIBUTING.md](CONTRIBUTING.md) is short. If your agent is doing the changing, point it at [AGENTS.md](AGENTS.md).
+Want to change something? [Start here](docs/start-here.md): from zero to a running Gibbon in five minutes. [CONTRIBUTING.md](CONTRIBUTING.md) is short. If your agent is doing the changing, point it at [AGENTS.md](AGENTS.md).
 
 ## Take it, it's yours
 

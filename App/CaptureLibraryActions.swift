@@ -1,6 +1,19 @@
 import AppKit
 import SwiftUI
 
+enum CaptureLibraryAction: String {
+    /// Double-click or Space: Edit for a video, Quick Look for anything else.
+    case open = "Open"
+    case preview = "Quick Look"
+    case edit = "Edit"
+    case rename = "Rename…"
+    case duplicate = "Duplicate"
+    case copy = "Copy"
+    case export = "Export…"
+    case reveal = "Reveal in Finder"
+    case trash = "Move to Trash"
+}
+
 extension CaptureLibraryModel {
     func perform(_ action: CaptureLibraryAction) {
         guard !isBusy else { return }

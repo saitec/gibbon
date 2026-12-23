@@ -21,6 +21,8 @@ for group in ("talking", "channels"):
     same(f"{group}: every style has a moving card", styles, [f.stem for f in (ROOT / "Previews" / group).glob("*.webp")])
 same("looks: every look has a moving card", looks + ["pick"], [f.stem for f in (ROOT / "Previews/looks").glob("*.webp")])
 same("edits: every edit has a moving card", ["quick", "agentic", "immersive"], [f.stem for f in (ROOT / "Previews/edits").glob("*.webp")])
+templates = re.findall(r'card: \("([a-z]+)", "([a-z-]+)"\)', read("App/Cut/Template.swift"))
+same("templates: every one has a moving card", [f"{g}/{n}" for g, n in templates if not (ROOT / f"Previews/{g}/{n}.webp").exists()], [])
 private = [f"{p.relative_to(ROOT)}" for d in ("App/Cut", "Film", "test", "tools", "docs", "Styles") for p in (ROOT / d).rglob("*") if p.suffix in {".swift", ".js", ".py", ".md", ".json", ".html", ".sh"} and "work" not in p.parts and "cut" not in p.parts and "/Users/" + "saitec" in p.read_text(errors="ignore")]
 same("no paths from anyone's own Mac", private, [])
 sys.exit(bad)

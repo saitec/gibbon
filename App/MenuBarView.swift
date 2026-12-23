@@ -68,7 +68,7 @@ struct MenuBarView: View {
             Button {
                 CaptureLibraryModel.shared.show()
             } label: {
-                Label("Open Library", systemImage: "square.grid.2x2")
+                Label("Open Gibbon", systemImage: "square.grid.2x2")
             }
             .keyboardShortcut("l", modifiers: [.command, .shift])
 
@@ -132,7 +132,7 @@ struct MenuBarView: View {
         } else {
             ForEach(projectStore.recentProjects) { project in
                 Button(projectMenuTitle(for: project)) {
-                    RecordingProjectOpener.shared.open(project.session)
+                    Home.shared.open(project.session)
                 }
             }
 

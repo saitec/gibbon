@@ -13,6 +13,9 @@ import AVFoundation
 
 @MainActor
 enum RecordingRecoveryCoordinator {
+    /// Checks have nobody there to press OK.
+    static var quiet = false
+
     static func recoverInterruptedRecordings() {
         Task {
             let candidates = RecordingSessionStore.allSessions().filter {
@@ -43,7 +46,7 @@ enum RecordingRecoveryCoordinator {
                 recoveredCount += 1
             }
 
-            guard recoveredCount > 0 else { return }
+            guard recoveredCount > 0, !quiet else { return }
             NSApp.activate(ignoringOtherApps: true)
             let alert = NSAlert()
             alert.alertStyle = .informational

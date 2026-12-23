@@ -35,5 +35,7 @@ for kv in "CFBundleExecutable string $NAME" "CFBundleIdentifier string $ID" "CFB
   "LSUIElement bool true" "NSHighResolutionCapable bool true" "LSApplicationCategoryType string public.app-category.video"; do
   /usr/libexec/PlistBuddy -c "Add :$kv" $I
 done
-codesign --force --sign - --options runtime --entitlements App/$NAME.entitlements $A 2>&1 | grep -v replacing || true
+# Signed with "-", every build looks like a new app to macOS, and it asks for the camera, microphone and screen again.
+# GIBBON_SIGN names a certificate in your keychain, and then it remembers.
+codesign --force --sign "${GIBBON_SIGN:--}" --options runtime --entitlements App/$NAME.entitlements $A 2>$B/sign.log || { cat $B/sign.log; echo "Couldn't sign $A."; exit 1 }
 du -sh $A

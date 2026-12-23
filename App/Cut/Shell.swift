@@ -1,6 +1,7 @@
 //  Shell.swift
 //  Runs one program and waits for it, without ever waiting for ever.
 
+import AVFoundation
 import Foundation
 import os
 
@@ -151,6 +152,12 @@ nonisolated enum Shell {
                     _ = try await job.value
                     return false
                 } catch { return true }
+            }
+            await check("the camera is asked for a wide picture, never a tall one", under: 1) {
+                let link = [(736, 1280), (1080, 1920), (1088, 1920), (1280, 720), (1920, 1080), (1920, 1440), (3840, 2160)]
+                let mac = [(1920, 1080), (1280, 720), (1080, 1920), (1760, 1328), (640, 480), (1552, 1552)]
+                func pick(_ list: [(Int, Int)]) -> Int? { AVCaptureDevice.widest(list.map { (width: $0.0, height: $0.1) }) }
+                return pick(link) == 4 && pick(mac) == 0 && pick([(1080, 1920), (3840, 2160)]) == 1 && pick([(1080, 1920)]) == nil
             }
             return good
         }

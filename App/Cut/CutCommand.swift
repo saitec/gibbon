@@ -10,12 +10,20 @@ enum CutCommand {
     static func runIfRequested() -> Bool {
         let a = CommandLine.arguments
         #if DEBUG
-            if let at = a.firstIndex(of: "--shots"), a.count > at + 2 {
-                WindowShots.take(session: RecordingSession(directoryURL: URL(fileURLWithPath: a[at + 1])), into: URL(fileURLWithPath: a[at + 2]))
+            if let at = a.firstIndex(where: { ["--home-shots", "--home-live"].contains($0) }), a.count > at + 2 {
+                WindowShots.home(demo: URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]), live: a[at] == "--home-live")
                 return true
             }
         #endif
         #if DEBUG
+            if a.contains("--check") {
+                Task {
+                    let good = await Checks.run()
+                    fflush(stdout)
+                    exit(good ? 0 : 1)
+                }
+                return true
+            }
             if a.contains("--shell-check") {
                 Task {
                     let good = await ShellCheck.run()

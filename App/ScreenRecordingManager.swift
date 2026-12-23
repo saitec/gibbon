@@ -1115,7 +1115,7 @@ nonisolated struct ScreenRecordingWriterResult: Sendable {
     }
 }
 
-nonisolated private final class ScreenRecordingWriter: @unchecked Sendable {
+nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
     private var assetWriter: AVAssetWriter?
     private var videoInput: AVAssetWriterInput?
     private var systemAudioInput: AVAssetWriterInput?
@@ -1233,7 +1233,7 @@ nonisolated private final class ScreenRecordingWriter: @unchecked Sendable {
             guard let self, !isPaused else { return }
 
             isPaused = true
-            pauseStartTime = nil
+            if !needsPauseDurationUpdate { pauseStartTime = nil }   // two pauses with no frame between are one
         }
     }
 

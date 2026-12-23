@@ -4,11 +4,13 @@ The recorder, the hand editor and the settings started life as [Screendrop](http
 
 | Folder | Whose |
 |---|---|
-| `App/Cut/` | Gibbon's own. The film maker, the agent desk, the little window |
+| `App/Cut/` | Gibbon's own. The film maker, the agent desk, the window |
 | `Film/`, `Styles/`, `Previews/`, `Mascot/`, `Sound/` | Gibbon's own |
 | `App/` (everything else) | Screendrop, renamed, with small edits |
 
-Files changed by hand outside `App/Cut/`: `GibbonApp.swift`, `AgentTools.swift`, `AgentServer.swift`, `SettingsMCPPane.swift`, and wherever a new recording is handed over.
+Our own window replaced Screendrop's library, so `CaptureLibraryView`, `CaptureLibraryInspector`, `CaptureLibraryCollection` and `CaptureLibrarySelectionFan` are gone. Leave them out next time too.
+
+Files changed by hand outside `App/Cut/`: `GibbonApp.swift`, `MenuBarView.swift`, `CaptureLibraryActions.swift`, `LibraryFlowLayout.swift`, `AgentTools.swift`, `AgentServer.swift`, `SettingsMCPPane.swift`, and wherever a new recording is handed over.
 
 ## Pulling in a newer Screendrop
 

@@ -9,7 +9,7 @@ enum FilmMaker {
     static func render(stages: [FilmStage], layout: FilmLayout, take: Take, fps: Int32 = 30, to url: URL, progress: (Double) -> Void) async throws {
         let picture = take.workFolder.appendingPathComponent("picture.mp4")
         let sound = take.workFolder.appendingPathComponent("sound.m4a")
-        for file in [picture, sound, url] { try? FileManager.default.removeItem(at: file) }
+        for file in [picture, sound] { try? FileManager.default.removeItem(at: file) }
         let writer = try AVAssetWriter(outputURL: picture, fileType: .mp4)
         let input = AVAssetWriterInput(
             mediaType: .video,
@@ -98,9 +98,15 @@ enum FilmMaker {
             throw CutError("The film could not be saved.")
         }
         export.shouldOptimizeForNetworkUse = true
-        try await export.export(to: url, as: .mp4)
+        // An older film of the same name stays until this one is whole. Stop or a crash never leaves the person with nothing.
+        let fresh = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+        defer { try? FileManager.default.removeItem(at: fresh) }
+        try await export.export(to: fresh, as: .mp4)
         withExtendedLifetime(parts) {}
+        try Task.checkCancellation()
         try? FileManager.default.removeItem(at: picture)
+        try? FileManager.default.removeItem(at: url)
+        try FileManager.default.moveItem(at: fresh, to: url)
     }
 
     /// Real sounds for things that happen on screen. Each file plays at most once in a film, and no sweep of any kind is in the box.

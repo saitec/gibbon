@@ -36,7 +36,7 @@ struct StylePicker: View {
                 .padding(2)
             }
             .scrollIndicators(.automatic).frame(height: 300).id(open)
-            Text(trouble.isEmpty ? summary : trouble).font(.sloosh(12)).foregroundStyle(Sloosh.soft).lineLimit(1).truncationMode(.tail)
+            Text(trouble.isEmpty ? summary : trouble).font(.system(size: 12)).foregroundStyle(Sloosh.soft).lineLimit(1).truncationMode(.tail)
         }
         .fileImporter(isPresented: $choosing, allowedContentTypes: SkillStore.types, allowsMultipleSelection: true) {
             if case .success(let files) = $0 { add(files) }
@@ -50,8 +50,8 @@ struct StylePicker: View {
         .overlay {
             if over {
                 RoundedRectangle(cornerRadius: 14).strokeBorder(Sloosh.ring, lineWidth: 3).background(
-                    Sloosh.ground.opacity(0.85), in: .rect(cornerRadius: 14)
-                ).overlay { Text("Drop it. Gibbon will catch it.").font(.sloosh(14, .semibold)) }.allowsHitTesting(false)
+                    .regularMaterial, in: .rect(cornerRadius: 14)
+                ).overlay { Text("Drop it. Gibbon will catch it.").font(.system(size: 14, weight: .semibold)) }.allowsHitTesting(false)
             }
         }
     }
@@ -66,7 +66,7 @@ struct StylePicker: View {
                         Text(one.rawValue)
                         if chosen(one) { Circle().fill(Sloosh.ring).frame(width: 6, height: 6) }
                     }
-                    .font(.sloosh(13, shelf == one ? .semibold : .medium)).foregroundStyle(shelf == one ? Sloosh.words : Sloosh.soft)
+                    .font(.system(size: 13, weight: shelf == one ? .semibold : .medium)).foregroundStyle(shelf == one ? Sloosh.words : Sloosh.soft)
                     .frame(maxWidth: .infinity).frame(height: 28).background(shelf == one ? Sloosh.card : .clear, in: .rect(cornerRadius: 9))
                     .contentShape(.rect)
                 }
@@ -140,7 +140,7 @@ struct StylePicker: View {
             } label: {
                 VStack(spacing: 6) {
                     Image(systemName: "plus").font(.system(size: 18, weight: .semibold))
-                    Text(busy ? "Reading it" : "Add a skill").font(.sloosh(13, .semibold))
+                    Text(busy ? "Reading it" : "Add a skill").font(.system(size: 13, weight: .semibold))
                 }
                 .foregroundStyle(Sloosh.words).frame(maxWidth: .infinity, minHeight: 148).background {
                     RoundedRectangle(cornerRadius: 12).strokeBorder(Sloosh.line, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
@@ -153,11 +153,11 @@ struct StylePicker: View {
     private var empty: some View {
         VStack(spacing: 12) {
             GibbonDisc(pose: "sit", size: 104)
-            Text("Teach Gibbon a new trick").font(.sloosh(16, .semibold))
-            Text("Drop in a SKILL.md, a skill zip, or any video you love. Gibbon studies how it is cut.").font(.sloosh(13)).foregroundStyle(
+            Text("Teach Gibbon a new trick").font(.system(size: 16, weight: .semibold))
+            Text("Drop in a SKILL.md, a skill zip, or any video you love. Gibbon studies how it is cut.").font(.system(size: 13)).foregroundStyle(
                 Sloosh.soft
             ).multilineTextAlignment(.center).frame(width: 270)
-            Button(busy ? "Reading it" : "Choose a file", systemImage: "plus") { choosing = true }.buttonStyle(Keycap()).disabled(busy)
+            Button(busy ? "Reading it" : "Choose a file", systemImage: "plus") { choosing = true }.buttonStyle(GlassKey()).disabled(busy)
         }
         .frame(maxWidth: .infinity).frame(height: 292)
     }

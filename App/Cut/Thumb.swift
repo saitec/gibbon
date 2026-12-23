@@ -25,9 +25,9 @@ struct Thumb: View {
         case .clip(let url?): Player(url: url, playing: playing && !still)
         case .stills(let files) where !files.isEmpty: Flip(files: files, playing: playing && !still)
         default:
-            Text(words).font(.sloosh(10)).foregroundStyle(Sloosh.ink.opacity(0.75)).padding(10).frame(
+            Text(words).font(.system(size: 10)).foregroundStyle(Sloosh.soft).padding(10).frame(
                 maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading
-            ).background(Color(rgb: 0xFEF3BA)).clipped()
+            ).background(Sloosh.quiet).clipped()
         }
     }
 
@@ -122,10 +122,10 @@ struct StyleCard: View {
                 Thumb(source: source, playing: over, words: words).aspectRatio(16 / 9, contentMode: .fit).frame(maxWidth: .infinity)
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 5) {
-                        Text(name).font(.sloosh(13, .semibold)).foregroundStyle(Sloosh.words)
+                        Text(name).font(.system(size: 13, weight: .semibold)).foregroundStyle(Sloosh.words)
                         if chosen { Image(systemName: "checkmark").font(.system(size: 10, weight: .bold)).foregroundStyle(Sloosh.ring) }
                     }.lineLimit(1)
-                    Text(line).font(.sloosh(11.5)).foregroundStyle(Sloosh.soft).lineLimit(1)
+                    Text(line).font(.system(size: 11.5)).foregroundStyle(Sloosh.soft).lineLimit(1)
                     if let shot { Rhythm(shot: shot).frame(height: 5).padding(.top, 5) }
                 }
                 .padding(.horizontal, 9).padding(.top, 6).padding(.bottom, 8)

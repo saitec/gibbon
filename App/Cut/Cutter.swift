@@ -9,7 +9,27 @@ nonisolated enum EditKind: String, CaseIterable, Identifiable, Sendable {
     /// Quick never leaves this Mac. Agentic is drawn by the person's own agent. Immersive adds pictures and clips from Sloosh.
     case quick, agentic, immersive
     var id: Self { self }
-    var name: String { rawValue.capitalized }
+    var name: String {
+        switch self {
+        case .quick: "Quick Edit"
+        case .agentic: "Motion Video"
+        case .immersive: "Immersive Video"
+        }
+    }
+    var line: String {
+        switch self {
+        case .quick: "Cuts the silences, the ums and the retakes. Done in a minute."
+        case .agentic: "Claude or ChatGPT turns it into a motion film."
+        case .immersive: "Builds a 3D world around what you said."
+        }
+    }
+    var icon: String {
+        switch self {
+        case .quick: "scissors"
+        case .agentic: "wand.and.stars"
+        case .immersive: "globe.europe.africa.fill"
+        }
+    }
 }
 
 /// The video models Gibbon asks Sloosh for. The price is what Sloosh quoted for five seconds at 720p in December 2026.
@@ -71,7 +91,25 @@ final class Cutter {
     private(set) var sent: [String] = []
     private(set) var began = Date()
     let take: Take
-    var kind: EditKind = .quick
+    /// An edit has been picked, so the templates are showing.
+    var picked = false
+    var kind: EditKind = .quick {
+        didSet {
+            guard let template, template.kind != kind else { return }
+            self.template = nil
+            look = nil
+            style = nil
+        }
+    }
+    /// Choosing one sets the look, the style and the depth. Changing any of those by hand afterwards wins.
+    var template: Template? {
+        didSet {
+            guard let template, template != oldValue else { return }
+            look = template.look
+            style = EditStyle.named(template.style)
+            if let depth = template.depth { self.depth = depth }
+        }
+    }
     /// Who directs. The window sets it, and so does a chat that asks for a film.
     var engine = Engine.preferred
     var style: EditStyle?
@@ -86,6 +124,10 @@ final class Cutter {
     var look: String?
     var shape: FilmShape = .wide
     var wish = ""
+    /// The template's words, then the person's own. Theirs come last because they win.
+    var asked: String { [template?.brief ?? "", wish].filter { !$0.isEmpty }.joined(separator: "\n") }
+    /// Put the film online when it is done. Only means something once links are set up.
+    var wantsLink = true
     /// For films an agent makes.
     var seconds = 45
     /// For Quick: 0 keeps everything worth hearing.
@@ -165,8 +207,9 @@ final class Cutter {
     }
 
     #if DEBUG
-        func pose(_ stage: Stage, drafts: [Draft] = [], sent: [String] = []) {
+        func pose(_ stage: Stage, picked: Bool = true, drafts: [Draft] = [], sent: [String] = []) {
             self.stage = stage
+            self.picked = picked
             self.drafts = drafts
             self.sent = sent
         }
@@ -177,12 +220,15 @@ final class Cutter {
             [
                 "kind": kind.rawValue, "look": look ?? "", "style": style?.id ?? "", "skills": skills.map(\.name), "depth": depth.rawValue,
                 "clips": clips.rawValue, "credits": credits, "shape": shape.rawValue, "quickSeconds": quickSeconds,
+                "template": template?.id ?? "", "link": wantsLink,
             ] as [String: Any], forKey: Brand.Key.choices)
     }
     func recall() {
         guard let saved = UserDefaults.standard.dictionary(forKey: Brand.Key.choices) else { return }
         func text(_ key: String) -> String { saved[key] as? String ?? "" }
         kind = EditKind(rawValue: text("kind")) ?? .quick
+        if let kept = Template.named(text("template")), kept.kind == kind { template = kept }
+        wantsLink = saved["link"] as? Bool ?? true
         look = Look.all.first { $0.id == text("look") }?.id
         style = EditStyle.named(text("style"))
         depth = Depth(rawValue: text("depth")) ?? .mix
@@ -200,6 +246,12 @@ final class Cutter {
         stage = .choosing
     }
     func chooseAgain() { stage = .choosing }
+    func pick(_ kind: EditKind) {
+        self.kind = kind
+        if kind == .immersive, depth == .ready { depth = .mix }
+        if template == nil, look == nil, style == nil, skills.isEmpty { template = Template.of(kind).first }
+        picked = true
+    }
 
     func make() async throws -> URL {
         if kind == .quick, plan == nil { return try await quick() }
@@ -262,7 +314,7 @@ final class Cutter {
             let guide = Director.style(style, skills: skills, folder: take.workFolder)
             let schema = Schema.film(made: false, media: false)
             let brief =
-                Director.filmBrief(take: take, words: words, duration: duration, look: look, shape: shape, seconds: seconds, wish: wish)
+                Director.filmBrief(take: take, words: words, duration: duration, look: look, shape: shape, seconds: seconds, wish: asked)
                 + (guide.isEmpty ? "" : "\n\n" + guide)
             if briefOnly {
                 try Data((brief + "\n\nSCHEMA\n" + schema).utf8).write(to: take.workFolder.appendingPathComponent("brief.txt"))

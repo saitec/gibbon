@@ -57,12 +57,36 @@ nonisolated enum RecordingDeviceCatalog {
     }
 }
 
+extension AVCaptureDevice {
+    /// Full HD if the camera has it, else the biggest wide picture up to that. Some cameras, the Insta360 Link and
+    /// newer Macs among them, also offer tall ones, and the "high" preset is happy to pick those.
+    nonisolated static func widest(_ sizes: [(width: Int, height: Int)]) -> Int? {
+        let wide = sizes.indices.filter { sizes[$0].width > sizes[$0].height }
+        let fits = wide.filter { sizes[$0].width <= 1920 && sizes[$0].height <= 1080 }
+        func area(_ i: Int) -> Int { sizes[i].width * sizes[i].height }
+        return fits.max { area($0) < area($1) } ?? wide.min { area($0) < area($1) }
+    }
+
+    /// Starts the session on a wide picture. The lock is held until it runs, or the session would choose again.
+    nonisolated func startWide(_ session: AVCaptureSession) {
+        let sizes = formats.map { format in
+            let size = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
+            return (width: Int(size.width), height: Int(size.height))
+        }
+        guard let pick = Self.widest(sizes), (try? lockForConfiguration()) != nil else { return session.startRunning() }
+        defer { unlockForConfiguration() }
+        activeFormat = formats[pick]
+        session.startRunning()
+    }
+}
+
 @MainActor
 final class CameraRecordingManager {
     static let shared = CameraRecordingManager()
 
     private let engine = CameraCaptureEngine()
     private var previewPanel: NSPanel?
+    private var previewLayer: AVCaptureVideoPreviewLayer?
     private var activePreviewDisplayID: CGDirectDisplayID?
     private(set) var isRunning = false
     /// True once frames are actually being written to a `camera.mov`, as
@@ -298,6 +322,7 @@ final class CameraRecordingManager {
         previewLayer.autoresizingMask = [.layerWidthSizable, .layerHeightSizable]
         previewLayer.videoGravity = .resizeAspectFill
         container.layer?.addSublayer(previewLayer)
+        self.previewLayer = previewLayer
 
         panel.contentView = container
         panel.orderFrontRegardless()
@@ -306,6 +331,9 @@ final class CameraRecordingManager {
     }
 
     private func hidePreview() {
+        // Let go of the camera before it is told to stop, so the two never wait for each other.
+        previewLayer?.session = nil
+        previewLayer = nil
         previewPanel?.orderOut(nil)
         previewPanel = nil
         activePreviewDisplayID = nil
@@ -333,7 +361,7 @@ nonisolated private final class CameraCaptureEngine: NSObject, AVCaptureVideoDat
                 do {
                     try configureSession(device: device)
                     activeDevice = device
-                    session.startRunning()
+                    if session.sessionPreset == .high { device.startWide(session) } else { session.startRunning() }
                     continuation.resume()
                 } catch {
                     teardownSession()
@@ -474,7 +502,7 @@ nonisolated private final class CameraCaptureEngine: NSObject, AVCaptureVideoDat
 
 // MARK: - Camera movie writer
 
-nonisolated private final class CameraMovieWriter: @unchecked Sendable {
+nonisolated final class CameraMovieWriter: @unchecked Sendable {
     private let writingQueue = DispatchQueue(label: "ai.sloosh.gibbon.camera.writer", qos: .userInitiated)
     private var assetWriter: AVAssetWriter?
     private var videoInput: AVAssetWriterInput?
@@ -485,7 +513,6 @@ nonisolated private final class CameraMovieWriter: @unchecked Sendable {
     private var pauseStartTime: CMTime?
     private var totalPauseDuration: CMTime = .zero
     private var needsPauseDurationUpdate = false
-    private var latestSampleTime: CMTime?
     private var pixelWidth = 0
     private var pixelHeight = 0
     /// Set when the asset writer enters the failed state (disk full, encoder
@@ -529,7 +556,6 @@ nonisolated private final class CameraMovieWriter: @unchecked Sendable {
             pauseStartTime = nil
             totalPauseDuration = .zero
             needsPauseDurationUpdate = false
-            latestSampleTime = nil
             pixelWidth = width
             pixelHeight = height
             failureError = nil
@@ -541,7 +567,10 @@ nonisolated private final class CameraMovieWriter: @unchecked Sendable {
         writingQueue.async { [weak self] in
             guard let self, !isPaused else { return }
             isPaused = true
-            pauseStartTime = latestSampleTime
+            // Counted from the first frame left out. Counting from the last one kept gave the first frame
+            // after the pause the same time as that one, which ends the file. A pause straight after
+            // another, with no frame between, is one long pause.
+            if !needsPauseDurationUpdate { pauseStartTime = nil }
         }
     }
 
@@ -593,8 +622,6 @@ nonisolated private final class CameraMovieWriter: @unchecked Sendable {
                     assetWriter.startSession(atSourceTime: .zero)
                     self.isSessionStarted = true
                 }
-
-                self.latestSampleTime = time
 
                 var adjusted = time
                 if let sessionStartTime = self.sessionStartTime {
@@ -719,7 +746,6 @@ nonisolated private final class CameraMovieWriter: @unchecked Sendable {
         pauseStartTime = nil
         totalPauseDuration = .zero
         needsPauseDurationUpdate = false
-        latestSampleTime = nil
         failureError = nil
         writtenDuration = 0
     }

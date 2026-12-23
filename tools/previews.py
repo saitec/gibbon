@@ -1,8 +1,8 @@
 # /// script
 # dependencies = ["playwright", "imageio-ffmpeg", "pillow"]
 # ///
-"""Makes the little films on every card: Previews/{looks,talking,channels,edits}/<id>.webp. Frame 0 is the best moment, so it is also the still.
-Run: uv run tools/previews.py [looks|talking|channels|edits] [id ...]
+"""Makes the little films on every card: Previews/{looks,talking,channels,edits,worlds}/<id>.webp. Frame 0 is the best moment, so it is also the still.
+Run: uv run tools/previews.py [looks|talking|channels|edits|worlds] [id ...]
 Add a style? Add its JSON in Styles/, a scene in tools/previews/styles.html, and run this."""
 import asyncio, io, json, sys
 from pathlib import Path
@@ -56,6 +56,18 @@ async def every_look(film, only):
         save("looks", "pick", frames, 0)
 
 
+async def worlds(film, only):
+    """Six places for the immersive templates, each a real scene drawn by the film engine."""
+    import kit
+    kit.Server.scenes = ROOT / "tools/previews/worlds"
+    for file in sorted(kit.Server.scenes.glob("*.js")):
+        if only and file.stem not in only: continue
+        page, r = await film(dict(template="stage", scenes=[dict(kind="made", text=file.stem, module=f"/scenes/{file.name}", source=16.6, hold=3.2), dict(kind="end", text="Done", hold=1)]), words(), scale=.42)
+        frames = []
+        for n in range(int(3 * FPS)): await page.evaluate("t => FILM.seek(t)", .1 + n / FPS); frames.append(await shoot(page))
+        print(file.stem, r.get("faults")); save("worlds", file.stem, frames, 1.9); await page.close()
+
+
 def edits(only):
     """The three edits show the three demo films, so a card never promises more than Gibbon makes. (start, length) pairs are the moments shown."""
     for name, parts in json.loads((ROOT / "tools/previews/edits.json").read_text()).items():
@@ -72,6 +84,7 @@ async def main(group=None, *only):
         if group in (None, "talking"): await styles(film, "talking", only)
         if group in (None, "channels"): await styles(film, "channels", only)
         if group in (None, "looks"): await every_look(film, only)
+        if group in (None, "worlds"): await worlds(film, only)
     if group in (None, "edits"): edits(only)
 
 asyncio.run(main(*sys.argv[1:]))

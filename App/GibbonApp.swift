@@ -30,6 +30,11 @@ struct GibbonApp: App {
     @Environment(\.openWindow) var openWindow
     @AppStorage(GibbonPreferences.showMenuBarIconKey) private var showMenuBarIcon = true
 
+    init() {
+        // The hand editors open in their quiet layout, without side panes. Settings can still bring the old one back.
+        UserDefaults.standard.register(defaults: [GibbonPreferences.usesNewStudioKey: true, GibbonPreferences.usesNewScreenshotEditorKey: true])
+    }
+
     var body: some Scene {
         let _ = configurePreviewPresentation()
 
@@ -40,10 +45,11 @@ struct GibbonApp: App {
             Image(nsImage: { let icon = NSImage(named: "MenuBarIcon") ?? NSImage(); icon.isTemplate = true; return icon }()).accessibilityLabel("Gibbon")
         }
 
-        Window("Gibbon Library", id: "CAPTURE_LIBRARY") {
-            CaptureLibraryWindow()
+        Window("Gibbon", id: "CAPTURE_LIBRARY") {
+            HomeWindow()
         }
-        .defaultSize(width: 1180, height: 760)
+        .windowToolbarStyle(.unified)
+        .defaultSize(width: 1240, height: 820)
         .defaultLaunchBehavior(.suppressed)
         .restorationBehavior(.disabled)
         // SwiftUI opens a window scene for every incoming URL or file unless
@@ -52,7 +58,7 @@ struct GibbonApp: App {
         .handlesExternalEvents(matching: [])
         .commands {
             CommandGroup(after: .newItem) {
-                Button("Show Library") { CaptureLibraryModel.shared.show() }
+                Button("Show Gibbon") { CaptureLibraryModel.shared.show() }
                     .keyboardShortcut("l", modifiers: [.command, .shift])
             }
             CommandGroup(replacing: .help) {
@@ -306,6 +312,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         StudioProjectRegistry.shared.flushDrafts()
         let unsavedProjectCount = StudioProjectRegistry.shared.unsavedProjectCount
         let unsavedCount = CaptureShelf.shared.unsavedItems.count
+        if CameraTake.shared.isRunning {
+            // No question here: the take is saved first, then Gibbon quits.
+            Task { @MainActor in
+                _ = await CameraTake.shared.finish()
+                sender.reply(toApplicationShouldTerminate: true)
+            }
+            return .terminateLater
+        }
         if ScreenRecordingManager.shared.isActive {
             NSApp.activate(ignoringOtherApps: true)
 

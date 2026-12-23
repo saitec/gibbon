@@ -1,6 +1,6 @@
 # Notes for agents working on Gibbon
 
-Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three edits: Quick (on this Mac), Agentic (the person's own Claude or ChatGPT draws scenes), Immersive (plus media from Sloosh).
+Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three edits: Quick Edit (on this Mac), Motion Video (the person's own Claude or ChatGPT draws scenes, `agentic` in the code), Immersive Video (plus media from Sloosh).
 
 ```text
                         =++++++++===
@@ -21,8 +21,10 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 
 ## Before you change anything
 
+- New here? [docs/start-here.md](docs/start-here.md) has the setup.
 - Build with `zsh build.sh debug`. Command Line Tools only, no Xcode, no packages.
 - Prove it with `zsh test/run.sh`. Then look at the film. Green tests don't mean it looks good.
+- `zsh test/checks.sh 5` runs more than 150 cases five times over, with a camera that misbehaves on purpose. Somebody hit a bug? Add its case first, then fix it. A case that fails once in ten is a failing case.
 - `python3 test/sync.py` keeps the lists that live in both Swift and JavaScript equal.
 
 ## Rules that aren't obvious from the code
@@ -33,7 +35,9 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 - **No whooshes. No sound effect twice in one film.**
 - **Every choice gets a moving thumbnail.** Add a look, a talking style or a channel, then run `uv run tools/previews.py`. The first frame is the still, so make it the best moment.
 - **Don't call things "Yours".**
-- **Design:** Sloosh. Yellow `#FECC15`, ink `#0A0A0A`, paper `#FAFAFA`, Outfit. Text on yellow is always ink. Buttons are an icon then a verb. The main action sits bottom right. One gibbon at a time, and he's calm.
+- **Design, the window:** the Mac's own Liquid Glass. System font, system accent, see-through ground, one pane on the left, no yellow. Big and bold. No timelines on the first screen: a recording opens on watch and share.
+- **Design, films and the icon:** Sloosh. Yellow `#FECC15`, ink `#0A0A0A`, paper `#FAFAFA`, Outfit. Text on yellow is always ink.
+- **Everywhere:** Buttons are an icon then a verb. The main action sits bottom right. One gibbon at a time, and he's calm.
 - **Writing:** fun, casual, easy. Short sentences. If you wouldn't say it to a friend, don't write it.
 - **Don't add anyone's real recordings to this repo.** The demo take is a clay gibbon for a reason.
 
@@ -47,4 +51,11 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 | What we ask, in words | `App/Cut/Director.swift`, `SceneBriefs.swift` |
 | Drawing a film | `Film/film.js`, `Film/made.js` |
 | The manual agents get for drawing | `Film/kit.md` |
-| The window | `App/Cut/TinyWindow.swift` |
+| The window | `App/Cut/HomeWindow.swift`, then `WatchPage.swift` for one recording |
+| What opens after a recording: three choices, templates, the wait | `App/Cut/MakePage.swift` |
+| The templates | `App/Cut/Template.swift`, worlds drawn in `tools/previews/worlds` |
+| The 3D gibbon you wait with | `App/Cut/GibbonWait.swift` |
+| A camera take, from key to file | `App/Cut/CameraTake.swift` |
+| The big test set | `App/Cut/Checks.swift` |
+| Folders, and what's open | `App/Cut/Home.swift` |
+| The icon | `tools/icon.swift`, `tools/icon.py` |

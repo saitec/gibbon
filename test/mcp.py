@@ -1,11 +1,15 @@
 """Plays the part of a chat: asks Gibbon for a film over MCP and answers its questions from test/answers.
 Run: python3 test/mcp.py [agentic|immersive]   (after zsh build.sh debug)
-It starts the debug Gibbon in the menu bar, and closes only that one afterwards."""
-import atexit, base64, json, subprocess, sys, time
+It starts a separate copy, "ai.sloosh.gibbon.test", in the menu bar and closes only that one afterwards. A Gibbon you have open is left alone."""
+import atexit, base64, json, shutil, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent
-GIBBON = ROOT / "build/debug/Gibbon.app/Contents/MacOS/Gibbon"
+APP = HERE / "work/GibbonTest.app"; APP.parent.mkdir(exist_ok=True); shutil.rmtree(APP, ignore_errors=True)
+subprocess.run(["cp", "-Rc", ROOT / "build/debug/Gibbon.app", APP], check=True)
+subprocess.run(["/usr/libexec/PlistBuddy", "-c", "Set :CFBundleIdentifier ai.sloosh.gibbon.test", APP / "Contents/Info.plist"], check=True)
+subprocess.run(["codesign", "--force", "--sign", "-", APP], check=True, capture_output=True)
+GIBBON = APP / "Contents/MacOS/Gibbon"
 kind = sys.argv[1] if len(sys.argv) > 1 else "agentic"; answers = HERE / "answers" / kind; work = HERE / "work/mcp"; work.mkdir(parents=True, exist_ok=True)
 subprocess.run([sys.executable, HERE / "answers/pack.py"], check=True)
 running = lambda: set(subprocess.run(["pgrep", "-f", f"^{GIBBON}"], capture_output=True, text=True).stdout.split()); before = running()
