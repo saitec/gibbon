@@ -53,6 +53,7 @@ final class CameraTake {
         NSApp.activate(ignoringOtherApps: true)
         alert.runModal()
     }
+    @ObservationIgnored var fix: (Pass) -> Void = { OnboardingWindowController.fix($0) }
     @ObservationIgnored var showsMirror = true
     @ObservationIgnored var patience = 8.0
 
@@ -89,7 +90,7 @@ final class CameraTake {
                 stage = .idle
                 away()
                 answer(nil)
-                tell("The camera take did not start", error.localizedDescription)
+                if let missing = error as? PassError { fix(missing.pass) } else { tell("The camera take did not start", error.localizedDescription) }
             }
         }
     }
@@ -193,6 +194,7 @@ final class CameraTake {
         RecordingProjectStore.shared.reload()
         stage = .idle
         if answer(session) { return }
+        if showsMirror { Notch.shared.saved(length) }
         finished(session)
     }
 

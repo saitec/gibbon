@@ -113,35 +113,18 @@ struct SeeThrough: NSViewRepresentable {
 
 // MARK: - The pane
 
-private struct Pane: View {
+struct Pane: View {
     let home: Home
     @Bindable var model: CaptureLibraryModel
     @State private var naming: UUID?
-    @State private var shut: Set<UUID> = []
+    @State private var twist = Twist()
+    @State private var folded: Set<String> = []
+    @Environment(\.accessibilityReduceMotion) private var still
 
     enum Spot: Hashable {
         case everything, folder(UUID), item(String), film(String, URL?)
     }
-    private var spot: Binding<Spot?> {
-        Binding {
-            switch home.place {
-            case .everything: .everything
-            case .folder(let id): .folder(id)
-            case .item(let id): home.films[id]?.isEmpty == false ? .film(id, home.film) : .item(id)
-            }
-        } set: { now in
-            model.searchText = ""
-            switch now {
-            case .everything: home.place = .everything
-            case .folder(let id): home.place = .folder(id)
-            case .item(let id): if let item = home.item(id) { home.open(item) }
-            case .film(let id, let film):
-                home.place = .item(id)
-                home.watch(film)
-            case nil: break
-            }
-        }
-    }
+    private var spot: Binding<Spot?> { Binding { twist.spot(home) } set: { model.searchText = ""; twist.go($0, home) } }
 
     private var days: [(String, [CaptureLibraryItem])] {
         let calendar = Calendar.current
@@ -154,59 +137,58 @@ private struct Pane: View {
 
     var body: some View {
         List(selection: spot) {
-            Label("Everything", systemImage: "square.grid.2x2").font(.system(size: 15, weight: .semibold)).tag(Spot.everything)
+            HStack(spacing: 10) { Image(systemName: "square.grid.2x2").frame(width: 20); Text("Everything"); Spacer(minLength: 0) }.padding(.leading, 2).font(.system(size: 15)).contentShape(.rect).background(NoBlue()).simultaneousGesture(tap(.everything)).listRowBackground(glow(.everything)).tag(Spot.everything)
                 .dropDestination(for: String.self) { ids, _ in
                     ids.forEach { home.put($0, in: nil) }
                     return true
                 }
-            Section {
-                ForEach(home.folders) { folder in
-                    DisclosureGroup(
-                        isExpanded: Binding(get: { !shut.contains(folder.id) }, set: { if $0 { shut.remove(folder.id) } else { shut.insert(folder.id) } })
-                    ) {
-                        ForEach(home.things(in: folder)) { rows($0) }
-                    } label: {
-                        FolderName(folder: folder, home: home, naming: $naming)
-                    }
-                    .tag(Spot.folder(folder.id))
-                }
-            } header: {
-                HStack {
-                    Text("Folders")
-                    Spacer()
-                    Button("Make a folder", systemImage: "plus") { naming = home.addFolder().id }.labelStyle(.iconOnly).buttonStyle(.borderless).help(
-                        "Make a folder")
-                }
-                .dropDestination(for: String.self) { ids, _ in
-                    guard let first = ids.first else { return false }
-                    naming = home.addFolder(holding: first).id
-                    return true
+            ForEach(home.folders) { folder in
+                Section {
+                    FolderName(folder: folder, home: home, open: twist.isOpen(.folder(folder.id)), naming: $naming)
+                        .simultaneousGesture(tap(.folder(folder.id)), isEnabled: naming != folder.id).listRowBackground(glow(.folder(folder.id))).tag(Spot.folder(folder.id))
+                        .accessibilityAction(named: "Open or close") { twist.set(.folder(folder.id), open: !twist.isOpen(.folder(folder.id))) }
+                    if twist.isOpen(.folder(folder.id)) { ForEach(home.things(in: folder)) { rows($0) } }
                 }
             }
-            ForEach(days, id: \.0) { day, items in Section(day) { ForEach(items) { rows($0) } } }
+            ForEach(days, id: \.0) { day, items in
+                Section {
+                    Button { withAnimation(still ? nil : .smooth(duration: 0.22)) { if folded.remove(day) == nil { folded.insert(day) } } } label: { Quiet(name: day, open: !folded.contains(day)) }
+                        .buttonStyle(.plain).accessibilityValue(folded.contains(day) ? "Closed" : "Open").selectionDisabled()
+                    if !folded.contains(day) { ForEach(items) { rows($0) } }
+                }
+            }
         }
         .listStyle(.sidebar).environment(\.defaultMinListRowHeight, 34)
-        .searchable(text: $model.searchText, placement: .sidebar, prompt: "Find anything you said")
-        .safeAreaBar(edge: .bottom) { RecordButtons().padding(12) }
+        .onChange(of: home.place, initial: true) { _, _ in twist.arrived(home) }
+        .onChange(of: home.film) { _, _ in twist.arrived(home) }
+        .safeAreaBar(edge: .top) { PaneTop(home: home, model: model, naming: $naming) }
+        .safeAreaBar(edge: .bottom) { PassSheet { PaneFoot() } }
     }
 
-    /// A recording works like a folder too: its films hang under it while you are there.
+    private func glow(_ row: Spot) -> some View {
+        RoundedRectangle(cornerRadius: 9).fill(.primary.opacity(twist.spot(home) == row ? 0.13 : 0)).padding(.horizontal, 10)
+    }
+    private func tap(_ spot: Spot) -> some Gesture { TapGesture().onEnded { twist.tapped(spot, home) } }
+
+    /// A recording works like a folder too. It opens when you go there and stays open until you close it, so nothing else moves.
     @ViewBuilder private func rows(_ item: CaptureLibraryItem) -> some View {
         let films = home.films[item.id] ?? []
-        HStack(spacing: 9) {
-            CaptureLibraryThumbnail(item: item, fills: true).frame(width: 32, height: 22).clipShape(.rect(cornerRadius: 5))
-            Text(item.title).font(.system(size: 14)).lineLimit(1)
+        row(item, films: films).listRowBackground(glow(.item(item.id))).tag(Spot.item(item.id)).simultaneousGesture(tap(.item(item.id)), isEnabled: !films.isEmpty)
+        if !films.isEmpty, twist.isOpen(.item(item.id)) {
+            Faded("Recording").font(.system(size: 14)).padding(.leading, 18).listRowBackground(glow(.film(item.id, nil))).tag(Spot.film(item.id, nil))
+            ForEach(films, id: \.self) { film in Faded(filmName(film)).font(.system(size: 14)).padding(.leading, 18).listRowBackground(glow(.film(item.id, film))).tag(Spot.film(item.id, film)) }
+        }
+    }
+    private func row(_ item: CaptureLibraryItem, films: [URL]) -> some View {
+        HStack(spacing: 6) {
+            Faded(item.title)
+            if !films.isEmpty { Chevron(open: twist.isOpen(.item(item.id))) }
             Spacer(minLength: 0)
             if working(item) { ReelSpin(size: 15) }
         }
-        .badge(home.place == .item(item.id) ? 0 : films.count).tag(Spot.item(item.id)).draggable(item.id)
-        .contextMenu { ItemMenu(item: item, home: home, model: model) }
-        if home.place == .item(item.id), !films.isEmpty {
-            Label("Recording", systemImage: "record.circle").font(.system(size: 13)).padding(.leading, 26).tag(Spot.film(item.id, nil))
-            ForEach(films, id: \.self) { film in
-                Label(filmName(film), systemImage: "film").font(.system(size: 13)).padding(.leading, 26).tag(Spot.film(item.id, film))
-            }
-        }
+        .font(.system(size: 15)).contentShape(.rect).draggable(item.id).contextMenu { ItemMenu(item: item, home: home, model: model) }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(films.isEmpty ? "" : films.count == 1 ? "1 film" : "\(films.count) films")
     }
     private func working(_ item: CaptureLibraryItem) -> Bool {
         guard let cutter = TinyWindow.shared.cutter, Home.id(cutter.take.session) == item.id, case .working = cutter.stage else { return false }
@@ -214,28 +196,249 @@ private struct Pane: View {
     }
 }
 
+/// What is open in the pane, and which row is lit. Click a row to go there and open it. Click it again to close it.
+@MainActor @Observable
+final class Twist {
+    typealias Spot = Pane.Spot
+    private var shut: Set<UUID> = []
+    private var opened: Set<String> = []
+    /// The row that was clicked stays lit, even when it leads to the newest film one row down.
+    private var picked: Spot?
+    /// Lit already, while the page behind it is still on its way.
+    private var next: Spot?
+    @ObservationIgnored private(set) var trip: Task<Void, Never>?
+    /// The click that brings you to a row must not also close it, whichever of the two the list tells us first.
+    @ObservationIgnored private var came: Spot?
+    @ObservationIgnored private var touched: Spot?
+    @ObservationIgnored var byMouse = { [.leftMouseDown, .leftMouseUp, .leftMouseDragged].contains(NSApp.currentEvent?.type) }
+
+    func isOpen(_ spot: Spot) -> Bool {
+        switch spot { case .folder(let id): !shut.contains(id); case .item(let id): opened.contains(id); default: false }
+    }
+    func set(_ spot: Spot, open: Bool) {
+        switch spot {
+        case .folder(let id): if open { shut.remove(id) } else { shut.insert(id) }
+        case .item(let id): if open { opened.insert(id) } else { opened.remove(id) }
+        default: break
+        }
+    }
+    func open(_ spot: Spot) -> Binding<Bool> { Binding { self.isOpen(spot) } set: { self.set(spot, open: $0) } }
+
+    func spot(_ home: Home) -> Spot {
+        if let next { return next }
+        switch home.place {
+        case .everything: return .everything
+        case .folder(let id): return .folder(id)
+        case .item(let id):
+            let films = home.films[id] ?? []
+            // A lit row that is folded away would leave nothing lit.
+            if films.isEmpty || !opened.contains(id) || (picked == .item(id) && home.film == films.first) { return .item(id) }
+            return .film(id, home.film)
+        }
+    }
+    func go(_ now: Spot?, _ home: Home) {
+        guard let now else { return }
+        came = byMouse() && touched != now ? now : nil
+        touched = nil
+        picked = now
+        next = now
+        // Building a page takes a few frames. The row lights up first, and rows you only pass on the way never build theirs.
+        trip?.cancel()
+        trip = Task {
+            try? await Task.sleep(for: .milliseconds(12))
+            guard !Task.isCancelled else { return }
+            next = nil
+            travel(now, home)
+        }
+    }
+    private func travel(_ now: Spot, _ home: Home) {
+        switch now {
+        case .everything: home.place = .everything
+        case .folder(let id): home.place = .folder(id)
+        case .item(let id): if let item = home.item(id) { home.open(item) }
+        case .film(let id, let film):
+            home.place = .item(id)
+            home.watch(film)
+        }
+    }
+    func tapped(_ row: Spot, _ home: Home) {
+        defer { came = nil }
+        guard came != row else { return }
+        // The list sometimes says so late. The click counts now.
+        guard spot(home) == row else { go(row, home); came = nil; touched = row; return }
+        withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : .smooth(duration: 0.22)) { set(row, open: !isOpen(row)) }
+    }
+    /// Got here some other way: a card on the wall, or a film that is ready.
+    func arrived(_ home: Home) {
+        guard case .item(let id) = home.place, home.films[id]?.isEmpty == false, last != Pair(id: id, film: home.film) else { return }
+        last = Pair(id: id, film: home.film)
+        withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : .smooth(duration: 0.22)) { _ = opened.insert(id) }
+    }
+    private struct Pair: Equatable { let id: String, film: URL? }
+    @ObservationIgnored private var last: Pair?
+}
+
+/// macOS paints the row you're on in solid blue. We paint our own, softer, so its paint is switched off.
+private struct NoBlue: NSViewRepresentable {
+    func makeNSView(context: Context) -> Finder { Finder() }
+    func updateNSView(_ view: Finder, context: Context) { view.calm() }
+    final class Finder: NSView {
+        private var watch: NSKeyValueObservation?
+        override func viewDidMoveToWindow() { super.viewDidMoveToWindow(); calm() }
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+        func calm() {
+            var up = superview
+            while let view = up, !(view is NSTableView) { up = view.superview }
+            guard watch == nil, let list = up as? NSTableView else { return }
+            list.selectionHighlightStyle = .none
+            // SwiftUI may put it back when the list changes.
+            watch = list.observe(\.selectionHighlightStyle) { list, _ in
+                MainActor.assumeIsolated { if list.selectionHighlightStyle != .none { list.selectionHighlightStyle = .none } }
+            }
+        }
+    }
+}
+
+private struct Chevron: View {
+    let open: Bool
+    var body: some View {
+        Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.secondary).rotationEffect(.degrees(open ? 90 : 0)).accessibilityHidden(true)
+    }
+}
+
+/// The name of a section: grey, small, and it folds.
+private struct Quiet: View {
+    let name: String, open: Bool
+    var body: some View {
+        HStack(spacing: 6) {
+            Faded(name).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
+            Chevron(open: open)
+            Spacer(minLength: 0)
+        }
+        .contentShape(.rect)
+    }
+}
+
+/// One line that melts away at the edge instead of ending in dots.
+private struct Faded: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            Text(text).fixedSize()
+            Text(text).lineLimit(1).hidden().frame(maxWidth: .infinity, alignment: .leading)
+                .overlay(alignment: .leading) { Text(text).fixedSize() }
+                .mask { HStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing).frame(width: 24) } }
+        }
+        .accessibilityElement().accessibilityLabel(text)
+    }
+}
+
+/// What you can do, in plain rows. Record turns into Stop, with the time, while a take is running.
+private struct PaneTop: View {
+    let home: Home
+    @Bindable var model: CaptureLibraryModel
+    @Binding var naming: UUID?
+    @State private var recorder = ScreenRecordingManager.shared
+    @State private var camera = CameraTake.shared
+    @FocusState private var hunting: Bool
+    private var busy: Bool { recorder.isActive || camera.isRunning }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Button { busy ? OneKey.screen() : RecordingPickerPresenter.shared.show() } label: {
+                if busy {
+                    TimelineView(.periodic(from: .now, by: 1)) { _ in
+                        line("stop.fill", "Stop  \(clock(camera.isRunning ? camera.elapsed : recorder.elapsedTime))").monospacedDigit().foregroundStyle(.red)
+                    }
+                } else {
+                    line("record.circle", "Record")
+                }
+            }
+            .help(busy ? "Stop" : "Pick what to record")
+            if !busy { Button { CaptureCoordinator.shared.captureArea() } label: { line("viewfinder", "Screenshot") }.help("Take a screenshot") }
+            search
+            Button { naming = home.addFolder().id } label: { line("folder.badge.plus", "New folder") }
+                .dropDestination(for: String.self) { ids, _ in
+                    guard let first = ids.first else { return false }
+                    naming = home.addFolder(holding: first).id
+                    return true
+                }
+        }
+        .buttonStyle(PaneButton()).padding(.horizontal, 10)
+        .background { Button("Search") { hunting = true }.keyboardShortcut("f", modifiers: .command).hidden() }
+    }
+    private var search: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "magnifyingglass").frame(width: 20)
+            TextField("Search", text: $model.searchText, prompt: Text("Search").foregroundStyle(.primary)).textFieldStyle(.plain).focused($hunting)
+                .onExitCommand { model.searchText = ""; hunting = false }
+            if !model.searchText.isEmpty {
+                Button("Clear", systemImage: "xmark.circle.fill") { model.searchText = "" }.labelStyle(.iconOnly).buttonStyle(.plain).foregroundStyle(.secondary)
+            }
+        }
+        .font(.system(size: 15)).padding(.horizontal, 8).frame(height: 34)
+        .background(.primary.opacity(hunting ? 0.08 : 0), in: .rect(cornerRadius: 9)).contentShape(.rect).onTapGesture { hunting = true }
+        .help("Find anything you said")
+    }
+    private func line(_ icon: String, _ name: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon).frame(width: 20)
+            Text(name)
+            Spacer(minLength: 0)
+        }
+        .font(.system(size: 15))
+    }
+}
+
+private struct PaneButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { Row(configuration: configuration) }
+    private struct Row: View {
+        let configuration: Configuration
+        @State private var over = false
+        var body: some View {
+            configuration.label.padding(.horizontal, 8).frame(height: 34).contentShape(.rect)
+                .background(.primary.opacity(configuration.isPressed ? 0.14 : over ? 0.07 : 0), in: .rect(cornerRadius: 9)).onHover { over = $0 }
+        }
+    }
+}
+
+private struct PaneFoot: View {
+    var body: some View {
+        Button { SettingsWindowController.show(tab: .general) } label: {
+            HStack(spacing: 10) {
+                GibbonDisc(pose: "sit", size: 24)
+                Text("Gibbon")
+                Spacer(minLength: 0)
+                Image(systemName: "gearshape").foregroundStyle(.secondary)
+            }
+            .font(.system(size: 15))
+        }
+        .buttonStyle(PaneButton()).help("Settings").accessibilityLabel("Settings")
+    }
+}
+
 private struct FolderName: View {
-    let folder: Home.Folder, home: Home
+    let folder: Home.Folder, home: Home, open: Bool
     @Binding var naming: UUID?
     @State private var name = ""
     @State private var over = false
     @FocusState private var typing: Bool
     var body: some View {
-        Label {
+        Group {
             if naming == folder.id {
-                TextField("Name", text: $name).focused($typing).onSubmit(finish).onExitCommand { naming = nil }
+                TextField("Name", text: $name).font(.system(size: 13, weight: .medium)).focused($typing).onSubmit(finish).onExitCommand { naming = nil }
                     .onAppear {
                         name = folder.name
                         typing = true
                     }
                     .onChange(of: typing) { _, now in if !now { finish() } }
             } else {
-                Text(folder.name).fontWeight(.medium)
+                Quiet(name: folder.name, open: open)
             }
-        } icon: {
-            Image(systemName: over ? "folder.fill" : "folder")
         }
-        .font(.system(size: 14)).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+        .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+        .background(.primary.opacity(over ? 0.1 : 0), in: .rect(cornerRadius: 8))
         .contextMenu {
             Button("Rename") { naming = folder.id }
             Button("Remove the folder") { home.removeFolder(folder.id) }
@@ -268,38 +471,6 @@ struct ItemMenu: View {
     }
 }
 
-/// One big button. It turns into Stop, with the time, while a take is running.
-private struct RecordButtons: View {
-    @State private var recorder = ScreenRecordingManager.shared
-    @State private var camera = CameraTake.shared
-    private var busy: Bool { recorder.isActive || camera.isRunning }
-    var body: some View {
-        GlassEffectContainer(spacing: 8) {
-            HStack(spacing: 8) {
-                Button { busy ? OneKey.screen() : RecordingPickerPresenter.shared.show() } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: busy ? "stop.fill" : "record.circle")
-                        if busy {
-                            TimelineView(.periodic(from: .now, by: 1)) { _ in
-                                Text("Stop  \(clock(camera.isRunning ? camera.elapsed : recorder.elapsedTime))").monospacedDigit()
-                            }
-                        } else {
-                            Text("Record")
-                        }
-                    }
-                    .font(.system(size: 16, weight: .bold)).frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.glassProminent).tint(.red).help(busy ? "Stop" : "Pick what to record")
-                if !busy {
-                    Button("Take a screenshot", systemImage: "viewfinder") { CaptureCoordinator.shared.captureArea() }.buttonStyle(.glass)
-                        .buttonBorderShape(.circle).labelStyle(.iconOnly).help("Take a screenshot")
-                }
-            }
-        }
-        .controlSize(.extraLarge)
-    }
-}
-
 func clock(_ seconds: Double) -> String {
     let s = Int(max(0, seconds.isFinite ? seconds : 0))
     return s >= 3600 ? String(format: "%d:%02d:%02d", s / 3600, s / 60 % 60, s % 60) : String(format: "%d:%02d", s / 60, s % 60)
@@ -311,6 +482,7 @@ private struct Wall: View {
     let home: Home, model: CaptureLibraryModel
     enum Kind: String, CaseIterable { case all = "All", videos = "Recordings", pictures = "Screenshots" }
     @State private var kind = Kind.all
+    @State private var across = 2
 
     private var folder: Home.Folder? { if case .folder(let id) = home.place { home.folder(id) } else { nil } }
     private var hunting: Bool { !model.searchText.isEmpty }
@@ -327,12 +499,14 @@ private struct Wall: View {
                     VStack(alignment: .leading, spacing: 24) {
                         Text(hunting ? "Found \(shown.count)" : folder?.name ?? "Everything").font(.system(size: 48, weight: .bold)).tracking(-1.2)
                             .lineLimit(1)
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 300, maximum: 560), spacing: 24, alignment: .top)], spacing: 32) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: 560), spacing: 24, alignment: .top), count: across), alignment: .leading, spacing: 32) {
                             ForEach(shown) { item in Card(item: item, home: home, model: model) }
                         }
                     }
                     .padding(.horizontal, 32).padding(.top, 4).padding(.bottom, 40)
                 }
+                // Counted from the whole window with the pane in it, so sliding the pane away never deals the cards out again.
+                .onGeometryChange(for: Int.self) { max(1, Int(($0.size.width + $0.safeAreaInsets.leading + $0.safeAreaInsets.trailing - 270 - 40) / 324)) } action: { across = $0 }
                 .scrollEdgeEffectStyle(.soft, for: .top)
             }
         }

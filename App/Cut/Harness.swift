@@ -7,7 +7,8 @@ import AppKit
 nonisolated enum Engine: String, CaseIterable, Identifiable, Sendable {
     /// The apps come to Gibbon over MCP, see Desk.swift. The rest are programs Gibbon runs itself.
     /// `other` is any program that reads a question and prints an answer, run by the command the person typed.
-    case claudeApp, chatgptApp, claude, codex, other
+    /// `agent` is any other MCP agent: Muse Code, Cursor, or one nobody has heard of yet. It gives its own name.
+    case claudeApp, chatgptApp, claude, codex, agent, other
     var id: Self { self }
     var name: String {
         switch self {
@@ -15,6 +16,7 @@ nonisolated enum Engine: String, CaseIterable, Identifiable, Sendable {
         case .chatgptApp: "ChatGPT"
         case .claude: "Claude Code"
         case .codex: "Codex"
+        case .agent: UserDefaults.standard.string(forKey: Brand.Key.guest) ?? "Another agent"
         case .other: "Your agent"
         }
     }
@@ -42,8 +44,9 @@ nonisolated enum Engine: String, CaseIterable, Identifiable, Sendable {
     @MainActor func signIn() {
         if isApp {
             // Without the server there is nothing for the app to talk to.
-            UserDefaults.standard.set(true, forKey: GibbonPreferences.agentServerEnabledKey)
-            AgentServer.shared.updateForPreference()
+            MCP.turnOn()
+            // The sheet with the MCP already showed it how.
+            if self == .agent { return }
             do { try introduce() } catch { NSAlert(error: error).runModal() }
             return
         }
@@ -145,7 +148,7 @@ nonisolated enum Harness {
         let result: Shell.Result
         let text: Data
         switch engine {
-        case .claudeApp, .chatgptApp: throw CutError("\(engine.name) answers in its own window.")
+        case .claudeApp, .chatgptApp, .agent: throw CutError("\(engine.name) answers in its own window.")
         case .claude:
             var arguments = [
                 "-p", "--output-format", "json", "--json-schema", schema, "--tools", tools == .sloosh ? "" : "Read", "--no-session-persistence",

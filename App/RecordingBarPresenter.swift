@@ -105,15 +105,23 @@ final class RecordingBarPresenter {
     func showPicker() {
         let panel = panel ?? makePanel()
         PreviewWindowCaptureExclusion.shared.register(window: panel)
-        Task {
-            await RecordingSourceCatalog.shared.refresh()
-        }
+        if ScreenPass.shared.look() { Task { await RecordingSourceCatalog.shared.refresh() } }
+        ScreenPass.shared.wait()
         mode = .picker
         positionPicker(panel)
         panel.orderFrontRegardless()
         installEscapeMonitor()
         shown = true
         Ear.shared.listen()
+    }
+
+    /// Straight to pointing at a window or drawing an area.
+    func point(_ source: RecorderSource) {
+        guard !ScreenRecordingManager.shared.isActive, !CameraTake.shared.isRunning, !CaptureCountdownPresenter.shared.isRunning else { return }
+        UserDefaults.standard.set(source.rawValue, forKey: "recorderSource")
+        guard ScreenPass.shared.look() else { return ScreenPass.shared.show() }
+        showPicker()
+        source == .window ? RecordingSourceTargetPresenter.shared.begin(.window) : RecordingAreaSelectionPresenter.shared.begin()
     }
 
     /// Closed by the person, so the camera goes off too.
@@ -127,6 +135,7 @@ final class RecordingBarPresenter {
         let panel = panel ?? makePanel()
         RecordingSourceTargetPresenter.shared.cancel()
         RecordingAreaSelectionPresenter.shared.cancel()
+        if Notch.wanted { return upstairs(me: true, displayID: nil) }
         if !panel.isVisible { positionPicker(panel) }
         withAnimation(BarMetrics.modeChange) {
             mode = .recording
@@ -149,6 +158,7 @@ final class RecordingBarPresenter {
         RecordingSourceTargetPresenter.shared.cancel()
         RecordingAreaSelectionPresenter.shared.cancel()
 
+        if Notch.wanted { return upstairs(me: false, displayID: displayID) }
         let isMorphing = panel.isVisible && isPositioned(panel, onDisplayID: displayID)
         if isMorphing {
             withAnimation(BarMetrics.modeChange) {
@@ -166,8 +176,22 @@ final class RecordingBarPresenter {
         Ear.shared.listen()
     }
 
+    /// The notch takes over, and the card is gone.
+    private func upstairs(me: Bool, displayID: CGDirectDisplayID?) {
+        mode = .recording
+        isTeleprompterOpen = false
+        removeEscapeMonitor()
+        BarControlHoverView.endActiveHover()
+        panel?.orderOut(nil)
+        Notch.shared.live(me: me, displayID: displayID)
+        shown = true
+        Ear.shared.listen()
+    }
+
     func hide() {
         shown = false
+        if mode == .recording { Notch.shared.rest() }
+        ScreenPass.shared.rest()
         Ear.shared.rest()
         if mode == .picker { CaptureCountdownPresenter.shared.cancel() }
         RecordingSourceTargetPresenter.shared.cancel()

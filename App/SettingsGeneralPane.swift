@@ -11,6 +11,7 @@ struct GeneralSettingsPane: View {
     @AppStorage(GibbonPreferences.exportDirectoryPathKey) private var exportDirectoryPath = ""
     @AppStorage(GibbonPreferences.saveButtonUsesFolderKey) private var saveButtonUsesFolder = false
     @AppStorage(GibbonPreferences.playSoundsKey) private var playSounds = true
+    @AppStorage(Notch.key) private var inNotch = true
     @AppStorage(GibbonPreferences.showMenuBarIconKey) private var showMenuBarIcon = true
     @AppStorage(GibbonPreferences.hideDockIconKey) private var hideDockIcon = false
     @AppStorage(GibbonPreferences.includeAppWindowsInCapturesKey)
@@ -32,13 +33,13 @@ struct GeneralSettingsPane: View {
         )
     }
 
-    @Environment(SettingsPermissions.self) private var permissions
+    @Environment(Passes.self) private var passes
 
     var body: some View {
         SettingsPage {
             Section("Permissions") {
-                ForEach(SettingsPermissions.Kind.allCases) { kind in
-                    SettingsPermissionRow(kind: kind, permissions: permissions)
+                ForEach(Pass.allCases) { pass in
+                    SettingsPassRow(pass: pass, passes: passes)
                 }
             }
 
@@ -73,6 +74,9 @@ struct GeneralSettingsPane: View {
             }
 
             Section("Capture") {
+                Toggle(isOn: $inNotch) {
+                    SettingsControlLabel("Record in the notch", detail: "The time, your voice and the buttons live at the top of the screen. No notch? Gibbon hangs a small one of its own.")
+                }
                 Toggle(isOn: $includeAppWindowsInCaptures) {
                     SettingsControlLabel(
                         "Include Gibbon windows in captures",

@@ -106,155 +106,39 @@ struct SettingsButton: View {
 
 // MARK: - Permissions
 
-/// Live status of the system permissions Gibbon leans on. Polled while
-/// Settings is open, because the system never tells an app when the user
-/// flips a switch in Privacy & Security.
-@MainActor
-@Observable
-final class SettingsPermissions {
-    enum Kind: CaseIterable, Identifiable {
-        case screenRecording
-        case microphone
-        case camera
-
-        var id: Self { self }
-
-        var title: String {
-            switch self {
-            case .screenRecording: "Screen Recording"
-            case .microphone: "Microphone"
-            case .camera: "Camera"
-            }
-        }
-
-        var detail: String {
-            switch self {
-            case .screenRecording: "Required for screenshots and recordings."
-            case .microphone: "Narrate recordings and transcribe captions."
-            case .camera: "Add a camera bubble to recordings."
-            }
-        }
-
-        var systemImage: String {
-            switch self {
-            case .screenRecording: "rectangle.dashed.badge.record"
-            case .microphone: "mic.fill"
-            case .camera: "video.fill"
-            }
-        }
-
-        var isRequired: Bool { self == .screenRecording }
-
-        fileprivate var settingsAnchor: String {
-            switch self {
-            case .screenRecording: "Privacy_ScreenCapture"
-            case .microphone: "Privacy_Microphone"
-            case .camera: "Privacy_Camera"
-            }
-        }
-    }
-
-    private(set) var granted: Set<Kind> = []
-    @ObservationIgnored private var pollTask: Task<Void, Never>?
-    @ObservationIgnored private var watchers = 0
-
-    func isGranted(_ kind: Kind) -> Bool { granted.contains(kind) }
-
-    var missingRequired: Kind? {
-        Kind.allCases.first { $0.isRequired && !granted.contains($0) }
-    }
-
-    func beginWatching() {
-        watchers += 1
-        refresh()
-        guard pollTask == nil else { return }
-        pollTask = Task { [weak self] in
-            while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(1.5))
-                self?.refresh()
-            }
-        }
-    }
-
-    func endWatching() {
-        watchers = max(0, watchers - 1)
-        guard watchers == 0 else { return }
-        pollTask?.cancel()
-        pollTask = nil
-    }
-
-    func refresh() {
-        var next: Set<Kind> = []
-        if CGPreflightScreenCaptureAccess() { next.insert(.screenRecording) }
-        if AVCaptureDevice.authorizationStatus(for: .audio) == .authorized { next.insert(.microphone) }
-        if AVCaptureDevice.authorizationStatus(for: .video) == .authorized { next.insert(.camera) }
-        if next != granted { granted = next }
-    }
-
-    func request(_ kind: Kind) {
-        switch kind {
-        case .screenRecording:
-            if !CGRequestScreenCaptureAccess() { openSettings(for: kind) }
-        case .microphone, .camera:
-            let mediaType: AVMediaType = kind == .microphone ? .audio : .video
-            if AVCaptureDevice.authorizationStatus(for: mediaType) == .notDetermined {
-                Task {
-                    _ = await AVCaptureDevice.requestAccess(for: mediaType)
-                    refresh()
-                }
-            } else {
-                openSettings(for: kind)
-            }
-        }
-    }
-
-    private func openSettings(for kind: Kind) {
-        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(kind.settingsAnchor)") else { return }
-        NSWorkspace.shared.open(url)
-    }
-}
-
-struct SettingsPermissionRow: View {
-    let kind: SettingsPermissions.Kind
-    let permissions: SettingsPermissions
+struct SettingsPassRow: View {
+    let pass: Pass
+    let passes: Passes
 
     var body: some View {
-        let granted = permissions.isGranted(kind)
+        let state = passes.state(pass), says = passes.advice(pass)
         HStack(spacing: 12) {
-            Image(systemName: kind.systemImage)
+            Image(systemName: pass.icon)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(granted ? Palette.label : (kind.isRequired ? Palette.warning : Palette.secondaryLabel))
+                .foregroundStyle(state == .ok ? Palette.label : (pass.needed ? Palette.warning : Palette.secondaryLabel))
                 .frame(width: 22)
 
-            SettingsControlLabel(kind.title, detail: kind.detail)
+            SettingsControlLabel(pass.name, detail: state == .ok || state == .ask ? pass.why : says.text)
 
             Spacer(minLength: 8)
 
-            ZStack(alignment: .trailing) {
-                if granted {
-                    Label("Allowed", systemImage: "checkmark")
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .transition(.blurPop)
-                } else {
-                    SettingsButton("Allow", isProminent: kind.isRequired) {
-                        permissions.request(kind)
-                    }
-                    .transition(.blurPop)
-                }
+            if state == .ok {
+                Label("Allowed", systemImage: "checkmark").font(.callout).foregroundStyle(.secondary)
+            } else if let button = says.button {
+                SettingsButton(button, isProminent: pass.needed) { passes.fix(pass) }
             }
         }
-        .motion(value: granted)
+        .motion(value: state)
     }
 }
 
 /// Always-visible readiness summary at the bottom of the Settings sidebar:
 /// whether Gibbon can capture right now, and how to start.
 struct SettingsStatusFooter: View {
-    let permissions: SettingsPermissions
+    let passes: Passes
 
     var body: some View {
-        let missing = permissions.missingRequired
+        let missing: Pass? = passes.ok(.screen) ? nil : .screen
         HStack(alignment: .center, spacing: 9) {
             StatusDot(color: missing == nil ? Palette.success : Palette.warning)
 
@@ -262,7 +146,7 @@ struct SettingsStatusFooter: View {
                 Text(missing == nil ? "Ready to capture" : "Needs attention")
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(Palette.label)
-                Text(missing.map { "Allow \($0.title)" } ?? SettingsStatusFooter.versionString)
+                Text(missing.map { passes.advice($0).title } ?? SettingsStatusFooter.versionString)
                     .font(.system(size: 10.5))
                     .foregroundStyle(Palette.secondaryLabel)
                     .lineLimit(1)
@@ -273,7 +157,7 @@ struct SettingsStatusFooter: View {
         .padding(.vertical, 14)
         .contentShape(Rectangle())
         .onTapGesture {
-            if let missing { permissions.request(missing) }
+            if let missing { OnboardingWindowController.fix(missing) }
         }
         .motion(value: missing)
     }

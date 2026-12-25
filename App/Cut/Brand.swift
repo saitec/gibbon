@@ -13,7 +13,7 @@ nonisolated enum Brand {
 
     enum Key {
         static let choices = "gibbonChoices", engine = "gibbonEngine", model = "gibbonModel", references = "gibbonStudiesReferences",
-            command = "gibbonAgentCommand", met = "gibbonMet-"
+            command = "gibbonAgentCommand", met = "gibbonMet-", guests = "gibbonGuests", guest = "gibbonGuest"
     }
 
     static func temporary(_ purpose: String) -> URL {

@@ -94,7 +94,7 @@ final class SettingsNavigation {
 
 struct SettingsView: View {
     @State private var navigation = SettingsNavigation.shared
-    @State private var permissions = SettingsPermissions()
+    @State private var passes = Passes.shared
     @State private var navigationHistory: [SettingsTab] = [.general]
     @State private var historyIndex = 0
     @State private var isHistoryNavigation = false
@@ -111,7 +111,7 @@ struct SettingsView: View {
                 searchText: searchText
             )
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                SettingsStatusFooter(permissions: permissions)
+                SettingsStatusFooter(passes: passes)
             }
             .frame(width: 200)
             .navigationSplitViewColumnWidth(
@@ -122,7 +122,7 @@ struct SettingsView: View {
             .toolbar(removing: .sidebarToggle)
         } detail: {
             SettingsDetailView(tab: activeTab)
-                .environment(permissions)
+                .environment(passes)
         }
         .searchable(text: $searchText, placement: .sidebar, prompt: "Search Settings")
         .navigationTitle("Settings")
@@ -155,9 +155,9 @@ struct SettingsView: View {
         .onAppear {
             navigationHistory = [activeTab]
             historyIndex = 0
-            permissions.beginWatching()
+            passes.beginWatching()
         }
-        .onDisappear { permissions.endWatching() }
+        .onDisappear { passes.endWatching() }
         .onChange(of: navigation.selectedTab) { _, _ in
             recordNavigation()
         }

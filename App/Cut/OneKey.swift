@@ -14,12 +14,14 @@ enum OneKey {
         // A take without a voice cannot become a film, so the first press picks the Mac's microphone.
         // "No microphone" is a choice too, and it stays.
         if UserDefaults.standard.object(forKey: GibbonPreferences.recordingMicrophoneDeviceIDKey) == nil, let mic = microphone() { GibbonPreferences.recordingMicrophoneDeviceID = mic.uniqueID }
+        guard ScreenPass.shared.look() else { return ScreenPass.shared.show() }
         Task { await start() }
     }
     /// From the card: a moment to breathe first.
     static func countedScreen() {
+        guard ScreenPass.shared.look() else { return ScreenPass.shared.show() }
         Task {
-            guard await CaptureCountdownPresenter.shared.runIfNeeded(seconds: GibbonPreferences.recordingStartDelaySeconds, displayID: nil) else { return }
+            guard await CaptureCountdownPresenter.shared.runIfNeeded(seconds: GibbonPreferences.recordingStartDelaySeconds, displayID: nil, notch: true) else { return }
             await start()
         }
     }
@@ -30,9 +32,7 @@ enum OneKey {
                 guard let display = content.displays.first(where: { $0.displayID == id }) ?? content.displays.first else { return }
                 ScreenRecordingManager.shared.startRecording(source: ScreenRecordingSource(kind: .fullscreen(display)))
             } catch {
-                // Not allowed yet: the recorder's own check explains and opens the right settings page.
-                RecordingPickerPresenter.shared.show()
-                ScreenRecordingManager.askForScreen()
+                ScreenPass.shared.lost()
             }
     }
 

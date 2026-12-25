@@ -86,9 +86,17 @@ nonisolated struct ScreenRecordingCaptureOptions: Sendable {
     var microphoneDeviceID: String?
     var cameraDeviceID: String?
 
+    #if DEBUG
+        /// Only the picture: the real-screen test never wakes a camera or a microphone.
+        @MainActor static var pictureOnly = false
+    #endif
+
     @MainActor
     static func fromPreferences() -> ScreenRecordingCaptureOptions {
         var options = ScreenRecordingCaptureOptions()
+        #if DEBUG
+            if pictureOnly { return options }
+        #endif
         options.capturesSystemAudio = GibbonPreferences.recordingSystemAudio
         let micID = GibbonPreferences.recordingMicrophoneDeviceID
         options.microphoneDeviceID = micID.isEmpty ? nil : micID
@@ -151,7 +159,7 @@ final class ScreenRecordingManager {
 
     func startRecording(source: ScreenRecordingSource) {
         guard state == .idle else { return }
-        guard Self.ensureScreenCapturePermission() else { return }
+        guard ScreenPass.shared.look() else { return ScreenPass.shared.show() }
 
         let targetDisplayID = source.displayID ?? ActiveDisplayResolver.activeDisplayID(preferPointer: true) ?? CGMainDisplayID()
         state = .starting
@@ -328,7 +336,7 @@ final class ScreenRecordingManager {
     func pauseRecording() {
         guard state == .recording else { return }
 
-        writer.pause()
+        writer.pause(at: ScreenRecordingWriter.now)
         pointerActivityRecorder.pause()
         keystrokeRecorder.pause()
         CameraRecordingManager.shared.pause()
@@ -346,7 +354,7 @@ final class ScreenRecordingManager {
         }
 
         self.pausedAt = nil
-        writer.resume()
+        writer.resume(at: ScreenRecordingWriter.now)
         pointerActivityRecorder.resume()
         keystrokeRecorder.resume()
         CameraRecordingManager.shared.resume()
@@ -442,6 +450,7 @@ final class ScreenRecordingManager {
 
         isStopping = true
         state = .finishing
+        let ended = ScreenRecordingWriter.now
         timer?.invalidate()
         pointerActivityRecorder.stop()
         keystrokeRecorder.stop()
@@ -454,7 +463,7 @@ final class ScreenRecordingManager {
             }
 
             let cameraResult = await CameraRecordingManager.shared.stop()
-            let result = await writer.finishWriting()
+            let result = await writer.finishWriting(at: ended)
             finalizeSession(result: result, cameraResult: cameraResult)
         }
     }
@@ -544,6 +553,7 @@ final class ScreenRecordingManager {
         switch action {
         case .preview:
             RecordingControlPresenter.shared.hide()
+            Notch.shared.saved(elapsedTime)
             RecordingAreaHighlightPresenter.shared.hide()
             if let errorMessage {
                 Self.presentRecordingResultAlert(message: errorMessage, footageWasSaved: true)
@@ -669,37 +679,6 @@ final class ScreenRecordingManager {
         alert.informativeText = message
         alert.addButton(withTitle: "OK")
         alert.runModal()
-    }
-
-    /// Screen-recording TCC must be granted before SCStream will start; a
-    /// missing grant otherwise fails with a silent -3801. Trigger the system
-    /// prompt on first use and route the user to System Settings after that
-    /// (macOS only shows the prompt once per app).
-    static func askForScreen() { _ = ensureScreenCapturePermission() }
-    private static func ensureScreenCapturePermission() -> Bool {
-        if CGPreflightScreenCaptureAccess() {
-            return true
-        }
-        if CGRequestScreenCaptureAccess() {
-            return true
-        }
-
-        NSApp.activate(ignoringOtherApps: true)
-        let alert = NSAlert()
-        alert.alertStyle = .warning
-        alert.messageText = "Screen Recording permission needed"
-        alert.informativeText = """
-        Gibbon can't record until it's allowed under Privacy & Security > \
-        Screen & System Audio Recording. After turning it on, quit and reopen \
-        Gibbon - macOS applies the permission on relaunch.
-        """
-        alert.addButton(withTitle: "Open System Settings")
-        alert.addButton(withTitle: "Cancel")
-        if alert.runModal() == .alertFirstButtonReturn,
-           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
-            NSWorkspace.shared.open(url)
-        }
-        return false
     }
 
     /// A recording that never started produced no file, so silence here reads
@@ -840,8 +819,7 @@ final class ScreenRecordingManager {
         }
 
         let scaleFactor = max(1, CGFloat(filter.pointPixelScale))
-        let width = max(2, Int((sourceSize.width * scaleFactor).rounded(.toNearestOrAwayFromZero)))
-        let height = max(2, Int((sourceSize.height * scaleFactor).rounded(.toNearestOrAwayFromZero)))
+        let width = Self.even(sourceSize.width * scaleFactor), height = Self.even(sourceSize.height * scaleFactor)
         let configuration = ScreenRecordingCapture.buildConfiguration(
             width: width,
             height: height,
@@ -864,6 +842,9 @@ final class ScreenRecordingManager {
             inputMapping: inputMapping
         )
     }
+
+    /// Video wants even sides. A window can have any.
+    nonisolated static func even(_ side: CGFloat) -> Int { max(2, Int(side.rounded(.toNearestOrAwayFromZero)) / 2 * 2) }
 
     /// AppKit's global space has its origin at the main display's bottom-left
     /// with Y growing upward; Quartz's has it at the top-left growing downward.
@@ -1043,7 +1024,7 @@ nonisolated final class ScreenRecordingCapture: NSObject, SCStreamOutput, SCStre
         }
         configuration.minimumFrameInterval = CMTime(value: 1, timescale: 60)
         configuration.pixelFormat = kCVPixelFormatType_32BGRA
-        configuration.queueDepth = 3
+        configuration.queueDepth = 5   // the writer holds on to one
         // The OS cursor stays out of the pixels; its position is logged to
         // input.json and Studio/exports draw a synthetic, smoothed pointer
         // instead (see RecordingPointerTimeline).
@@ -1131,6 +1112,12 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
     private var totalPauseDuration: CMTime = .zero
     private var latestAdjustedTime: CMTime = .zero
     private var needsPauseDurationUpdate = false
+    /// macOS only sends a picture when something changes. The last one is held to the end, or a still window has no length.
+    private var held: CVPixelBuffer?
+    /// Anything from before this was on its way while the recording was paused.
+    private var resumedAt: CMTime?
+    /// The clock ScreenCaptureKit stamps its pictures with.
+    static var now: CMTime { CMClockGetTime(CMClockGetHostTimeClock()) }
     private var failureError: Error?
     private var didReportFailure = false
 
@@ -1215,6 +1202,8 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
             totalPauseDuration = .zero
             latestAdjustedTime = .zero
             needsPauseDurationUpdate = false
+            held = nil
+            resumedAt = nil
             failureError = nil
             didReportFailure = false
         }
@@ -1229,21 +1218,25 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
         ]
     }
 
-    func pause() {
+    func pause(at moment: CMTime? = nil) {
         writingQueue.async { [weak self] in
             guard let self, !isPaused else { return }
 
             isPaused = true
-            if !needsPauseDurationUpdate { pauseStartTime = nil }   // two pauses with no frame between are one
+            if !needsPauseDurationUpdate { pauseStartTime = moment }   // two pauses with no frame between are one
         }
     }
 
-    func resume() {
+    func resume(at moment: CMTime? = nil) {
         writingQueue.async { [weak self] in
             guard let self, isPaused else { return }
 
             isPaused = false
-            needsPauseDurationUpdate = true
+            if let moment, let pauseStartTime {
+                if isSessionStarted { totalPauseDuration = CMTimeAdd(totalPauseDuration, CMTimeSubtract(moment, pauseStartTime)) }
+                self.pauseStartTime = nil
+                resumedAt = moment
+            } else { needsPauseDurationUpdate = true }
         }
     }
 
@@ -1266,6 +1259,7 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
                 guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
                 let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
 
+                if let resumedAt = self.resumedAt, time < resumedAt { return }
                 if !self.isSessionStarted {
                     self.sessionStartTime = time
                     self.assetWriter?.startSession(atSourceTime: .zero)
@@ -1276,6 +1270,8 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
 
                 let adjustedPTS = self.adjustedTime(time)
                 guard adjustedPTS >= .zero, self.checkWriterHealth() else { return }
+                if self.held != nil, adjustedPTS <= self.latestAdjustedTime { return }
+                self.held = pixelBuffer
                 guard videoInput.isReadyForMoreMediaData else { return }
 
                 if pixelBufferAdaptor.append(pixelBuffer, withPresentationTime: adjustedPTS) {
@@ -1305,6 +1301,7 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
 
                 let sampleBuffer = sendableSampleBuffer.sampleBuffer
                 let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
+                if let resumedAt = self.resumedAt, time < resumedAt { return }
                 let adjustedPTS = self.adjustedTime(time)
                 guard adjustedPTS >= .zero,
                       self.checkWriterHealth(),
@@ -1336,7 +1333,7 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
         return false
     }
 
-    func finishWriting() async -> ScreenRecordingWriterResult {
+    func finishWriting(at moment: CMTime? = nil) async -> ScreenRecordingWriterResult {
         await withCheckedContinuation { continuation in
             writingQueue.async { [weak self] in
                 guard let self, let assetWriter else {
@@ -1349,6 +1346,7 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
                     return
                 }
 
+                if let moment { self.holdLastPicture(until: moment) }
                 let url = self.outputURL
                 let sessionStartUptime = self.sessionStartTime?.seconds
                 let duration = self.latestAdjustedTime.seconds
@@ -1395,6 +1393,19 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
                     ))
                 }
             }
+        }
+    }
+
+    /// Paused at the end? Then the end is where the pause began.
+    private func holdLastPicture(until moment: CMTime) {
+        guard isSessionStarted, let held, let videoInput, let pixelBufferAdaptor, assetWriter?.status == .writing else { return }
+        let end = adjustedTime(isPaused ? pauseStartTime ?? moment : moment)
+        guard CMTimeSubtract(end, latestAdjustedTime).seconds > 1.0 / 60 else { return }
+        for _ in 0..<50 where !videoInput.isReadyForMoreMediaData { usleep(10_000) }
+        if videoInput.isReadyForMoreMediaData, pixelBufferAdaptor.append(held, withPresentationTime: CMTimeSubtract(end, CMTime(value: 1, timescale: 120))) {
+            // Without an end, the last picture lasts as long as the wait before it.
+            assetWriter?.endSession(atSourceTime: end)
+            latestAdjustedTime = end
         }
     }
 
@@ -1480,6 +1491,8 @@ nonisolated final class ScreenRecordingWriter: @unchecked Sendable {
         totalPauseDuration = .zero
         latestAdjustedTime = .zero
         needsPauseDurationUpdate = false
+        held = nil
+        resumedAt = nil
         failureError = nil
         didReportFailure = false
     }

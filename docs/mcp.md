@@ -14,6 +14,12 @@ You record with Gibbon. The chat you already use does the editing. That's the wh
 claude mcp add gibbon -- /Applications/Gibbon.app/Contents/MacOS/Gibbon --mcp
 ```
 
+**Muse Code, Cursor, VS Code, Codex:** press **Add another agent** where you pick who draws the film, or open Settings, then MCP. Cursor and VS Code open their own "add this?" page. For Muse Code, copy the message and paste it in. It sets itself up.
+
+Gibbon notices when your agent says hello, and calls it by its name.
+
+**The Muse assistant on the web can't join yet.** It lives in Meta's cloud, and Gibbon lives on your Mac. That needs the hosted Gibbon below.
+
 **Anything else that speaks MCP:** run `/Applications/Gibbon.app/Contents/MacOS/Gibbon --mcp` over stdio.
 
 ## Then just ask

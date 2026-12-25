@@ -26,7 +26,10 @@ final class OnboardingModel {
     private(set) var step: OnboardingStep
     /// +1 going forward, -1 going back; content slides with it.
     private(set) var direction: CGFloat = 1
-    let permissions = SettingsPermissions()
+    let passes = Passes.shared
+    /// Set when something is in the way: then the window is only that page.
+    var fixing = false
+    var first: Pass?
 
     static let shortcutOrder: [CaptureHotkeyAction] = [.quickScreen, .quickCamera, .screenRecording, .fullscreen]
     static let routeOrder: [AfterCaptureAction] = [.showOverlay, .copy, .save, .annotate, .pin]
@@ -71,6 +74,7 @@ final class OnboardingModel {
     }
 
     func advance() {
+        if fixing { return onFinish() }
         guard let next = OnboardingStep(rawValue: step.rawValue + 1) else {
             finish()
             return
@@ -204,7 +208,7 @@ extension AfterCaptureAction {
 @MainActor
 final class OnboardingWindowController: NSWindowController, NSWindowDelegate {
     private static var shared: OnboardingWindowController?
-    static let size = NSSize(width: 540, height: 664)
+    static let size = NSSize(width: 540, height: 720)
 
     private let model = OnboardingModel()
     private var isFinishing = false
@@ -213,7 +217,12 @@ final class OnboardingWindowController: NSWindowController, NSWindowDelegate {
     /// Opens the welcome flow on a fresh install. Returns false when it isn't
     /// needed, and the caller opens the Library instead.
     static func showIfNeeded() -> Bool {
-        guard !GibbonPreferences.onboardingCompleted else { return false }
+        guard !GibbonPreferences.onboardingCompleted else {
+            Passes.shared.refresh()
+            guard Passes.shared.wantsSetup else { return false }
+            fix(.screen)
+            return true
+        }
         // Someone already capturing before this flow existed doesn't need it.
         if GibbonPreferences.onboardingStep == 0, !ScreenshotHistoryStore.shared.items.isEmpty {
             GibbonPreferences.onboardingCompleted = true
@@ -223,10 +232,22 @@ final class OnboardingWindowController: NSWindowController, NSWindowDelegate {
         return true
     }
 
+    /// Only the page about what macOS keeps from Gibbon, on the thing that is in the way.
+    static func fix(_ pass: Pass) {
+        if shared == nil { shared = OnboardingWindowController() }
+        guard let model = shared?.model else { return }
+        // Somebody halfway through the welcome keeps their place in it.
+        if GibbonPreferences.onboardingCompleted { model.fixing = true } else { model.go(to: .permissions) }
+        model.first = pass
+        NSApp.activate(ignoringOtherApps: true)
+        shared?.showWindow(nil)
+    }
+
     static func show() {
         if shared == nil {
             shared = OnboardingWindowController()
         }
+        shared?.model.fixing = false
         shared?.showWindow(nil)
     }
 
@@ -296,7 +317,8 @@ final class OnboardingWindowController: NSWindowController, NSWindowDelegate {
         // Closing the window early skips the rest; quitting (macOS's "Quit &
         // Reopen") keeps the step so the relaunch picks up there.
         if !isTerminating {
-            if !isFinishing {
+            if model.step == .permissions || model.fixing { Passes.shared.setupClosed() }
+            if !isFinishing, !model.fixing {
                 GibbonPreferences.onboardingCompleted = true
                 GibbonPreferences.onboardingStep = 0
             }

@@ -21,10 +21,11 @@ struct OnboardingView: View {
         .background(Color(nsColor: .windowBackgroundColor))
         .animation(reduceMotion ? nil : .smooth(duration: 0.5), value: model.step)
         .onAppear {
-            model.permissions.beginWatching()
+            model.passes.beginWatching()
             model.reloadShortcuts()
         }
-        .onDisappear { model.permissions.endWatching() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in Task { await model.passes.back() } }
+        .onDisappear { model.passes.endWatching() }
     }
 }
 
@@ -35,23 +36,24 @@ private struct OnboardingColumn: View {
     @Namespace private var logoSpace
 
     private static let logoHeight: CGFloat = 112
-    private static let badgeHeight: CGFloat = 30
+    private static let badgeHeight: CGFloat = 36
 
     var body: some View {
-        let isWelcome = model.step == .welcome
+        let step = model.fixing ? OnboardingStep.permissions : model.step
+        let isWelcome = step == .welcome
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 // Where the logo rests once the title page is behind us.
                 Color.clear
-                    .frame(width: OnboardingLogo.width(forHeight: Self.badgeHeight), height: Self.badgeHeight)
+                    .frame(width: Self.badgeHeight, height: Self.badgeHeight)
                     .matchedGeometryEffect(id: "logo.badge", in: logoSpace)
                 Spacer()
-                StepTicks(step: model.step)
-                    .opacity(isWelcome ? 0 : 1)
+                StepTicks(step: step)
+                    .opacity(isWelcome || model.fixing ? 0 : 1)
             }
             .padding(.bottom, 20)
 
-            content(for: model.step)
+            content(for: step)
 
             Spacer(minLength: 0)
 
@@ -61,9 +63,9 @@ private struct OnboardingColumn: View {
         .padding(.top, 52)
         .padding(.bottom, 30)
         .overlay {
-            // One logo for the whole flow: it plays in the middle of the
-            // title page, then shrinks into the corner and stops there.
-            OnboardingLogo(height: Self.logoHeight, isPaused: !isWelcome)
+            // One gibbon for the whole flow: big on the title page, then he
+            // moves up into the corner.
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: Self.logoHeight, height: Self.logoHeight).accessibilityHidden(true)
                 .scaleEffect(isWelcome ? 1 : Self.badgeHeight / Self.logoHeight)
                 .matchedGeometryEffect(
                     id: isWelcome ? "logo.hero" : "logo.badge",
@@ -74,6 +76,8 @@ private struct OnboardingColumn: View {
                 .animation(.boundedSpring(duration: 0.6, bounce: 0.18), value: isWelcome)
         }
     }
+
+    private var ready: Bool { model.passes.ok(.screen) && model.passes.ok(.microphone) }
 
     @ViewBuilder
     private func content(for step: OnboardingStep) -> some View {
@@ -86,14 +90,14 @@ private struct OnboardingColumn: View {
                     // The logo itself is drawn over the column, so it can
                     // travel to the corner; this holds its place.
                     Color.clear
-                        .frame(width: OnboardingLogo.width(forHeight: Self.logoHeight), height: Self.logoHeight)
+                        .frame(width: Self.logoHeight, height: Self.logoHeight)
                         .matchedGeometryEffect(id: "logo.hero", in: logoSpace)
                     Text("Gibbon")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(Palette.label)
                         .padding(.top, 34)
                         .reveal(1, model)
-                    Text("Capture, mark up and find anything on your screen.")
+                    Text("Hit record and talk. Gibbon turns it into a film.")
                         .font(.system(size: 14))
                         .foregroundStyle(Palette.secondaryLabel)
                         .multilineTextAlignment(.center)
@@ -107,16 +111,13 @@ private struct OnboardingColumn: View {
 
             case .permissions:
                 Header(
-                    title: "Permissions",
-                    subtitle: "Screen Recording is the one Gibbon needs. The others are for recordings."
+                    title: ready ? "All set" : "Let Gibbon in",
+                    subtitle: ready ? "Gibbon can see and hear. Time to record something." : "Your Mac keeps apps out until you say yes. It takes a minute."
                 )
                 .reveal(0, model)
-                PermissionsGroup(model: model)
-                    .padding(.top, 24)
+                PassPage(passes: model.passes, first: model.first)
+                    .padding(.top, 22)
                     .reveal(1, model)
-                Footnote("After you allow Screen Recording, macOS may ask to quit and reopen Gibbon. You'll land back on this page.")
-                    .padding(.top, 12)
-                    .reveal(2, model)
 
             case .shortcuts:
                 Header(
@@ -142,10 +143,10 @@ private struct OnboardingColumn: View {
                     .reveal(2, model)
 
             case .done:
-                let area = model.shortcut(for: .area).displayTokens.joined()
+                let key = model.shortcut(for: .quickScreen).displayTokens.joined()
                 Header(
                     title: "You're set",
-                    subtitle: "Gibbon lives in the menu bar. Press \(area) in any app to capture an area."
+                    subtitle: "Gibbon lives in the menu bar. Press \(key) in any app to record your screen."
                 )
                 .reveal(0, model)
                 SummaryGroup(model: model)
@@ -247,16 +248,16 @@ private struct BottomBar: View {
     let model: OnboardingModel
 
     var body: some View {
-        let step = model.step
-        let canSkip = step == .permissions && !model.permissions.isGranted(.screenRecording)
+        let step = model.fixing ? .permissions : model.step
+        let canSkip = step == .permissions && !model.passes.ok(.screen)
         HStack {
-            if step != .welcome {
+            if step != .welcome, !model.fixing {
                 BackButton { model.back() }
                     .transition(.opacity)
             }
             Spacer()
             OnboardingButton(
-                title: title(step, canSkip: canSkip),
+                title: model.fixing ? (canSkip ? "Later" : "Done") : title(step, canSkip: canSkip),
                 isProminent: !canSkip
             ) { model.advance() }
             .keyboardShortcut(.defaultAction)
@@ -294,28 +295,19 @@ private struct BackButton: View {
     }
 }
 
-/// The step's way forward: a fixed-width capsule, so its label can change
-/// without the button jumping.
+/// The step's way forward, in the Mac's own glass.
 struct OnboardingButton: View {
     let title: String
     var isProminent = false
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(isProminent ? Palette.onAccent : Palette.label)
-                .contentTransition(.interpolate)
-                .frame(width: 140, height: 34)
-                .contentShape(Capsule())
+        let label = Text(title).font(.system(size: 14, weight: .semibold)).frame(minWidth: 110)
+        if isProminent {
+            Button(action: action) { label }.buttonStyle(.glassProminent).controlSize(.large)
+        } else {
+            Button(action: action) { label }.buttonStyle(.glass).controlSize(.large)
         }
-        .buttonStyle(.plain)
-        .glassEffect(
-            isProminent ? .regular.tint(Palette.accent).interactive() : .regular.interactive(),
-            in: .capsule
-        )
-        .animation(.morphQuick, value: title)
     }
 }
 
@@ -412,56 +404,6 @@ private struct RowToggle: View {
             .labelsHidden()
             .toggleStyle(.switch)
             .controlSize(.small)
-    }
-}
-
-// MARK: - Permissions
-
-private struct PermissionsGroup: View {
-    let model: OnboardingModel
-
-    var body: some View {
-        OnboardingGroup {
-            ForEach(SettingsPermissions.Kind.allCases) { kind in
-                OnboardingRow(symbol: kind.onboardingSymbol, title: kind.title, detail: kind.detail) {
-                    PermissionStatus(kind: kind, permissions: model.permissions)
-                }
-            }
-        }
-    }
-}
-
-/// "Allowed", or the button that asks.
-private struct PermissionStatus: View {
-    let kind: SettingsPermissions.Kind
-    let permissions: SettingsPermissions
-
-    var body: some View {
-        let granted = permissions.isGranted(kind)
-        ZStack(alignment: .trailing) {
-            if granted {
-                Label("Allowed", systemImage: "checkmark")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(Palette.success)
-                    .transition(.blurPop)
-            } else {
-                SettingsButton("Allow", isProminent: kind.isRequired) {
-                    permissions.request(kind)
-                }
-                .transition(.blurPop)
-            }
-        }
-        .motion(.pop, value: granted)
-    }
-}
-
-private extension SettingsPermissions.Kind {
-    var onboardingSymbol: String {
-        switch self {
-        case .screenRecording: "rectangle.dashed"
-        case .microphone: "mic"
-        case .camera: "video"
-        }
     }
 }
 
@@ -629,8 +571,12 @@ private struct SummaryGroup: View {
     var body: some View {
         let routes = OnboardingModel.routeOrder.filter { model.isOn($0) }
         OnboardingGroup {
-            OnboardingRow(symbol: "rectangle.dashed", title: "Screen Recording") {
-                PermissionStatus(kind: .screenRecording, permissions: model.permissions)
+            ForEach([Pass.screen, .microphone, .camera]) { pass in
+                OnboardingRow(symbol: pass.icon, title: pass.name) {
+                    Text(model.passes.ok(pass) ? "On" : "Off")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Palette.secondaryLabel)
+                }
             }
             OnboardingRow(symbol: "keyboard", title: "Shortcuts") {
                 Text("\(model.tried.count) of \(OnboardingModel.shortcutOrder.count) tried")

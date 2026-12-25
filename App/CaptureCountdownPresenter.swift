@@ -26,7 +26,7 @@ final class CaptureCountdownPresenter {
     private var globalEscapeMonitor: Any?
 
     /// False means cancelled or another countdown is already in progress.
-    func runIfNeeded(seconds: Int, displayID: CGDirectDisplayID?) async -> Bool {
+    func runIfNeeded(seconds: Int, displayID: CGDirectDisplayID?, notch: Bool = false) async -> Bool {
         guard !isRunning, !Task.isCancelled else { return false }
         guard seconds > 0 else { return true }
         let id = UUID()
@@ -36,11 +36,13 @@ final class CaptureCountdownPresenter {
         let task = Task { @MainActor in
             guard runID == id, !Task.isCancelled else { return false }
             let model = CaptureCountdownModel(remaining: seconds, total: seconds)
-            present(model: model, displayID: displayID)
+            let notch = notch && Notch.wanted
+            if !notch { present(model: model, displayID: displayID) }
             do {
                 for value in stride(from: seconds, through: 1, by: -1) {
                     try Task.checkCancellation()
                     model.remaining = value
+                    if notch { Notch.shared.count(value, of: seconds, displayID: displayID) }
                     try await Task.sleep(for: .seconds(1))
                 }
                 dismiss()
@@ -68,6 +70,7 @@ final class CaptureCountdownPresenter {
         countdownTask = nil
         runID = nil
         isRunning = false
+        if case .count = Notch.shared.moment { Notch.shared.rest() }
         dismiss()
         if let escapeMonitor { NSEvent.removeMonitor(escapeMonitor) }
         if let globalEscapeMonitor { NSEvent.removeMonitor(globalEscapeMonitor) }

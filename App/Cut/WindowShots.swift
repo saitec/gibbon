@@ -14,6 +14,7 @@
             let all: [(String, RecorderPose)] = [
                 ("1-ready", .init()), ("2-camera", .init(face: me)), ("3-me", .init(face: me, source: .me)), ("4-waking", .init(state: .waking, source: .me)),
                 ("5-recording-me", .init(state: .recording, face: me, source: .me)), ("6-recording", .init(state: .recording)), ("7-paused", .init(state: .paused)),
+                ("8-ask", .init(pass: .ask)), ("9-turn-on", .init(source: .window, pass: .turnOn)), ("10-reopen", .init(source: .area, pass: .reopen)), ("11-off", .init(off: [.camera, .microphone])),
             ]
             Task {
                 for (dark, look) in [(false, "light"), (true, "dark")] {
@@ -88,14 +89,20 @@
                 // LOAD=seconds plays the print act at its real pace, to see what it costs a film made at the same time.
                 if let load = ProcessInfo.processInfo.environment["LOAD"].flatMap(Double.init) {
                     page.show(act: .print, value: 0.5, drafts: drafts, spot: CGRect(x: 0, y: 0, width: size.width, height: size.height - 330), night: true, still: false)
-                    var spent = 0.0, count = 0.0
+                    var count = 0
                     while -began.timeIntervalSinceNow < load {
-                        let ms = try? await web.callAsyncJavaScript("const a = performance.now(); WAIT.draw(a / 1000, .1, 3); WAIT.E.r.getContext().finish(); return performance.now() - a", arguments: [:], in: nil, contentWorld: .page) as? Double
-                        spent += ms ?? 0; count += 1
-                        try? await Task.sleep(for: .milliseconds(max(1, 100 - Int(ms ?? 0))))
+                        _ = try? await web.callAsyncJavaScript("WAIT.tick(performance.now())", arguments: [:], in: nil, contentWorld: .page)
+                        count += 1
+                        try? await Task.sleep(for: .milliseconds(14))
                     }
-                    print("\(Int(count)) frames, \(String(format: "%.1f", spent / max(1, count))) ms each")
+                    print("\(count) turns")
                     exit(0)
+                }
+                // Two seconds of every step at 60 a second: what a picture costs, how much moves between two, and whether the empty wall holds still.
+                for act in WaitAct.allCases {
+                    page.show(act: act, value: 0.5, drafts: [], spot: CGRect(x: 0, y: 0, width: size.width, height: size.height - 330), night: true, still: false)
+                    try? await Task.sleep(for: .milliseconds(200))
+                    if let said = try? await web.callAsyncJavaScript(WaitPage.pace, arguments: [:], in: nil, contentWorld: .page) { print(act.rawValue, said) }
                 }
                 for night in [true, false] {
                     for act in WaitAct.allCases {
@@ -164,7 +171,7 @@
                 for (dark, name) in [(false, "light"), (true, "dark")] {
                     if live, dark { break }
                     home.pose([take] + more, folders: [.init(name: "For the team", items: [more[2].id, more[0].id]), .init(name: "Demos", items: [more[3].id])])
-                    let window = NSWindow(
+                    let window = AwakeWindow(
                         contentRect: CGRect(x: live ? 120 : -9000, y: live ? 90 : -9000, width: 1240, height: 820),
                         styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
                     window.titlebarAppearsTransparent = true
@@ -187,6 +194,47 @@
                             try? await Task.sleep(for: .milliseconds(200))
                         }
                     }
+                    // PACE slides the pane shut and open on every kind of page, and says how long the window was busy.
+                    if ProcessInfo.processInfo.environment["PACE"] != nil {
+                        window.toolbarStyle = .unified
+                        window.orderBack(nil)
+                        try? await Task.sleep(for: .milliseconds(1200))
+                        for (title, set) in states where ProcessInfo.processInfo.environment["CLICKS"] == nil && ProcessInfo.processInfo.environment["HOP"] == nil && ["1-everything", "3-watch", "4-recording", "7-cut"].contains(title) {
+                            set()
+                            try? await Task.sleep(for: .milliseconds(1800))
+                            for way in ["shut", "open", "shut", "open"] { print(title, way, await PanePace.slide(window)) }
+                        }
+                        // HOP goes back and forth between two recordings, for a profiler to watch.
+                        if ProcessInfo.processInfo.environment["HOP"] != nil {
+                            for n in 0..<50 { home.open(n % 2 == 0 ? take : more[0]); try? await Task.sleep(for: .milliseconds(150)) }
+                            exit(0)
+                        }
+                        for (name, go) in [("click a recording with films", { home.place = .everything; home.open(take) }), ("click one without", { home.open(more[0]) }), ("and back", { home.open(take) }), ("a folder", { home.place = .folder(home.folders[0].id) }), ("everything", { home.place = .everything })] as [(String, () -> Void)] {
+                            print(name, await PanePace.slide(window, go))
+                        }
+                        // Real clicks. Rows: everything, header, folder, its two, folder, its one, header, today's.
+                        if ProcessInfo.processInfo.environment["CLICKS"] != nil {
+                            home.place = .everything; try? await Task.sleep(for: .milliseconds(800))
+                            print("start", PanePace.rows(window))
+                            for row in (ProcessInfo.processInfo.environment["CLICKS"] ?? "").split(separator: ",").compactMap({ Int($0) }) { await PanePace.click(row, in: window, held: ![0, 2, 5].contains(row)); print("clicked", row, PanePace.rows(window), home.place, home.film?.lastPathComponent ?? "-") }
+                            exit(0)
+                        }
+                        // What the slide looks like, eight moments of it.
+                        for (title, set) in states where ["1-everything", "3-watch"].contains(title) {
+                            set(); try? await Task.sleep(for: .milliseconds(1500))
+                            guard let split = PanePace.split(window.contentView), let control = split.delegate as? NSSplitViewController, let view = window.contentView else { continue }
+                            control.toggleSidebar(nil); let began = CACurrentMediaTime()
+                            for at in 0..<8 {
+                                if let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                                    view.cacheDisplay(in: view.bounds, to: bitmap); let ms = Int((CACurrentMediaTime() - began) * 1000)
+                                    try? bitmap.representation(using: .jpeg, properties: [.compressionFactor: 0.6])?.write(to: folder.appendingPathComponent("slide-\(title)-\(at)-\(ms).jpg"))
+                                }
+                                try? await Task.sleep(for: .milliseconds(20))
+                            }
+                            control.toggleSidebar(nil); try? await Task.sleep(for: .milliseconds(600))
+                        }
+                        exit(0)
+                    }
                     window.orderBack(nil)
                     for (title, set) in states {
                         set()
@@ -196,9 +244,85 @@
                         try? bitmap.representation(using: .png, properties: [:])?.write(to: folder.appendingPathComponent("\(name)-\(title).png"))
                     }
                     window.close()
+                    for (title, view) in [("8-agents", AnyView(AgentSheet {})), ("8-settings", AnyView(MCPSettingsPane().frame(width: 680, height: 900)))] {
+                        let sheet = AwakeWindow(contentRect: CGRect(x: -9000, y: -9000, width: 540, height: 700), styleMask: [.borderless], backing: .buffered, defer: false)
+                        sheet.isReleasedWhenClosed = false; sheet.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+                        let host = NSHostingView(rootView: view.background(Color(nsColor: .windowBackgroundColor))); sheet.contentView = host; sheet.setContentSize(host.fittingSize); sheet.orderBack(nil)
+                        try? await Task.sleep(for: .milliseconds(900))
+                        guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { continue }
+                        host.cacheDisplay(in: host.bounds, to: bitmap); try? bitmap.representation(using: .png, properties: [:])?.write(to: folder.appendingPathComponent("\(name)-\(title).png")); sheet.close()
+                    }
                 }
                 exit(0)
             }
+        }
+    }
+
+    /// Always the active window, because macOS spends the first click on any other one just waking it.
+    final class AwakeWindow: NSWindow {
+        override var isKeyWindow: Bool { true }
+        override var isMainWindow: Bool { true }
+    }
+
+    /// How the window copes while the pane slides.
+    @MainActor enum PanePace {
+        struct Said: CustomStringConvertible {
+            var worst = 0.0, busy = 0.0, late = 0, widths: [Int] = []
+            var steps: Int { zip(widths, widths.dropFirst()).filter { $0 != $1 }.count }
+            /// The page should grow or shrink one way only.
+            var turns: Int {
+                let moves = zip(widths, widths.dropFirst()).map { $1 - $0 }.filter { $0 != 0 }
+                return zip(moves, moves.dropFirst()).filter { ($0 > 0) != ($1 > 0) }.count
+            }
+            var description: String { String(format: "worst %.0f ms, busy %.0f ms, %d late, %d widths, %d turns back", worst, busy, late, steps, turns) }
+        }
+        static func split(_ view: NSView?) -> NSSplitView? {
+            guard let view else { return nil }
+            if let split = view as? NSSplitView, split.subviews.count > 1 { return split }
+            return view.subviews.lazy.compactMap(split).first
+        }
+        static func find<V: NSView>(_ kind: V.Type, in view: NSView?) -> V? {
+            guard let view else { return nil }
+            return view as? V ?? view.subviews.lazy.compactMap { find(kind, in: $0) }.first
+        }
+        /// A real click on a row of the pane.
+        private static var number = 100
+        static func click(_ row: Int, in window: NSWindow, x: CGFloat = 110, held: Bool = true) async {
+            guard let list = find(NSTableView.self, in: window.contentView), row < list.numberOfRows else { print("no row \(row)"); return }
+            number += 1
+            let r = list.rect(ofRow: row), at = list.convert(CGPoint(x: x, y: r.midY), to: nil)
+            func event(_ kind: NSEvent.EventType) -> NSEvent {
+                NSEvent.mouseEvent(with: kind, location: at, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, eventNumber: number, clickCount: 1, pressure: kind == .leftMouseDown ? 1 : 0)!
+            }
+            if let root = window.contentView?.superview, let hit = root.hitTest(root.superview?.convert(at, from: nil) ?? at) { print("row \(row) at \(Int(at.x)),\(Int(at.y)) lands on \(type(of: hit))".prefix(150)) }
+            NSApp.postEvent(event(.leftMouseDown), atStart: false)
+            // Plain rows are followed by AppKit, which looks at the real button. Nobody is holding that one, so let go at once.
+            if held { try? await Task.sleep(for: .milliseconds(70)) }
+            NSApp.postEvent(event(.leftMouseUp), atStart: false)
+            try? await Task.sleep(for: .milliseconds(650))
+        }
+        /// Rows, and which one is lit.
+        static func rows(_ window: NSWindow) -> (count: Int, lit: Int) {
+            guard let list = find(NSTableView.self, in: window.contentView) else { return (0, -1) }
+            return (list.numberOfRows, list.selectedRow)
+        }
+        static func slide(_ window: NSWindow, _ go: (() -> Void)? = nil) async -> Said {
+            guard let split = split(window.contentView), let control = split.delegate as? NSSplitViewController else { return Said() }
+            var said = Said(), woke = CACurrentMediaTime()
+            let page = control.splitViewItems.last!.viewController.view
+            let see = CFRunLoopObserverCreateWithHandler(nil, CFRunLoopActivity([.afterWaiting, .beforeWaiting]).rawValue, true, 2_100_000) { _, now in
+                let time = CACurrentMediaTime()
+                if now == .afterWaiting { woke = time; return }
+                let took = (time - woke) * 1000
+                said.worst = max(said.worst, took); said.busy += took; if took > 16.7 { said.late += 1 }
+                woke = time
+                MainActor.assumeIsolated { said.widths.append(Int(page.safeAreaRect.width)) }
+            }
+            CFRunLoopAddObserver(CFRunLoopGetMain(), see, .commonModes)
+            if let go { go() } else { control.toggleSidebar(nil) }
+            try? await Task.sleep(for: .milliseconds(900))
+            CFRunLoopRemoveObserver(CFRunLoopGetMain(), see, .commonModes)
+            return said
         }
     }
 #endif

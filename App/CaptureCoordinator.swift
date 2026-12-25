@@ -247,7 +247,8 @@ final class CaptureCoordinator {
         Task {
             guard await CaptureCountdownPresenter.shared.runIfNeeded(
                 seconds: GibbonPreferences.recordingStartDelaySeconds,
-                displayID: display.displayID
+                displayID: display.displayID,
+                notch: true
             ) else { return }
             ScreenRecordingManager.shared.startRecording(source: ScreenRecordingSource(kind: .fullscreen(display)))
         }
@@ -258,7 +259,8 @@ final class CaptureCoordinator {
             let displayID = ActiveDisplayResolver.activeDisplayID(preferPointer: true)
             guard await CaptureCountdownPresenter.shared.runIfNeeded(
                 seconds: GibbonPreferences.recordingStartDelaySeconds,
-                displayID: displayID
+                displayID: displayID,
+                notch: true
             ) else { return }
             ScreenRecordingManager.shared.startRecording(source: ScreenRecordingSource(kind: .window(window)))
         }
@@ -270,7 +272,8 @@ final class CaptureCoordinator {
         Task {
             guard await CaptureCountdownPresenter.shared.runIfNeeded(
                 seconds: GibbonPreferences.recordingStartDelaySeconds,
-                displayID: display.displayID
+                displayID: display.displayID,
+                notch: true
             ) else { return }
             ScreenRecordingManager.shared.startRecording(
                 source: ScreenRecordingSource(kind: .area(display: display, rect: rect))

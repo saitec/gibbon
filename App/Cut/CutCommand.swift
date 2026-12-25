@@ -1,7 +1,7 @@
 //  CutCommand.swift
 //  The command line, for scripts and tests.
 
-import Foundation
+import AppKit
 
 /// `Gibbon --make <recording folder or movie> --type quick --look stage --shape 16:9 --seconds 40 --out film.mp4`
 /// The same path the window uses, for scripts and tests.
@@ -12,6 +12,18 @@ enum CutCommand {
         #if DEBUG
             if let at = a.firstIndex(of: "--card-shots"), a.count > at + 2 {
                 WindowShots.cards(face: URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]))
+                return true
+            }
+            if let at = a.firstIndex(of: "--notch-film"), a.count > at + 1 {
+                NotchChecks.film(into: URL(fileURLWithPath: a[at + 1]))
+                return true
+            }
+            if let at = a.firstIndex(of: "--notch-shots"), a.count > at + 1 {
+                NotchChecks.shots(into: URL(fileURLWithPath: a[at + 1]), face: a.count > at + 2 ? NSImage(contentsOfFile: a[at + 2]) : nil)
+                return true
+            }
+            if let at = a.firstIndex(of: "--pass-shots"), a.count > at + 1 {
+                PassChecks.shots(into: URL(fileURLWithPath: a[at + 1]))
                 return true
             }
             if let at = a.firstIndex(of: "--wait-shots"), a.count > at + 1 {
@@ -30,6 +42,10 @@ enum CutCommand {
         #if DEBUG
             if let at = a.firstIndex(of: "--real-camera"), a.count > at + 2 {
                 Task { exit(await RealCamera.run(Array(a[(at + 1)...])) ? 0 : 1) }
+                return true
+            }
+            if let at = a.firstIndex(of: "--real-screen"), a.count > at + 1 {
+                Task { exit(await RealScreen.run(Array(a[(at + 1)...])) ? 0 : 1) }
                 return true
             }
             if let at = a.firstIndex(of: "--again"), a.count > at + 1 {

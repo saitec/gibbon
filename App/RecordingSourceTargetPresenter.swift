@@ -40,6 +40,8 @@ final class RecordingSourceTargetPresenter {
 
     private(set) var mode: Mode?
     private(set) var target: Target?
+    /// The list of windows is in, so a pointer over nothing really is over nothing.
+    private(set) var isReady = false
 
     @ObservationIgnored private var panels: [NSPanel] = []
     /// On-screen, layer-0 windows front to back, snapshotted when the sheet
@@ -76,6 +78,11 @@ final class RecordingSourceTargetPresenter {
             // opened since then would otherwise be unpickable.
             await RecordingSourceCatalog.shared.refresh()
             guard self.mode == mode else { return }
+            if RecordingSourceCatalog.shared.errorMessage != nil {
+                cancel()
+                return ScreenPass.shared.lost()
+            }
+            isReady = true
             if mode == .window {
                 snapshotWindowStack()
             }
@@ -87,6 +94,7 @@ final class RecordingSourceTargetPresenter {
         if mode != nil { RecordingBarPresenter.shared.noteOverlayDismissed() }
         mode = nil
         target = nil
+        isReady = false
         windowStack = []
         removeKeyMonitors()
         for panel in panels {
@@ -123,6 +131,8 @@ final class RecordingSourceTargetPresenter {
         case let .window(windowID):
             guard let window = sources.windows.first(where: { $0.windowID == windowID }) else { return }
             cancel()
+            // What you picked comes to the front, so you can start showing it.
+            window.owningApplication.flatMap { NSRunningApplication(processIdentifier: $0.processID) }?.activate()
             RecordingBarPresenter.shared.closeTeleprompter()
             CaptureCoordinator.shared.recordWindow(window)
         }
@@ -337,7 +347,10 @@ private struct RecordingSourceTargetOverlay: View {
     @State private var presenter = RecordingSourceTargetPresenter.shared
 
     var body: some View {
-        GeometryReader { _ in
+        GeometryReader { room in
+            if presenter.target == nil {
+                RecordingSourceTargetHint(mode: presenter.mode, isReady: presenter.isReady).position(x: room.size.width / 2, y: room.size.height * 0.2)
+            }
             if let target = presenter.target,
                let local = localRect(for: target.frame) {
                 let visible = local.intersection(CGRect(origin: .zero, size: screenFrame.size))
@@ -394,6 +407,18 @@ private struct RecordingSourceTargetOverlay: View {
 
     private func area(_ rect: CGRect) -> CGFloat {
         rect.isNull ? 0 : rect.width * rect.height
+    }
+}
+
+/// What to do, for as long as nothing is under the pointer.
+private struct RecordingSourceTargetHint: View {
+    let mode: RecordingSourceTargetPresenter.Mode?, isReady: Bool
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(!isReady ? "Looking for your windows" : mode == .window ? "Point at a window, then click it" : "Click the screen you want").font(.system(size: 20, weight: .bold))
+            Text("Esc to go back").font(.system(size: 13, weight: .medium)).opacity(0.75)
+        }
+        .foregroundStyle(.white).padding(.horizontal, 24).padding(.vertical, 14).background(.black.opacity(0.72), in: .rect(cornerRadius: 20))
     }
 }
 

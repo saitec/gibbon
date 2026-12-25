@@ -35,13 +35,15 @@ struct GlassKey: PrimitiveButtonStyle {
 /// A small choice that opens a list. Looks like a pill, because it is not an action.
 struct Pill<Items: View>: View {
     let title: String, icon: String
+    /// Takes the icon's place.
+    var mark: Mark?
     @ViewBuilder let items: Items
     var body: some View {
         Menu {
             items
         } label: {
             HStack(spacing: 5) {
-                Image(systemName: icon).font(.system(size: 11, weight: .medium))
+                if let mark { mark } else { Image(systemName: icon).font(.system(size: 11, weight: .medium)) }
                 Text(title).font(.system(size: 13, weight: .medium)).lineLimit(1)
                 Image(systemName: "chevron.down").font(.system(size: 8, weight: .bold)).foregroundStyle(Sloosh.soft)
             }

@@ -33,13 +33,11 @@ nonisolated final class Lens: NSObject, CameraLens, AVCaptureVideoDataOutputSamp
     }
 
     @MainActor static func find() async throws -> any CameraLens {
-        guard await AVCaptureDevice.requestAccess(for: .video), await AVCaptureDevice.requestAccess(for: .audio) else {
-            throw CutError("Gibbon needs the camera and the microphone. Allow both in System Settings, Privacy & Security.")
-        }
+        for (pass, kind) in [(Pass.camera, AVMediaType.video), (.microphone, .audio)] where !(await AVCaptureDevice.requestAccess(for: kind)) { throw PassError(pass: pass) }
         guard
             let camera = RecordingDeviceCatalog.camera(withID: GibbonPreferences.recordingCameraDeviceID) ?? AVCaptureDevice.default(for: .video),
             let mic = OneKey.microphone()
-        else { throw CutError("No camera or microphone was found.") }
+        else { throw PassError(pass: AVCaptureDevice.default(for: .video) == nil ? .camera : .microphone, gone: true) }
         return Lens(camera: camera, mic: mic)
     }
 

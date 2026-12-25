@@ -1,5 +1,6 @@
 // What you watch while a film is made: the clay gibbon at his cutting desk, doing what Gibbon is really doing.
-// Stop motion, so it is drawn twelve times a second. That is the look, and it leaves the graphics chip for the film.
+// Nearly a photograph: one slow movement per step, nothing else. Every picture is the average of the last 24 samples, so what
+// holds still can't flicker and what moves goes softly. Two samples per picture also leaves the graphics chip for the film.
 import * as THREE from './three.js';
 import { Engine } from './engine.js';
 import { mesh, egg, ball, pill, join, cut, noise, clamp, mix, smooth, rng } from './sculpt.js';
@@ -16,11 +17,6 @@ const mat = (color, rough = .7, metal = 0, more = {}) => new THREE.MeshPhysicalM
 const put = (geo, m, x = 0, y = 0, z = 0, cast = true) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; return o; };
 const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), tube = (r, l, n = 28, r2 = r) => new THREE.CylinderGeometry(r, r2, l, n);
 function drawn(w, h, f, wrap) { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
-const R = rng(7), wood = drawn(1024, 512, (g, w, h) => {
-  g.fillStyle = '#8a5a35'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 520; i++) { const y = R() * h, a = R() * 9, p = R() * 6; g.strokeStyle = R() < .6 ? `rgba(58,30,14,${.05 + R() * .16})` : `rgba(214,160,108,${.04 + R() * .1})`; g.lineWidth = .5 + R() * 2.2; g.beginPath(); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * .006 + p) * a + Math.sin(x * .021 + p * 3) * a * .3); g.stroke(); }
-  for (const y of [128, 262, 398]) { g.fillStyle = 'rgba(30,14,6,.75)'; g.fillRect(0, y, w, 3); g.fillStyle = 'rgba(240,190,140,.2)'; g.fillRect(0, y + 3, w, 2); }
-}, true);
 
 // ---- the gibbon. Carved clay: big soft facets, no fur.
 const carve = (x, y, z, k = .055) => k * Math.abs(noise(x * 1.3 + z * .8 + 3, y * 1.4 - x * .7, z * 1.3 - y * .6)) + k * .3 * Math.abs(noise(x * 2.6 - y * 1.7, y * 2.7 + x * 1.5 + 9, z * 2.9));
@@ -58,7 +54,7 @@ function reach(a, to, tilt = 0, turn = 0) {
 
 mark('gibbon');
 // ---- the desk, the wall and the machine
-const top = put(box(26, .5, 7.6), mat(0xffffff, .5, 0, { map: wood }), 0, -.25, 1.9); wood.repeat.set(2, 1); scene.add(top);
+const top = put(box(26, .5, 7.6), mat('#7d5133', .55), 0, -.25, 1.9); scene.add(top);
 const wall = put(new THREE.PlaneGeometry(60, 30), mat('#8b8d76', .92), 0, 6, -5.2, false); scene.add(wall);
 const steel = mat('#a9adb0', .32, .9), iron = mat('#2c2e30', .5, .6), brown = mat('#2a1a12', .28, 0, { clearcoat: .6, clearcoatRoughness: .2 });
 const REEL = 1.42, HUB = 1.75, X = 3.55, Z = .55;
@@ -68,7 +64,7 @@ function reel(x) {
   const pack = put(tube(1, .5, 64), brown); pack.rotation.x = Math.PI / 2; const hub = put(tube(.2, .84), iron); hub.rotation.x = Math.PI / 2; g.add(pack, hub); g.position.set(x, HUB, Z); g.pack = pack; scene.add(g);
   scene.add(put(box(.34, HUB + .1, .2), iron, x, HUB / 2, Z - .56), put(box(1.3, .14, 1.2), iron, x, .07, Z - .3)); return g;
 }
-const left = reel(-X), right = reel(X), crank = G([put(box(.16, .95, .09), iron, 0, .4, .5)]), knob = put(tube(.1, .4), mat('#7a4526', .45), 0, .8, .7); knob.rotation.x = Math.PI / 2; crank.add(knob); crank.position.set(1.95, .98, Z + .55); crank.scale.setScalar(.72); scene.add(put(box(.2, .98, .2), iron, 1.95, .49, Z + .62), (() => { const o = put(tube(.42, .1, 40), steel, 1.95, .98, Z + .78); o.rotation.x = Math.PI / 2; return o; })()); scene.add(crank);
+const left = reel(-X), right = reel(X);
 const block = G([put(box(2.5, .34, .95), iron, 0, .17, Z), ...[-1.55, 1.55].map(x => { const o = put(tube(.17, .74), steel, x, .42, Z); o.rotation.x = Math.PI / 2; return o; })]); scene.add(block);
 // The film. Its pictures are the real drafts, once there are any.
 const FR = 12, sheet = document.createElement('canvas'); sheet.width = 2048; sheet.height = 128; const sg = sheet.getContext('2d'), strip = new THREE.CanvasTexture(sheet); strip.wrapS = THREE.RepeatWrapping; strip.colorSpace = THREE.SRGBColorSpace; strip.anisotropy = 8;
@@ -86,7 +82,7 @@ function lace(a, b) {      // from the left pack, over two rollers, up to the ri
 }
 // Finished pictures, pegged on a line to dry.
 const string = new THREE.QuadraticBezierCurve3(V(-9, 6.9, -2.6), V(0, 5.75, -2.6), V(9, 6.9, -2.6)); scene.add(put(new THREE.TubeGeometry(string, 40, .018, 6), mat('#d8cfba', .8), 0, 0, 0, false));
-const PLACES = [.325, .675, .21, .79, .095, .905], prints = PLACES.map((u, i) => { const g = G(), at = string.getPoint(u); g.position.copy(at); const m = mat(0xffffff, .42); g.paper = put(box(1, 1, .02), mat('#f1ece0', .7)); g.pic = put(new THREE.PlaneGeometry(1, 1), m, 0, 0, .014, false); g.add(g.paper, g.pic, put(box(.11, .34, .12), mat('#b98a56', .7), 0, .03, .03)); g.visible = false; g.userData.casts = 'print'; g.at = -9; scene.add(g); return g; });
+const PLACES = [.325, .675, .2, .8], prints = PLACES.map((u, i) => { const g = G(), at = string.getPoint(u); g.position.copy(at); const m = mat(0xffffff, .42); g.paper = put(box(1, 1, .02), mat('#f1ece0', .7)); g.pic = put(new THREE.PlaneGeometry(1, 1), m, 0, 0, .014, false); g.add(g.paper, g.pic, put(box(.11, .34, .12), mat('#b98a56', .7), 0, .03, .03)); g.visible = false; g.userData.casts = 'print'; g.at = -9; scene.add(g); return g; });
 // Tools
 const phones = G([put(new THREE.TorusGeometry(1.42, .085, 14, 48, Math.PI), iron, 0, .1, -.05), ...[-1, 1].flatMap(s => { const c = put(tube(.44, .34), mat('#33363a', .42), s * 1.46, .08, -.05), d = put(tube(.3, .37), mat('#c8543c', .5), s * 1.48, .08, -.05); c.rotation.z = d.rotation.z = Math.PI / 2; return [c, d]; })]); head.add(phones);
 const pencil = G([put(tube(.055, 1.15, 6), mat('#c8543c', .45), 0, .62), put(tube(.055, .2, 6, .008), mat('#e2c79c', .7), 0, -.05)]); scene.add(pencil);
@@ -108,60 +104,77 @@ function mood(night) {
 }
 
 // ---- what he is doing. Everything here follows the film: the act is the real step, the reels hold the real progress.
-const now = { act: 'listen', value: null, night: true, still: false, gaze: [0, 0] }, S = { turn: 0, wind: 0, crank: 0, amount: .1, phones: 1, look: [0, 0, 0], since: 0, last: '', hands: [V(-1.2, .3, 1.3), V(1.2, .3, 1.3)] };
+const now = { act: 'listen', value: null, night: true, still: false }, S = { turn: 0, wind: 0, amount: .1, phones: 1, look: [0, 0, 0], since: 0, last: '', hands: [V(-1.2, .3, 1.3), V(1.2, .3, 1.3)] };
 const ease = (a, b, k) => a + (b - a) * k, wave = (t, s, p = 0) => Math.sin(t * s * TAU + p);
+const slow = (t, s, p = 0) => .5 - .5 * Math.cos(t * TAU / s + p);      // 0 to 1 and back, once every s seconds
 const ACTS = {
-  // Headphones on, nodding along, a finger on the desk.
-  listen: t => ({ look: [.16 * wave(t, .11), .07 + .075 * Math.max(0, wave(t, 1)), .06 * wave(t, .5)], hands: [[-1.35, .2, 1.75], [1.35, .2 + .16 * Math.max(0, wave(t, 1)), 1.75]], spin: .5, lids: .72, phones: 1 }),
-  // Chin on a hand, looking up at nothing, tapping the pencil.
-  think: t => { const u = smooth(.3, .7, .5 + .5 * wave(t, .09)); return { look: [mix(-.34, .3, u), -.16 - .05 * wave(t, .17), .1], hands: [[-.42, 1.7, .72], [1.5, .55 + .14 * Math.max(0, wave(t, 1.6)), 1.75]], tilt: [-1.32, .2], spin: 0, lids: .45, pencil: 'hold', card: 1, eyes: [mix(-.6, .6, u), .55] }; },
-  // Drawing, tongue out if he had one.
-  draw: t => { const row = t * .22 % 1, x = Math.abs((t * .9) % 2 - 1); return { look: [.05 + .1 * (x - .5), .3, .05], hands: [[-1.15, .2, 1.95], [mix(-.35, .95, x) + .03 * wave(t, 5), .42 + .05 * wave(t, 6), 1.55 + row * .55]], tilt: [0, .25], spin: 0, lids: .62, pencil: 'write', card: 1, eyes: [mix(-.3, .4, x), -.7] }; },
-  // Snip, look, snip.
-  cut: t => { const c = t % 2.6, open = c < 1.1 ? .5 + .5 * wave(c, 1.8) : .15; return { look: [.04 + .16 * wave(t, .1), .26, -.04], hands: [[-1.0, .72, 1.05], [.95, .95 + .12 * open, 1.25]], tilt: [.1, .15], spin: c > 1.7 && c < 2.3 ? 1.6 : 0, lids: .6, shears: open, eyes: [.1, -.7] }; },
-  // Winding the finished film on, by hand.
-  print: t => ({ look: [.28 + .07 * wave(t, .13), .13 + .03 * wave(t, .8), .03 * wave(t, .8)], hands: [[-1.3, .74, 1.0], 'crank'], tilt: [.1, .1], spin: 1.7, lids: .64, eyes: [.55 * wave(t, .4), -.45] }),
+  // Headphones on, a slow nod.
+  listen: t => ({ look: [.08, .06 + .07 * slow(t, 3.6), .03], hands: [[-1.35, .2, 1.75], [1.35, .2, 1.75]], spin: .35, lids: .72, phones: 1 }),
+  // Chin on a hand, looking from one idea to the other.
+  think: t => { const u = slow(t, 9); return { look: [mix(-.2, .14, u), -.16, .08], hands: [[-.42, 1.7, .72], [1.5, .5, 1.75]], tilt: [-1.32, .2], spin: 0, lids: .45, pencil: 'hold', card: 1, eyes: [mix(-.5, .5, u), .5] }; },
+  // One long line after another.
+  draw: t => { const x = slow(t, 5); return { look: [.04, .3, .04], hands: [[-1.15, .2, 1.95], [mix(-.2, .8, x), .44, 1.72]], tilt: [0, .25], spin: 0, lids: .62, pencil: 'write', card: 1, eyes: [mix(-.25, .35, x), -.7] }; },
+  // The scissors open and close.
+  cut: t => ({ look: [.05, .26, -.03], hands: [[-1.0, .72, 1.05], [.95, 1.0, 1.25]], tilt: [.1, .15], spin: 0, lids: .6, shears: .15 + .7 * slow(t, 3.2), eyes: [.1, -.7] }),
+  // Hands off. He watches the film wind on.
+  print: t => ({ look: [.24, .13 + .02 * slow(t, 7), .02], hands: [[-1.35, .2, 1.75], [1.35, .2, 1.75]], spin: .8, lids: .64, eyes: [mix(.1, .5, slow(t, 8)), -.4] }),
 };
 function pose(t, dt) {
-  if (S.last !== now.act) { S.last = now.act; S.since = t; } const a = ACTS[now.act](t - S.since), k = 1 - Math.exp(-dt * 5), q = 1 - Math.exp(-dt * 9);
+  if (S.last !== now.act) { S.last = now.act; S.since = t; } const a = ACTS[now.act](t - S.since), k = 1 - Math.exp(-dt * 5), q = 1 - Math.exp(-dt * 6);
   S.phones = ease(S.phones, a.phones ? 1 : 0, k); phones.visible = S.phones > .02; phones.position.y = (1 - S.phones) * 2.6; phones.scale.setScalar(mix(.6, 1, S.phones));
   const want = now.value == null ? (now.act === 'print' ? S.amount : .12) : clamp(now.value, .02, 1); S.amount = ease(S.amount, want, k * .5); const ra = Math.sqrt(mix(1.24 ** 2, .3 ** 2, S.amount)), rb = Math.sqrt(mix(.3 ** 2, 1.24 ** 2, S.amount));
-  S.spin = ease(S.spin ?? 0, a.spin, q); S.wind += S.spin * dt; left.rotation.z -= S.spin * dt / ra; right.rotation.z -= S.spin * dt / rb; crank.rotation.z -= S.spin * dt * 2.1; left.pack.scale.set(ra, 1, ra); right.pack.scale.set(rb, 1, rb); lace(ra, rb); strip.offset.x = -(S.wind / 7.5) % 1;
-  body.position.set(0, 1.62 + .025 * wave(t, .27), -.95); body.rotation.z = .02 * wave(t, .13); const G2 = now.gaze; for (let i = 0; i < 3; i++) S.look[i] = ease(S.look[i], a.look[i] + [G2[0] * .28, G2[1] * .16, 0][i], q);
-  head.position.set(.06 * S.look[0], 3.78 + .035 * wave(t, .27), -.5); head.rotation.set(S.look[1], S.look[0], S.look[2], 'YXZ'); rig.updateMatrixWorld(true);
-  const beat = t % 4.3, wink = beat < .26 ? 1 : 0; eyes.forEach(e => { e.l.rotation.x = wink ? 1.02 : mix(-.12, .34, a.lids); const g = a.eyes ?? [0, -.1]; e.p.position.x = ease(e.p.position.x, clamp(g[0] + G2[0] * .8, -1, 1) * .09, q); e.p.position.y = ease(e.p.position.y, -.035 + clamp(g[1] + G2[1] * -.4, -1, 1) * .055, q); e.p.position.z = .2 - Math.abs(e.p.position.x) * .25; });
-  arms.forEach((m, i) => { const h = a.hands[i]; const to = h === 'crank' ? knob.getWorldPosition(V()).add(V(-.12, .16, -.72)) : V(...h); if (h === 'crank' && S.hands[i].distanceTo(to) < .5) S.hands[i].copy(to); else S.hands[i].lerp(to, q); reach(m, S.hands[i], a.tilt?.[i] ?? .08, -m.s * (h === 'crank' ? .12 : .32)); });
+  S.spin = ease(S.spin ?? 0, a.spin, q); S.wind += S.spin * dt; left.rotation.z -= S.spin * dt / ra; right.rotation.z -= S.spin * dt / rb; left.pack.scale.set(ra, 1, ra); right.pack.scale.set(rb, 1, rb); lace(ra, rb); strip.offset.x = -(S.wind / 7.5) % 1;
+  body.position.set(0, 1.62 + .018 * wave(t, .2), -.95); for (let i = 0; i < 3; i++) S.look[i] = ease(S.look[i], a.look[i], q);
+  head.position.set(.06 * S.look[0], 3.78 + .025 * wave(t, .2), -.5); head.rotation.set(S.look[1], S.look[0], S.look[2], 'YXZ'); rig.updateMatrixWorld(true);
+  const beat = t % 6.4, wink = smooth(0, .12, beat) * (1 - smooth(.2, .4, beat)); eyes.forEach(e => { e.l.rotation.x = mix(mix(-.12, .34, a.lids), 1.02, wink); const g = a.eyes ?? [0, -.1]; e.p.position.x = ease(e.p.position.x, g[0] * .09, q); e.p.position.y = ease(e.p.position.y, -.035 + g[1] * .055, q); e.p.position.z = .2 - Math.abs(e.p.position.x) * .25; });
+  arms.forEach((m, i) => { S.hands[i].lerp(V(...a.hands[i]), q); reach(m, S.hands[i], a.tilt?.[i] ?? .08, -m.s * .32); });
   const r = arms[1].hand; pencil.visible = !!a.pencil; shears.visible = a.shears != null; card.visible = !!a.card;
   pencil.position.copy(r.position).add(V(-.22, a.pencil === 'write' ? -.24 : -.02, .82)); pencil.rotation.set(a.pencil === 'write' ? -.55 : 1.2, 0, -.5); shears.position.copy(r.position).add(V(-.35, -.14, .62)); shears.rotation.set(-.35, .35, 1.15); snips[0].rotation.z = .42 * (a.shears ?? 0); snips[1].rotation.z = -.42 * (a.shears ?? 0);
   if (a.pencil === 'write') scribble(t - S.since);
-  prints.forEach((g, i) => { if (!g.visible) return; const u = t - g.at, drop = Math.exp(-u * 2.2); g.rotation.z = .035 * wave(t, .16, i * 2) + .35 * drop * Math.cos(u * 7); g.position.y = string.getPoint(PLACES[i]).y + drop * .3; });
+  prints.forEach((g, i) => { if (!g.visible) return; g.rotation.z = .012 * wave(t, .1, i * 2); });
 }
 let lines = -1; const storyboard = R0 => { ig.fillStyle = '#f4efe4'; ig.fillRect(0, 0, 512, 330); ig.strokeStyle = '#3a3630'; ig.lineWidth = 5; ig.lineCap = 'round'; for (let i = 0; i < 3; i++) ig.strokeRect(24 + i * 160, 26, 144, 96); };
-function scribble(t) { const n = Math.floor(t * 6) % 72; if (n === lines) return; if (n === 0 || lines < 0 || n < lines) storyboard(); lines = n; const r = rng(n * 31 + 5), row = Math.floor(n / 18), x = 28 + (n % 18) * 25; ig.beginPath(); if (row < 1) { const b = n % 3, cx = 96 + b * 160; ig.arc(cx + (r() - .5) * 60, 74 + (r() - .5) * 30, 8 + r() * 18, r() * 6, r() * 6 + 4); } else { const y = 150 + row * 42; ig.moveTo(x, y); ig.quadraticCurveTo(x + 9, y - 18 * r(), x + 19, y + 4); } ig.stroke(); inked.needsUpdate = true; }
+function scribble(t) { const n = Math.floor(t * 2.4) % 72; if (n === lines) return; if (n === 0 || lines < 0 || n < lines) storyboard(); lines = n; const r = rng(n * 31 + 5), row = Math.floor(n / 18), x = 28 + (n % 18) * 25; ig.beginPath(); if (row < 1) { const b = n % 3, cx = 96 + b * 160; ig.arc(cx + (r() - .5) * 60, 74 + (r() - .5) * 30, 8 + r() * 18, r() * 6, r() * 6 + 4); } else { const y = 150 + row * 42; ig.moveTo(x, y); ig.quadraticCurveTo(x + 9, y - 18 * r(), x + 19, y + 4); } ig.stroke(); inked.needsUpdate = true; }
 storyboard(); inked.needsUpdate = true;
 
 // ---- the camera. A little to one side, never straight on.
-let W = 0, H = 0, spot = [0, 0, 0, 0], quality = 1, N = 4;
+let shown = false, full = 0, hush = 0, W = 0, H = 0, spot = [0, 0, 0, 0], quality = 1;
 function frame() {
   const w = innerWidth, h = innerHeight, [sx, sy, sw, sh] = spot[2] ? spot : [0, 0, w, h * .62], tall = Math.min(h, sy + sh * 1.32); canvas.style.height = tall + 'px'; shade.style.top = sy + sh * .87 + 'px'; shade.style.height = tall - sy - sh * .87 + 1 + 'px';
-  const k = Math.min(devicePixelRatio || 1, Math.sqrt(6e5 * quality / (w * tall))); const pw = Math.max(64, Math.round(w * k / 2) * 2), ph = Math.max(64, Math.round(tall * k / 2) * 2);
-  if (pw !== W || ph !== H) { E.size(pw, ph); W = pw; H = ph; }
+  const k = Math.min(devicePixelRatio || 1, Math.sqrt(8e5 * quality / (w * tall))); const pw = Math.max(64, Math.round(w * k / 2) * 2), ph = Math.max(64, Math.round(tall * k / 2) * 2);
+  if (pw !== W || ph !== H) { E.size(pw, ph); W = pw; H = ph; room(); }
   // He fills his part of the picture, whatever its shape.
-  const c = E.camera, asp = w / tall, used = sh / tall; c.fov = 27; const half = Math.tan(c.fov * Math.PI / 360), high = 6.75 / used / 2 / half, wide = 8.6 / asp / 2 / half, d = Math.max(high, wide), mid = 3.3 - (1 - used - 2 * Math.max(0, sy / tall) * .5) * d * half; const az = -.2; c.position.set(Math.sin(az) * d, mid + 3.6, Math.cos(az) * d); c.lookAt(0, mid, 0); c.updateProjectionMatrix(); E.focus.set(0, 3.7, .4); E.restart();
+  const c = E.camera, asp = w / tall, used = sh / tall; c.fov = 27; const half = Math.tan(c.fov * Math.PI / 360), high = 6.75 / used / 2 / half, wide = 8.6 / asp / 2 / half, d = Math.max(high, wide), mid = 3.3 - (1 - used - 2 * Math.max(0, sy / tall) * .5) * d * half; const az = -.2; c.position.set(Math.sin(az) * d, mid + 3.6, Math.cos(az) * d); c.lookAt(0, mid, 0); c.updateProjectionMatrix(); E.focus.set(0, 3.7, .4); shown = false; full = 0; hush = 0;
 }
-addEventListener('resize', frame); addEventListener('mousemove', e => { now.gaze = [clamp((e.clientX / innerWidth - .5) * 2, -1, 1), clamp((e.clientY / innerHeight - .35) * 2, -1, 1)]; }); addEventListener('mouseout', () => { now.gaze = [0, 0]; });
+addEventListener('resize', frame);
 
-// ---- the loop
-const TWELFTH = 1 / 12, gl = E.r.getContext(), one = new Uint8Array(4); let STEP = TWELFTH, clock = 0, was = 0, owed = 0, cost = 0, awake = true, seen = 0;
-function draw(t, dt, n = N) { pose(t, dt); E.frame(n); }
+// ---- the loop. A ring of twelve pages, two samples on each: every picture replaces the oldest page and shows the average of all of them.
+const RING = 12, PER = 2, gl = E.r.getContext(), one = new Uint8Array(4), still12 = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
+const mean = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
+  fragmentShader: `varying vec2 vUv; uniform sampler2D old; uniform float show; ${Array.from({ length: RING }, (_, i) => `uniform sampler2D s${i};`).join('')} void main(){ vec4 c=(${Array.from({ length: RING }, (_, i) => `texture2D(s${i},vUv)`).join('+')})/${RING}.; gl_FragColor=show<1.?mix(texture2D(old,vUv),c,show):c; }`,
+  uniforms: Object.fromEntries([['old', { value: null }], ['show', { value: 1 }], ...Array.from({ length: RING }, (_, i) => ['s' + i, { value: null }])]) });
+let ring = [], slot = 0, clock = 0, was = 0, cost = 0, awake = true, seen = 0, half = false, turn2 = 0;
+// full: how many samples of the new pose are in. hush: seconds since the picture began to change. fresh: show the old one until then.
+function room() { ring.forEach(t => t.dispose()); ring = Array.from({ length: RING }, () => new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter })); still12.setSize(W, H); ring.forEach((t, i) => { mean.uniforms['s' + i].value = t.texture; }); mean.uniforms.old.value = still12.texture; }
+function sample() {
+  // One sample is enough while the film is being drawn.
+  const per = now.act === 'print' || half ? 1 : PER; E.n = 0; E.hold(); for (let j = 0; j < per; j++) E.sample(slot * PER + j, RING * PER); E.release();
+  [E.A, ring[slot]] = [ring[slot], E.A]; mean.uniforms['s' + slot].value = ring[slot].texture; slot = (slot + 1) % RING; full++;      // the ring keeps the new page and gives its oldest back
+}
+function show() { mean.uniforms.show.value = hush; E.blit(mean, E.B); [E.A, E.B] = [E.B, E.A]; E.n = RING * PER; E.present(); }
+/** Something changed that shouldn't jump: keep this picture, and let the next one come up through it. */
+function dissolve() { if (!W || full < RING) { full = 0; return; } mean.uniforms.show.value = hush; E.blit(mean, still12); E.r.setRenderTarget(null); full = 0; hush = 0; }
+function draw(t, dt) { pose(t, dt); full = 0; for (let i = 0; i < RING; i++) sample(); hush = 1; show(); }
 function tick(ms) {
-  requestAnimationFrame(tick); if (!awake || E.lost) { was = ms; return; } owed += Math.min(.25, (ms - was) / 1000); was = ms;
-  if (now.still) { if (seen < 1) { pose(clock = 1.2, 2); E.restart(); seen = 1; } E.refine(3); return; }
-  // While the film itself is being drawn he moves on tens and takes fewer looks at each pose.
-  const film = now.act === 'print', most = film ? 3 : 5; STEP = film ? 1 / 10 : TWELFTH; N = Math.min(N, most);
-  if (owed < STEP) return; owed %= STEP; clock += STEP; const a = performance.now(); draw(clock, STEP); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); cost += (performance.now() - a - cost) * .15;
-  // Too much for this Mac right now? Fewer samples first, then a smaller picture. The film comes before the show.
-  if (++seen % 24 === 0) { if (cost > 18) { if (N > 2) N--; else if (quality > .35) { quality *= .7; frame(); } } else if (cost < 8 && N < most) N++; }
+  requestAnimationFrame(tick); const gone = (ms - was) / 1000; if (!awake || E.lost) { was = ms; return; }
+  if (now.still) { was = ms; if (seen < 1) { pose(1.2, 9); E.restart(); seen = 1; } E.refine(3); return; }
+  if (S.last && S.last !== now.act) { dissolve(); pose(clock, 9); }
+  // While the film itself is being drawn, or on a busy Mac, every second picture. The film comes before the show.
+  if ((half || now.act === 'print') && ++turn2 % 2) return; was = ms;
+  // A hiccup slows him down for a moment. He never jumps.
+  const dt = clamp(gone, 0, 1 / 20); clock += dt; const a = performance.now(); pose(clock, dt); if (hush === 0 && full === 0 && !shown) { draw(clock, dt); shown = true; } else sample();
+  if (full >= RING && hush < 1) hush = Math.min(1, hush + dt / .7); show();
+  if (++seen % 15 === 0) { gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, one); cost += (performance.now() - a - cost) * .3; if (seen % 90 === 0) { if (cost > 11) { if (!half) half = true; else if (quality > .4) { quality *= .7; frame(); } } else if (cost < 5) half = false; } }
 }
 const pictures = new Map();
 // The little reel that turns wherever Gibbon is busy for a moment: twelve pictures of a fifth of a turn, on nothing. tools/reel.py keeps them.
@@ -175,16 +188,16 @@ function reels(size = 128) {
 window.WAIT = {
   async set(o) {
     if (o.still !== undefined && o.still !== now.still) seen = 0; const { drafts, spot: s, night, awake: up, ...rest } = o; Object.assign(now, rest); if (!ACTS[now.act]) now.act = 'think'; if (up !== undefined) awake = up;
-    if (night !== undefined) { now.night = night; mood(night); } if (s) { spot = s; frame(); } if (now.still) { seen = 0; }
-    if (drafts) { for (const [id, url] of drafts) if (!pictures.has(id)) { const i = new Image(); i.src = url; await i.decode(); pictures.set(id, i); hang([...pictures.keys()].length - 1, i); } fillStrip([...pictures.values()]); }
+    if (night !== undefined) { now.night = night; dissolve(); mood(night); } if (s) { spot = s; frame(); } if (now.still) { seen = 0; }
+    if (drafts) { dissolve(); for (const [id, url] of drafts) if (!pictures.has(id)) { const i = new Image(); i.src = url; await i.decode(); pictures.set(id, i); hang([...pictures.keys()].length - 1, i); } fillStrip([...pictures.values()]); }
     return true;
   },
-  reels, draw, settle: pose, frame, now, E, cost: () => ({ ms: cost, samples: N, size: [W, H], marks, triangles: E.r.info.render.triangles, programs: E.r.info.programs.length }),
+  reels, draw, tick, size: () => S.amount >= 0 && S.amount <= 1, settle: pose, frame, now, E, cost: () => ({ ms: cost, samples: RING * PER, half, size: [W, H], marks, triangles: E.r.info.render.triangles, programs: E.r.info.programs.length }),
 };
 function hang(n, i) {
   const g = prints[n % prints.length], a = i.width / i.height, h = a > 1.2 ? .98 : a < .8 ? 1.7 : 1.3, w = h * a, t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; g.pic.material.map?.dispose(); g.pic.material.map = t; g.pic.material.needsUpdate = true;
   g.paper.scale.set(w + .16, h + .16, 1); g.pic.scale.set(w, h, 1); g.paper.position.y = g.pic.position.y = -h / 2 - .14; g.visible = true; g.at = clock;
 }
-fillStrip([]); mood(true); frame(); pose(0, 1); mark('scene'); E.r.compile(scene, E.camera); mark('compile'); draw(0, STEP, 1); E.r.getContext().finish(); mark('first'); draw(0, STEP, 2); E.r.getContext().finish(); mark('second');
+fillStrip([]); mood(true); frame(); pose(0, 1); mark('scene'); E.r.compile(scene, E.camera); mark('compile'); draw(0, 1 / 60); shown = true; gl.finish(); mark('first');
 if (!ask.has('pose')) requestAnimationFrame(t => { was = t; tick(t); });
 window.READY = true; window.webkit?.messageHandlers?.ready?.postMessage(1);

@@ -151,6 +151,23 @@ final class WaitPage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScri
     }
 }
 
+#if DEBUG
+    extension WaitPage {
+        /// Turns the scene by hand for two seconds, because a window nobody can see gets no turns from WebKit.
+        /// ms: one picture. moves: the most any two neighbours differ, in shades of 255 on average. wall: the most an empty bit of wall ever changes.
+        static let pace = """
+            const c = document.querySelector('canvas'), S = Object.assign(document.createElement('canvas'), { width: 160, height: 100 }).getContext('2d', { willReadFrequently: true });
+            const look = () => { S.drawImage(c, 0, 0, 160, 100); return S.getImageData(0, 0, 160, 100).data; }; let ms = 5e6, last = null, moves = 0, wall = 0, first = null;
+            const gl = c.getContext('webgl2'), px = new Uint8Array(4), turn = () => { WAIT.tick(ms += 1000 / 60); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
+            for (let i = 0; i < 90; i++) turn();
+            const a = performance.now(); for (let i = 0; i < 60; i++) turn(); const cost = (performance.now() - a) / 60;
+            for (let i = 0; i < 120; i++) { WAIT.tick(ms += 1000 / 60); const p = look().slice(); if (last) { let d = 0; for (let q = 0; q < p.length; q++) d += Math.abs(p[q] - last[q]); moves = Math.max(moves, d / p.length); }
+              first ??= p; for (let y = 36; y < 44; y++) for (let x = 140; x < 152; x++) wall = Math.max(wall, Math.abs(p[(y * 160 + x) * 4] - first[(y * 160 + x) * 4])); last = p; }
+            return JSON.stringify({ ms: +cost.toFixed(2), moves: +moves.toFixed(3), wall });
+            """
+    }
+#endif
+
 /// A film reel turning, for the short waits. Twelve small pictures from the same scene, so it costs nothing.
 struct ReelSpin: View {
     var size: CGFloat = 18

@@ -121,7 +121,10 @@
         }
         private static let groups: [(String, () async -> Void)] = [
             ("format", format), ("camera", camera), ("screen", screen), ("facecam", facecam), ("shelf", shelf), ("cut", cut), ("templates", templates),
-            ("cutter", cutter), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card),
+            ("cutter", cutter), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card), ("pass", pass),
+            ("agents", agents),
+            ("notch", { for (name, work) in NotchChecks.all { await one(name, work) } }),
+            ("setup", { for (name, work) in PassChecks.all { await one(name, work) } }),
         ]
         /// A case that hangs is a case that fails.
         private static func one(_ name: String, in place: String? = nil, limit: Double = 25, _ work: @escaping () async throws -> Bool) async {
@@ -351,6 +354,11 @@
                 for _ in 0..<20 { let r = rig(.needsMain, mirror: true); guard await full(r), r.box.done.count == 1 else { return false } }
                 return true
             }
+            await one("a Mac that never says what's plugged in is asked once, and nothing else waits") {
+                let stuck = DispatchSemaphore(value: 0), before = Plugged.asked; Plugged.ask = { stuck.wait(); return .init() }; defer { Plugged.ask = Plugged.usual }
+                let all = (0..<30).map { _ in Task { _ = await Plugged.look() } }; try await Task.sleep(for: .milliseconds(80))
+                let r = rig(), fine = await full(r); let once = Plugged.asked == before + 1; stuck.signal(); for one in all { await one.value }; return fine && once
+            }
             await one("the take is marked as a camera take") { let r = rig(); _ = await full(r); return r.box.done.first.map { Take(session: $0).isCamera } == true }
             await one("its size and length are written down") {
                 let r = rig(); _ = await full(r); let m = r.box.done.first?.loadCaptureManifest()
@@ -421,6 +429,18 @@
                 return (await writer.finishWriting(), url)
             }
             await one("two seconds come out as two seconds") { let (r, u) = try await shoot(2); let got = await length(u); return r.fileIsUsable && r.error == nil && near(got, 2) }
+            /// A window where nothing moves: one picture, then silence from macOS.
+            func still(_ after: (ScreenRecordingWriter) -> Void = { _ in }, end: Double) async throws -> (ScreenRecordingWriterResult, URL) {
+                let url = place(), writer = ScreenRecordingWriter()
+                try writer.setupWriter(outputURL: url, videoWidth: 320, videoHeight: 200, includesSystemAudio: false, includesMicrophone: false)
+                writer.writeVideoSample(frame(320, 200, at: 90, shade: 80)!); after(writer)
+                return (await writer.finishWriting(at: CMTime(seconds: end, preferredTimescale: 600)), url)
+            }
+            func at(_ t: Double) -> CMTime { CMTime(seconds: t, preferredTimescale: 600) }
+            await one("a window where nothing moves is kept, whole") { let (r, u) = try await still(end: 95); let got = await length(u); return r.fileIsUsable && r.error == nil && near(r.duration, 5) && near(got, 5, 0.2) }
+            await one("a pause where nothing moves is cut out") { let (r, _) = try await still({ $0.pause(at: at(91)); $0.resume(at: at(94)) }, end: 96); return r.error == nil && near(r.duration, 3) }
+            await one("stopped while paused, it ends at the pause") { let (r, _) = try await still({ $0.pause(at: at(92)) }, end: 99); return r.error == nil && near(r.duration, 2) }
+            await one("a late picture from the pause doesn't break the file") { let (r, _) = try await still({ $0.pause(at: at(91)); $0.resume(at: at(93)); $0.writeVideoSample(frame(320, 200, at: 92.9, shade: 9)!); $0.writeVideoSample(frame(320, 200, at: 93.5, shade: 9)!) }, end: 94); return r.error == nil && near(r.duration, 2) }
             await one("with a microphone") { let (r, u) = try await shoot(1, mic: true); let got = await tracks(u, .audio); return r.error == nil && got == 1 }
             await one("with the Mac's sound and a microphone") { let (r, u) = try await shoot(1, system: true, mic: true); let got = await tracks(u, .audio); return r.error == nil && got == 2 }
             await one("a pause is cut out") { let (r, u) = try await shoot(3) { i, w in if i == 30 { w.pause() }; if i == 60 { w.resume() } }; let got = await length(u); return r.error == nil && near(got, 2, 0.2) }
@@ -806,7 +826,74 @@
             await one("close puts it away") { bar.close(); return !bar.shown && panel() == nil }
             await one("the shortcut closes it all the way") { bar.togglePicker(); let up = bar.shown; bar.togglePicker(); return up && !bar.shown && !CameraRecordingManager.shared.isRunning }
             await one("open and close thirty times ends closed") { for _ in 0..<30 { bar.showPicker(); bar.close() }; return !bar.shown && panel() == nil }
-            await one("just me shows the card before the camera is awake") { bar.showCamera(); try await Task.sleep(for: .milliseconds(300)); let up = bar.shown && bar.mode == .recording && panel() != nil; bar.hide(); return up && !bar.shown }
+            await one("just me shows the card before the camera is awake, for people who said no to the notch") { set.set(false, forKey: Notch.key); defer { set.removeObject(forKey: Notch.key) }; bar.showCamera(); try await Task.sleep(for: .milliseconds(300)); let up = bar.shown && bar.mode == .recording && panel() != nil; bar.hide(); return up && !bar.shown }
+        }
+
+        // MARK: Who draws
+
+        private static func agents() async {
+            let desk = Desk.shared, set = UserDefaults.standard, odd = "/Apps/Sai's \"Gibbon\"/Gibbon"
+            func forget() { for key in [Brand.Key.guest, Brand.Key.guests] + Engine.allCases.map({ Brand.Key.met + $0.rawValue }) { set.removeObject(forKey: key) } }
+            await one("every logo is there, and Claude's keeps its colour") {
+                guard [Logo.claude, .openai, .cursor, .meta].allSatisfy({ $0.image != nil }), Logo.openai.image!.isTemplate, !Logo.claude.image!.isTemplate else { return false }
+                let map = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 32, pixelsHigh: 32, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+                NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: map); Logo.claude.image!.draw(in: NSRect(x: 0, y: 0, width: 32, height: 32)); NSGraphicsContext.restoreGraphicsState()
+                guard let dot = map.colorAt(x: 16, y: 16) else { return false }; return dot.redComponent > 0.75 && dot.blueComponent < 0.5 && dot.alphaComponent > 0.9
+            }
+            await one("everybody is known by the name they give") {
+                let said: [(String, Engine)] = [("claude-ai", .claudeApp), ("Claude Desktop", .claudeApp), ("claude-code", .claudeApp), ("", .claudeApp), ("codex-mcp-client", .chatgptApp), ("ChatGPT", .chatgptApp), ("cursor-vscode", .agent), ("Visual Studio Code", .agent), ("muse-code", .agent), ("my-robot", .agent)]
+                for (name, engine) in said where Engine.app(name) != engine { throw CutError(name) }
+                return true
+            }
+            await one("a new agent says hello, and is called by its name") {
+                forget(); defer { forget() }; let before = desk.hellos; desk.meet("muse-code")
+                guard desk.current == .agent, Engine.agent.name == "Muse Code", desk.guest == .muse, desk.hasMet(Guest.muse), !desk.hasMet(Guest.cursor), desk.hellos == before + 1, await Engine.agent.isSignedIn() else { return false }
+                desk.meet("cursor-vscode"); return Engine.agent.name == "Cursor" && desk.hasMet(Guest.muse) && desk.hasMet(Guest.cursor) && !desk.hasMet(Guest.vscode)
+            }
+            await one("a rude name is cut short, on one line") {
+                let name = Desk.name("evil\nname\u{0007}" + String(repeating: "x", count: 400)); return name.count <= 24 && !name.contains("\n") && !name.contains("\u{0007}") && Desk.name("\n ") == "Another agent" && Desk.name("my-robot") == "My robot"
+            }
+            await one("Cursor's link says exactly what to run") {
+                guard let link = Guest.cursor.link(odd), link.scheme == "cursor", let q = URLComponents(url: link, resolvingAgainstBaseURL: false)?.queryItems, let code = q.first(where: { $0.name == "config" })?.value, let data = Data(base64Encoded: code) else { return false }
+                let said = try JSONSerialization.jsonObject(with: data) as? [String: Any]; return said?["command"] as? String == odd && said?["args"] as? [String] == ["--mcp"]
+            }
+            await one("so does VS Code's") {
+                guard let link = Guest.vscode.link(odd)?.absoluteString, link.hasPrefix("vscode:mcp/install?"), let text = link.dropFirst("vscode:mcp/install?".count).removingPercentEncoding else { return false }
+                let said = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any]; return said?["name"] as? String == "gibbon" && said?["command"] as? String == odd
+            }
+            await one("the settings to copy are real JSON, and a quote in the path can't break out of the command") {
+                let all = try JSONSerialization.jsonObject(with: Data(MCP.settings(odd).utf8)) as? [String: [String: [String: Any]]]
+                let out = try await Shell.run(URL(fileURLWithPath: "/bin/sh"), ["-c", "printf %s " + MCP.quoted(odd)], in: FileManager.default.temporaryDirectory, timeout: 5)
+                return all?["mcpServers"]?["gibbon"]?["command"] as? String == odd && String(decoding: out.output, as: UTF8.self) == odd
+            }
+            await one("everyone else gets words to paste, with the program in them") { Guest.allCases.allSatisfy { $0.words(MCP.program).contains(MCP.program) } }
+        }
+
+        // MARK: May it see the screen
+
+        private static func pass() async {
+            let bar = RecordingBarPresenter.shared, p = ScreenPass.shared, set = UserDefaults.standard
+            let real = (p.here, p.fresh, p.works, p.request, p.openSettings)
+            var here = false, fresh = false, works = false, requests = 0, lists = 0
+            p.forget(); defer { p.forget() }
+            p.here = { here }; p.fresh = { fresh }; p.works = { works }; p.request = { requests += 1 }; p.openSettings = { lists += 1 }
+            set.set("", forKey: GibbonPreferences.recordingCameraDeviceIDKey); set.set("", forKey: GibbonPreferences.recordingMicrophoneDeviceIDKey); set.set("window", forKey: "recorderSource")
+            await one("opening the card doesn't ask macOS anything") { bar.showPicker(); try await Task.sleep(for: .milliseconds(200)); return requests == 0 && p.step == .ask }
+            await one("a window without permission shows the ask, not a dead sheet") { bar.point(.window); return !RecordingSourceTargetPresenter.shared.isActive && bar.shown && p.step == .turnOn && requests == 1 && lists == 0 }
+            await one("an area without permission does the same, and opens the list this time") { bar.point(.area); return !RecordingAreaSelectionPresenter.shared.isActive && bar.shown && requests == 2 && lists == 1 }
+            await one("the shortcut never counts down first") { OneKey.countedScreen(); try await Task.sleep(for: .milliseconds(100)); return !CaptureCountdownPresenter.shared.isRunning && !ScreenRecordingManager.shared.isActive }
+            await one("allowed, but this copy can't use it yet: reopen") { fresh = true; return await until(4) { p.step == .reopen } }
+            await one("it comes back to the card once") { p.comeBack() && !p.comeBack() }
+            await one("an old ask doesn't pop up the card") { set.set(Date().addingTimeInterval(-1000), forKey: "screenPassComeBack"); return !p.comeBack() }
+            await one("allowed and working: it just carries on") { works = true; bar.close(); p.lost(); return await until(4) { p.allowed } }
+            await one("a yes that turns out to be a no isn't believed twice") { here = true; fresh = false; p.lost(); try await Task.sleep(for: .milliseconds(1200)); return !p.allowed }
+            await one("closing the card stops the watching") { bar.close(); fresh = true; try await Task.sleep(for: .milliseconds(1300)); return !p.allowed }
+            (p.here, p.fresh, p.works, p.request, p.openSettings) = real
+            await one("Docker and a page about clocks can be picked, the Dock can't") {
+                let part = RecordingSourceCatalog.isPartOfTheMac
+                return !part("com.docker.docker", "Docker Desktop") && !part("com.google.Chrome", "Battery life, tested") && !part("com.apple.Safari", "Clock") && !part("com.apple.Notes", "clock repair") && part("com.apple.dock", "Dock") && part("com.apple.finder", "")
+            }
+            await one("sides are always even") { [(1281.0, 1280), (800, 800), (1, 2), (2.6, 2)].allSatisfy { ScreenRecordingManager.even($0.0) == $0.1 } }
         }
 
         // MARK: Folders and links
@@ -845,6 +932,36 @@
                 c.cancel(); TinyWindow.shared.show(b, quietly: true); return there && h.making && TinyWindow.shared.cutter !== c
             }
             (h.send, h.canLink) = sent
+            await one("a click opens a recording and keeps its row lit, the next one closes it, whoever reports the click first") {
+                let s = try session(clip(tall: false)), id = Home.id(s), work = Take(session: s).workFolder
+                try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+                try FileManager.default.copyItem(at: clip(tall: false), to: work.appendingPathComponent("quick-stage-wide.mp4"))
+                h.open(s, quietly: true); guard h.films[id]?.count == 1, await until(5, { h.item(id) != nil }) else { return false }
+                for listFirst in [true, false] {
+                    let t = Twist(); t.byMouse = { true }; h.place = .everything
+                    @MainActor func click(_ row: Twist.Spot) async { let here = t.spot(h) == row; if listFirst, !here { t.go(row, h) }; t.tapped(row, h); if !listFirst, !here { t.go(row, h) }; await t.trip?.value; t.arrived(h) }
+                    await click(.item(id)); guard h.place == .item(id), h.film != nil, t.isOpen(.item(id)), t.spot(h) == .item(id) else { throw CutError("the first click, \(listFirst)") }
+                    await click(.item(id)); guard h.place == .item(id), !t.isOpen(.item(id)), t.spot(h) == .item(id) else { throw CutError("the second click, \(listFirst)") }
+                    await click(.item(id)); guard t.isOpen(.item(id)) else { throw CutError("the third click, \(listFirst)") }
+                    await click(.film(id, nil)); guard h.film == nil, t.spot(h) == .film(id, nil) else { throw CutError("the recording under it, \(listFirst)") }
+                    await click(.everything); guard h.place == .everything, t.isOpen(.item(id)) else { throw CutError("leaving moved the rows, \(listFirst)") }
+                }
+                return true
+            }
+            await one("arrow keys pass by without opening every page") {
+                let t = Twist(); t.byMouse = { false }; h.place = .everything; let a = h.addFolder().id, b = h.addFolder().id
+                t.go(.folder(a), h); let lit = t.spot(h) == .folder(a) && h.place == .everything
+                t.go(.folder(b), h); await t.trip?.value
+                // The first click after the keys closes it. It isn't mistaken for the one that got here.
+                t.tapped(.folder(b), h); let shut = !t.isOpen(.folder(b)); h.removeFolder(a); h.removeFolder(b); return lit && shut
+            }
+            await one("the light behind a page is blurred once, small, and has no hard edges") {
+                let space = CGColorSpaceCreateDeviceRGB(), c = CGContext(data: nil, width: 640, height: 360, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                c.setFillColor(.white); c.fill(CGRect(x: 0, y: 0, width: 640, height: 360)); c.setFillColor(.black); c.fill(CGRect(x: 0, y: 0, width: 320, height: 360))
+                guard let soft = Backdrop.soften(c.makeImage()!), soft.width == 160, soft.height == 90 else { return false }
+                let bitmap = NSBitmapImageRep(cgImage: soft), row = (0..<160).map { bitmap.colorAt(x: $0, y: 45)!.redComponent }
+                return zip(row, row.dropFirst()).allSatisfy { abs($0 - $1) < 0.09 } && row[0] < 0.2 && row[159] > 0.8
+            }
             await one("going somewhere else closes the choices") { h.place = .everything; return !h.making && h.film == nil }
         }
         private static func links() async {
@@ -916,6 +1033,19 @@
                     const a = await look(1), b = await look(2.3); return JSON.stringify([Math.max(...a.filter((_, i) => i % 4 < 3)), a.reduce((n, v, i) => n + (Math.abs(v - b[i]) > 6), 0), WAIT.now.act === 'print' ? 1 : 0]);
                     """, arguments: [:], in: nil, contentWorld: .page) as? String
                 let n = try JSONDecoder().decode([Double].self, from: Data((lit ?? "[]").utf8)); guard n.count == 3, n[0] > 120, n[1] > 20, n[2] == 1 else { throw CutError("it drew \(n)") }; return true
+            }
+            await one("the waiting gibbon moves softly, the wall never flickers, and time running backwards breaks nothing", limit: 130) {
+                let page = WaitPage(), web = page.open(), window = NSWindow(contentRect: CGRect(x: -9000, y: -9000, width: 640, height: 480), styleMask: .borderless, backing: .buffered, defer: false)
+                window.isReleasedWhenClosed = false; window.contentView = web; window.orderBack(nil); defer { page.close(); window.close() }
+                guard await until(120, { page.ready }) else { return false }
+                for act in WaitAct.allCases {
+                    page.show(act: act, value: 0.5, drafts: [], spot: CGRect(x: 0, y: 0, width: 640, height: 300), night: true, still: false); try await Task.sleep(for: .milliseconds(120))
+                    let said = try await web.callAsyncJavaScript(WaitPage.pace, arguments: [:], in: nil, contentWorld: .page) as? String ?? "{}"
+                    let n = try JSONDecoder().decode([String: Double].self, from: Data(said.utf8))
+                    guard let moves = n["moves"], let wall = n["wall"], moves > 0.002, moves < 1.2, wall <= 6 else { throw CutError("\(act) \(said)") }
+                }
+                let sane = try await web.callAsyncJavaScript("WAIT.tick(5); WAIT.tick(1); WAIT.tick(40); return [WAIT.E.scene.children.every(o => o.matrixWorld.elements.every(Number.isFinite)), WAIT.size()].every(Boolean)", arguments: [:], in: nil, contentWorld: .page) as? Bool
+                return sane == true
             }
             await one("the desk set up ahead of time is the one that gets used, at the new size", limit: 130) {
                 WaitPage.getReady(); let page = WaitPage.take(), web = page.open(); defer { page.close() }

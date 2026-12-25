@@ -107,9 +107,19 @@ final class RecordingAreaSelectionPresenter {
     /// Records the selection. The bar stays up and morphs into the session
     /// controls once capture starts, as it does for Display and Window.
     func commit() {
-        guard let selection,
-              let display = RecordingSourceCatalog.shared.displays.first(where: { $0.displayID == selection.displayID }) else {
+        guard let selection else {
             NSSound.beep()
+            return
+        }
+        guard let display = RecordingSourceCatalog.shared.displays.first(where: { $0.displayID == selection.displayID }) else {
+            // Faster than the list of screens. Wait for it, then carry on with the same area.
+            Task {
+                await RecordingSourceCatalog.shared.refresh()
+                guard isActive else { return }
+                if RecordingSourceCatalog.shared.displays.contains(where: { $0.displayID == selection.displayID }) { return commit() }
+                cancel()
+                ScreenPass.shared.lost()
+            }
             return
         }
         GibbonPreferences.recordingAreaLastSelection = (selection.displayID, selection.rect)

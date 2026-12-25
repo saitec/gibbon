@@ -125,6 +125,7 @@ private struct TemplateStep: View {
     @State private var busy = false
     @State private var all = false
     @State private var naming = false
+    @State private var adding = false
     @State private var trouble = ""
     @State private var command = Engine.command
     @State private var shelf = StylePicker.Shelf.looks
@@ -173,6 +174,7 @@ private struct TemplateStep: View {
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             bar
         }
+        .sheet(isPresented: $adding) { AgentSheet { if Desk.shared.current == .agent { use(.agent) } } }
         .fileImporter(isPresented: $opening, allowedContentTypes: SkillStore.types, allowsMultipleSelection: true) {
             if case .success(let files) = $0 { add(files) }
         }
@@ -252,13 +254,15 @@ private struct TemplateStep: View {
             Pill(title: "\(cutter.seconds) sec", icon: "timer") {
                 ForEach([20, 30, 45, 60, 90], id: \.self) { n in Button("About \(n) seconds") { cutter.seconds = n } }
             }
-            Pill(title: engine.name, icon: "sparkle") {
-                ForEach([Engine.claudeApp, .chatgptApp]) { choice in Button("\(choice.name) app") { use(choice) } }
+            Pill(title: engine.name, icon: "sparkle", mark: Mark(engine)) {
+                ForEach([Engine.claudeApp, .chatgptApp]) { choice in agent("\(choice.name) app", choice) }
+                if Desk.shared.hasMet(Engine.agent) { agent(Engine.agent.name, .agent) }
                 Divider()
-                ForEach([Engine.claude, .codex]) { choice in Button("\(choice.name), in the background") { use(choice) } }
+                ForEach([Engine.claude, .codex]) { choice in agent("\(choice.name), in the background", choice) }
                 if !Engine.command.isEmpty { Button("Your agent") { use(.other) } }
                 Divider()
-                Button("Use another agent…") { naming = true }
+                Button("Add Muse Code, Cursor or another agent…", systemImage: "plus") { adding = true }
+                Button("Run a command instead…", systemImage: "terminal") { naming = true }
             }
             if cutter.kind == .immersive {
                 Pill(title: "Up to \(cutter.credits) credits", icon: "film") {
@@ -288,6 +292,9 @@ private struct TemplateStep: View {
         }
     }
 
+    private func agent(_ title: String, _ choice: Engine) -> some View {
+        Button { use(choice) } label: { Label { Text(title) } icon: { if let image = (choice.logo ?? (choice == .agent ? Desk.shared.guest?.logo : nil))?.image { Image(nsImage: image) } else { Image(systemName: "terminal") } } }
+    }
     private func use(_ choice: Engine) {
         cutter.engine = choice
         Engine.preferred = choice
@@ -366,7 +373,12 @@ private struct WaitStep: View {
                 HStack(spacing: 10) {
                     Text("Press send in \(cutter.engine.name): \u{201C}\(Engine.line)\u{201D}").font(.system(size: 14)).fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button("Open \(cutter.engine.name)", systemImage: "arrow.up.right") { cutter.engine.openChat() }.buttonStyle(GlassKey(main: true))
+                    // Gibbon can't open an agent it has only heard from, but the line is one press away.
+                    if cutter.engine == .agent {
+                        Button("Copy the line", systemImage: "doc.on.doc") { cutter.engine.openChat() }.buttonStyle(GlassKey(main: true))
+                    } else {
+                        Button("Open \(cutter.engine.name)", systemImage: "arrow.up.right") { cutter.engine.openChat() }.buttonStyle(GlassKey(main: true))
+                    }
                 }.padding(.top, 4)
             }
         }
@@ -427,6 +439,7 @@ private struct WaitStep: View {
 
 private struct AskStep: View {
     let cutter: Cutter, close: () -> Void
+    @State private var adding = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -444,6 +457,7 @@ private struct AskStep: View {
                         ? "Press Install in Claude. Gibbon notices by itself and gets going."
                         : engine == .chatgptApp
                             ? "Gibbon is in ChatGPT's settings now. Quit ChatGPT, open it again, and Gibbon gets going by itself."
+                            : engine == .agent ? "Add Gibbon to your agent, then open it. Gibbon notices when it says hello and gets going."
                             : "Finish signing in to \(engine.name) in your browser. Gibbon notices by itself and gets going.")
             case .needsSloosh(let engine): sloosh(engine)
             case .connecting: waiting("Say yes to Sloosh in your browser. Gibbon notices by itself and gets going.")
@@ -478,12 +492,28 @@ private struct AskStep: View {
             other
                 ? "Pick the one you already have. Your own plan does the drawing. Gibbon never sees a password."
                 : "Pick the chat you already use. Add Gibbon to it once, and from then on you just ask. No new account, no password.")
+        HStack(spacing: 10) {
+            door("Claude", .claude, first: !chat) { cutter.signIn(other ? .claude : .claudeApp) }
+            door("ChatGPT", .openai, first: chat) { cutter.signIn(other ? .codex : .chatgptApp) }
+        }
         HStack(spacing: 8) {
             back
             Spacer()
-            Button("Use ChatGPT", systemImage: "bubble.left.fill") { cutter.signIn(other ? .codex : .chatgptApp) }.buttonStyle(GlassKey(main: chat, tall: true))
-            Button("Use Claude", systemImage: "sparkle") { cutter.signIn(other ? .claude : .claudeApp) }.buttonStyle(GlassKey(main: !chat, tall: true))
+            Button { adding = true } label: { HStack(spacing: 7) { Mark(.meta); Mark(.cursor); Text("Another agent") } }.buttonStyle(GlassKey(tall: true)).help("Muse Code, Cursor, VS Code, or anything that speaks MCP")
         }
+        .sheet(isPresented: $adding, onDismiss: { if Desk.shared.hasMet(Engine.agent) { cutter.signIn(.agent) } }) { AgentSheet { if Desk.shared.current == .agent { adding = false } } }
+    }
+    private func door(_ name: String, _ logo: Logo, first: Bool, _ act: @escaping () -> Void) -> some View {
+        Button(action: act) {
+            VStack(spacing: 10) {
+                Mark(logo, size: 40)
+                Text("Use \(name)").font(.system(size: 17, weight: .bold))
+            }
+            .frame(maxWidth: .infinity).frame(height: 112).contentShape(.rect)
+        }
+        .buttonStyle(.plain).glassEffect(.regular.interactive(), in: .rect(cornerRadius: 22))
+        .overlay { if first { RoundedRectangle(cornerRadius: 22).strokeBorder(.primary.opacity(0.35), lineWidth: 1.5) } }
+        .keyboardShortcut(first ? .defaultAction : nil)
     }
     @ViewBuilder private func waiting(_ text: String) -> some View {
         ZStack(alignment: .top) {

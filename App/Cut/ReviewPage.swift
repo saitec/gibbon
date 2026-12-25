@@ -205,7 +205,7 @@ struct ReviewPage: View {
                 Color.black
                 Theatre.Picture(player: screening.player)
                 #if DEBUG
-                    if home.posed != nil { Theatre.Posed(player: screening.player, time: screening.time) }
+                    if home.posed != nil, ProcessInfo.processInfo.environment["PACE"] == nil { Theatre.Posed(player: screening.player, time: screening.time) }
                 #endif
                 if comparing { older(size) }
                 Drawing(marks: writing ? marks : shown?.marks ?? [])
@@ -250,7 +250,7 @@ struct ReviewPage: View {
             if review.version(version?.from)?.cut(ref) != nil {
                 Theatre.Picture(player: before.player)
                 #if DEBUG
-                    if home.posed != nil { Theatre.Posed(player: before.player, time: before.time) }
+                    if home.posed != nil, ProcessInfo.processInfo.environment["PACE"] == nil { Theatre.Posed(player: before.player, time: before.time) }
                 #endif
             } else { Text("This cut is new").font(.system(size: 17, weight: .medium)).foregroundStyle(.white.opacity(0.7)).frame(width: size.width * wipe) .frame(maxWidth: .infinity, alignment: .leading) }
         }

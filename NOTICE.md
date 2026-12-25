@@ -8,6 +8,7 @@ Gibbon's own code and words are MIT. See [LICENSE](LICENSE). The things below ca
 | three.js | `Film/three.js` | [three.js authors](https://threejs.org) | MIT. Text in `Film/LICENSE-three.txt` |
 | The waiting scene's renderer | `Film/engine.js`, `Film/sculpt.js` | Our own Muppet Web, built on three.js | MIT, like the rest |
 | The kit the mock-ups are drawn with. Not in this repo, only our scenes for it | `tools/show/` | [Stageshow](https://github.com/benjitaylor/skills), Benji Taylor | MIT, at the source |
+| The Claude, OpenAI, Cursor and Meta marks | `Logos/` | [lobe-icons](https://github.com/lobehub/lobe-icons) | MIT for the files. The marks belong to their owners, and are only here to say which button is which |
 | Outfit, and letter shapes traced from it | `Fonts/`, `Film/letters.js` | The Outfit Project Authors | SIL OFL 1.1. Text in `Film/OFL-Outfit.txt` |
 | Small sound effects | `Sound/`, all but the beds | Wyzowl sound kit | Marked CC0 in the kit. Not yet confirmed at the source |
 | Button sounds | `App/InputSounds` | Josh Comeau | MIT. Text in `App/InputSounds/ButtonSounds-LICENSE.txt` |

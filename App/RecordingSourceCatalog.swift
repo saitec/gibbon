@@ -21,8 +21,16 @@ final class RecordingSourceCatalog {
 
     private init() {}
 
+    @ObservationIgnored private var reading: Task<Void, Never>?
+    /// Asking while it is already reading waits for that answer, so nobody works with an empty list.
     func refresh() async {
-        guard !isLoading else { return }
+        if let reading { return await reading.value }
+        let task = Task { await read() }
+        reading = task
+        await task.value
+        reading = nil
+    }
+    private func read() async {
         isLoading = true
         errorMessage = nil
 
@@ -57,7 +65,6 @@ final class RecordingSourceCatalog {
     static func filteredWindows(from content: SCShareableContent) -> [SCWindow] {
         let ownBundleID = Bundle.main.bundleIdentifier
         let includesAppWindows = PreviewWindowCaptureExclusion.includesAppWindowsInCaptures
-        var seenKeys: Set<String> = []
 
         return content.windows
             .filter { window in
@@ -67,18 +74,10 @@ final class RecordingSourceCatalog {
                       window.frame.height >= 100,
                       let app = window.owningApplication,
                       (includesAppWindows || app.bundleIdentifier != ownBundleID),
-                      !isBlockedApplication(app),
-                      !isBlockedTitle(window.title, app: app) else {
+                      !isPartOfTheMac(app: app.bundleIdentifier, title: window.title) else {
                     return false
                 }
 
-                return true
-            }
-            .filter { window in
-                let key = dedupeKey(for: window)
-                guard !seenKeys.contains(key) else { return false }
-
-                seenKeys.insert(key)
                 return true
             }
             .sorted { lhs, rhs in
@@ -86,54 +85,13 @@ final class RecordingSourceCatalog {
             }
     }
 
-    private static func isBlockedApplication(_ app: SCRunningApplication) -> Bool {
-        let bundleID = app.bundleIdentifier.lowercased()
-        let appName = app.applicationName.lowercased()
-        let blockedFragments = [
-            "controlcenter",
-            "notificationcenter",
-            "systemuiserver",
-            "dock",
-            "wallpaper",
-            "windowmanager",
-            "spotlight"
-        ]
-
-        return blockedFragments.contains { fragment in
-            bundleID.contains(fragment) || appName.contains(fragment)
-        }
-    }
-
-    private static func isBlockedTitle(_ title: String?, app: SCRunningApplication) -> Bool {
-        let normalizedTitle = (title ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-
-        if normalizedTitle.isEmpty {
-            return app.bundleIdentifier == "com.apple.finder"
-        }
-
-        let blockedFragments = [
-            "backstop",
-            "menubar",
-            "underbelly",
-            "wallpaper",
-            "bentobox",
-            "battery",
-            "clock",
-            "wi-fi",
-            "wifi",
-            "forecast",
-            "symbol",
-            "item-"
-        ]
-
-        return blockedFragments.contains { normalizedTitle.contains($0) }
-    }
-
-    private static func dedupeKey(for window: SCWindow) -> String {
-        let bundleID = window.owningApplication?.bundleIdentifier ?? ""
-        let title = window.title ?? ""
-        let frame = window.frame
-        return "\(bundleID)|\(title)|\(Int(frame.minX))|\(Int(frame.minY))|\(Int(frame.width))|\(Int(frame.height))"
+    /// The Dock, the wallpaper and menu bar pieces, never somebody's app: Docker and a page about batteries are real windows.
+    nonisolated static func isPartOfTheMac(app: String, title: String?) -> Bool {
+        let app = app.lowercased(), title = (title ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard app.hasPrefix("com.apple.") else { return false }
+        if ["controlcenter", "notificationcenter", "systemuiserver", "dock", "wallpaper", "windowmanager", "spotlight"].contains(where: app.contains) { return true }
+        if title.isEmpty { return app == "com.apple.finder" }
+        return title.hasPrefix("item-") || ["backstop", "menubar", "underbelly", "wallpaper", "bentobox", "battery", "clock", "wi-fi", "wifi", "forecast", "symbol"].contains(title) && app != "com.apple.safari"
     }
 
     private static func displayName(for displayID: CGDirectDisplayID) -> String? {

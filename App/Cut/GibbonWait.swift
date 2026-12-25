@@ -123,7 +123,7 @@ struct GibbonWait: NSViewRepresentable {
             return mix(low, high, h) + glint * shine * mix(0.10, 0.34, dark) + (edge - mix(low, high, h) * (1.0 - dark)) * rim * 0.55;
         }
 
-        // The icon's gibbon: one long arm that curls into a face.
+        // A quieter gibbon than the icon's: one long arm that curls into a face.
         struct Pose { float2x2 yaw, pitch, sway; float blink; float2 eyes; };
         static float3 local(float3 p, thread const Pose &o) { p.xy = o.sway * (p.xy - float2(-0.36, 1.25)) + float2(-0.36, 1.25); return p; }
         static float3 head(float3 p, thread const Pose &o) { p -= float3(0.0, -0.075, 0.0); p.xz = o.yaw * p.xz; p.yz = o.pitch * p.yz; return p; }

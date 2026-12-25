@@ -17,7 +17,7 @@ enum RecorderSource: String, CaseIterable {
 /// How the card looks when nothing real is behind it, for pictures of the window.
 struct RecorderPose {
     enum State { case ready, waking, recording, paused }
-    var state = State.ready, face: NSImage?, source = RecorderSource.screen
+    var state = State.ready, face: NSImage?, source = RecorderSource.screen, pass = ScreenPass.Step.fine, off: Set<Pass> = []
 }
 
 struct RecorderCard: View {
@@ -41,6 +41,8 @@ private struct Ready: View {
     @State private var count = CaptureCountdownPresenter.shared
     @State private var target = RecordingSourceTargetPresenter.shared
     @State private var area = RecordingAreaSelectionPresenter.shared
+    @State private var pass = ScreenPass.shared
+    @State private var passes = Passes.shared
     @State private var cameras: [AVCaptureDevice] = []
     @State private var microphones: [AVCaptureDevice] = []
     /// What macOS would pick, for when nothing is chosen or the chosen one is unplugged.
@@ -52,6 +54,8 @@ private struct Ready: View {
     @AppStorage(GibbonPreferences.recordingStartDelaySecondsKey) private var delay = 3
 
     private var chosen: RecorderSource { pose?.source ?? source }
+    /// Everything but `Just me` needs the Mac's OK to see the screen.
+    private var step: ScreenPass.Step { chosen == .me ? .fine : pose?.pass ?? pass.step }
     private var pointing: Bool { target.isActive || area.isActive }
     /// `Just me` needs a camera, so it always shows one.
     private var camera: AVCaptureDevice? {
@@ -61,17 +65,17 @@ private struct Ready: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Face(pose: pose, on: camera != nil).overlay(alignment: .top) { corners }
+            Face(pose: pose, on: camera != nil && !off(.camera)).overlay(alignment: .top) { corners }
             VStack(spacing: 14) {
-                VStack(spacing: 2) {
-                    Menu { cameraList } label: { row("video.fill", "video.slash.fill", pose == nil ? camera?.localizedName : "FaceTime HD Camera", "No camera") }
-                    Menu { microphoneList } label: {
+                if step != .fine { needsPass } else { VStack(spacing: 2) {
+                    if off(.camera) { blocked(.camera, "video.slash.fill", "Camera is off") } else { Menu { cameraList } label: { row("video.fill", "video.slash.fill", pose == nil ? camera?.localizedName : "FaceTime HD Camera", "No camera") } }
+                    if off(.microphone) { blocked(.microphone, "mic.slash.fill", "Microphone is off") } else { Menu { microphoneList } label: {
                         row("mic.fill", "mic.slash.fill", pose == nil ? mic?.localizedName : "MacBook Pro Microphone", "No microphone") {
                             if pose != nil || !microphoneID.isEmpty { Level(pose: pose) }
                         }
-                    }
+                    } }
                 }
-                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
+                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden) }
                 HStack(spacing: 6) {
                     ForEach(RecorderSource.allCases, id: \.self) { one in
                         Button { pick(one) } label: {
@@ -87,11 +91,11 @@ private struct Ready: View {
                 }
                 Button(action: go) {
                     HStack(spacing: 10) {
-                        Image(systemName: count.isRunning || pointing ? "xmark" : "record.circle.fill")
-                        Text(count.isRunning || pointing ? "Not yet" : chosen.press)
+                        Image(systemName: count.isRunning || pointing ? "xmark" : button.icon)
+                        Text(count.isRunning || pointing ? "Not yet" : button.press)
                     }
                     .font(.system(size: 19, weight: .bold)).foregroundStyle(.white).frame(maxWidth: .infinity).frame(height: 58)
-                    .background(count.isRunning || pointing ? Color(nsColor: .systemGray) : Color(nsColor: .systemRed), in: .rect(cornerRadius: 20)).contentShape(.rect)
+                    .background(Color(nsColor: count.isRunning || pointing ? .systemGray : step == .fine ? .systemRed : .controlAccentColor), in: .rect(cornerRadius: 20)).contentShape(.rect)
                 }
                 .buttonStyle(Dip())
             }
@@ -104,24 +108,72 @@ private struct Ready: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasConnectedNotification).receive(on: RunLoop.main)) { _ in Task { await look() } }
         .onReceive(NotificationCenter.default.publisher(for: AVCaptureDevice.wasDisconnectedNotification).receive(on: RunLoop.main)) { _ in Task { await look() } }
+        .task(id: bar.shown) {
+            // macOS doesn't say when a switch is flipped, so the card looks while it is open.
+            while pose == nil, bar.shown, !Task.isCancelled {
+                await passes.look()
+                try? await Task.sleep(for: .seconds(1.5))
+            }
+        }
+        .onChange(of: off(.camera)) { _, _ in warm() }
         .onChange(of: camera?.uniqueID) { _, _ in warm() }
         .onChange(of: bar.shown) { _, _ in warm() }
         .onChange(of: microphoneID) { _, _ in if pose == nil, bar.shown { Ear.shared.listen() } }
     }
 
+    private var button: (icon: String, press: String) {
+        switch step {
+        case .fine: ("record.circle.fill", chosen.press)
+        case .ask: ("eye.fill", "Allow the screen")
+        case .turnOn: ("switch.2", "Open the list")
+        case .reopen: ("arrow.clockwise", "Reopen Gibbon")
+        }
+    }
+    /// Sits where the camera and microphone were, at the same height, so nothing jumps.
+    private var needsPass: some View {
+        let say: (String, String) = switch step {
+        case .reopen: ("You're in", "macOS wants Gibbon to restart once. You'll come back right here.")
+        case .turnOn: ("Switch Gibbon on", "It's in the Screen Recording list. This card notices when you're done.")
+        default: ("Gibbon can't see your screen yet", "Your Mac wants your OK first. You only do this once.")
+        }
+        return HStack(spacing: 14) {
+            Image(systemName: step == .reopen ? "checkmark.circle.fill" : "eye.slash.fill").font(.system(size: 24, weight: .medium)).foregroundStyle(step == .reopen ? Color(nsColor: .systemGreen) : soft).frame(width: 32)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(say.0).font(.system(size: 15, weight: .semibold)).foregroundStyle(words)
+                Text(say.1).font(.system(size: 13)).foregroundStyle(soft).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 14).frame(height: 90).background(wash, in: .rect(cornerRadius: 14)).accessibilityElement(children: .combine)
+    }
+
+    /// Said no to, or locked. Not asked yet is fine: macOS asks when it's picked.
+    private func off(_ one: Pass) -> Bool { pose.map { $0.off.contains(one) } ?? [.off, .stuck, .locked].contains(passes.state(one)) }
+    /// Takes the place of the menu, because picking a camera macOS keeps away does nothing.
+    private func blocked(_ one: Pass, _ icon: String, _ text: String) -> some View {
+        Button { OnboardingWindowController.fix(one) } label: {
+            HStack(spacing: 12) {
+                Image(systemName: icon).font(.system(size: 16, weight: .medium)).foregroundStyle(Color(nsColor: .systemOrange)).frame(width: 24)
+                Text(text).font(.system(size: 15, weight: .medium)).lineLimit(1)
+                Spacer(minLength: 6)
+                Text("Fix it").font(.system(size: 13, weight: .semibold))
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .bold)).foregroundStyle(soft)
+            }
+            .foregroundStyle(words).padding(.horizontal, 12).frame(height: 44).background(wash, in: .rect(cornerRadius: 14)).contentShape(.rect)
+        }
+    }
+
     /// macOS can take a second to list its cameras, so the card doesn't wait for it.
     private func look() async {
         guard pose == nil else { return }
-        let seen = await Task.detached {
-            (RecordingDeviceCatalog.cameras(), RecordingDeviceCatalog.microphones(), AVCaptureDevice.default(for: .video), OneKey.usualMicrophone())
-        }.value
-        (cameras, microphones) = (seen.0, seen.1)
-        usual = (seen.2, seen.3)
+        let seen = await Plugged.look()
+        (cameras, microphones) = (seen.cameras, seen.microphones)
+        usual = (seen.camera, seen.microphone)
         warm()
     }
     private func warm() {
         guard pose == nil, bar.shown, bar.mode == .picker else { return }
-        let id = camera?.uniqueID
+        let id = off(.camera) ? nil : camera?.uniqueID
         Task {
             if let id { await CameraRecordingManager.shared.startPreview(deviceID: id, displayID: nil, floating: false) } else {
                 await CameraRecordingManager.shared.stopPreview()
@@ -141,6 +193,7 @@ private struct Ready: View {
             target.cancel()
             return area.cancel()
         }
+        if source != .me, !pass.look() { return pass.next() }
         bar.closeTeleprompter()
         switch source {
         case .screen: NSScreen.screens.count > 1 ? target.begin(.display) : OneKey.countedScreen()
@@ -148,7 +201,7 @@ private struct Ready: View {
         case .area: area.begin()
         case .me:
             Task {
-                guard await count.runIfNeeded(seconds: delay, displayID: nil) else { return }
+                guard await count.runIfNeeded(seconds: delay, displayID: nil, notch: true) else { return }
                 OneKey.camera()
             }
         }
@@ -211,21 +264,35 @@ private struct Ready: View {
 
 // MARK: - While it runs
 
-private struct Running: View {
-    let pose: RecorderPose?
-    @State private var screen = ScreenRecordingManager.shared
-    @State private var take = CameraTake.shared
+/// The recording that runs now, screen or camera, for the card and the notch alike.
+@MainActor struct RecorderNow {
+    var pose: RecorderPose?
+    private var screen: ScreenRecordingManager { .shared }
+    private var take: CameraTake { .shared }
 
-    private var me: Bool { pose.map { $0.source == .me } ?? take.isRunning }
-    private var paused: Bool { pose.map { $0.state == .paused } ?? (me ? take.paused : screen.state == .paused) }
+    var me: Bool { pose.map { $0.source == .me } ?? take.isRunning }
+    var paused: Bool { pose.map { $0.state == .paused } ?? (me ? take.paused : screen.state == .paused) }
     /// Starting and saving are moments when nothing can be pressed safely.
-    private var busy: String? {
+    var busy: String? {
         if let pose { return pose.state == .waking ? "Waking the camera" : nil }
         if me { return take.stage == .opening ? "Waking the camera" : take.stage == .saving ? "Saving it" : nil }
         return screen.state == .starting ? "Getting ready" : screen.state == .finishing ? "Saving it" : nil
     }
-    private var waking: Bool { me && (pose?.state == .waking || take.stage == .opening) }
-    private var time: Double { pose != nil ? 74 : me ? take.elapsed : screen.elapsedTime }
+    var waking: Bool { me && (pose?.state == .waking || take.stage == .opening) }
+    var time: Double { pose != nil ? 74 : me ? take.elapsed : screen.elapsedTime }
+    func toss() { me ? take.confirm(again: false) : screen.confirmDeleteRecording() }
+    func again() { me ? take.confirm(again: true) : screen.confirmRestartRecording() }
+    func stop() { me ? take.stop() : screen.stopRecording() }
+    func pause() { if me { take.pause(!paused) } else { paused ? screen.resumeRecording() : screen.pauseRecording() } }
+}
+
+private struct Running: View {
+    let pose: RecorderPose?
+    private var now: RecorderNow { RecorderNow(pose: pose) }
+    private var me: Bool { now.me }
+    private var paused: Bool { now.paused }
+    private var busy: String? { now.busy }
+    private var waking: Bool { now.waking }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -237,20 +304,20 @@ private struct Running: View {
                         Text(busy).font(.system(size: 17, weight: .semibold))
                     } else {
                         Circle().fill(Color(nsColor: paused ? .systemGray : .systemRed)).frame(width: 10, height: 10)
-                        TimelineView(.periodic(from: .now, by: 0.5)) { _ in Text(clock(time)).font(.system(size: 24, weight: .bold)).monospacedDigit() }
+                        TimelineView(.periodic(from: .now, by: 0.5)) { _ in Text(clock(now.time)).font(.system(size: 24, weight: .bold)).monospacedDigit() }
                         if paused { Text("Paused").font(.system(size: 15, weight: .medium)).foregroundStyle(soft) }
                     }
                     Spacer()
                     Level(pose: pose).padding(.trailing, 6)
-                    Button { me ? take.confirm(again: false) : screen.confirmDeleteRecording() } label: {
+                    Button { now.toss() } label: {
                         Image(systemName: "trash.fill").font(.system(size: 13, weight: .semibold)).frame(width: 32, height: 32).background(wash, in: .circle).contentShape(.circle)
                     }
                     .buttonStyle(Dip()).disabled(busy != nil).opacity(busy == nil ? 1 : 0.4).help("Throw it away").accessibilityLabel("Throw it away")
                 }
                 .foregroundStyle(words).frame(height: 32).padding(.horizontal, 4)
                 HStack(spacing: 0) {
-                    small("Start over", "arrow.counterclockwise") { me ? take.confirm(again: true) : screen.confirmRestartRecording() }
-                    Button { me ? take.stop() : screen.stopRecording() } label: {
+                    small("Start over", "arrow.counterclockwise") { now.again() }
+                    Button { now.stop() } label: {
                         RoundedRectangle(cornerRadius: 7).fill(.white).frame(width: 24, height: 24).frame(width: 72, height: 72)
                             .background(Color(nsColor: .systemRed), in: .circle).contentShape(.circle)
                     }
@@ -258,7 +325,7 @@ private struct Running: View {
                     // A camera that is still waking can be called off. Saving cannot.
                     .disabled(busy != nil && !waking).opacity(busy != nil && !waking ? 0.4 : 1)
                     small(paused ? "Go on" : "Pause", paused ? "play.fill" : "pause.fill") {
-                        if me { take.pause(!paused) } else { paused ? screen.resumeRecording() : screen.pauseRecording() }
+                        now.pause()
                     }
                 }
             }
@@ -299,10 +366,13 @@ private struct Face: View {
 }
 
 /// Shows whichever camera is open now: the warm one before, or the one that is recording.
-private struct Mirror: View {
+struct Mirror: View {
     @State private var take = CameraTake.shared
     @State private var warm = CameraRecordingManager.shared
-    var body: some View { if let layer = take.mirror ?? warm.mirror { MirrorView(mirror: layer).id(ObjectIdentifier(layer)) } }
+    @State private var notch = Notch.shared
+    /// The picture lives in one place. While the notch records, that's the notch.
+    var upstairs = false
+    var body: some View { if upstairs == (notch.moment == .live), let layer = take.mirror ?? warm.mirror { MirrorView(mirror: layer).id(ObjectIdentifier(layer)) } }
 }
 private struct MirrorView: NSViewRepresentable {
     let mirror: CALayer
@@ -332,7 +402,28 @@ private struct MirrorView: NSViewRepresentable {
     func updateNSView(_ view: Room, context: Context) {}
 }
 
-private struct Level: View {
+/// What's plugged in. macOS sometimes takes very long to say, or never does. So there's one question at a time, and it waits
+/// on a thread of its own: a Swift task that waits holds one of the few the whole app shares.
+@MainActor
+enum Plugged {
+    nonisolated struct Seen: @unchecked Sendable { var cameras: [AVCaptureDevice] = [], microphones: [AVCaptureDevice] = [], camera: AVCaptureDevice?, microphone: AVCaptureDevice? }
+    private static var asking: Task<Seen, Never>?
+    static var ask: @Sendable () -> Seen = usual
+    private(set) static var asked = 0
+    nonisolated static let usual: @Sendable () -> Seen = {
+        Seen(cameras: RecordingDeviceCatalog.cameras(), microphones: RecordingDeviceCatalog.microphones(), camera: AVCaptureDevice.default(for: .video), microphone: OneKey.usualMicrophone())
+    }
+    static func look() async -> Seen {
+        if let asking { return await asking.value }
+        asked += 1
+        let ask = ask, task = Task { await withCheckedContinuation { done in Thread.detachNewThread { done.resume(returning: ask()) } } }
+        asking = task
+        defer { asking = nil }
+        return await task.value
+    }
+}
+
+struct Level: View {
     let pose: RecorderPose?
     @State private var ear = Ear.shared
     var body: some View {
@@ -351,7 +442,7 @@ private struct Corner: ViewModifier {
         content.font(.system(size: 13, weight: .bold)).foregroundStyle(.white).frame(width: 32, height: 32).background(.black.opacity(0.45), in: .circle).contentShape(.circle)
     }
 }
-private struct Dip: ButtonStyle {
+struct Dip: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.scaleEffect(configuration.isPressed ? 0.96 : 1).animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }

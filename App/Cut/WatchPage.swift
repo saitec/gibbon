@@ -509,7 +509,7 @@ struct Theatre: View {
                 Color.black
                 Picture(player: screening.player)
                 #if DEBUG
-                    if Home.shared.posed != nil { Posed(player: screening.player) }
+                    if Home.shared.posed != nil, ProcessInfo.processInfo.environment["PACE"] == nil { Posed(player: screening.player) }
                 #endif
                 if screening.hasFace {
                     Picture(player: screening.face, fills: true).frame(width: size.width * 0.17, height: size.width * 0.17).clipShape(
@@ -625,16 +625,27 @@ struct PicturePage: View {
 /// The room takes its light from the picture. It runs under the sidebar too, so the glass has something to bend.
 struct Backdrop: View {
     let picture: CGImage?
+    @State private var soft: CGImage?
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceTransparency) private var solid
     var body: some View {
         ZStack {
-            if solid { Color(nsColor: .windowBackgroundColor) } else if let picture {
-                Color.clear.overlay { Image(decorative: picture, scale: 1).resizable().scaledToFill().blur(radius: 90, opaque: true).saturation(1.3) }
+            if solid { Color(nsColor: .windowBackgroundColor) } else if let soft {
+                Color.clear.overlay { Image(decorative: soft, scale: 1).resizable().interpolation(.high).scaledToFill() }
                     .clipped().opacity(0.42)
                 (scheme == .dark ? Color.black : .white).opacity(scheme == .dark ? 0.25 : 0.3)
             }
         }
-        .animation(.easeOut(duration: 0.4), value: picture == nil).backgroundExtensionEffect().ignoresSafeArea()
+        .animation(.easeOut(duration: 0.4), value: soft == nil).ignoresSafeArea()
+        .task(id: picture.map(ObjectIdentifier.init)) {
+            guard let picture else { soft = nil; return }
+            soft = await Task.detached { Self.soften(picture) }.value
+        }
+    }
+    /// Blurred once, small. A live blur this big had to be made again for every step while the pane slides.
+    nonisolated static func soften(_ picture: CGImage) -> CGImage? {
+        let small = CIImage(cgImage: picture), scale = 160 / CGFloat(max(picture.width, 1)), room = CGRect(x: 0, y: 0, width: 160, height: max(1, (CGFloat(picture.height) * scale).rounded()))
+        let done = small.transformed(by: .init(scaleX: scale, y: scale)).clampedToExtent().applyingGaussianBlur(sigma: 11).applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 1.3])
+        return CIContext().createCGImage(done, from: room)
     }
 }

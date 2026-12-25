@@ -15,6 +15,7 @@ import Carbon
 @main
 enum GibbonMain {
     static func main() {
+        ScreenPass.answerIfAsked()
         if AgentRelay.isRequested {
             AgentRelay.run()
         }
@@ -217,6 +218,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard let self, !launchedInBackground, !self.openedFilesAtLaunch else { return }
             // A fresh install opens on the welcome flow instead.
             guard !OnboardingWindowController.showIfNeeded() else { return }
+            if ScreenPass.shared.comeBack() { return RecordingBarPresenter.shared.showPicker() }
             CaptureLibraryModel.shared.show()
         }
     }
@@ -266,6 +268,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 } else {
                     RecordingPickerPresenter.shared.show()
                 }
+            case "record-window":
+                RecordingBarPresenter.shared.point(.window)
+            case "record-area":
+                RecordingBarPresenter.shared.point(.area)
             case "record":
                 OneKey.screen()
             case "record-camera":

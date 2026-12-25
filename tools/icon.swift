@@ -1,7 +1,7 @@
 //  icon.swift
-//  Draws Gibbon's icon in real 3D: one tube hangs from the top edge and curls into a face.
+//  Draws Gibbon's icon in real 3D: two eyes, and one smile that swings up into the arm he hangs from.
 //  Path traced on the Mac's own GPU, so there is no 3D app to install.
-//  swift tools/icon.swift <out.png> [look 0-3] [size] [passes] [shape 0-2]
+//  swift tools/icon.swift <out.png> [look] [size] [passes]        look 0 coral, 1 ink on yellow, 2 yellow on ink
 
 import AppKit
 import Metal
@@ -14,47 +14,23 @@ let shader = """
     struct Rng { uint s; float next() { s = s * 747796405U + 2891336453U; uint w = ((s >> ((s >> 28) + 4)) ^ s) * 277803737U; return float((w >> 22) ^ w) / 4294967296.0; } };
     static float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
 
-    // The face sits at C and leans the way a hanging thing leans. Shape 0: arm up the middle. 1: arm from the corner. 2: face only.
-    constant float LEAN = -0.13;
-    static float2 mid(uint s) { return s == 2 ? float2(0.0, 0.0) : float2(0.0, -0.075); }
-    static float wide(uint s) { return s == 2 ? 0.285 : 0.245; }
-    static float fat(uint s) { return s == 2 ? 0.082 : 0.074; }
-    static float3 face(float3 p, uint s) { float2 q = p.xy - mid(s); float c = cos(LEAN), n = sin(LEAN); return float3(c * q.x + n * q.y, -n * q.x + c * q.y, p.z); }
-    static float ring(float3 p, uint s) { float3 q = face(p, s); return length(float2(length(q.xy) - wide(s), q.z)) - fat(s); }
-    static float arm(float3 p, uint s) {
-        if (s == 2) return 1e9;
-        float r = s == 0 ? 0.050 : 0.056, d = 1e9;
-        float2 a = s == 0 ? float2(-0.085, 0.70) : float2(-0.36, 0.72);
-        float2 b = s == 0 ? float2(-0.075, 0.42) : float2(-0.31, 0.36);
-        float2 c = s == 0 ? float2(-0.032, 0.17) : float2(-0.150, 0.115);
-        float2 last = a;
-        for (int i = 1; i <= 14; i++) {
-            float t = float(i) / 14.0;
-            float2 now = mix(mix(a, b, t), mix(b, c, t), t);
-            float3 pa = p - float3(last, 0), ba = float3(now - last, 0);
-            d = min(d, length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)) - r);
-            last = now;
-        }
-        return d;
+    constant float PI = 3.14159265;
+    static float seg(float2 p, float2 a, float2 b) { float2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)); }
+    static float arc(float2 p, float2 c, float r, float from, float to) {   // counterclockwise, round ends
+        p -= c; float m = (from + to) * 0.5, h = (to - from) * 0.5; float2 q = float2(cos(m) * p.x + sin(m) * p.y, -sin(m) * p.x + cos(m) * p.y); q.y = abs(q.y);
+        float2 e = float2(cos(h), sin(h)) * r; bool in = atan2(q.y, q.x) <= h; return in ? abs(length(q) - r) : length(q - e);
     }
-    // A dark domed face inside the ring, so the eyes have something to sit on.
-    static float dish(float3 p, uint s) { float3 q = face(p, s); q.z += 0.10; return (length(q * float3(1, 1, 2.6)) - wide(s) - 0.02) / 2.6; }
-    // A sleepy eye: a dome with its top half shut.
-    static float eye(float3 p, float side, uint s) {
-        float k0 = wide(s) / 0.262;
-        float3 q = (face(p, s) - float3(side * 0.092 * k0, 0.006, 0.0)) / k0;
-        float dome = length(q * float3(1, 1, 1.5)) - 0.074;
-        float cut = q.y - 0.008, k = 0.012, h = max(k - abs(dome - cut), 0.0);
-        return (max(dome, cut) + h * h * 0.25 / k) * k0 / 1.5;
+    static float slab(float d, float z, float half_, float soft) { float2 w = float2(d, abs(z) - half_) + soft; return min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - soft; }
+    // The smile runs up the right and out of the corner: that's the arm he hangs from.
+    static float smile(float2 p) {
+        p.x += 0.010; float R = 0.250; float2 c = float2(-0.020, -0.030);
+        return min(arc(p, c, R, PI * 1.02, PI * 2.0), arc(p, c + float2(R + 0.62, 0.0), 0.62, PI * 0.62, PI)) - 0.070;
     }
+    static float eyes(float2 p) { p.x += 0.010; float2 q = p - float2(-0.028, 0.062); q.x = abs(q.x) - 0.080; return seg(q, float2(0, -0.054), float2(0, 0.054)) - 0.046; }
     static float2 scene(float3 p, uint s) {
         float2 best = float2(p.z + 0.086, 0);                           // the wall
-        float dark = dish(p, s);
-        if (dark < best.x) best = float2(dark, 3);
-        float body = smin(ring(p, s), arm(p, s), 0.07);
-        if (body < best.x) best = float2(body, 1);
-        float e = min(eye(p, -1, s), eye(p, 1, s));
-        if (e < best.x) best = float2(e, 2);
+        float d = slab(smile(p.xy), p.z + 0.030, 0.058, 0.050); if (d < best.x) best = float2(d, 1);
+        float e = slab(eyes(p.xy), p.z + 0.024, 0.052, 0.036); if (e < best.x) best = float2(e, 2);
         return best;
     }
     static float3 normal(float3 p, uint s) {
@@ -90,21 +66,12 @@ let shader = """
         return normalize(n + float3(q * cos(a), q * sin(a), z) * 0.9999);
     }
     struct Skin { float3 colour; float rough, coat; };
-    static Skin skin(int id, uint look) {
-        float3 yellow = float3(0.985, 0.585, 0.004), ink = float3(0.0075), cream = float3(0.93, 0.86, 0.74);
-        if (look == 1) {                                                 // ink on yellow
-            if (id == 0) return { yellow, 0.7, 0.0 };
-            if (id == 3) return { float3(0.006), 0.4, 0.03 };
-            if (id == 1) return { float3(0.011), 0.24, 0.05 };
-            return { cream, 0.25, 0.04 };
-        }
-        if (id == 3) return { float3(0.006), 0.34, 0.035 };
-        if (look == 2) {                                                 // cream on ink
-            if (id == 0) return { ink, 0.55, 0.03 };
-            return { id == 1 ? cream : yellow, 0.30, 0.04 };
-        }
-        if (id == 0) return { ink, 0.5, 0.03 };                          // yellow on ink
-        return { id == 1 ? yellow : cream, 0.20, 0.045 };
+    static Skin skin(int id, uint look, float2 at) {
+        float g = saturate(0.5 - at.y);
+        float3 yellow = mix(float3(1.0, 0.66, 0.02), float3(0.96, 0.46, 0.002), g), coral = mix(float3(1.0, 0.17, 0.16), float3(0.90, 0.012, 0.085), g), ink = mix(float3(0.022), float3(0.004), g), white = float3(0.94, 0.93, 0.91);
+        float3 wall = look == 1 ? yellow : look == 2 ? ink : coral, line = look == 1 ? float3(0.009) : look == 2 ? yellow : white;
+        if (id == 0) return { wall, 0.7, 0.0 };
+        return { line, 0.38, 0.04 };
     }
     kernel void trace(texture2d<float, access::read_write> out [[texture(0)]], constant Set &set [[buffer(0)]], uint2 id [[thread_position_in_grid]]) {
         Rng r { hash(id.x + id.y * 9781U + set.pass * 6271U) };
@@ -115,7 +82,7 @@ let shader = """
             float3 light = 1, seen = 0;
             for (int b = 0; b < 6; b++) {
                 float t, m; if (!hit(o, d, set.shape, t, m)) { seen += light * room(d); break; }
-                float3 p = o + d * t, n = normal(p, set.shape); Skin k = skin(int(m + 0.5), set.look);
+                float3 p = o + d * t, n = normal(p, set.shape); Skin k = skin(int(m + 0.5), set.look, p.xy);
                 float f = k.coat + (k.coat > 0 ? (1.0 - k.coat) * pow(1.0 - saturate(dot(n, -d)), 5.0) : 0.0);
                 if (r.next() < f) {
                     float3 bent = reflect(d, n); d = normalize(bent + (cosine(n, r) - n) * k.rough * k.rough * 1.6);
@@ -133,7 +100,7 @@ let shader = """
 
 let a = CommandLine.arguments
 guard a.count > 1 else { fatalError("swift tools/icon.swift <out.png> [look] [size] [passes]") }
-let look = UInt32(a.count > 2 ? a[2] : "0")!, size = Int(a.count > 3 ? a[3] : "1024")!, passes = Int(a.count > 4 ? a[4] : "60")!, shape = UInt32(a.count > 5 ? a[5] : "0")!
+let look = UInt32(a.count > 2 ? a[2] : "0")!, size = Int(a.count > 3 ? a[3] : "1024")!, passes = Int(a.count > 4 ? a[4] : "60")!
 let gpu = MTLCreateSystemDefaultDevice()!, line = gpu.makeCommandQueue()!
 let pipe = try gpu.makeComputePipelineState(function: gpu.makeLibrary(source: shader, options: nil).makeFunction(name: "trace")!)
 let about = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba32Float, width: size, height: size, mipmapped: false)
@@ -142,7 +109,7 @@ about.storageMode = .shared
 let picture = gpu.makeTexture(descriptor: about)!
 for pass in 0..<passes {
     let buffer = line.makeCommandBuffer()!, coder = buffer.makeComputeCommandEncoder()!
-    var set = SIMD4<UInt32>(UInt32(size), UInt32(pass), look, shape)
+    var set = SIMD4<UInt32>(UInt32(size), UInt32(pass), look, 0)
     coder.setComputePipelineState(pipe)
     coder.setTexture(picture, index: 0)
     coder.setBytes(&set, length: 16, index: 0)

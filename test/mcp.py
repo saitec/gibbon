@@ -1,7 +1,7 @@
 """Plays the part of a chat: asks Gibbon for a film over MCP and answers its questions from test/answers.
 Run: python3 test/mcp.py [agentic|immersive]   (after zsh build.sh debug)
 It starts a separate copy, "ai.sloosh.gibbon.test", in the menu bar and closes only that one afterwards. A Gibbon you have open is left alone."""
-import atexit, base64, json, shutil, subprocess, sys, time
+import re, atexit, base64, json, shutil, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent
@@ -47,6 +47,11 @@ while "The film is done" not in said:
     if said.startswith("Gibbon asks"):
         name = said.split('"')[1]; asked.append(name)
         if name == "plan": failed, _ = tool("answer_film", name=name, answer={"title": "half an answer"}); assert failed, "half an answer must be refused"
+        # macOS doesn't hear the same number of words on every Mac, and the plan was written for one of them. Only the end moves.
+        short = re.fullmatch(r"- Scene \d+: words \d+ to (\d+) are not in the transcript \(0 to (\d+)\)\.", (re.findall(r"^- .*$", said.split("faults")[-1], re.M) or [""])[0]) if name == "plan-2" and len(re.findall(r"^- Scene", said.split("faults")[-1], re.M)) == 1 else None
+        if short:
+            old, last = map(int, short.groups()); plan = json.dumps(json.loads((answers / "plan.json").read_text())); assert old - last < 5, "that's more than a word or two"
+            failed, said = tool("answer_film", name=name, answer=json.loads(re.sub(rf"\b{old}\]", f"{last}]", plan))); assert not failed, said; continue
         if not (answers / f"{name}.json").exists(): sys.exit(f"{name} was asked, so the answers before it had faults:\n" + said.split("faults")[-1][:900])
         failed, said = tool("answer_film", name=name, answer=json.loads((answers / f"{name}.json").read_text())); assert not failed, said
     else:

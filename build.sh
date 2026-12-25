@@ -38,7 +38,7 @@ cp Sound/*.m4a $R/Sound/
 cp -R Previews/* $R/Previews/
 cp -R Styles/* $R/Styles/
 cp Fonts/Outfit.ttf $R/
-cp Mascot/app/* Mascot/reel.png $R/Mascot/
+cp Mascot/app/* Mascot/reel.png $R/Mascot/; mkdir -p $R/Logos; cp Logos/*.svg $R/Logos/
 cp Looks/MenuBarIcon*.png Looks/$NAME.icns LICENSE NOTICE.md LICENSE-Screendrop-CC0 $R/
 cp -R App/InputSounds $R/
 find App -name '*.metal' -exec cp {} $R/ \;

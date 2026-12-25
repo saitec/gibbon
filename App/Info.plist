@@ -34,15 +34,15 @@
 		<string>0</string>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Gibbon records your camera alongside the screen so you can add a camera bubble to recordings.</string>
+	<string>So your face can be in the film. The camera is only on while you record or look at yourself in the recorder.</string>
 	<key>NSInputMonitoringUsageDescription</key>
-	<string>Gibbon needs input monitoring permission to show key press captions while recording.</string>
+	<string>So your pointer moves smoothly and your key presses can show up in the film. Only while you record.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Gibbon captures your microphone so recordings can include narration.</string>
+	<string>Gibbon cuts the film from what you say, so it needs to hear you.</string>
 	<key>NSQuitAlwaysKeepsWindows</key>
 	<false/>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>Gibbon needs screen recording permission to capture screenshots.</string>
+	<string>So Gibbon can record your screen when you press record.</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>

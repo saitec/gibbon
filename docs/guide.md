@@ -27,7 +27,7 @@ You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is
 1. Press **Record** in the window or the menu bar. A card opens with you in it.
 2. Pick your camera and your microphone, then what to record: the **Screen**, a **Window**, an **Area** or **Just me**.
 3. Press the big red button. Gibbon counts to three.
-4. Say what you came to say. Ramble. Start a sentence twice. Press the red square to stop.
+4. Say what you came to say. Ramble. Start a sentence twice. Press **Stop** when you're done.
 
 The green bars move when the microphone hears you. If they don't move, nobody else will hear you either.
 
@@ -35,7 +35,17 @@ In a hurry? **⌥1** records your screen straight away and **⌥2** records just
 
 The first time, macOS asks if Gibbon may use the camera, the microphone and the screen. Say yes once.
 
-While it records, the same card has **Pause**, **Start over** and a bin. The card never shows up in your recording.
+While it records, the top of your screen is the recorder. It counts you in up there, then shows the time and your voice. Move the pointer up and it opens: **Pause**, **Start over**, **Throw away** and a big **Stop**. Recording just you? Your picture sits right under the camera, so you look at the camera when you look at yourself.
+
+The gibbon lives up there too. He climbs down to count you in, pumps his fist while you talk, naps while you pause, looks in once a minute, and gives you a thumbs up when the take is safe.
+
+It works out which Mac it's on:
+
+- **A MacBook with a notch:** it grows out of the notch.
+- **A MacBook Pro with the Dynamic Island:** it wraps around the island.
+- **Any other Mac or screen:** it hangs a small one of its own at the top.
+
+None of it shows up in your recording. Want the old card back? Settings, then General, then switch off **Record in the notch**.
 
 **Two things that make every edit better.** Leave a beat of silence between thoughts, because that's where the cuts go. And say the important word out loud, because Gibbon only puts words and numbers on screen that you really said.
 
@@ -196,7 +206,8 @@ There's no Gibbon account and no Gibbon server. Scenes written by an AI run in a
 ## 11. When it sulks
 
 - **macOS won't open it.** The app isn't signed with a paid Apple ID yet. Go to System Settings, then Privacy & Security, and allow it.
-- **The camera stays black.** Check that Gibbon is switched on under Privacy & Security, then Camera.
+- **It can't see your screen, hear you or see you.** Gibbon notices and says so: above the record button, and on the card you record with. Press "Show me how" or "Fix it" and it walks you to the right switch.
+- **The switch is on and it still doesn't work.** Switch it off and on again. If that doesn't help, take Gibbon out of the list with the minus, then add it again with the plus.
 - **Claude or ChatGPT can't see Gibbon.** Quit the chat app fully and open it again.
 - **The film cut something you wanted.** Go to the film's cuts. Everything Gibbon left out is listed there, with "Bring back" beside it.
 

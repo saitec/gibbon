@@ -96,23 +96,38 @@ final class Desk {
     func meet(_ client: String) {
         touched()
         let engine = Engine.app(client)
+        if engine == .agent { UserDefaults.standard.set(Self.name(client), forKey: Brand.Key.guest) }
+        let known = UserDefaults.standard.stringArray(forKey: Brand.Key.guests) ?? []
+        // Cursor says it's "cursor-vscode". The first name that fits is the one.
+        if let one = Guest.allCases.first(where: { $0.goes(by: client) }), !known.contains(one.rawValue) { UserDefaults.standard.set(known + [one.rawValue], forKey: Brand.Key.guests) }
+        hellos += 1
         UserDefaults.standard.set(true, forKey: Brand.Key.met + engine.rawValue)
         current = engine
     }
     private(set) var current = Engine.claudeApp
+    private(set) var hellos = 0
+    func hasMet(_ guest: Guest) -> Bool { UserDefaults.standard.stringArray(forKey: Brand.Key.guests)?.contains(guest.rawValue) == true }
+    /// The last agent that wasn't Claude or ChatGPT, if Gibbon knows it.
+    var guest: Guest? { UserDefaults.standard.string(forKey: Brand.Key.guest).flatMap { name in Guest.allCases.first { $0.name == name } } }
+    /// The name is whatever the program says it is, so keep it short and on one line.
+    static func name(_ client: String) -> String {
+        if let known = Guest.allCases.first(where: { $0.goes(by: client) }) { return known.name }
+        let clean = client.components(separatedBy: .controlCharacters.union(.newlines)).joined(separator: " ").replacingOccurrences(of: "-", with: " ").trimmingCharacters(in: .whitespaces)
+        return clean.isEmpty ? "Another agent" : String((clean.prefix(1).uppercased() + clean.dropFirst()).prefix(24))
+    }
     func hasMet(_ engine: Engine) -> Bool { UserDefaults.standard.bool(forKey: Brand.Key.met + engine.rawValue) }
 }
 
 extension Engine {
-    nonisolated var isApp: Bool { self == .claudeApp || self == .chatgptApp }
+    nonisolated var isApp: Bool { self == .claudeApp || self == .chatgptApp || self == .agent }
     static func app(_ client: String) -> Engine {
         let name = client.lowercased()
-        return ["codex", "openai", "chatgpt"].contains { name.contains($0) } ? .chatgptApp : .claudeApp
+        return ["codex", "openai", "chatgpt"].contains { name.contains($0) } ? .chatgptApp : name.isEmpty || name.contains("claude") || name.contains("anthropic") ? .claudeApp : .agent
     }
     static let line = "Use Gibbon to edit my last recording."
 
     private var application: URL? {
-        (self == .claudeApp ? ["com.anthropic.claudefordesktop"] : ["com.openai.codex", "com.openai.chat"]).lazy.compactMap {
+        (self == .agent ? [] : self == .claudeApp ? ["com.anthropic.claudefordesktop"] : ["com.openai.codex", "com.openai.chat"]).lazy.compactMap {
             NSWorkspace.shared.urlForApplication(withBundleIdentifier: $0)
         }.first
     }
