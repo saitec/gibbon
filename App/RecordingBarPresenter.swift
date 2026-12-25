@@ -29,6 +29,8 @@ final class RecordingBarPresenter {
     /// Whether the bar is unfolded into the teleprompter's script editor.
     /// Picker mode only.
     private(set) var isTeleprompterOpen = false
+    /// The camera and the microphone are only on while somebody can see the card.
+    private(set) var shown = false
 
     /// The bar's frame inside the panel's content view, reported by SwiftUI.
     /// The panel is deliberately much larger than the bar, so this is what
@@ -67,7 +69,13 @@ final class RecordingBarPresenter {
         withAnimation(BarMetrics.modeChange) { isTeleprompterOpen.toggle() }
         // Typing goes to the key window; the panel is nonactivating, so
         // this never activates Gibbon.
-        if isTeleprompterOpen { panel?.makeKey() }
+        guard isTeleprompterOpen, let panel else { return }
+        // The script grows upwards. Make room if the card sits high.
+        if let bar = barFrame, let room = NSScreen.screens.first(where: { $0.frame.intersects(bar) })?.visibleFrame {
+            let over = bar.maxY + RecordingBarTeleprompter.height + 8 - room.maxY
+            if over > 0 { panel.setFrameOrigin(CGPoint(x: panel.frame.minX, y: panel.frame.minY - min(over, max(0, bar.minY - room.minY)))) }
+        }
+        panel.makeKey()
     }
 
     /// The bar takes the keyboard only while something in it is typed into:
@@ -87,7 +95,8 @@ final class RecordingBarPresenter {
 
     func togglePicker() {
         if let panel, panel.isVisible, mode == .picker {
-            hide()
+            // Not just out of sight: the camera goes off too.
+            close()
         } else {
             showPicker()
         }
@@ -103,7 +112,30 @@ final class RecordingBarPresenter {
         positionPicker(panel)
         panel.orderFrontRegardless()
         installEscapeMonitor()
-        warmCameraPreviewIfEnabled()
+        shown = true
+        Ear.shared.listen()
+    }
+
+    /// Closed by the person, so the camera goes off too.
+    func close() {
+        hide()
+        Task { await CameraRecordingManager.shared.stopPreview() }
+    }
+
+    /// Just the camera. The card says so from the first moment, because a cold camera takes a second to wake.
+    func showCamera() {
+        let panel = panel ?? makePanel()
+        RecordingSourceTargetPresenter.shared.cancel()
+        RecordingAreaSelectionPresenter.shared.cancel()
+        if !panel.isVisible { positionPicker(panel) }
+        withAnimation(BarMetrics.modeChange) {
+            mode = .recording
+            isTeleprompterOpen = false
+        }
+        removeEscapeMonitor()
+        panel.orderFrontRegardless()
+        shown = true
+        Ear.shared.listen()
     }
 
     // MARK: Recording
@@ -130,9 +162,13 @@ final class RecordingBarPresenter {
         }
         removeEscapeMonitor()
         panel.orderFrontRegardless()
+        shown = true
+        Ear.shared.listen()
     }
 
     func hide() {
+        shown = false
+        Ear.shared.rest()
         if mode == .picker { CaptureCountdownPresenter.shared.cancel() }
         RecordingSourceTargetPresenter.shared.cancel()
         RecordingAreaSelectionPresenter.shared.cancel()
@@ -170,8 +206,7 @@ final class RecordingBarPresenter {
             CaptureCountdownPresenter.shared.cancel()
             return
         }
-        hide()
-        Task { await CameraRecordingManager.shared.stopPreview() }
+        close()
     }
 
     /// Called by the area sheet and the window picker when they put
@@ -251,7 +286,10 @@ final class RecordingBarPresenter {
             let center = barCenter(in: frame)
             if NSScreen.screens.contains(where: { $0.visibleFrame.contains(center) }) {
                 isPositioning = true
-                panel.setFrame(frame, display: true)
+                // The card is tall. It never opens with its top off the screen.
+                let top = (NSScreen.screens.first { $0.visibleFrame.contains(center) }?.visibleFrame.maxY ?? .infinity) - 8
+                let over = max(0, origin.y + BarMetrics.bottomSlack + RecorderCard.tallest - top)
+                panel.setFrame(frame.offsetBy(dx: 0, dy: -over), display: true)
                 isPositioning = false
                 return
             }
@@ -287,20 +325,6 @@ final class RecordingBarPresenter {
         isPositioning = true
         panel.setFrame(CGRect(origin: origin, size: size), display: true)
         isPositioning = false
-    }
-
-    /// The bar's hosting view is created once and just reordered in/out on
-    /// every show/hide, so its SwiftUI `.task` never reruns after the first
-    /// appearance. Reading the camera preference here - on every real
-    /// `showPicker()` - is what makes a camera left on from a previous
-    /// session warm up immediately instead of needing an off/on toggle.
-    private func warmCameraPreviewIfEnabled() {
-        let cameraID = GibbonPreferences.recordingCameraDeviceID
-        guard !cameraID.isEmpty else { return }
-        let displayID = ActiveDisplayResolver.activeDisplayID(preferPointer: false)
-        Task {
-            await CameraRecordingManager.shared.startPreview(deviceID: cameraID, displayID: displayID)
-        }
     }
 
     private func makePanel() -> NSPanel {
@@ -439,7 +463,7 @@ private struct RecordingBarView: View {
                     .transition(.opacity)
             }
 
-            controlRow
+            RecorderCard().onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rowWidth = $0 }
         }
         // Clipped to the same shape the glass takes, so a morph reveals and
         // hides content behind the moving edge instead of letting it spill.
@@ -489,32 +513,6 @@ private struct RecordingBarView: View {
         } action: {
             presenter.barFrameInPanel = $0
         }
-    }
-
-    private var controlRow: some View {
-        HStack(spacing: 0) {
-            // The controls fill the bar edge to edge, so the background never
-            // shows to drag by; the grip is somewhere to take hold of it.
-            BarDragHandle()
-
-            Group {
-                switch presenter.mode {
-                case .picker:
-                    RecordingPickerControls()
-                case .recording:
-                    RecordingSessionControls()
-                }
-            }
-            // The outgoing controls leave instantly so the bar starts
-            // narrowing immediately; a fading-out set would hold its layout
-            // width and the bar would visibly bulge to fit both before
-            // collapsing.
-            .transition(.asymmetric(insertion: .opacity, removal: .identity))
-        }
-        .padding(.leading, 2)
-        .padding(.trailing, BarMetrics.horizontalPadding)
-        .frame(height: BarMetrics.height)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rowWidth = $0 }
     }
 
     private var visibilityBanner: some View {
@@ -578,7 +576,7 @@ private struct RecordingBarView: View {
 
     private var barShape: RoundedRectangle {
         RoundedRectangle(
-            cornerRadius: showsTeleprompter ? BarMetrics.expandedCornerRadius : BarMetrics.cornerRadius,
+            cornerRadius: 30,
             style: .continuous
         )
     }

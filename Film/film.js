@@ -353,6 +353,63 @@ function footage(parent, s, track, crop) {
     },
   };
 }
+// A soft shadow painted once, on a layer of its own. As a box-shadow, WebKit blurs it again for every frame, and that was
+// most of the time a film took to draw.
+function shade(el, soft) {
+  const c = document.createElement('canvas');
+  c.className = 'shade';
+  // Out of the way from the start, or it pushes its own window aside before the window is measured.
+  c.style.position = 'absolute';
+  el.before(c);
+  let done = false;
+  return () => {
+    if (!done) {
+      done = true;
+      const css = getComputedStyle(el).boxShadow;
+      if (!css || css === 'none') {
+        c.remove();
+        return;
+      }
+      el.style.boxShadow = 'none';
+      // Both are measured from the same parent, or the shadow lands beside its window.
+      if (getComputedStyle(el.parentNode).position === 'static') el.parentNode.style.position = 'relative';
+      const w = el.offsetWidth,
+        h = el.offsetHeight,
+        m = Math.ceil((soft[1] * 1.5 + soft[0]) * U),
+        k = 0.5,
+        r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2) * k;
+      c.width = (w + m * 2) * k;
+      c.height = (h + m * 2) * k;
+      c.style.cssText = `position:absolute;left:${el.offsetLeft - m}px;top:${el.offsetTop - m}px;width:${w + m * 2}px;height:${h + m * 2}px`;
+      // A blurred box is one soft edge across times one soft edge down.
+      const x = c.getContext('2d'),
+        d = x.createImageData(c.width, c.height),
+        rise = (v) => 1 / (1 + Math.exp(-1.7 * v)),
+        edge = (n, from, to, soft) => Float32Array.from({ length: n }, (_, i) => rise((i + 0.5 - from) / soft) * rise((to - i - 0.5) / soft));
+      const casts = [
+        [soft[0], soft[1], 1],
+        [3, 8, 0.8],
+      ].map(([y, b, a]) => {
+        const s = Math.max(0.5, (b * U * k) / 2),
+          l = m * k,
+          t = (m + y * U) * k;
+        return [edge(c.width, l, l + w * k, s), edge(c.height, t, t + h * k, s), F.T.shade * a, l, t, s];
+      });
+      // Round corners cast round shadows, or a phone gets grey ears.
+      const cast = (q, y, [ax, ay, a, l, t, s]) => {
+        const dx = Math.max(l + r - q - 0.5, q + 0.5 - (l + w * k - r)),
+          dy = Math.max(t + r - y - 0.5, y + 0.5 - (t + h * k - r)),
+          flat = ax[q] * ay[y];
+        return a * (dx > 0 && dy > 0 ? Math.min(flat, rise((r - Math.hypot(dx, dy)) / s)) : flat);
+      };
+      for (let y = 0, i = 3; y < c.height; y++)
+        for (let q = 0; q < c.width; q++, i += 4) d.data[i] = 255 * (1 - casts.reduce((v, one) => v * (1 - cast(q, y, one)), 1));
+      x.putImageData(d, 0, 0);
+    }
+    c.style.transform = el.style.transform;
+    c.style.opacity = el.style.opacity;
+  };
+}
 const srcAt = (s, t) => {
   const g = F.segments.filter((q) => q.at < s.at + s.dur && q.at >= s.at - 0.01);
   if (s.at0 != null) return s.at0 + t * (s.speed || 1);
@@ -551,7 +608,8 @@ const KIND = {
     if (s.source != null) s.at0 = s.source;
     const stage = $('div', 'stage3', s.in),
       win = $('div', 'win', stage),
-      f = footage(win, s, 'screen', s.crop);
+      f = footage(win, s, 'screen', s.crop),
+      under = shade(win, [50, 120]);
     const ty = s.text ? type(s, s.in, s.text, 'cap', 0.62) : null,
       tall = H > W;
     const said = F.film.captions && !ty,
@@ -580,6 +638,7 @@ const KIND = {
         drift = t / s.dur;
       win.style.transform = `perspective(${2200 * U}px) translate3d(0,${(1 - e) * 140 * U}px,0) rotateX(${T.tilt * (1 - e * 0.82) * (1 - k)}deg) rotateY(${-T.tilt * 0.32 * (1 - drift) * (1 - k)}deg) scale(${mix(0.94, 1, e) * (1 + 0.018 * drift)})`;
       win.style.opacity = cl(e * 2.5);
+      under();
       f.c.style.transform = `scale(${Z})`;
       f.c.style.transformOrigin = `${z[0] * 100}% ${z[1] * 100}%`;
       ty && say(ty, t);
@@ -588,7 +647,8 @@ const KIND = {
   camera(s, T, ev) {
     const full = !s.text && !T.face,
       wrap = $('div', 'face ' + (full ? 'full' : ''), s.in),
-      f = footage(wrap, s, media.size.camera ? 'camera' : 'screen', s.crop);
+      f = footage(wrap, s, media.size.camera ? 'camera' : 'screen', s.crop),
+      under = shade(wrap, [40, 90]);
     const ty = s.text ? type(s, s.in, s.text, '', 0.8) : null;
     if (s.i === 0 && ty) ev('land', ty.first);
     s.draw = async (t) => {
@@ -597,6 +657,7 @@ const KIND = {
       f.c.style.transform = `scale(${1.02 + (0.05 * t) / s.dur})`;
       wrap.style.opacity = cl(e * 3);
       wrap.style.transform = full ? '' : `translateY(${(1 - e) * 50 * U}px)`;
+      under();
       ty && say(ty, t);
     };
   },
@@ -604,6 +665,7 @@ const KIND = {
     // a believable screen drawn from scratch: real words where the story is, quiet bars elsewhere
     const stage = $('div', 'stage3', s.in),
       win = $('div', 'win ui ' + (s.screen || 'board'), stage),
+      under = shade(win, [50, 120]),
       ty = s.text ? type(s, s.in, s.text, 'cap', 0.62) : null;
     const bar = $('div', 'bar', win);
     for (let i = 0; i < 3; i++) $('i', '', bar);
@@ -675,6 +737,7 @@ const KIND = {
         d = t / s.dur;
       win.style.transform = `perspective(${2200 * U}px) translateY(${(1 - e) * 120 * U}px) rotateX(${T.tilt * (1 - e * 0.7)}deg) rotateY(${T.tilt * 0.4 * (1 - d)}deg) scale(${1 + 0.03 * d})`;
       win.style.opacity = cl(e * 2.5);
+      under();
       const n = els.length;
       els.forEach((c, i) => {
         const a = 0.35 + s.dur * 0.5 * (i / Math.max(1, n));

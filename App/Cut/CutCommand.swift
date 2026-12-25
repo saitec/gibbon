@@ -10,12 +10,46 @@ enum CutCommand {
     static func runIfRequested() -> Bool {
         let a = CommandLine.arguments
         #if DEBUG
+            if let at = a.firstIndex(of: "--card-shots"), a.count > at + 2 {
+                WindowShots.cards(face: URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]))
+                return true
+            }
+            if let at = a.firstIndex(of: "--cut-shots"), a.count > at + 2 {
+                WindowShots.cuts(URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]))
+                return true
+            }
             if let at = a.firstIndex(where: { ["--home-shots", "--home-live"].contains($0) }), a.count > at + 2 {
                 WindowShots.home(demo: URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]), live: a[at] == "--home-live")
                 return true
             }
         #endif
         #if DEBUG
+            if let at = a.firstIndex(of: "--real-camera"), a.count > at + 2 {
+                Task { exit(await RealCamera.run(Array(a[(at + 1)...])) ? 0 : 1) }
+                return true
+            }
+            if let at = a.firstIndex(of: "--again"), a.count > at + 1 {
+                // `--again <film.mp4> [--answers folder] [--deliver folder]`: the changes waiting in its review.json, made.
+                Task {
+                    let film = URL(fileURLWithPath: a[at + 1])
+                    let cutter = Cutter(take: Take(session: RecordingSession(directoryURL: film.deletingLastPathComponent().deletingLastPathComponent())))
+                    if let i = a.firstIndex(of: "--answers"), a.count > i + 1 { Harness.answers = URL(fileURLWithPath: a[i + 1]) }
+                    if let i = a.firstIndex(of: "--engine"), a.count > i + 1, let engine = Engine(rawValue: a[i + 1]) { cutter.engine = engine }
+                    do {
+                        if let i = a.firstIndex(of: "--deliver"), a.count > i + 1, let last = Review.load(film)?.latest {
+                            _ = try await cutter.deliver(film, version: last.n, to: URL(fileURLWithPath: a[i + 1]), title: "Demo")
+                        } else { _ = try await cutter.revise(film) }
+                        print("done", cutter.note)
+                        fflush(stdout)
+                        exit(0)
+                    } catch {
+                        print("failed:", error.localizedDescription)
+                        fflush(stdout)
+                        exit(1)
+                    }
+                }
+                return true
+            }
             if a.contains("--check") {
                 Task {
                     let good = await Checks.run()

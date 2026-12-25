@@ -25,17 +25,21 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 - Build with `zsh build.sh debug`. Command Line Tools only, no Xcode, no packages.
 - Prove it with `zsh test/run.sh`. Then look at the film. Green tests don't mean it looks good.
 - `zsh test/checks.sh 5` runs more than 150 cases five times over, with a camera that misbehaves on purpose. Somebody hit a bug? Add its case first, then fix it. A case that fails once in ten is a failing case.
+- `zsh test/camera.sh 3 4` takes three real takes of four seconds with the real camera. It switches the camera on, so ask first. Made-up cameras never showed us the bugs a real one did.
+- Try real recordings too, not just the demo: no talking, a headset, a tall picture, three minutes long. Work on a copy.
 - `python3 test/sync.py` keeps the lists that live in both Swift and JavaScript equal.
 
 ## Rules that aren't obvious from the code
 
 - **The app never holds a token.** Thinking happens in the person's own agent, which signs in by itself. Don't add a login of ours.
+- **Never use `AVCaptureVideoPreviewLayer` or `AVCaptureMovieFileOutput`.** The first turns some cameras tall. The second loses the first four seconds. Paint and write the frames yourself.
+- **No `box-shadow` on anything that moves in a film.** WebKit blurs it again for every frame. Use `shade()` in `Film/film.js`.
 - **Written scenes are untrusted.** They run in a sealed page with no internet. `test/seal.py` tries fifteen ways out. If you add a browser feature, add its escape to that test.
 - **Never put a number or a quote on screen that the person didn't say.** `FILM.check` in `Film/film.js` enforces it.
 - **No whooshes. No sound effect twice in one film.**
 - **Every choice gets a moving thumbnail.** Add a look, a talking style or a channel, then run `uv run tools/previews.py`. The first frame is the still, so make it the best moment.
 - **Don't call things "Yours".**
-- **Design, the window:** the Mac's own Liquid Glass. System font, system accent, see-through ground, one pane on the left, no yellow. Big and bold. No timelines on the first screen: a recording opens on watch and share.
+- **Design, the window:** the Mac's own Liquid Glass. System font, system accent, see-through ground, one pane on the left, no yellow. Big and bold. No timeline anywhere in the window, ever (docs/cuts.md): a recording opens on watch and share.
 - **Design, films and the icon:** Sloosh. Yellow `#FECC15`, ink `#0A0A0A`, paper `#FAFAFA`, Outfit. Text on yellow is always ink.
 - **Everywhere:** Buttons are an icon then a verb. The main action sits bottom right. One gibbon at a time, and he's calm.
 - **Writing:** fun, casual, easy. Short sentences. If you wouldn't say it to a friend, don't write it.
@@ -52,10 +56,13 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 | Drawing a film | `Film/film.js`, `Film/made.js` |
 | The manual agents get for drawing | `Film/kit.md` |
 | The window | `App/Cut/HomeWindow.swift`, then `WatchPage.swift` for one recording |
+| Going through a film's cuts | `App/Cut/ReviewPage.swift` (the page), `Review.swift` (cuts, notes, versions), `Revise.swift` (the next version), `docs/cuts.md` (the spec) |
 | What opens after a recording: three choices, templates, the wait | `App/Cut/MakePage.swift` |
 | The templates | `App/Cut/Template.swift`, worlds drawn in `tools/previews/worlds` |
 | The 3D gibbon you wait with | `App/Cut/GibbonWait.swift` |
-| A camera take, from key to file | `App/Cut/CameraTake.swift` |
+| The card you record with, before and during | `App/Cut/RecorderCard.swift`, in the panel from `App/RecordingBarPresenter.swift` |
+| A camera take, from key to file | `App/Cut/CameraTake.swift`, then `Lens.swift` for the real camera |
+| Reading a recording's frames for a film | `App/Cut/FrameReader.swift` |
 | The big test set | `App/Cut/Checks.swift` |
 | Folders, and what's open | `App/Cut/Home.swift` |
 | The icon | `tools/icon.swift`, `tools/icon.py` |

@@ -67,26 +67,38 @@ extension AVCaptureDevice {
         return fits.max { area($0) < area($1) } ?? wide.min { area($0) < area($1) }
     }
 
+    nonisolated var widest: AVCaptureDevice.Format? {
+        Self.widest(formats.map { CMVideoFormatDescriptionGetDimensions($0.formatDescription) }.map { (Int($0.width), Int($0.height)) }).map { formats[$0] }
+    }
+
     /// Starts the session on a wide picture. The lock is held until it runs, or the session would choose again.
-    nonisolated func startWide(_ session: AVCaptureSession) {
-        let sizes = formats.map { format in
-            let size = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
-            return (width: Int(size.width), height: Int(size.height))
-        }
-        guard let pick = Self.widest(sizes), (try? lockForConfiguration()) != nil else { return session.startRunning() }
+    nonisolated func startWide(_ session: AVCaptureSession) { goWide { session.startRunning() } }
+
+    /// Wide, at 30 frames a second when the camera can. `then` runs before the lock is let go.
+    nonisolated func goWide(_ then: () -> Void = {}) {
+        guard let format = widest, (try? lockForConfiguration()) != nil else { return then() }
         defer { unlockForConfiguration() }
-        activeFormat = formats[pick]
-        session.startRunning()
+        activeFormat = format
+        if let rate = format.videoSupportedFrameRateRanges.first(where: { $0.minFrameRate < 30.5 && $0.maxFrameRate > 29.5 }) {
+            // A camera with fixed speeds only takes its own exact number back.
+            let frame = rate.maxFrameRate < 30.5 ? rate.minFrameDuration : CMTime(value: 1, timescale: 30)
+            activeVideoMinFrameDuration = frame
+            activeVideoMaxFrameDuration = frame
+        }
+        then()
     }
 }
 
-@MainActor
+@MainActor @Observable
 final class CameraRecordingManager {
     static let shared = CameraRecordingManager()
 
-    private let engine = CameraCaptureEngine()
-    private var previewPanel: NSPanel?
-    private var previewLayer: AVCaptureVideoPreviewLayer?
+    @ObservationIgnored private let engine = CameraCaptureEngine()
+    @ObservationIgnored private var previewPanel: NSPanel?
+    /// The live picture while it is in the recorder card. Nil while it floats in its own bubble.
+    private(set) var mirror: CALayer?
+    /// Before a recording you see yourself in the card. During one, in a bubble.
+    @ObservationIgnored private var floats = true
     private var activePreviewDisplayID: CGDirectDisplayID?
     private(set) var isRunning = false
     /// True once frames are actually being written to a `camera.mov`, as
@@ -113,12 +125,13 @@ final class CameraRecordingManager {
     /// finishes before "Start Recording", instead of showing up live and at
     /// the start of the recorded footage.
     @discardableResult
-    func startPreview(deviceID: String, displayID: CGDirectDisplayID?) async -> Bool {
+    func startPreview(deviceID: String, displayID: CGDirectDisplayID?, floating: Bool = true) async -> Bool {
         while true {
             while let inflight = startTask {
                 _ = await inflight.value
             }
             guard !isWriting else { return true }
+            floats = floating
             guard isRunning else { break }
             if activeDeviceID == deviceID {
                 showPreview(displayID: displayID)
@@ -207,6 +220,7 @@ final class CameraRecordingManager {
         if !isRunning || activeDeviceID != deviceID {
             guard await startPreview(deviceID: deviceID, displayID: displayID) else { return false }
         } else {
+            floats = true
             showPreview(displayID: displayID)
         }
         // A stop or cancel that landed meanwhile has already torn the camera down.
@@ -276,6 +290,13 @@ final class CameraRecordingManager {
     }
 
     private func showPreview(displayID: CGDirectDisplayID?) {
+        guard floats else {
+            if mirror == nil {
+                hidePreview()
+                mirror = engine.picture()
+            }
+            return
+        }
         // Already showing in the right place: the session (and its exposure)
         // is untouched, so recreating the panel here would only cost a
         // pointless layer swap.
@@ -317,12 +338,13 @@ final class CameraRecordingManager {
         container.layer?.borderColor = NSColor.white.withAlphaComponent(0.35).cgColor
         container.layer?.borderWidth = 1
 
-        let previewLayer = engine.makePreviewLayer()
-        previewLayer.frame = container.bounds
-        previewLayer.autoresizingMask = [.layerWidthSizable, .layerHeightSizable]
-        previewLayer.videoGravity = .resizeAspectFill
-        container.layer?.addSublayer(previewLayer)
-        self.previewLayer = previewLayer
+        let picture = engine.picture()
+        picture.frame = container.bounds
+        picture.sublayers?.forEach {
+            $0.bounds = container.bounds
+            $0.position = CGPoint(x: container.bounds.midX, y: container.bounds.midY)
+        }
+        container.layer?.addSublayer(picture)
 
         panel.contentView = container
         panel.orderFrontRegardless()
@@ -331,9 +353,7 @@ final class CameraRecordingManager {
     }
 
     private func hidePreview() {
-        // Let go of the camera before it is told to stop, so the two never wait for each other.
-        previewLayer?.session = nil
-        previewLayer = nil
+        mirror = nil
         previewPanel?.orderOut(nil)
         previewPanel = nil
         activePreviewDisplayID = nil
@@ -361,7 +381,7 @@ nonisolated private final class CameraCaptureEngine: NSObject, AVCaptureVideoDat
                 do {
                     try configureSession(device: device)
                     activeDevice = device
-                    if session.sessionPreset == .high { device.startWide(session) } else { session.startRunning() }
+                    device.startWide(session)
                     continuation.resume()
                 } catch {
                     teardownSession()
@@ -419,24 +439,20 @@ nonisolated private final class CameraCaptureEngine: NSObject, AVCaptureVideoDat
         await stopSession()
     }
 
-    func makePreviewLayer() -> AVCaptureVideoPreviewLayer {
-        let layer = AVCaptureVideoPreviewLayer(session: session)
-        if let connection = layer.connection, connection.isVideoMirroringSupported {
-            connection.automaticallyAdjustsVideoMirroring = false
-            connection.isVideoMirrored = true
-        }
-        return layer
+    /// Painted from the frames themselves. Apple's own preview layer can turn a wide camera tall when it is attached; see Lens.swift.
+    private let glass = AVSampleBufferDisplayLayer()
+    @MainActor func picture() -> CALayer {
+        let room = CALayer()
+        glass.videoGravity = .resizeAspectFill
+        room.addSublayer(glass)
+        return room
     }
 
     private func configureSession(device: AVCaptureDevice) throws {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
 
-        if session.canSetSessionPreset(.hd1280x720) {
-            session.sessionPreset = .hd1280x720
-        } else {
-            session.sessionPreset = .high
-        }
+        session.sessionPreset = .high
 
         let input = try AVCaptureDeviceInput(device: device)
         guard session.canAddInput(input) else {
@@ -497,6 +513,22 @@ nonisolated private final class CameraCaptureEngine: NSObject, AVCaptureVideoDat
         from connection: AVCaptureConnection
     ) {
         writer.writeVideoSample(sampleBuffer)
+        glass.paint(sampleBuffer)
+    }
+}
+
+extension AVSampleBufferDisplayLayer {
+    /// Shows this frame now, whatever its time says.
+    nonisolated func paint(_ sample: CMSampleBuffer) {
+        guard let pixels = CMSampleBufferGetImageBuffer(sample), let format = CMSampleBufferGetFormatDescription(sample) else { return }
+        var timing = CMSampleTimingInfo(duration: .invalid, presentationTimeStamp: CMSampleBufferGetPresentationTimeStamp(sample), decodeTimeStamp: .invalid)
+        var copy: CMSampleBuffer?
+        CMSampleBufferCreateReadyWithImageBuffer(allocator: nil, imageBuffer: pixels, formatDescription: format, sampleTiming: &timing, sampleBufferOut: &copy)
+        guard let copy, let notes = CMSampleBufferGetSampleAttachmentsArray(copy, createIfNecessary: true) as? [NSMutableDictionary] else { return }
+        notes.first?[kCMSampleAttachmentKey_DisplayImmediately] = true
+        let renderer = sampleBufferRenderer
+        if renderer.status == .failed { renderer.flush() }
+        if renderer.isReadyForMoreMediaData { renderer.enqueue(copy) }
     }
 }
 

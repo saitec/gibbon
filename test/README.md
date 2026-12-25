@@ -15,6 +15,8 @@ Every check that needs no account, in about ten minutes. It needs uv, Node and f
 | `seal.py` | Fifteen ways to reach the internet, all shut. A scene that never ends still gives you a film |
 | `mcp.py agentic`, `mcp.py immersive` | Plays the chat's part, from "make it" to a finished film. Immersive downloads four files from Sloosh |
 | `ui.sh` | Photographs every state of the film card, light and dark |
+| `Gibbon --cut-shots <film.mp4> <folder>` | Debug build only. Draws the cuts page in every state |
+| `Gibbon --again <film.mp4> [--answers folder] [--deliver folder]` | Debug build only. Makes the changes waiting in the film's `review.json` |
 | `Gibbon --home-live <repo> <folder>` | Debug build only. Opens the real window with sample recordings, so you can see the glass. `echo "3-watch dark" > <folder>/go` moves it on |
 
 `film.py kinds pop 9:16` draws one of everything into `test/work/sheet.jpg`. Look at it.

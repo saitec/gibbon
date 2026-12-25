@@ -54,6 +54,7 @@
                 }
             }
         }
+        @MainActor func pause(_ now: Bool) { note(now ? "pause" : "go on") }
         @MainActor func stop() {
             note("stop")
             switch trouble {
@@ -103,6 +104,7 @@
             Watch.start()
             clips[false] = try! await movie(320, 180, seconds: 1)
             clips[true] = try! await movie(180, 320, seconds: 1)
+            if let only, !groups.contains(where: { $0.0 == only }) { print("FAIL there is no group called \(only)"); return false }
             for round in 1...rounds {
                 let before = good, broken = bad.count, began = Date()
                 if rounds == 1 || round == 1 { print("Round \(round)") }
@@ -118,7 +120,7 @@
         }
         private static let groups: [(String, () async -> Void)] = [
             ("format", format), ("camera", camera), ("screen", screen), ("facecam", facecam), ("shelf", shelf), ("cut", cut), ("templates", templates),
-            ("cutter", cutter), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship),
+            ("cutter", cutter), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card),
         ]
         /// A case that hangs is a case that fails.
         private static func one(_ name: String, in place: String? = nil, _ work: @escaping () async throws -> Bool) async {
@@ -130,13 +132,15 @@
                     passed = false
                 }
             }
+            _ = Watch.since()
             let until = Date().addingTimeInterval(25)
             while passed == nil, Date() < until { try? await Task.sleep(for: .milliseconds(3)) }
             if passed == nil {
                 job.cancel()
                 why = " (it never came back)"
             }
-            let fine = passed == true
+            let fine = passed == true, still = Watch.since()
+            if still > 300 { print("slow \(place ?? group): \(name) held the window \(still) ms") }
             if fine { good += 1 } else { bad.append("\(place ?? group): \(name)\(why)") }
             if !fine || good <= 400 { print(fine ? "pass" : "FAIL", "\(place ?? group): \(name)\(why)") }
         }
@@ -149,21 +153,32 @@
         /// Notices when the main thread stops answering, which is what a beach ball is.
         nonisolated enum Watch {
             private static let lock = NSLock()
-            nonisolated(unsafe) private static var recent = 0, all = 0
+            nonisolated(unsafe) private static var recent = 0, all = 0, lately = 0
             static var worst: Int { lock.withLock { all } }
             static func longest() -> Int { lock.withLock { defer { recent = 0 }; return recent } }
+            static func since() -> Int { lock.withLock { defer { lately = 0 }; return lately } }
             static func start() {
                 Thread.detachNewThread {
                     while true {
                         let began = Date(), answered = DispatchSemaphore(value: 0)
                         DispatchQueue.main.async { answered.signal() }
-                        if answered.wait(timeout: .now() + 20) == .timedOut {
+                        var back = answered.wait(timeout: .now() + 0.4)
+                        // GIBBON_STALL is a folder for a picture of the main thread while it is stuck.
+                        if back == .timedOut, let to = ProcessInfo.processInfo.environment["GIBBON_STALL"] {
+                            let look = Process()
+                            look.executableURL = URL(fileURLWithPath: "/usr/bin/sample")
+                            look.arguments = ["\(getpid())", "1", "5", "-mayDie", "-file", "\(to)/\(Int(began.timeIntervalSince1970 * 1000)).txt"]
+                            look.standardOutput = FileHandle.nullDevice; look.standardError = FileHandle.nullDevice
+                            try? look.run()
+                        }
+                        if back == .timedOut { back = answered.wait(timeout: .now() + 20) }
+                        if back == .timedOut {
                             print("FAIL the app froze: the main thread did not answer for 20 seconds")
                             fflush(stdout)
                             exit(9)
                         }
                         let ms = Int(Date().timeIntervalSince(began) * 1000)
-                        lock.withLock { recent = max(recent, ms); all = max(all, ms) }
+                        lock.withLock { recent = max(recent, ms); all = max(all, ms); lately = max(lately, ms) }
                         Thread.sleep(forTimeInterval: 0.01)
                     }
                 }
@@ -215,12 +230,34 @@
         }
         static func movie(_ w: Int, _ h: Int, seconds: Double) async throws -> URL {
             let url = place(), writer = CameraMovieWriter()
-            try writer.setup(outputURL: url, width: w, height: h)
+            try await Task.detached { try writer.setup(outputURL: url, width: w, height: h) }.value
             for i in 0..<Int(seconds * 30) {
+                // The writer drops what comes too fast, the way it would with a real camera.
+                if i > 0 { try await Task.sleep(for: .milliseconds(6)) }
                 writer.writeVideoSample(frame(w, h, at: 50 + Double(i) / 30, shade: UInt8(i * 5 % 250))!)
-                try await Task.sleep(for: .milliseconds(1))
             }
             guard await writer.finish() != nil else { throw CutError("the test movie did not write") }
+            return url
+        }
+        /// A short take with the sound a Bluetooth headset sends: one channel, 16 kHz.
+        static func headset() async throws -> URL {
+            let voice = place("m4a")
+            nonisolated func write() throws {
+                let format = AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1)!
+                let file = try AVAudioFile(forWriting: voice, settings: [AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 16_000, AVNumberOfChannelsKey: 1])
+                let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 32_000)!; buffer.frameLength = 32_000
+                for i in 0..<32_000 { buffer.floatChannelData![0][i] = 0.2 * sin(Float(i) * 0.17) }
+                try file.write(from: buffer)
+            }
+            try await Task.detached { try write() }.value
+            let both = AVMutableComposition(), url = place()
+            for (file, kind) in [(AVURLAsset(url: try await movie(320, 180, seconds: 2)), AVMediaType.video), (AVURLAsset(url: voice), .audio)] {
+                let track = try await file.loadTracks(withMediaType: kind)[0]
+                try both.addMutableTrack(withMediaType: kind, preferredTrackID: kCMPersistentTrackID_Invalid)!
+                    .insertTimeRange(CMTimeRange(start: .zero, duration: CMTime(seconds: 1.9, preferredTimescale: 600)), of: track, at: .zero)
+                withExtendedLifetime(file) {}
+            }
+            try await AVAssetExportSession(asset: both, presetName: AVAssetExportPresetPassthrough)!.export(to: url, as: .mov)
             return url
         }
         private static func length(_ url: URL) async -> Double { ((try? await AVURLAsset(url: url).load(.duration).seconds) ?? 0) }
@@ -283,6 +320,28 @@
         }
         private static func camera() async {
             await one("press, talk, press: one take comes out") { let r = rig(); return await full(r) && r.box.done.count == 1 && r.box.told.isEmpty }
+            await one("pause stops the clock, and nothing else") {
+                let r = rig(); r.take.start(); guard await until(5, { r.take.stage == .recording }) else { return false }
+                r.take.pause(true); r.take.pause(true); let a = r.take.elapsed; try await Task.sleep(for: .milliseconds(200)); let b = r.take.elapsed; r.take.pause(false)
+                try await Task.sleep(for: .milliseconds(60)); let c = r.take.elapsed; r.take.stop()
+                return await settled(r) && a == b && c > b && c < b + 0.2 && r.box.done.count == 1 && r.lens.notes.filter { $0 == "pause" }.count == 1
+            }
+            await one("throw away leaves nothing behind") {
+                let r = rig(), before = RecordingSessionStore.allSessions().count; r.take.start(); guard await until(5, { r.take.stage == .recording }) else { return false }
+                r.take.drop(again: false); return await settled(r) && r.box.done.isEmpty && r.box.told.isEmpty && RecordingSessionStore.allSessions().count == before
+            }
+            await one("start over keeps only the second go") {
+                let r = rig(), before = RecordingSessionStore.allSessions().count; var lenses = 0; r.take.find = { lenses += 1; return FakeLens() }
+                r.take.start(); guard await until(5, { r.take.stage == .recording }) else { return false }
+                r.take.drop(again: true); guard await until(5, { lenses == 2 && r.take.stage == .recording }) else { return false }
+                r.take.stop(); guard await until(5, { r.take.stage == .idle }) else { return false }
+                return r.box.done.count == 1 && RecordingSessionStore.allSessions().count == before + 1
+            }
+            await one("quitting never throws a take away by mistake") {
+                let r = rig(); r.take.start(); guard await until(5, { r.take.stage == .recording }) else { return false }
+                return await r.take.finish() != nil
+            }
+            await one("the level goes from quiet to loud") { Ear.loudness(-60) == 0 && Ear.loudness(-10) == 1 && Ear.loudness(-32) > 0.4 && Ear.loudness(-32) < 0.6 }
             await one("the picture lets go before the camera closes") { let r = rig(mirror: true); return await full(r) && r.lens.notes == ["open", "record", "stop", "letGo", "close"] }
             await one("a camera that needs the main thread to close does not freeze Gibbon") { let r = rig(.needsMain, mirror: true); return await full(r) && r.box.done.count == 1 }
             await one("the same, twenty times in a row") {
@@ -525,12 +584,48 @@
                 return b.kind == .immersive && b.template?.id == "world-night" && b.shape == .tall && b.credits == 80 && !b.wantsLink && !b.picked && b.depth == .solid
             }
             await one("choices from an older Gibbon do not break it") { UserDefaults.standard.set(["kind": "cinema", "look": "gone", "shape": 9, "template": "x"], forKey: Brand.Key.choices); let c = try fresh(); c.recall(); return c.kind == .quick && c.look == nil && c.template == nil }
-            await one("a take with no talking fails kindly, not forever") {
-                let c = try fresh(); try saveWords([], c); c.pick(.quick); c.start()
-                guard await until(15, { if case .failed = c.stage { true } else { false } }) else { return false }
-                if case .failed(let text) = c.stage { return text.contains("speech") }; return false
+            await one("a take nobody talks in still becomes a film, all of it") {
+                let c = Cutter(take: Take(session: try session(try await movie(320, 180, seconds: 3)))); try saveWords([], c); c.pick(.quick); c.start()
+                guard await until(22, { if case .working = c.stage { false } else { true } }) else { return false }
+                if case .done(let film) = c.stage { let got = await length(film); return got > 2.8 && got < 4.5 && c.note.contains("no captions") }; return false
+            }
+            await one("a headset's 16 kHz voice becomes a film with sound") {
+                let c = Cutter(take: Take(session: try session(try await headset()))); try saveWords(said("one two three four five."), c); c.pick(.quick); c.start()
+                guard await until(22, { if case .working = c.stage { false } else { true } }) else { return false }
+                if case .done(let film) = c.stage { let sounds = await tracks(film, .audio); return sounds == 1 }; return false
+            }
+            await one("silence covers the whole take, and opens again for each click") {
+                let w = QuickCut.silence(30, [.init(time: 2, x: 0, y: 0), .init(time: 12, x: 0, y: 0), .init(time: 29, x: 0, y: 0)])
+                return w.count == 2 && w[0].start == 0 && w[0].end == w[1].start && near(w[1].start, 10.8) && near(w[1].end, 29.8)
+            }
+            await one("frames read in order are the frames that were asked for") {
+                // Each made-up frame has its own shade, so a wrong frame shows.
+                let url = try await movie(320, 180, seconds: 6)
+                guard let reader = await FrameReader.of(url) else { return false }
+                func shade(_ image: CGImage?) -> Int {
+                    guard let image, let c = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return -1 }
+                    c.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1)); return Int(c.data!.load(as: UInt8.self))
+                }
+                let exact = AVAssetImageGenerator(asset: AVURLAsset(url: url)); exact.requestedTimeToleranceBefore = .zero; exact.requestedTimeToleranceAfter = .zero
+                for t in [0, 1.01, 1.04, 5.5, 0.51, 2.01, 1.98, 5.9] {
+                    let want = shade(try await exact.image(at: CMTime(seconds: t, preferredTimescale: 600)).image)
+                    let got = shade(await reader.jpeg(at: t).flatMap { NSBitmapImageRep(data: $0)?.cgImage })
+                    if abs(got - want) > 3 { print("  at \(t): \(got), not \(want)"); return false }
+                }
+                return true
             }
             await one("stop goes back to choosing") { let c = try fresh(); try saveWords(said("one two three four five six seven."), c); c.pick(.quick); c.start(); c.cancel(); return c.stage == .choosing && c.picked }
+            await one("stop in the middle of a frame never takes Gibbon down") {
+                let take = try fresh().take, words = said("This is a small plan. It has two parts.")
+                let film = QuickCut.film(words: words, presses: [], camera: false, face: false, look: "daylight", shape: "16:9", seconds: 0)
+                for wait in [0, 3, 8, 15, 25, 40] {
+                    let stage = FilmStage(take: take); _ = try await stage.open(film: film, words: words, pixels: 640)
+                    let frames = (0..<4).map { i in Task { try await stage.picture(at: Double(i) / 30) } }
+                    try await Task.sleep(for: .milliseconds(wait)); stage.close()
+                    for f in frames { _ = await f.result }
+                }
+                return true
+            }
             await one("pressing Make it five times makes one film") {
                 let c = try fresh(); try saveWords(said("This is a small plan. It has two parts."), c); c.pick(.quick); var ends = 0; c.ended = { ends += 1 }
                 for _ in 0..<5 { c.start() }
@@ -552,9 +647,152 @@
             }
             await one("a finished film is found beside its take") { let c = try fresh(); try FileManager.default.createDirectory(at: c.take.workFolder, withIntermediateDirectories: true); let to = c.take.workFolder.appendingPathComponent("quick-pop-wide.mp4"); try FileManager.default.copyItem(at: clip(tall: false), to: to); return Home.films(of: c.take.session).map(\.lastPathComponent) == ["quick-pop-wide.mp4"] }
         }
+
+        // MARK: Going through the cuts
+
+        private static func review() async {
+            let words = said("This is a small | | plan. It has two parts. Um and that is the whole of it.")
+            func plan(_ scenes: [[String: Any]]) -> [String: Any] { Review.named(["scenes": scenes]) }
+            func refs(_ film: [String: Any]) -> [String] { (film["scenes"] as? [[String: Any]] ?? []).compactMap { $0["ref"] as? String } }
+            func say(_ film: [String: Any], _ i: Int) -> [[Int]] { Review.say((film["scenes"] as! [[String: Any]])[i]) }
+            let three = plan([["kind": "screen", "say": [[0, 4]]], ["kind": "screen", "join": true, "say": [[5, 8]]], ["kind": "end", "say": [[10, 16]]]])
+            await one("every cut has a name, and keeps it") { refs(three) == ["c1", "c2", "c3"] && refs(Review.named(three)) == ["c1", "c2", "c3"] }
+            await one("a name is never used twice, even after its cut is gone") {
+                var less = three; less["scenes"] = Array((three["scenes"] as! [[String: Any]]).prefix(2)) + [["kind": "words"]]; return refs(Review.named(less)) == ["c1", "c2", "c4"]
+            }
+            await one("cutting one out leaves the others alone") {
+                var r = Review(); r.toggle(.drop("c2")); let (film, told) = r.applied(to: three, words)
+                return refs(film) == ["c1", "c3"] && say(film, 0) == [[0, 4]] && told.count == 1 && told[0].ref == "c3" && told[0].text.contains("It has two parts")
+            }
+            await one("the last cut standing can not be cut out") { var r = Review(); for c in ["c1", "c2", "c3"] { r.toggle(.drop(c)) }; return refs(r.applied(to: three, words).0).count == 1 }
+            await one("a first cut never joins on to nothing") { var r = Review(); r.toggle(.drop("c1")); let f = r.applied(to: three, words).0; return (f["scenes"] as! [[String: Any]])[0]["join"] == nil }
+            await one("pressing twice takes it back") { var r = Review(); r.toggle(.drop("c1")); r.toggle(.drop("c1")); return r.moves.isEmpty && r.waiting == 0 }
+            await one("holding adds up, stops at five and goes back to nothing") {
+                var r = Review(); r.hold("c1", 1); r.hold("c1", 1); let two = r.held("c1"); for _ in 0..<9 { r.hold("c1", 1) }; let most = r.held("c1"); for _ in 0..<9 { r.hold("c1", -1) }
+                return two == 2 && most == 5 && r.moves.isEmpty
+            }
+            await one("a hold lands on the cut") { var r = Review(); r.hold("c1", 2); let (f, told) = r.applied(to: three, words); return ((f["scenes"] as! [[String: Any]])[0]["hold"] as? Double) == 2 && told[0].text == "Held 2 seconds longer" }
+            await one("tightening splits at the breath and loses no word") {
+                var r = Review(); r.toggle(.tighter("c1")); let f = r.applied(to: three, words).0
+                return Review.slack([[0, 4]], words) > 1 && say(f, 0) == [[0, 3], [4, 4]] && Review.slack([[5, 8]], words) == 0
+            }
+            await one("tighter and longer live together") { var r = Review(); r.hold("c1", 1); r.toggle(.tighter("c1")); let f = r.applied(to: three, words).0; return say(f, 0).count == 2 && (f["scenes"] as! [[String: Any]])[0]["hold"] != nil }
+            func cut(_ ref: String, _ say: [[Int]]) -> Review.Cut { .init(ref: ref, kind: "screen", at: 0, length: 1, say: say, heard: [], text: "") }
+            await one("what was left out is listed where it was said") { let g = Review.gone([cut("c1", [[0, 4]]), cut("c2", [[5, 8]]), cut("c3", [[10, 14]])], words); return g.map(\.text) == ["Um", "of it."] && g.map(\.after) == ["c2", "c3"] }
+            await one("a film with no words has nothing left out") { Review.gone([cut("c1", [])], words).isEmpty }
+            await one("brought back words go back in their place") { var r = Review(); r.toggle(.back(9, 9)); let f = r.applied(to: three, words).0; return say(f, 1) == [[5, 8], [9, 9]] }
+            await one("words from before the first cut can come back too") {
+                let late = plan([["kind": "screen", "say": [[3, 8]]]]); var r = Review(); r.toggle(.back(0, 2)); return say(r.applied(to: late, words).0, 0) == [[0, 2], [3, 8]]
+            }
+            await one("an agent can not slip code into a cut") { let s = Review.merged(["kind": "words", "ref": "c1"], ["code": "x", "module": "y", "ref": "c9", "text": "Hi", "title": NSNull()]); return s["code"] == nil && s["module"] == nil && s["ref"] as? String == "c1" && s["text"] as? String == "Hi" && s["title"] == nil }
+            await one("a drawing lands on the frame, the right way up") {
+                let c = CGContext(data: nil, width: 100, height: 100, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+                let made = NSBitmapImageRep(cgImage: Marks.drawn([[CGPoint(x: 0.1, y: 0.1), CGPoint(x: 0.9, y: 0.1)]], on: c.makeImage()!))
+                return (made.colorAt(x: 50, y: 10)?.redComponent ?? 0) > 0.8 && (made.colorAt(x: 50, y: 90)?.redComponent ?? 1) < 0.1
+            }
+            await one("a place on the line is a moment in the film") { ScrubLine.moment(50, width: 200, length: 40) == 10 && ScrubLine.moment(-9, width: 200, length: 40) == 0 && ScrubLine.moment(900, width: 200, length: 40) == 40 && ScrubLine.moment(5, width: 0, length: 40) == 0 }
+            await one("a click on a dot opens that comment, and beside it does not") {
+                let a = UUID(), b = UUID(), dots = [(a, 10.0), (b, 12.0)]
+                return ScrubLine.dot(dots, near: 52, width: 200, length: 40) == a && ScrubLine.dot(dots, near: 58, width: 200, length: 40) == b && ScrubLine.dot(dots, near: 100, width: 200, length: 40) == nil
+            }
+            await one("a fast hand ends on the last place, on the right frame") {
+                let s = Screening(); s.load(try await movie(320, 180, seconds: 3), face: nil, lead: 0, playing: false); guard await until(5, { s.length > 2 && s.player.currentItem?.status == .readyToPlay }) else { return false }
+                for i in 0..<60 { s.skim(to: Double(i) / 25); try await Task.sleep(for: .milliseconds(4)) }
+                s.skim(to: 1.2); let there = await until(5, { near(s.player.currentTime().seconds, 1.2, 0.05) }); let time = s.time; s.close(); return there && near(time, 1.2, 0.05)
+            }
+            func made() async throws -> (Cutter, URL)? {
+                let s = try session(clip(tall: false)), c = Cutter(take: Take(session: s))
+                try saveWords(said("This is a small plan. It has two parts. Here is the one. And here is the other."), c); c.pick(.quick); c.start()
+                guard await until(22, { if case .working = c.stage { false } else { true } }), case .done(let film) = c.stage else { return nil }
+                return (c, film)
+            }
+            func again(_ c: Cutter, _ film: URL) async -> Cutter { let n = Cutter(take: c.take); n.engine = .claudeApp; n.errand = .revise(film); n.start(); _ = await until(22, { if case .working = n.stage { false } else { true } }); return n }
+            await one("a finished film comes with its cuts") { guard let (_, film) = try await made(), let r = Review.load(film), let v = r.latest else { return false }; let l = await length(film); return v.n == 1 && !v.cuts.isEmpty && near(v.length, l) && v.cuts[0].heard.count > 3 }
+            await one("holding a cut makes version 2, longer, and keeps version 1") {
+                guard let (c, film) = try await made(), var r = Review.load(film) else { return false }
+                r.hold("c1", 1); try r.save(film); let was = r.latest!.length, n = await again(c, film); guard n.stage == .done(film), let now = Review.load(film) else { return false }
+                let one = await length(Review.movie(1, of: film)), two = await length(film)
+                return now.versions.map(\.n) == [1, 2] && now.moves.isEmpty && near(one, was) && near(two, was + 1) && now.latest?.changes.map(\.text) == ["Held 1 second longer"] && Home.films(of: c.take.session).count == 1
+            }
+            await one("stopping half way keeps the film and every note") {
+                guard let (c, film) = try await made(), var r = Review.load(film) else { return false }
+                r.hold("c1", 1); try r.save(film); let was = try Data(contentsOf: film); let n = Cutter(take: c.take); n.errand = .revise(film); n.start(); try await Task.sleep(for: .milliseconds(250)); n.cancel(); try await Task.sleep(for: .milliseconds(600))
+                let left = try Data(contentsOf: film); return n.stage == .choosing && left == was && Review.load(film) == r
+            }
+            await one("a note gets an answer, and only what it asked for changes") {
+                guard let (c, film) = try await made(), var r = Review.load(film), let v = r.latest else { return false }
+                let desk = place("answers"); try FileManager.default.createDirectory(at: desk, withIntermediateDirectories: true); Harness.answers = desk; defer { Harness.answers = nil }
+                let note = Review.Note(version: 1, ref: v.cuts[0].ref, at: 0.5, text: "Hold this longer", marks: [[CGPoint(x: 0.2, y: 0.2), CGPoint(x: 0.6, y: 0.6)]])
+                r.notes = [note]; try r.save(film)
+                let cuts = v.cuts.indices.map { "{\"was\":\($0),\"set\":\($0 == 0 ? "{\"hold\":1}" : "{}")}" }.joined(separator: ",")
+                try Data("{\"cuts\":[\(cuts)],\"replies\":[{\"note\":1,\"did\":\"Holds one second longer\",\"cut\":0}],\"questions\":[{\"cut\":0,\"ask\":\"How long?\",\"lean\":\"One is enough.\",\"used\":0,\"options\":[{\"name\":\"One\",\"set\":{\"hold\":1}},{\"name\":\"Three\",\"set\":{\"hold\":3}}]}]}".utf8).write(to: desk.appendingPathComponent("revise.json"))
+                let n = await again(c, film); guard n.stage == .done(film), let now = Review.load(film), let q = now.questions.first else { print("  ", n.stage); return false }
+                let asked = try String(contentsOf: desk.appendingPathComponent("revise.txt"), encoding: .utf8)
+                return now.notes[0].answered == 2 && now.notes[0].replies.map(\.text) == ["Holds one second longer"] && now.latest?.changes.count == 1 && asked.contains("Hold this longer") && asked.contains("note-1.jpg") && FileManager.default.fileExists(atPath: c.take.workFolder.appendingPathComponent("note-1.jpg").path)
+                    && now.open.isEmpty && q.version == 2 && FileManager.default.fileExists(atPath: Review.still(q, 1, of: film).path)
+            }
+            await one("an empty answer leaves the film alone") {
+                guard let (c, film) = try await made(), var r = Review.load(film) else { return false }
+                let desk = place("answers"); try FileManager.default.createDirectory(at: desk, withIntermediateDirectories: true); Harness.answers = desk; defer { Harness.answers = nil }
+                r.notes = [.init(version: 1, ref: "c1", at: 0.2, text: "Hm")]; try r.save(film); try Data("{\"cuts\":[],\"replies\":[]}".utf8).write(to: desk.appendingPathComponent("revise.json"))
+                let n = await again(c, film); if case .failed = n.stage { return Review.load(film) == r }; return false
+            }
+            await one("making the film again starts over, and says so") {
+                guard let (c, film) = try await made(), var r = Review.load(film) else { return false }
+                r.notes = [.init(version: 1, ref: "c1", at: 0.2, text: "Hm")]; r.hold("c1", 1); try r.save(film); c.start(); guard await until(22, { if case .working = c.stage { false } else { true } }), let now = Review.load(film) else { return false }
+                return now.versions.count == 2 && now.waiting == 0 && now.latest?.changes.map(\.text) == ["Started over"] && Set(now.versions[0].cuts.map(\.ref)).isDisjoint(with: now.versions[1].cuts.map(\.ref))
+            }
+            await one("approving hands over the whole folder") {
+                guard let (c, film) = try await made(), Review.load(film) != nil else { return false }
+                let to = place("out"), n = Cutter(take: c.take); n.errand = .deliver(film, version: 1, to: to, title: "My plan"); n.start()
+                guard await until(24, { if case .working = n.stage { false } else { true } }), n.stage == .done(film), let folder = n.delivered else { return false }
+                let files = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), track = try await AVURLAsset(url: folder.appendingPathComponent("My plan, 4K.mp4")).loadTracks(withMediaType: .video)[0]
+                let size = try await track.load(.naturalSize), srt = try String(contentsOf: folder.appendingPathComponent("My plan.srt"), encoding: .utf8)
+                return files.isSuperset(of: ["My plan, 4K.mp4", "My plan.mp4", "My plan.srt", "My plan, picture 1.png"]) && size.width == 3840 && srt.contains("This is a small plan.") && srt.hasPrefix("1\n00:00:00,") && Review.load(film)?.approved == 1
+            }
+            await one("a film from before versions gets its cuts back") {
+                guard let (c, film) = try await made() else { return false }
+                try FileManager.default.removeItem(at: Review.folder(of: film)); let yes = await Cutter(take: c.take).adopt(film); let twice = await Cutter(take: c.take).adopt(film)
+                return yes && !twice && Review.load(film)?.versions.count == 1
+            }
+            await one("another film's plan is never taken for this one's") {
+                guard let (c, film) = try await made() else { return false }
+                try FileManager.default.removeItem(at: Review.folder(of: film)); let other = film.deletingLastPathComponent().appendingPathComponent("quick-pop-tall.mp4"); try FileManager.default.copyItem(at: film, to: other)
+                return await !Cutter(take: c.take).adopt(other)
+            }
+        }
         private static func saveWords(_ words: [RecordingTranscriptWord], _ c: Cutter) throws {
             try FileManager.default.createDirectory(at: c.take.workFolder, withIntermediateDirectories: true)
             try JSONEncoder().encode(words).write(to: c.take.workFolder.appendingPathComponent("words.json"))
+        }
+
+        // MARK: The recorder card, for real
+
+        private static func card() async {
+            let bar = RecordingBarPresenter.shared, set = UserDefaults.standard
+            set.set("", forKey: GibbonPreferences.recordingCameraDeviceIDKey); set.set("", forKey: GibbonPreferences.recordingMicrophoneDeviceIDKey)
+            set.set("screen", forKey: "recorderSource")
+            func panel() -> NSPanel? { NSApp.windows.compactMap { $0 as? NSPanel }.first { $0.isVisible && $0.frame.height > RecorderCard.tallest } }
+            /// GIBBON_SHOTS is a folder to draw the real panel into.
+            func draw(_ name: String) {
+                guard let to = ProcessInfo.processInfo.environment["GIBBON_SHOTS"], let view = panel()?.contentView, let map = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+                view.cacheDisplay(in: view.bounds, to: map); try? map.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: to).appendingPathComponent("panel-\(name).png"))
+            }
+            await one("the card opens, whole, on the screen") {
+                bar.showPicker(); try await Task.sleep(for: .milliseconds(500)); draw("ready")
+                guard let frame = bar.barFrame, let room = NSScreen.screens.first(where: { $0.frame.intersects(frame) })?.visibleFrame else { return false }
+                return bar.shown && bar.mode == .picker && frame.width == RecorderCard.width && frame.height > 400 && room.insetBy(dx: -1, dy: -1).contains(frame)
+            }
+            await one("with no camera chosen, no camera wakes up") { !CameraRecordingManager.shared.isRunning && CameraRecordingManager.shared.mirror == nil }
+            await one("the script opens on top and still fits") {
+                bar.toggleTeleprompter(); try await Task.sleep(for: .milliseconds(700)); draw("script")
+                guard let frame = bar.barFrame, let room = NSScreen.screens.first(where: { $0.frame.intersects(frame) })?.visibleFrame else { return false }
+                bar.toggleTeleprompter(); try await Task.sleep(for: .milliseconds(500)); return room.insetBy(dx: -1, dy: -1).contains(frame)
+            }
+            await one("close puts it away") { bar.close(); return !bar.shown && panel() == nil }
+            await one("the shortcut closes it all the way") { bar.togglePicker(); let up = bar.shown; bar.togglePicker(); return up && !bar.shown && !CameraRecordingManager.shared.isRunning }
+            await one("open and close thirty times ends closed") { for _ in 0..<30 { bar.showPicker(); bar.close() }; return !bar.shown && panel() == nil }
+            await one("just me shows the card before the camera is awake") { bar.showCamera(); try await Task.sleep(for: .milliseconds(300)); let up = bar.shown && bar.mode == .recording && panel() != nil; bar.hide(); return up && !bar.shown }
         }
 
         // MARK: Folders and links
@@ -647,7 +885,7 @@
         // MARK: What is in the box
 
         private static func ship() async {
-            await one("the waiting gibbon draws on this Mac") { GibbonWait.complaint().map { print($0); return false } ?? true }
+            await one("the waiting gibbon draws on this Mac") { await GibbonWait.complaint().map { print($0); return false } ?? true }
             await one("every pose of the gibbon is there") { ["hang", "hang-blink", "camera", "film", "sit"].allSatisfy { GibbonPicture.image($0) != nil } }
             await one("18 styles load") { EditStyle.all.count == 18 }
             await one("the film engine is there") { ["film.js", "made.js", "three.js", "index.html", "kit.md"].allSatisfy { FileManager.default.fileExists(atPath: Bundle.main.resourceURL!.appendingPathComponent("Film/\($0)").path) } }

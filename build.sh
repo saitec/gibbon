@@ -13,7 +13,16 @@ for f in MemberImportVisibility DisableOutwardActorInference InferSendableFromCa
 done
 [[ $M = debug ]] && FLAGS+=(-Onone -D DEBUG -g) || FLAGS+=(-O -wmo -gnone)
 find App -name '*.swift' | sort > $B/files
-swiftc $FLAGS -num-threads 10 -o $B/$NAME @$B/files
+if [[ $M = debug ]]; then
+  # Debug remembers what it built, so a small change takes seconds and not minutes.
+  mkdir -p $B/o
+  { print '{'; print "\"\": {\"swift-dependencies\": \"$B/o/all.swiftdeps\", \"swiftmodule\": \"$B/o/all.swiftmodule\"}"
+    while read -r f; do o=$B/o/${${f%.swift}//\//-}; print ",\"$f\": {\"object\": \"$o.o\", \"swift-dependencies\": \"$o.swiftdeps\"}"; done < $B/files
+    print '}'; } > $B/map.json
+  swiftc $FLAGS -incremental -enable-batch-mode -output-file-map $B/map.json -j 8 -emit-executable -o $B/$NAME @$B/files
+else
+  swiftc $FLAGS -num-threads 10 -o $B/$NAME @$B/files
+fi
 
 A=$B/$NAME.app; R=$A/Contents/Resources; I=$A/Contents/Info.plist
 rm -rf $A; mkdir -p $A/Contents/MacOS $R/{Film,Sound,Mascot,Previews,Styles}

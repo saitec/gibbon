@@ -1,5 +1,5 @@
 //  WatchPage.swift
-//  One recording: watch it, share it, see what is in it. No timeline and no tools until someone asks.
+//  One recording: watch it, share it, see what is in it. There is no timeline. A finished film opens in ReviewPage.swift.
 
 import AVFoundation
 import SwiftUI
@@ -78,6 +78,11 @@ struct WatchPage: View {
         .task {
             small = await CaptureLibraryThumbnails.shared.image(for: item)
             await listen()
+        }
+        .task(id: home.film) {
+            // An older film gets its cuts back if its plan is still here. Then ReviewPage takes over.
+            guard let film = home.film, let session, home.posed == nil, !TinyWindow.shared.isBusy else { return }
+            if await Cutter(take: Take(session: session)).adopt(film) { home.reload(film) }
         }
     }
 
@@ -248,7 +253,7 @@ private struct Moment: View {
 }
 
 /// Click the name to change it.
-private struct NameField: View {
+struct NameField: View {
     let item: CaptureLibraryItem
     @State private var text = ""
     @FocusState private var typing: Bool
@@ -282,15 +287,15 @@ struct ShareBar: View {
         VStack(alignment: .trailing, spacing: 6) {
             GlassEffectContainer(spacing: 8) { HStack(spacing: 8) {
                 Menu {
+                    Button("Save to Downloads") { save() }.keyboardShortcut("s")
+                    if !cloud.isConfigured { Button("Set up links") { SettingsWindowController.show(tab: .cloud) } }
                     if cloud.isConfigured { Button(item.isVideo ? "Copy the video" : "Copy the picture") { copy() } }
                     ItemMenu(item: item, home: home, model: model)
                 } label: {
                     Image(systemName: "ellipsis").font(.system(size: 16, weight: .bold)).frame(width: 22, height: 28).accessibilityLabel("More")
                 }
                 .menuStyle(.button).buttonStyle(.glass).buttonBorderShape(.circle).menuIndicator(.hidden).fixedSize()
-                big("Save", "arrow.down.to.line") { save() }.keyboardShortcut("s")
                 big("Share", "square.and.arrow.up") { send() }.background(Anchor(view: anchor))
-                if !cloud.isConfigured { big("Get a link", "link") { SettingsWindowController.show(tab: .cloud) }.help("Links need a place online. Set yours up once.") }
                 if cloud.isConfigured {
                     big("Copy link", "link", main: true) { link() }.keyboardShortcut("c", modifiers: [.command, .shift])
                 } else {
@@ -387,6 +392,9 @@ final class Screening {
     /// Where to begin the next file.
     @ObservationIgnored var start = 0.0
     @ObservationIgnored private var lead = 0.0
+    @ObservationIgnored private var end: Double?
+    @ObservationIgnored private var wanted: Double?
+    @ObservationIgnored private var seeking = false
     @ObservationIgnored private var watch: Any?
     @ObservationIgnored private var turn = 0
 
@@ -396,6 +404,7 @@ final class Screening {
         let begin = start
         start = 0
         self.lead = lead
+        end = nil
         hasFace = camera != nil
         time = begin
         length = 0
@@ -427,10 +436,18 @@ final class Screening {
         guard now.isFinite else { return }
         if playing || abs(now - time) > 0.3 { time = now }
         if length > 0, now >= length - 0.06, playing { pause() }
+        if let end, playing, now >= end - 0.05 { pause() }
         if hasFace, playing, abs(face.currentTime().seconds - (now - lead)) > 0.15, now >= lead { follow(now) }
     }
     private func follow(_ now: Double) {
         face.seek(to: CMTime(seconds: max(0, now - lead), preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+    }
+    /// Plays one piece and stops on its last frame, so the next cut never flashes by.
+    func play(from: Double, to: Double?, go: Bool) {
+        end = to
+        player.currentItem?.forwardPlaybackEndTime = to.map { CMTime(seconds: $0 - 0.034, preferredTimescale: 600) } ?? .invalid
+        jump(to: from)
+        go ? play() : pause()
     }
     func play() {
         if length > 0, time >= length - 0.1 { jump(to: 0) }
@@ -450,6 +467,27 @@ final class Screening {
         player.seek(to: CMTime(seconds: when, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
         if hasFace { follow(when) }
     }
+    /// For moving along the line: only the newest place counts, so a fast hand never leaves a queue of old frames behind.
+    func skim(to when: Double) {
+        let when = max(0, length > 0 ? min(length - 0.04, when) : when)
+        time = when
+        end = nil
+        player.currentItem?.forwardPlaybackEndTime = .invalid
+        wanted = when
+        if !seeking { chase() }
+    }
+    private func chase() {
+        guard let now = wanted else { return }
+        wanted = nil
+        seeking = true
+        player.seek(to: CMTime(seconds: now, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: CMTime(value: 1, timescale: 30)) { [weak self] _ in
+            Task { @MainActor in
+                self?.seeking = false
+                self?.chase()
+            }
+        }
+        if hasFace { follow(now) }
+    }
     func close() {
         pause()
         if let watch { player.removeTimeObserver(watch) }
@@ -462,7 +500,6 @@ final class Screening {
 struct Theatre: View {
     let screening: Screening, chapters: [Chapter]
     @State private var over = false
-    @State private var dragging = false
 
     var body: some View {
         GeometryReader { room in
@@ -486,7 +523,7 @@ struct Theatre: View {
                 }
                 controls.padding(.horizontal, 18).padding(.vertical, 10).glassEffect(.clear.tint(.black.opacity(0.35)), in: .rect(cornerRadius: 22)).padding(14)
                     .frame(maxHeight: .infinity, alignment: .bottom)
-                .opacity(over || dragging || !screening.playing ? 1 : 0)
+                .opacity(over || !screening.playing ? 1 : 0)
             }
             .frame(width: size.width, height: size.height).clipShape(.rect(cornerRadius: 24)).shadow(color: .black.opacity(0.35), radius: 30, y: 12)
             .onHover { over = $0 }.animation(.easeOut(duration: 0.18), value: over).animation(
@@ -498,51 +535,30 @@ struct Theatre: View {
     }
 
     private var controls: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            GeometryReader { bar in
-                let width = bar.size.width
-                HStack(spacing: 3) {
-                    ForEach(Array(parts.enumerated()), id: \.offset) { _, part in
-                        let share = (part.1 - part.0) / max(0.01, screening.length)
-                        let done = min(1, max(0, (screening.time - part.0) / max(0.01, part.1 - part.0)))
-                        Capsule().fill(.white.opacity(0.32)).overlay(alignment: .leading) {
-                            GeometryReader { one in Capsule().fill(.white).frame(width: one.size.width * done) }
-                        }
-                        .clipShape(.capsule).frame(width: max(2, (width - 3 * Double(parts.count - 1)) * share))
-                    }
-                }
-                .frame(height: over || dragging ? 7 : 5).frame(maxHeight: .infinity).contentShape(.rect)
-                .gesture(
-                    DragGesture(minimumDistance: 0).onChanged { move in
-                        dragging = true
-                        screening.jump(to: move.location.x / max(1, width) * screening.length)
-                    }.onEnded { _ in dragging = false })
-            }
-            .frame(height: 18)
-            .accessibilityElement().accessibilityLabel("Time").accessibilityValue(clock(screening.time)).accessibilityAdjustableAction { way in
-                screening.jump(to: screening.time + (way == .increment ? 5 : -5))
-            }
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 2) {
+            ScrubLine(time: screening.time, length: screening.length, tint: AnyShapeStyle(.white), move: { screening.skim(to: $0) })
+            HStack(spacing: 16) {
+                hop(-5, "gobackward.5")
                 Button { screening.toggle() } label: {
                     Image(systemName: screening.playing ? "pause.fill" : "play.fill").font(.system(size: 14)).frame(width: 20, height: 20).contentShape(
                         .rect)
                 }.buttonStyle(.plain).accessibilityLabel(screening.playing ? "Pause" : "Play")
-                Text("\(clock(screening.time)) / \(clock(screening.length))").font(.system(size: 13, weight: .medium)).monospacedDigit()
+                hop(5, "goforward.5")
+                Text("\(clock(screening.time)) of \(clock(screening.length))").font(.system(size: 13, weight: .medium)).monospacedDigit()
                 if let now = chapters.last(where: { $0.at <= screening.time + 0.05 }) {
                     Text(now.title).font(.system(size: 13)).opacity(0.75).lineLimit(1)
                 }
-                Spacer()
+                Spacer(minLength: 0)
             }
         }
         .foregroundStyle(.white)
     }
-    /// One piece of the bar for each chapter.
-    private var parts: [(Double, Double)] {
-        let marks = chapters.map(\.at).filter { $0 > 0 && $0 < screening.length }
-        return Array(zip([0] + marks, marks + [max(0.01, screening.length)]))
+    /// Small steps. The line, the chapters and the words are for big ones.
+    private func hop(_ by: Double, _ icon: String) -> some View {
+        Button { screening.jump(to: screening.time + by) } label: { Image(systemName: icon).font(.system(size: 15, weight: .medium)).frame(width: 24, height: 24).contentShape(.rect) }.buttonStyle(.plain)
+            .accessibilityLabel(by < 0 ? "Back 5 seconds" : "Forward 5 seconds")
     }
-
-    private struct Picture: NSViewRepresentable {
+    struct Picture: NSViewRepresentable {
         let player: AVPlayer
         var fills = false
         func makeNSView(context: Context) -> FilmLayer {
@@ -556,16 +572,22 @@ struct Theatre: View {
 }
 
 #if DEBUG
-    /// A drawn picture of the window cannot hold video, so the docs get one still.
-    private struct Posed: View {
-        let player: AVPlayer
-        @State private var still: CGImage?
-        var body: some View {
-            ZStack { if let still { Image(decorative: still, scale: 1).resizable().scaledToFit() } }
-                .task(id: player.currentItem.map(ObjectIdentifier.init)) {
-                    guard let asset = player.currentItem?.asset else { return }
-                    still = try? await AVAssetImageGenerator(asset: asset).image(at: CMTime(seconds: 6, preferredTimescale: 600)).image
-                }
+    extension Theatre {
+        /// A drawn picture of the window cannot hold video, so the docs get one still.
+        struct Posed: View {
+            let player: AVPlayer
+            var time = 6.0
+            @State private var still: CGImage?
+            private struct Spot: Equatable { let item: ObjectIdentifier?, time: Double }
+            var body: some View {
+                ZStack { if let still { Image(decorative: still, scale: 1).resizable().scaledToFit() } }
+                    .task(id: Spot(item: player.currentItem.map(ObjectIdentifier.init), time: time)) {
+                        guard let asset = player.currentItem?.asset as? AVURLAsset else { return }
+                        let picture = try? await AVAssetImageGenerator.exact(asset.url, at: time)
+                        // An older, slower picture must not land on top of a newer one.
+                        if !Task.isCancelled { still = picture }
+                    }
+            }
         }
     }
 #endif

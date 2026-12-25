@@ -7,38 +7,15 @@ import AppKit
 @MainActor
 enum FilmMaker {
     static func render(stages: [FilmStage], layout: FilmLayout, take: Take, fps: Int32 = 30, to url: URL, progress: (Double) -> Void) async throws {
-        let picture = take.workFolder.appendingPathComponent("picture.mp4")
-        let sound = take.workFolder.appendingPathComponent("sound.m4a")
-        for file in [picture, sound] { try? FileManager.default.removeItem(at: file) }
-        let writer = try AVAssetWriter(outputURL: picture, fileType: .mp4)
-        let input = AVAssetWriterInput(
-            mediaType: .video,
-            outputSettings: [
-                AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: layout.width, AVVideoHeightKey: layout.height,
-                AVVideoColorPropertiesKey: [
-                    AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
-                    AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
-                ],
-                AVVideoCompressionPropertiesKey: [
-                    AVVideoAverageBitRateKey: layout.width * layout.height * 6, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
-                    AVVideoMaxKeyFrameIntervalKey: fps * 2,
-                ],
-            ])
-        input.expectsMediaDataInRealTime = false
-        let adaptor = AVAssetWriterInputPixelBufferAdaptor(
-            assetWriterInput: input,
-            sourcePixelBufferAttributes: [
-                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: layout.width,
-                kCVPixelBufferHeightKey as String: layout.height,
-            ])
-        writer.add(input)
-        guard writer.startWriting() else { throw writer.error ?? CutError("The film file could not be created.") }
+        // Names of their own, so throwing them away later never touches the next film's.
+        let scraps = FileManager.default.temporaryDirectory, name = UUID().uuidString
+        let picture = scraps.appendingPathComponent(name + "-picture.mp4"), sound = scraps.appendingPathComponent(name + "-sound.m4a")
+        let reel = Reel(layout.width, layout.height, fps: fps)
         defer {
-            if writer.status == .writing { writer.cancelWriting() }
-            for file in [picture, sound] { try? FileManager.default.removeItem(at: file) }
+            reel.drop()
+            toss(picture, sound)
         }
-        writer.startSession(atSourceTime: .zero)
-        let space = CGColorSpace(name: CGColorSpace.sRGB)!
+        try await reel.open(picture)
         let frames = Int(layout.duration * Double(fps))
         // Most of the time goes to waiting for WebKit, so several stages each draw every n-th frame, a little ahead.
         var waiting: [Task<CGImage, any Error>] = []
@@ -61,27 +38,10 @@ enum FilmMaker {
             try Task.checkCancellation()
             let image = try await waiting.removeFirst().value
             if frame + stages.count * 2 < frames { order(frame + stages.count * 2) }
-            var buffer: CVPixelBuffer?
-            guard let pool = adaptor.pixelBufferPool, CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer) == kCVReturnSuccess, let buffer else {
-                throw CutError("The Mac ran out of memory while drawing.")
-            }
-            CVPixelBufferLockBaseAddress(buffer, [])
-            let context = CGContext(
-                data: CVPixelBufferGetBaseAddress(buffer), width: layout.width, height: layout.height, bitsPerComponent: 8,
-                bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: space,
-                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-            context?.interpolationQuality = .high
-            context?.draw(image, in: CGRect(x: 0, y: 0, width: layout.width, height: layout.height))
-            CVPixelBufferUnlockBaseAddress(buffer, [])
-            while !input.isReadyForMoreMediaData { try await Task.sleep(for: .milliseconds(4)) }
-            guard adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: fps)) else {
-                throw writer.error ?? CutError("A frame could not be saved.")
-            }
+            try await reel.add(image, at: frame)
             progress(Double(frame + 1) / Double(frames))
         }
-        input.markAsFinished()
-        await writer.finishWriting()
-        if let error = writer.error { throw error }
+        try await reel.finish()
         try await mix(layout: layout, take: take, to: sound)
 
         let both = AVMutableComposition()
@@ -100,14 +60,17 @@ enum FilmMaker {
         export.shouldOptimizeForNetworkUse = true
         // An older film of the same name stays until this one is whole. Stop or a crash never leaves the person with nothing.
         let fresh = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
-        defer { try? FileManager.default.removeItem(at: fresh) }
+        defer { toss(fresh) }
         try await export.export(to: fresh, as: .mp4)
         withExtendedLifetime(parts) {}
         try Task.checkCancellation()
-        try? FileManager.default.removeItem(at: picture)
-        try? FileManager.default.removeItem(at: url)
-        try FileManager.default.moveItem(at: fresh, to: url)
+        try await Task.detached {
+            try? FileManager.default.removeItem(at: url)
+            try FileManager.default.moveItem(at: fresh, to: url)
+        }.value
     }
+    /// Deleting a big file can take a second on a busy disk, and the window should not wait for it.
+    private static func toss(_ files: URL...) { Task.detached { for file in files { try? FileManager.default.removeItem(at: file) } } }
 
     /// Real sounds for things that happen on screen. Each file plays at most once in a film, and no sweep of any kind is in the box.
     private static let effects: [String: [String]] = [
@@ -208,28 +171,47 @@ enum FilmMaker {
             level.setVolume(0.34, at: .zero)
         }
         guard whole.tracks.contains(where: { !$0.segments.isEmpty }),
-            let export = AVAssetExportSession(asset: whole, presetName: AVAssetExportPresetAppleM4A)
+            let reader = try? AVAssetReader(asset: whole)
         else { throw CutError("The sound could not be mixed.") }
         let mix = AVMutableAudioMix()
         mix.inputParameters = levels
-        export.audioMix = mix
-        export.timeRange = CMTimeRange(start: .zero, duration: length)
-        let rough = url.deletingPathExtension().appendingPathExtension("rough.m4a")
-        for old in [rough, url] { try? FileManager.default.removeItem(at: old) }
-        try await export.export(to: rough, as: .m4a)
+        // Always mixed at 48 kHz in stereo. A headset records at 16 kHz, and a film that kept that could not be saved at all.
+        let output = AVAssetReaderAudioMixOutput(
+            audioTracks: whole.tracks.filter { !$0.segments.isEmpty },
+            audioSettings: [
+                AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 48_000, AVNumberOfChannelsKey: 2, AVLinearPCMBitDepthKey: 32,
+                AVLinearPCMIsFloatKey: true, AVLinearPCMIsBigEndianKey: false, AVLinearPCMIsNonInterleaved: false,
+            ])
+        output.audioMix = mix
+        reader.add(output)
+        reader.timeRange = CMTimeRange(start: .zero, duration: length)
+        try? FileManager.default.removeItem(at: url)
+        nonisolated(unsafe) let (from, pieces) = (reader, output)
+        let frames = Int(layout.duration * 48_000)
+        try await Task.detached { try master(from, pieces, frames: frames, to: url) }.value
         withExtendedLifetime(files) {}
-        defer { try? FileManager.default.removeItem(at: rough) }
-        try await Task.detached { try master(rough, to: url) }.value
     }
 
     /// Brings the whole film to the level people expect online, and catches single loud syllables before they clip.
-    nonisolated private static func master(_ from: URL, to: URL) throws {
-        let source = try AVAudioFile(forReading: from)
-        let rate = source.processingFormat.sampleRate
-        guard let sound = AVAudioPCMBuffer(pcmFormat: source.processingFormat, frameCapacity: AVAudioFrameCount(source.length)) else {
-            throw CutError("The sound could not be finished.")
+    nonisolated private static func master(_ reader: AVAssetReader, _ output: AVAssetReaderOutput, frames: Int, to: URL) throws {
+        let rate = 48_000.0
+        guard let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 2),
+            let sound = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(max(1, frames))), let into = sound.floatChannelData,
+            reader.startReading()
+        else { throw reader.error ?? CutError("The sound could not be finished.") }
+        var at = 0
+        while let sample = output.copyNextSampleBuffer() {
+            guard let block = CMSampleBufferGetDataBuffer(sample) else { continue }
+            var raw = [Float](repeating: 0, count: CMBlockBufferGetDataLength(block) / 4)
+            CMBlockBufferCopyDataBytes(block, atOffset: 0, dataLength: raw.count * 4, destination: &raw)
+            let size = min(raw.count / 2, frames - at)
+            for i in 0..<max(0, size) { (into[0][at + i], into[1][at + i]) = (raw[i * 2], raw[i * 2 + 1]) }
+            at += max(0, size)
         }
-        try source.read(into: sound)
+        if let error = reader.error { throw error }
+        // A mix that ends early is quiet to the end, so the film and its sound are the same length.
+        for i in at..<max(at, frames) { (into[0][i], into[1][i]) = (0, 0) }
+        sound.frameLength = AVAudioFrameCount(frames)
         guard let data = sound.floatChannelData else { throw CutError("The sound could not be finished.") }
         let count = Int(sound.frameLength)
         let channels = Int(sound.format.channelCount)
@@ -296,7 +278,7 @@ enum FilmMaker {
     }
 
     /// Brings any microphone to the same speaking level: the loud part of speech lands near -12 dB, and quiet rooms are not pumped past 12 dB.
-    private static func voiceGain(_ asset: AVAsset, _ track: AVAssetTrack) async throws -> Float {
+    @concurrent nonisolated private static func voiceGain(_ asset: AVAsset, _ track: AVAssetTrack) async throws -> Float {
         let reader = try AVAssetReader(asset: asset)
         let output = AVAssetReaderTrackOutput(
             track: track,
@@ -326,5 +308,81 @@ enum FilmMaker {
         guard loud.count > 10 else { return 1 }
         loud.sort()
         return min(4, max(0.2, 0.24 / max(0.001, loud[Int(Double(loud.count) * 0.92)])))
+    }
+}
+
+/// Writes pictures to H.264 on a thread of its own, so the window never waits for the encoder.
+nonisolated private final class Reel: @unchecked Sendable {
+    private let queue = DispatchQueue(label: "ai.sloosh.gibbon.reel", qos: .userInitiated)
+    private let width: Int, height: Int, fps: Int32
+    private var writer: AVAssetWriter?, input: AVAssetWriterInput?, adaptor: AVAssetWriterInputPixelBufferAdaptor?
+    init(_ width: Int, _ height: Int, fps: Int32) { (self.width, self.height, self.fps) = (width, height, fps) }
+
+    private func work<T: Sendable>(_ job: @escaping @Sendable () throws -> T) async throws -> T {
+        try await withCheckedThrowingContinuation { answer in queue.async { answer.resume(with: Result { try job() }) } }
+    }
+    func open(_ url: URL) async throws {
+        try await work { [self] in
+            let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
+            let input = AVAssetWriterInput(
+                mediaType: .video,
+                outputSettings: [
+                    AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: width, AVVideoHeightKey: height,
+                    AVVideoColorPropertiesKey: [
+                        AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2, AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+                        AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
+                    ],
+                    AVVideoCompressionPropertiesKey: [
+                        AVVideoAverageBitRateKey: width * height * 3, AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
+                        AVVideoMaxKeyFrameIntervalKey: fps * 2,
+                    ],
+                ])
+            input.expectsMediaDataInRealTime = false
+            adaptor = AVAssetWriterInputPixelBufferAdaptor(
+                assetWriterInput: input,
+                sourcePixelBufferAttributes: [
+                    kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width,
+                    kCVPixelBufferHeightKey as String: height,
+                ])
+            writer.add(input)
+            guard writer.startWriting() else { throw writer.error ?? CutError("The film file could not be created.") }
+            writer.startSession(atSourceTime: .zero)
+            (self.writer, self.input) = (writer, input)
+        }
+    }
+    func add(_ image: CGImage, at frame: Int) async throws {
+        try await work { [self] in
+            guard let input, let adaptor else { throw CancellationError() }
+            var buffer: CVPixelBuffer?
+            guard let pool = adaptor.pixelBufferPool, CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer) == kCVReturnSuccess, let buffer else {
+                throw CutError("The Mac ran out of memory while drawing.")
+            }
+            CVPixelBufferLockBaseAddress(buffer, [])
+            let context = CGContext(
+                data: CVPixelBufferGetBaseAddress(buffer), width: width, height: height, bitsPerComponent: 8,
+                bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+            context?.interpolationQuality = .high
+            context?.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            CVPixelBufferUnlockBaseAddress(buffer, [])
+            while !input.isReadyForMoreMediaData, writer?.status == .writing { Thread.sleep(forTimeInterval: 0.002) }
+            guard adaptor.append(buffer, withPresentationTime: CMTime(value: CMTimeValue(frame), timescale: fps)) else {
+                throw writer?.error ?? CutError("A frame could not be saved.")
+            }
+        }
+    }
+    func finish() async throws {
+        let done = try await work { [self] in
+            input?.markAsFinished()
+            return writer
+        }
+        await done?.finishWriting()
+        if let error = done?.error { throw error }
+    }
+    func drop() {
+        queue.async { [self] in
+            if writer?.status == .writing { writer?.cancelWriting() }
+            (writer, input, adaptor) = (nil, nil, nil)
+        }
     }
 }

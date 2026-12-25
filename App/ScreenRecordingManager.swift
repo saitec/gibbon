@@ -623,9 +623,10 @@ final class ScreenRecordingManager {
 
         if let microphoneID = requested.microphoneDeviceID {
             if RecordingDeviceCatalog.microphone(withID: microphoneID) == nil {
-                resolved.microphoneDeviceID = nil
-                GibbonPreferences.recordingMicrophoneDeviceID = ""
-                warnings.append("The selected microphone is no longer available, so it was turned off.")
+                // Their pick stays saved: headphones come back.
+                let spare = OneKey.microphone()
+                resolved.microphoneDeviceID = spare?.uniqueID
+                warnings.append(spare.map { "Your usual microphone isn't connected, so this one used \($0.localizedName)." } ?? "No microphone is connected, so this one has no voice.")
             } else if !(await RecordingInputAuthorization.requestAccess(for: .microphone)) {
                 resolved.microphoneDeviceID = nil
                 GibbonPreferences.recordingMicrophoneDeviceID = ""
@@ -636,8 +637,7 @@ final class ScreenRecordingManager {
         if let cameraID = requested.cameraDeviceID {
             if RecordingDeviceCatalog.camera(withID: cameraID) == nil {
                 resolved.cameraDeviceID = nil
-                GibbonPreferences.recordingCameraDeviceID = ""
-                warnings.append("The selected camera is no longer available, so it was turned off.")
+                warnings.append("Your usual camera isn't connected, so this one has no face.")
             } else if !(await RecordingInputAuthorization.requestAccess(for: .camera)) {
                 resolved.cameraDeviceID = nil
                 GibbonPreferences.recordingCameraDeviceID = ""
@@ -675,6 +675,7 @@ final class ScreenRecordingManager {
     /// missing grant otherwise fails with a silent -3801. Trigger the system
     /// prompt on first use and route the user to System Settings after that
     /// (macOS only shows the prompt once per app).
+    static func askForScreen() { _ = ensureScreenCapturePermission() }
     private static func ensureScreenCapturePermission() -> Bool {
         if CGPreflightScreenCaptureAccess() {
             return true

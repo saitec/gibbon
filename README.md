@@ -47,7 +47,7 @@ Same 34-second ramble, three different edits. Click a picture for the full film,
 
 <img src="docs/images/choose.png" alt="Right after a recording: the take, and three cards that show what it could become">
 
-Your film opens on its own page: watch it, jump by chapter, read every word, and share it. Drag recordings into folders on the left to keep things tidy. Want to fix something by hand? It's under the three dots.
+Your film opens on its cuts, one at a time. Cut one out, hold it longer, bring back something Gibbon dropped, or circle a thing and say what's wrong. Gibbon makes the next version and shows you what changed. Happy? Approve it, and you get 4K, a light copy, captions and three pictures. [How the cuts work](docs/cuts.md). Drag recordings into folders on the left to keep things tidy.
 
 **New to it? [The guide](docs/guide.md) walks through everything**, with a moving picture for each step.
 

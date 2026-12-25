@@ -28,7 +28,10 @@ nonisolated struct Take: Sendable {
         try FileManager.default.createDirectory(at: workFolder, withIntermediateDirectories: true)
         let saved = workFolder.appendingPathComponent("words.json")
         if let data = try? Data(contentsOf: saved), let words = try? JSONDecoder().decode([RecordingTranscriptWord].self, from: data) { return words }
-        let words = try await RecordingTranscriptionService.transcribe(screenMovieURL: movie).words.filter { !$0.displayText.isEmpty }
+        var words: [RecordingTranscriptWord] = []
+        do {
+            words = try await RecordingTranscriptionService.transcribe(screenMovieURL: movie).words.filter { !$0.displayText.isEmpty }
+        } catch RecordingTranscriptionService.TranscriptionError.noSpeechDetected {}  // Nobody talking is an answer, not a mistake.
         try JSONEncoder().encode(words).write(to: saved)
         return words
     }

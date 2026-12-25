@@ -25,7 +25,7 @@ final class Home {
 
     var place = Place.everything { didSet { if place != oldValue { arrive() } } }
     /// The film being watched. Nothing means the recording itself.
-    private(set) var film: URL?
+    private(set) var film: URL? { didSet { if let film, reviews[film] == nil { reload(film) } } }
     /// The "make a film" card is lying on the page.
     var making = false
     private(set) var films: [String: [URL]] = [:]
@@ -68,6 +68,19 @@ final class Home {
         self.film = film ?? films[item.id]?.first
     }
     func watch(_ film: URL?) { self.film = film }
+
+    // MARK: Cuts
+
+    /// What was said about each film that has been opened. The files are the truth; this only saves reading them over and over.
+    private var reviews: [URL: Review] = [:]
+    func review(_ film: URL) -> Review? { reviews[film] }
+    func reload(_ film: URL) { reviews[film] = Review.load(film) }
+    func change(_ film: URL, _ edit: (inout Review) -> Void) {
+        guard var review = reviews[film] else { return }
+        edit(&review)
+        reviews[film] = review
+        do { try review.save(film) } catch { NSLog("Gibbon could not save the notes: \(error.localizedDescription)") }
+    }
     /// From outside the window: a take just ended, or a film is ready.
     func open(_ session: RecordingSession, film: URL? = nil, making: Bool = false, quietly: Bool = false) {
         place = .item(Self.id(session))
@@ -170,11 +183,16 @@ final class Home {
         do {
             let writer = JSONEncoder()
             writer.outputFormatting = [.prettyPrinted, .sortedKeys]
+            // The very first folder on a new Mac comes before anything else was saved here.
+            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try writer.encode(saved).write(to: file, options: .atomic)
         } catch { NSLog("Gibbon could not save the folders: \(error.localizedDescription)") }
     }
 
     #if DEBUG
+        /// What a posed picture should show on the cuts page.
+        private(set) var act = ""
+        func act(_ now: String) { act = now }
         func pose(_ items: [CaptureLibraryItem], folders: [Folder]) {
             posed = items
             saved = Saved(folders: folders)

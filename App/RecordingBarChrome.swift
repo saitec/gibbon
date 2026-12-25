@@ -45,7 +45,7 @@ enum BarMetrics {
     /// Tall enough for the teleprompter to unfold above the bar without the
     /// window ever resizing.
     static var panelHeight: CGFloat {
-        BarTooltip.reservedHeight + RecordingBarTeleprompter.height + height + bottomSlack
+        BarTooltip.reservedHeight + RecordingBarTeleprompter.height + RecorderCard.tallest + bottomSlack
     }
     /// The bar's radius while the teleprompter is open: a taller island
     /// takes a rounder corner.

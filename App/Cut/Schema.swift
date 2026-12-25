@@ -24,9 +24,10 @@ nonisolated enum Schema {
             + #","properties":{"# + body + "}}"
     }
 
-    static func film(made: Bool, media: Bool) -> String {
+    /// `whole` is false when only some fields of a scene are given.
+    static func scene(made: Bool, media: Bool, whole: Bool = true) -> String {
         let side = object(["title": text, "items": list(text)])
-        let scene = object(
+        return object(
             [
                 "kind": pick(SceneKind.allowed(made: made, media: media).map(\.rawValue)), "say": list(list(integer, 2...2)), "text": text,
                 "items": list(text),
@@ -37,7 +38,25 @@ nonisolated enum Schema {
                 "idea": made ? text : nil, "depth": made ? pick(["2d", "2.5d", "3d"]) : nil,
                 "media": media ? text : nil, "front": media ? text : nil, "framed": media ? flag : nil,
                 "move": media ? pick(["in", "out", "left", "right", "still"]) : nil,
-            ], required: ["kind"])
+            ], required: whole ? ["kind"] : [])
+    }
+
+    /// The next version of a film: every cut in order, an answer to each note, and at most two questions back.
+    static func revision(made: Bool, media: Bool) -> String {
+        let set = scene(made: made, media: media, whole: false)
+        return object(
+            [
+                "cuts": list(object(["was": integer, "set": set, "redraw": made ? text : nil]), 1...40),
+                "replies": list(object(["note": integer, "did": text, "cut": integer], required: ["note", "did"])),
+                "questions": list(
+                    object(
+                        ["cut": integer, "ask": text, "lean": text, "used": integer, "options": list(object(["name": text, "set": set], required: ["name", "set"]), 2...3)],
+                        required: ["cut", "ask", "lean", "used", "options"]), 0...2),
+            ], required: ["cuts", "replies"])
+    }
+
+    static func film(made: Bool, media: Bool) -> String {
+        let scene = scene(made: made, media: media)
         let shot = object(
             [
                 "name": #"{"type":"string","pattern":"^[a-z0-9-]{1,24}$"}"#, "type": pick(["image", "video"]), "prompt": text, "cutout": flag,

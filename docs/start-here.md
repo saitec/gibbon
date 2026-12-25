@@ -28,7 +28,8 @@ Press **⌥2**, talk for ten seconds, press **⌥2** again. macOS asks for the c
 |---|---|
 | What you see after a recording | [`App/Cut/MakePage.swift`](../App/Cut/MakePage.swift) |
 | The templates | [`App/Cut/Template.swift`](../App/Cut/Template.swift) |
-| The page where you watch and share | [`App/Cut/WatchPage.swift`](../App/Cut/WatchPage.swift) |
+| The page where you go through a film's cuts | [`App/Cut/ReviewPage.swift`](../App/Cut/ReviewPage.swift) |
+| The page where you watch and share a recording | [`App/Cut/WatchPage.swift`](../App/Cut/WatchPage.swift) |
 | The folders on the left | [`App/Cut/HomeWindow.swift`](../App/Cut/HomeWindow.swift) |
 | The 3D gibbon you wait with | [`App/Cut/GibbonWait.swift`](../App/Cut/GibbonWait.swift) |
 | How a take is recorded | [`App/Cut/CameraTake.swift`](../App/Cut/CameraTake.swift) |

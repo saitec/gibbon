@@ -85,12 +85,15 @@ final class Cutter {
     }
 
     private(set) var stage: Stage = .choosing
-    private(set) var note = ""
+    var note = ""
     private(set) var drafts: [Draft] = []
     /// What went to the agent, in words for the person who pressed the button.
-    private(set) var sent: [String] = []
+    var sent: [String] = []
     private(set) var began = Date()
     let take: Take
+    var errand = Errand.make
+    /// The folder with the finished files, once a version is approved.
+    var delivered: URL?
     /// An edit has been picked, so the templates are showing.
     var picked = false
     var kind: EditKind = .quick {
@@ -243,9 +246,13 @@ final class Cutter {
     func cancel() {
         job?.cancel()
         turn += 1
-        stage = .choosing
+        chooseAgain()
     }
-    func chooseAgain() { stage = .choosing }
+    /// After a change to a finished film there is nothing to choose: the last version is still there, with every note.
+    func chooseAgain() {
+        stage = .choosing
+        if errand != .make { Home.shared.making = false }
+    }
     func pick(_ kind: EditKind) {
         self.kind = kind
         if kind == .immersive, depth == .ready { depth = .mix }
@@ -254,6 +261,11 @@ final class Cutter {
     }
 
     func make() async throws -> URL {
+        switch errand {
+        case .make: break
+        case .revise(let film): return try await revise(film)
+        case .deliver(let film, let version, let to, let title): return try await deliver(film, version: version, to: to, title: title)
+        }
         if kind == .quick, plan == nil { return try await quick() }
         let engine = engine
         if Harness.answers == nil, plan == nil, !briefOnly {
@@ -271,23 +283,30 @@ final class Cutter {
     /// No account and no internet: rules on this Mac do the cutting.
     private func quick() async throws -> URL {
         say("Listening to what you said")
-        let words = try await take.words()
         let duration = try await take.duration()
-        guard words.count > 3 else { throw CutError("I could not hear enough speech in this take.") }
-        say("Swinging past the ums")
+        var words: [RecordingTranscriptWord] = []
+        var deaf = false
+        do { words = try await take.words() } catch { deaf = true }
+        try Task.checkCancellation()
+        let quiet = words.count <= 3
+        say(quiet ? "Tidying up" : "Swinging past the ums")
         let presses = (take.session.loadPointerCapture()?.presses ?? []).filter { $0.phase == .down }.map {
             QuickCut.Press(time: $0.time, x: $0.x, y: $0.y)
         }
+        // Nobody talking is fine. The whole take gets the look and the close-ups, without captions.
+        if quiet { words = QuickCut.silence(duration, presses) }
         let film = QuickCut.film(
             words: words, presses: presses, camera: take.isCamera, face: take.camera != nil, look: look, shape: shape.rawValue,
-            seconds: Double(quickSeconds))
+            seconds: quiet ? 0 : Double(quickSeconds), talking: !quiet)
         let stagehand = FilmStage(take: take)
         defer { stagehand.close() }
         let layout = try await stagehand.open(film: film, words: words, pixels: pixels)
         try await sketch(stagehand, layout)
         let url = try await draw(film, layout, words: words, stage: stagehand)
         let saved = duration - layout.duration
-        if saved > 2 { note = "Gibbon took out \(Int(saved.rounded())) seconds\(quickSeconds == 0 ? " of ums, restarts and silence" : "")." }
+        if quiet {
+            note = deaf ? "I couldn't make out any words, so this one has no captions." : "Nobody talks in this one, so there are no captions."
+        } else if saved > 2 { note = "Gibbon took out \(Int(saved.rounded())) seconds\(quickSeconds == 0 ? " of ums, restarts and silence" : "")." }
         return url
     }
 
@@ -295,7 +314,7 @@ final class Cutter {
         say("Listening to what you said")
         let words = try await take.words()
         let duration = try await take.duration()
-        guard words.count > 3 else { throw CutError("I could not hear enough speech in this take.") }
+        guard words.count > 3 else { throw CutError("Nobody talks in this one, and \(kind.name) needs something to go on. Quick Edit works fine without words.") }
         say("Watching the recording")
         _ = try await take.contactSheet(duration: duration)
         // Everything the agent needs goes along by itself. The recording and its sound stay here.
@@ -352,23 +371,33 @@ final class Cutter {
         return url
     }
 
-    private func draw(_ film: [String: Any], _ layout: FilmLayout, words: [RecordingTranscriptWord], stage stagehand: FilmStage) async throws -> URL {
+    /// `over` is the film this one is the next version of. Without it, this is a new film.
+    func draw(_ film: [String: Any], _ layout: FilmLayout, words: [RecordingTranscriptWord], stage stagehand: FilmStage, to over: URL? = nil) async throws -> URL {
         try JSONSerialization.data(withJSONObject: film, options: [.prettyPrinted, .sortedKeys]).write(
             to: take.workFolder.appendingPathComponent("film.json"))
         plan = kind == .quick ? nil : film
-        let url = take.workFolder.appendingPathComponent(
+        let url = over ?? take.workFolder.appendingPathComponent(
             "\(kind.rawValue)-\(film["template"] as? String ?? "film")-\(shape.name.lowercased())\(pixels > 1920 ? "-4k" : "").mp4")
+        try await render(film, layout, words: words, stage: stagehand, to: url)
+        // Without its cuts a film can still be watched, so this never costs anyone the film.
+        if over == nil { do { try Review.again(url, Review.fresh(film, at: url), layout, words) } catch { NSLog("Gibbon could not keep the cuts: \(error.localizedDescription)") } }
+        return url
+    }
+    func render(_ film: [String: Any], _ layout: FilmLayout, words: [RecordingTranscriptWord], stage stagehand: FilmStage, to url: URL) async throws {
         say("Drawing every frame", 0)
         var stages = [stagehand]
-        let extra = min(5, max(1, ProcessInfo.processInfo.activeProcessorCount / 2)) - 1
+        // Two gigabytes and most of a core for each page. More than eight only get in each other's way.
+        let mac = ProcessInfo.processInfo
+        let extra = max(1, min(8, mac.activeProcessorCount - 2, Int(mac.physicalMemory >> 31))) - 1
         defer { stages.dropFirst().forEach { $0.close() } }
-        for _ in 0..<extra {
+        // On a busy Mac, pages open slowly. Better to start drawing with a few than to sit at 0%.
+        let began = Date()
+        for _ in 0..<extra where Date().timeIntervalSince(began) < 6 {
             let more = FilmStage(take: take)
             stages.append(more)
             _ = try await more.open(film: film, words: words, pixels: pixels)
         }
         try await FilmMaker.render(stages: stages, layout: layout, take: take, to: url) { self.say("Drawing every frame", $0) }
-        return url
     }
 
     func tidy(_ film: [String: Any]) -> [String: Any] {

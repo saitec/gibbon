@@ -86,7 +86,7 @@ private struct HomeRoom: View {
     @ViewBuilder private var page: some View {
         if case .item(let id) = home.place, model.searchText.isEmpty {
             if let item = home.item(id) {
-                if item.isVideo { WatchPage(item: item, home: home).id(id) } else { PicturePage(item: item, home: home).id(id) }
+                if item.isVideo, let film = home.film, home.review(film) != nil { ReviewPage(item: item, home: home, film: film).id(film) } else if item.isVideo { WatchPage(item: item, home: home).id(id) } else { PicturePage(item: item, home: home).id(id) }
             } else {
                 VStack(spacing: 12) {
                     ProgressView()
@@ -261,13 +261,10 @@ struct ItemMenu: View {
             Button("New folder") { home.addFolder(holding: item.id) }
             if home.folder(holding: item.id) != nil { Button("Take it out") { home.put(item.id, in: nil) } }
         }
-        Button("Edit by hand") { edit(item) }
+        if !item.isVideo { Button("Edit by hand") { CaptureShelfPresenter.shared.onAnnotate?(item.fileURL) } }
         Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([item.ownedURL]) }
         Divider()
         Button("Move to Trash", role: .destructive) { model.pendingTrash = [item] }
-    }
-    private func edit(_ item: CaptureLibraryItem) {
-        if item.isVideo { CaptureShelfPresenter.shared.onEditVideo?(item.ownedURL) } else { CaptureShelfPresenter.shared.onAnnotate?(item.fileURL) }
     }
 }
 
@@ -279,12 +276,12 @@ private struct RecordButtons: View {
     var body: some View {
         GlassEffectContainer(spacing: 8) {
             HStack(spacing: 8) {
-                Button { OneKey.screen() } label: {
+                Button { busy ? OneKey.screen() : RecordingPickerPresenter.shared.show() } label: {
                     HStack(spacing: 8) {
                         Image(systemName: busy ? "stop.fill" : "record.circle")
                         if busy {
                             TimelineView(.periodic(from: .now, by: 1)) { _ in
-                                Text("Stop  \(clock(camera.isRunning ? Date().timeIntervalSince(camera.began) : recorder.elapsedTime))").monospacedDigit()
+                                Text("Stop  \(clock(camera.isRunning ? camera.elapsed : recorder.elapsedTime))").monospacedDigit()
                             }
                         } else {
                             Text("Record")
@@ -292,10 +289,8 @@ private struct RecordButtons: View {
                     }
                     .font(.system(size: 16, weight: .bold)).frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.glassProminent).tint(.red).help("Record the screen, or stop")
+                .buttonStyle(.glassProminent).tint(.red).help(busy ? "Stop" : "Pick what to record")
                 if !busy {
-                    Button("Record the camera", systemImage: "video.fill") { OneKey.camera() }.buttonStyle(.glass).buttonBorderShape(.circle)
-                        .labelStyle(.iconOnly).help("Record just the camera")
                     Button("Take a screenshot", systemImage: "viewfinder") { CaptureCoordinator.shared.captureArea() }.buttonStyle(.glass)
                         .buttonBorderShape(.circle).labelStyle(.iconOnly).help("Take a screenshot")
                 }
@@ -362,7 +357,7 @@ private struct Wall: View {
             )
             .font(.system(size: 17)).foregroundStyle(.secondary)
             if !hunting, folder == nil {
-                Button { OneKey.screen() } label: { Label("Record", systemImage: "record.circle").font(.system(size: 17, weight: .bold)).padding(.horizontal, 10) }
+                Button { RecordingPickerPresenter.shared.show() } label: { Label("Record", systemImage: "record.circle").font(.system(size: 17, weight: .bold)).padding(.horizontal, 10) }
                     .buttonStyle(.glassProminent).tint(.red).controlSize(.extraLarge).padding(.top, 16)
             }
         }

@@ -39,11 +39,19 @@ struct GibbonWait: NSViewRepresentable {
         let gpu = MTLCreateSystemDefaultDevice()
         var still = false, dark = true, spot = CGRect.zero
         private lazy var line = gpu?.makeCommandQueue()
-        private lazy var pipe = Self.pipe(gpu)
+        private var pipe: (any MTLRenderPipelineState)?
+        /// Built once, away from the window. Until it is ready there is simply nothing to see yet.
+        private static let making = Task.detached { pipe(MTLCreateSystemDefaultDevice()) }
+        private var asked = false
+        private func prepare() {
+            guard !asked else { return }
+            asked = true
+            Task { pipe = await Self.making.value }
+        }
         private let began = CACurrentMediaTime()
         private var gaze = SIMD2<Float>(0, 0)
 
-        private static func pipe(_ gpu: (any MTLDevice)?) -> (any MTLRenderPipelineState)? {
+        nonisolated private static func pipe(_ gpu: (any MTLDevice)?) -> (any MTLRenderPipelineState)? {
             guard let gpu, let library = try? gpu.makeLibrary(source: shader, options: nil) else { return nil }
             let plan = MTLRenderPipelineDescriptor()
             plan.vertexFunction = library.makeFunction(name: "sheet")
@@ -51,10 +59,11 @@ struct GibbonWait: NSViewRepresentable {
             plan.colorAttachments[0].pixelFormat = .bgra8Unorm
             return try? gpu.makeRenderPipelineState(descriptor: plan)
         }
-        var works: Bool { pipe != nil }
+        static func works() async -> Bool { await making.value != nil }
 
         func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {}
         func draw(in view: MTKView) {
+            prepare()
             // At most about two million pixels: soft light looks the same, and the film is being drawn at the same time.
             let room = view.convertToBacking(view.bounds).size
             guard room.width > 8, room.height > 8, let pipe, view.window?.occlusionState.contains(.visible) != false else { return }
@@ -85,7 +94,7 @@ struct GibbonWait: NSViewRepresentable {
         }
     }
 
-    private static let shader = """
+    nonisolated private static let shader = """
         #include <metal_stdlib>
         using namespace metal;
         struct Set { packed_float2 size, gaze; float time, dark, x, y, big; };
@@ -195,10 +204,10 @@ struct GibbonWait: NSViewRepresentable {
         """
     #if DEBUG
         /// The shader is compiled on the person's Mac, so a check compiles it here first.
-        static func complaint() -> String? {
+        static func complaint() async -> String? {
             guard let gpu = MTLCreateSystemDefaultDevice() else { return "no GPU" }
-            do { _ = try gpu.makeLibrary(source: shader, options: nil) } catch { return "\(error)" }
-            return Painter().works ? nil : "it compiled but would not run"
+            do { _ = try await gpu.makeLibrary(source: shader, options: nil) } catch { return "\(error)" }
+            return await Painter.works() ? nil : "it compiled but would not run"
         }
     #endif
 }

@@ -33,11 +33,12 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
     /// Counts pages. Anything still on its way to a page that has closed is dropped.
     private var serial = 0
     private var building = -1, codes: [String] = [], sealed: WKContentRuleList?
-    private var web: WKWebView!
+    private var web: WKWebView?
     private var window: NSWindow!
     private var stopped = Set<ObjectIdentifier>()
     private let take: Take
     private var generators: [String: AVAssetImageGenerator] = [:]
+    private var readers: [String: FrameReader] = [:]
     private var looking: Task<Cutout.Speaker, Never>?
     private var sizes: [String: CGSize] = [:]
     private var loaded: CheckedContinuation<Void, any Error>?
@@ -60,6 +61,7 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
             generator.maximumSize = CGSize(width: 2560, height: 2560)
             generators[key] = generator
             sizes[key] = try await take.size(of: url)
+            readers[key] = await FrameReader.of(url)
         }
         let shelf = take.workFolder.appendingPathComponent("media")
         var made: [String: [String: Any]] = [:]
@@ -106,7 +108,8 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
         }
         if let sealed { setup.userContentController.add(sealed) }
         setup.userContentController.add(self, name: "building")
-        web = WKWebView(frame: CGRect(origin: .zero, size: size), configuration: setup)
+        let web = WKWebView(frame: CGRect(origin: .zero, size: size), configuration: setup)
+        self.web = web
         web.navigationDelegate = self
         window = NSWindow(
             contentRect: CGRect(origin: CGPoint(x: -20_000, y: -20_000), size: size), styleMask: .borderless, backing: .buffered, defer: false)
@@ -168,6 +171,8 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
 
     func picture(at time: Double) async throws -> CGImage {
         _ = try await js("await FILM.seek(t); return 1", ["t": time], limit: 60)
+        // Somebody may have pressed Stop while the page was thinking.
+        guard let web else { throw CancellationError() }
         let setup = WKSnapshotConfiguration()
         setup.afterScreenUpdates = true
         let image = try await web.takeSnapshot(configuration: setup)
@@ -186,6 +191,7 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
         web = nil
         window = nil
         generators = [:]
+        readers = [:]
         sizes = [:]
         looking = nil
     }
@@ -267,6 +273,10 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
             let key = asked == "cutout" ? (generators["camera"] == nil ? "screen" : "camera") : asked
             let time = (Double(query["t"] ?? "") ?? 0) - (key == "camera" ? take.cameraLead : 0)
             guard let generator = generators[key] else { throw CutError("No \(key) picture in this take.") }
+            // Clips made by Sloosh are short and loop, so they keep the exact way.
+            if asked == key, let reader = readers[key], let data = await reader.jpeg(at: time) {
+                return (data, "image/jpeg")
+            }
             let image = try await generator.image(at: CMTime(seconds: max(0, time), preferredTimescale: 600)).image
             if asked == "cutout" { return (try await Cutout.cut(speaker(generator), from: image), "image/png") }
             guard let data = NSBitmapImageRep(cgImage: image).representation(using: .jpeg, properties: [.compressionFactor: 0.92]) else {

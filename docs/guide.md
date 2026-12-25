@@ -22,15 +22,20 @@ You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is
 
 ## 1. Record
 
-<a href="show/record.mp4"><img src="show/record.gif" alt="Option 2 opens a round camera over a page of notes. Option 2 again stops it, and the take opens in Gibbon"></a>
+<img src="images/recorder.png" alt="The recorder card three times: ready with your camera, recording just you, and recording the screen">
 
-1. Press **⌥1** to record your screen, or **⌥2** for just your face.
-2. Say what you came to say. Ramble. Start a sentence twice.
-3. Press the same key again to stop.
+1. Press **Record** in the window or the menu bar. A card opens with you in it.
+2. Pick your camera and your microphone, then what to record: the **Screen**, a **Window**, an **Area** or **Just me**.
+3. Press the big red button. Gibbon counts to three.
+4. Say what you came to say. Ramble. Start a sentence twice. Press the red square to stop.
+
+The green bars move when the microphone hears you. If they don't move, nobody else will hear you either.
+
+In a hurry? **⌥1** records your screen straight away and **⌥2** records just you. Press the same key again to stop.
 
 The first time, macOS asks if Gibbon may use the camera, the microphone and the screen. Say yes once.
 
-With **⌥2** you see yourself in a round mirror, with a timer and a Stop button under it. The mirror is only for you. The take itself is the full camera picture.
+While it records, the same card has **Pause**, **Start over** and a bin. The card never shows up in your recording.
 
 **Two things that make every edit better.** Leave a beat of silence between thoughts, because that's where the cuts go. And say the important word out loud, because Gibbon only puts words and numbers on screen that you really said.
 
@@ -193,7 +198,7 @@ There's no Gibbon account and no Gibbon server. Scenes written by an AI run in a
 - **macOS won't open it.** The app isn't signed with a paid Apple ID yet. Go to System Settings, then Privacy & Security, and allow it.
 - **The camera stays black.** Check that Gibbon is switched on under Privacy & Security, then Camera.
 - **Claude or ChatGPT can't see Gibbon.** Quit the chat app fully and open it again.
-- **The film cut something you wanted.** The take is still there. Open the three dots to edit by hand, or make a new film.
+- **The film cut something you wanted.** Go to the film's cuts. Everything Gibbon left out is listed there, with "Bring back" beside it.
 
 Gibbon is young. Recording and all three edits have been tested over and over with a stand-in camera and a stand-in chat, but some parts still need real people to try them. [The honest list is here](roadmap.md#needs-a-human-to-try-it).
 
@@ -208,7 +213,6 @@ Writing about Gibbon, or pitching it to a friend? Take these.
 | Scene | Still | GIF | Video |
 |---|---|---|---|
 | Make a film | [PNG](show/make.png) | [GIF](show/make.gif) | [MP4](show/make.mp4) |
-| Record with one key | [PNG](show/record.png) | [GIF](show/record.gif) | [MP4](show/record.mp4) |
 | Quick Edit | [PNG](show/quick.png) | [GIF](show/quick.gif) | [MP4](show/quick.mp4) |
 | Styles | [PNG](show/styles.png) | [GIF](show/styles.gif) | [MP4](show/styles.mp4) |
 | From a chat | [PNG](show/chat.png) | [GIF](show/chat.gif) | [MP4](show/chat.mp4) |

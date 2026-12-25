@@ -153,6 +153,55 @@ extension Cutter {
         return film
     }
 
+    /// Written scenes the person wants changed, and new ones. A scene that comes back broken keeps its old drawing.
+    func redraw(_ engine: Engine, _ film: [String: Any], notes: [Int: String], words: [RecordingTranscriptWord], stage: FilmStage) async throws -> [String: Any] {
+        let folder = take.workFolder
+        var film = film
+        let old = film["scenes"] as? [[String: Any]] ?? []
+        let layout = try await stage.open(film: film, words: words, pixels: 1280)
+        let guide = Director.style(style, skills: skills, folder: folder)
+        var media: [String: MadeMedia] = [:]
+        for (name, entry) in film["media"] as? [String: [String: Any]] ?? [:] {
+            guard let file = entry["file"] as? String else { continue }
+            media[name] = try? await MadeMedia.read(
+                folder.appendingPathComponent("media/" + (file as NSString).lastPathComponent), type: entry["type"] as? String ?? "image", cutout: entry["cutout"] as? Bool ?? false)
+        }
+        let title = notes.count == 1 ? "Redrawing one cut" : "Redrawing \(notes.count) cuts"
+        func jobs(_ faults: [Int: [String]], _ round: Int) -> [(Int, String, String)] {
+            notes.keys.sorted().filter { round == 1 || faults[$0] != nil }.map { i in
+                let scenes = film["scenes"] as? [[String: Any]] ?? []
+                var brief = Director.sceneBrief(kit: Director.kit, film: film, index: i, layout: layout, style: guide, media: media, shape: shape)
+                let asked = [notes[i] ?? ""].filter { !$0.isEmpty } + (faults[i] ?? [])
+                if let code = scenes[i]["code"] as? String {
+                    brief += "\n\nThis is how it is drawn now:\n<draft>\n\(code)\n</draft>\nThe person watched it and wants this changed, and the rest kept:\n- \(asked.joined(separator: "\n- "))\nReturn the whole module."
+                } else if !asked.isEmpty { brief += "\n\nThe person asked for this:\n- " + asked.joined(separator: "\n- ") }
+                return (i, "redraw-\(i)" + (round > 1 ? "-\(round)" : ""), brief)
+            }
+        }
+        var faults: [Int: [String]] = [:]
+        for round in 1...2 {
+            say(title, 0)
+            let made = try await write(engine, jobs(faults, round), folder: folder) { _, _, value in self.say(title, value) }
+            var scenes = film["scenes"] as? [[String: Any]] ?? []
+            for (i, code) in made { scenes[i]["code"] = code }
+            film["scenes"] = scenes
+            let after: FilmLayout
+            (film, after) = try await openSafely(film, words: words, stage: stage)
+            scenes = film["scenes"] as? [[String: Any]] ?? []
+            faults = [:]
+            for i in notes.keys {
+                let wrong = after.faults(of: i) + SceneCode.faults(scenes[i]["code"] as? String ?? "")
+                if !wrong.isEmpty { faults[i] = wrong }
+            }
+            if faults.isEmpty { return film }
+            if round == 2 {
+                for i in notes.keys where after.broken.contains(i) { scenes[i]["code"] = old[i]["code"] }
+                film["scenes"] = scenes
+            }
+        }
+        return film
+    }
+
     /// Draws one new scene by itself, small, so the person sees it minutes before the film is done. A scene that fails here is dealt with later.
     private func peek(_ index: Int, _ code: String, of film: [String: Any], words: [RecordingTranscriptWord]) async {
         guard var scene = (film["scenes"] as? [[String: Any]])?[index] else { return }

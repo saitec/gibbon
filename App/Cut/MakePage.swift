@@ -498,7 +498,6 @@ private struct AskStep: View {
     @ViewBuilder private func failed(_ text: String) -> some View {
         row("sit", text)
         HStack(spacing: 8) {
-            Button("Edit by hand", systemImage: "slider.horizontal.3") { RecordingProjectOpener.shared.open(cutter.take.session) }.buttonStyle(GlassKey(tall: true))
             Spacer()
             back
             Button("Try again", systemImage: "arrow.clockwise") { cutter.start() }.buttonStyle(GlassKey(main: true, tall: true))

@@ -164,7 +164,7 @@ enum GibbonPreferences {
 
     /// Countdown delay (in seconds) before a recording starts. 0 means off.
     static var recordingStartDelaySeconds: Int {
-        max(0, UserDefaults.standard.integer(forKey: recordingStartDelaySecondsKey))
+        max(0, UserDefaults.standard.object(forKey: recordingStartDelaySecondsKey) as? Int ?? 3)
     }
 
     static var recordingAreaAspect: RecordingAreaAspect? {

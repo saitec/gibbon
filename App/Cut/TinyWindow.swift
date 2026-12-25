@@ -28,6 +28,16 @@ final class TinyWindow {
         return new
     }
 
+    /// The next version of a finished film, or the files to hand out.
+    func run(_ errand: Cutter.Errand, _ session: RecordingSession) {
+        guard !isBusy else { return }
+        let new = hold(session)
+        new.errand = errand
+        new.wantsLink = false
+        new.start()
+        Home.shared.making = true
+    }
+
     /// The link the person asked for while choosing. If it fails, the button on the film's page is still there.
     private func share(_ film: URL, of session: RecordingSession) {
         guard Home.shared.canLink() else { return }
@@ -47,11 +57,12 @@ final class TinyWindow {
     private func finish(_ cutter: Cutter) {
         let home = Home.shared
         home.recount()
+        if case .done(let film) = cutter.stage { home.reload(film) }
         if case .done(let film) = cutter.stage, cutter.wantsLink { share(film, of: cutter.take.session) }
         let elsewhere = NSApp.isActive && home.place != .item(Home.id(cutter.take.session)) && home.place != .everything
         guard !elsewhere else { return }
         if case .done(let film) = cutter.stage { home.open(cutter.take.session, film: film, quietly: true) } else {
-            home.open(cutter.take.session, making: true, quietly: true)
+            home.open(cutter.take.session, film: cutter.errand.film, making: true, quietly: true)
         }
     }
 }

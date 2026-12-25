@@ -15,6 +15,7 @@ nonisolated protocol CameraLens: AnyObject, Sendable {
     /// `ended` is called once: when the movie is closed, or when the camera gave up. The text is what went wrong.
     @MainActor func record(to url: URL, ended: @escaping @Sendable (String?) -> Void)
     @MainActor func stop()
+    @MainActor func pause(_ now: Bool)
 }
 
 @MainActor @Observable
@@ -23,13 +24,21 @@ final class CameraTake {
     enum Stage { case idle, opening, recording, saving }
     private(set) var stage = Stage.idle
     private(set) var began = Date()
+    private(set) var paused = false
+    /// The live picture, while there is one.
+    private(set) var mirror: CALayer?
+    @ObservationIgnored private var rested = 0.0
+    @ObservationIgnored private var pausedAt = Date()
+    var elapsed: Double { stage == .recording ? (paused ? pausedAt : Date()).timeIntervalSince(began) - rested : 0 }
+    /// What happens to the take once it is closed: keep it, throw it away, or throw it away and go again.
+    private enum After { case keep, bin, again }
+    @ObservationIgnored private var after = After.keep
     var isRunning: Bool { stage != .idle }
 
     /// Every start gets a number. Whatever comes back late with an old number cleans up after itself and touches nothing else.
     @ObservationIgnored private var turn = 0
     @ObservationIgnored private var lens: (any CameraLens)?
     @ObservationIgnored private var session: RecordingSession?
-    @ObservationIgnored private var panel: NSPanel?
     /// The last camera on its way out. The next take waits for it, because two owners of one camera means neither gets it.
     @ObservationIgnored private var closing: Task<Void, Never>?
     @ObservationIgnored private var waiting: [CheckedContinuation<RecordingSession?, Never>] = []
@@ -54,7 +63,11 @@ final class CameraTake {
         stage = .opening
         turn += 1
         let mine = turn
+        (paused, rested, after) = (false, 0, .keep)
+        if showsMirror { RecordingBarPresenter.shared.showCamera() }
         Task {
+            // The card's own picture of the camera lets go first. One camera, one owner.
+            if showsMirror { await CameraRecordingManager.shared.stopPreview() }
             await closing?.value
             var lens: (any CameraLens)?
             do {
@@ -66,7 +79,7 @@ final class CameraTake {
                 let session = try RecordingSessionStore.createSession()
                 self.session = session
                 self.lens = found
-                if showsMirror { show(found.mirror()) }
+                if showsMirror { mirror = found.mirror() }
                 began = Date()
                 stage = .recording
                 found.record(to: session.screenURL) { trouble in Task { @MainActor in await self.close(mine, trouble) } }
@@ -74,6 +87,7 @@ final class CameraTake {
                 if let lens { leave(lens) }
                 guard mine == turn else { return }
                 stage = .idle
+                away()
                 answer(nil)
                 tell("The camera take did not start", error.localizedDescription)
             }
@@ -87,6 +101,7 @@ final class CameraTake {
             // Nothing is on disk yet. The camera that is still opening sees an old number and closes itself.
             turn += 1
             stage = .idle
+            away()
             answer(nil)
         case .recording:
             stage = .saving
@@ -98,6 +113,38 @@ final class CameraTake {
                 await close(mine, "The camera did not answer.")
             }
         }
+    }
+
+    func pause(_ now: Bool) {
+        guard stage == .recording, now != paused else { return }
+        if now { pausedAt = Date() } else { rested += Date().timeIntervalSince(pausedAt) }
+        paused = now
+        lens?.pause(now)
+    }
+
+    /// Asks first, because the take is gone afterwards. It rests while the question is up.
+    func confirm(again: Bool) {
+        guard stage == .recording else { return }
+        let was = paused
+        pause(true)
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = again ? "Start over?" : "Throw this take away?"
+        alert.informativeText = "What you recorded so far will be gone."
+        alert.addButton(withTitle: again ? "Start over" : "Throw it away").hasDestructiveAction = true
+        alert.addButton(withTitle: "Keep going")
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return pause(was) }
+        drop(again: again)
+    }
+    func drop(again: Bool) {
+        guard stage == .recording else { return }
+        after = again ? .again : .bin
+        stop()
+    }
+    private func away() {
+        mirror = nil
+        if showsMirror { RecordingBarPresenter.shared.hide() }
     }
 
     /// For quitting: stops, and comes back once the take is safe in the library.
@@ -116,8 +163,14 @@ final class CameraTake {
         self.session = nil
         self.lens = nil
         leave(lens)
-        panel?.orderOut(nil)
-        panel = nil
+        mirror = nil
+        if after != .keep, waiting.isEmpty {
+            RecordingSessionStore.deleteSession(session)
+            let again = after == .again
+            stage = .idle
+            return again ? start() : away()
+        }
+        away()
         let take = Take(session: session)
         // Footage decides, not the error. A camera pulled out half way still leaves a good first half.
         let length = (try? await take.duration()) ?? 0
@@ -162,138 +215,4 @@ final class CameraTake {
         }
     }
     @concurrent nonisolated private static func open(_ lens: any CameraLens) async throws { try lens.open() }
-
-    private func show(_ mirror: CALayer?) {
-        guard let mirror else { return }
-        let panel = NSPanel(
-            contentRect: CGRect(x: 0, y: 0, width: 220, height: 268), styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-        panel.isOpaque = false
-        panel.backgroundColor = .clear
-        panel.level = .floating
-        panel.isMovableByWindowBackground = true
-        panel.isReleasedWhenClosed = false
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        mirror.frame = CGRect(x: 0, y: 0, width: 200, height: 200)
-        panel.contentView = NSHostingView(rootView: CameraMirror(mirror: mirror))
-        if let area = NSScreen.main?.visibleFrame { panel.setFrameOrigin(NSPoint(x: area.midX - 110, y: area.minY + 28)) }
-        panel.orderFrontRegardless()
-        self.panel = panel
-    }
-}
-
-/// The real camera.
-nonisolated final class Lens: NSObject, CameraLens, AVCaptureFileOutputRecordingDelegate, @unchecked Sendable {
-    private let camera: AVCaptureDevice, mic: AVCaptureDevice
-    private let capture = AVCaptureSession(), output = AVCaptureMovieFileOutput()
-    @MainActor private var glass: AVCaptureVideoPreviewLayer?
-    @MainActor private var ended: (@Sendable (String?) -> Void)?
-    @MainActor private var started = false, stopped = false
-
-    init(camera: AVCaptureDevice, mic: AVCaptureDevice) {
-        self.camera = camera
-        self.mic = mic
-    }
-
-    @MainActor static func find() async throws -> any CameraLens {
-        guard await AVCaptureDevice.requestAccess(for: .video), await AVCaptureDevice.requestAccess(for: .audio) else {
-            throw CutError("Gibbon needs the camera and the microphone. Allow both in System Settings, Privacy & Security.")
-        }
-        OneKey.useAMicrophone()
-        guard
-            let camera = RecordingDeviceCatalog.camera(withID: GibbonPreferences.recordingCameraDeviceID) ?? AVCaptureDevice.default(for: .video),
-            let mic = RecordingDeviceCatalog.microphone(withID: GibbonPreferences.recordingMicrophoneDeviceID)
-        else { throw CutError("No camera or microphone was found.") }
-        return Lens(camera: camera, mic: mic)
-    }
-
-    func open() throws {
-        capture.beginConfiguration()
-        do {
-            capture.sessionPreset = .high
-            for device in [camera, mic] {
-                let input = try AVCaptureDeviceInput(device: device)
-                guard capture.canAddInput(input) else { throw CutError("\(device.localizedName) is busy in another app.") }
-                capture.addInput(input)
-            }
-            guard capture.canAddOutput(output) else { throw CutError("The camera could not start.") }
-            capture.addOutput(output)
-            // A crash or a pulled cable then costs two seconds at most.
-            output.movieFragmentInterval = CMTime(seconds: 2, preferredTimescale: 600)
-        } catch {
-            capture.commitConfiguration()
-            throw error
-        }
-        capture.commitConfiguration()
-        camera.startWide(capture)
-        guard capture.isRunning else { throw CutError("\(camera.localizedName) did not start. Unplug it, plug it back in, and try again.") }
-    }
-    func close() { if capture.isRunning { capture.stopRunning() } }
-
-    @MainActor func mirror() -> CALayer? {
-        let glass = AVCaptureVideoPreviewLayer(session: capture)
-        glass.videoGravity = .resizeAspectFill
-        if let link = glass.connection, link.isVideoMirroringSupported {
-            link.automaticallyAdjustsVideoMirroring = false
-            link.isVideoMirrored = true
-        }
-        self.glass = glass
-        return glass
-    }
-    @MainActor func letGo() {
-        glass?.session = nil
-        glass = nil
-    }
-
-    @MainActor func record(to url: URL, ended: @escaping @Sendable (String?) -> Void) {
-        self.ended = ended
-        output.startRecording(to: url, recordingDelegate: self)
-    }
-    @MainActor func stop() {
-        stopped = true
-        // Stopped before the first frame: `didStart` below stops it the moment it can be stopped.
-        if started { output.stopRecording() }
-    }
-    func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo url: URL, from connections: [AVCaptureConnection]) {
-        Task { @MainActor in
-            started = true
-            if stopped { output.stopRecording() }
-        }
-    }
-    func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo url: URL, from connections: [AVCaptureConnection], error: (any Error)?) {
-        let trouble = error?.localizedDescription
-        Task { @MainActor in
-            ended?(trouble)
-            ended = nil
-        }
-    }
-}
-
-private struct CameraMirror: View {
-    let mirror: CALayer
-    var body: some View {
-        VStack(spacing: 10) {
-            CameraPicture(mirror: mirror).frame(width: 200, height: 200).clipShape(.circle).overlay {
-                Circle().strokeBorder(.white.opacity(0.35), lineWidth: 1)
-            }
-            HStack(spacing: 10) {
-                TimelineView(.periodic(from: .now, by: 1)) { now in
-                    let s = max(0, Int(now.date.timeIntervalSince(CameraTake.shared.began)))
-                    Text(String(format: "%d:%02d", s / 60, s % 60)).monospacedDigit().font(.system(size: 14, weight: .medium)).foregroundStyle(.white)
-                }
-                Button("Stop", systemImage: "stop.fill") { CameraTake.shared.stop() }.buttonStyle(GlassKey(main: true))
-            }
-            .padding(.leading, 14).padding(5).background(.black, in: .rect(cornerRadius: 12))
-        }
-    }
-}
-
-private struct CameraPicture: NSViewRepresentable {
-    let mirror: CALayer
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        view.wantsLayer = true
-        view.layer = mirror
-        return view
-    }
-    func updateNSView(_ view: NSView, context: Context) {}
 }

@@ -63,6 +63,19 @@ nonisolated enum QuickCut {
         }.map(\.element)
     }
 
+    /// Empty words that cover a take nobody talks in. There is a new one at every click, so each click can get its close-up.
+    static func silence(_ duration: Double, _ presses: [Press]) -> [RecordingTranscriptWord] {
+        let end = max(0.3, duration - 0.2)
+        var starts = [0.0]
+        for press in presses.sorted(by: { $0.time < $1.time }) where press.time - 1.2 - starts.last! > 5 && end - press.time > 3 {
+            starts.append(press.time - 1.2)
+        }
+        return starts.indices.compactMap { i in
+            let part: [String: Any] = ["text": "", "start": starts[i], "end": i + 1 < starts.count ? starts[i + 1] : end]
+            return (try? JSONSerialization.data(withJSONObject: part)).flatMap { try? JSONDecoder().decode(RecordingTranscriptWord.self, from: $0) }
+        }
+    }
+
     static func length(_ phrase: Phrase, _ words: [RecordingTranscriptWord]) -> Double { words[phrase.last].end - words[phrase.first].start + 0.3 }
 
     /// Keeps the sentences that carry the most, in the order they were said. The first and last always stay.
@@ -96,10 +109,11 @@ nonisolated enum QuickCut {
     }
 
     /// `seconds` 0 keeps everything worth hearing.
-    static func film(words: [RecordingTranscriptWord], presses: [Press], camera: Bool, face: Bool, look: String?, shape: String, seconds: Double)
+    static func film(words: [RecordingTranscriptWord], presses: [Press], camera: Bool, face: Bool, look: String?, shape: String, seconds: Double,
+        talking: Bool = true)
         -> [String: Any]
     {
-        var chosen = phrases(words)
+        var chosen = talking ? phrases(words) : words.indices.map { Phrase(first: $0, last: $0) }
         if chosen.isEmpty { chosen = [Phrase(first: 0, last: words.count - 1)] }
         if seconds > 0 { chosen = shorten(chosen, words, to: seconds) }
         // Runs share a scene until it is long enough to change the picture.
@@ -142,6 +156,6 @@ nonisolated enum QuickCut {
             }
             scenes.append(scene)
         }
-        return ["title": "Quick edit", "template": look ?? (camera ? "daylight" : "lab"), "aspect": shape, "captions": true, "scenes": scenes]
+        return ["title": "Quick edit", "template": look ?? (camera ? "daylight" : "lab"), "aspect": shape, "captions": talking, "scenes": scenes]
     }
 }
