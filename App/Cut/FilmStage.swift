@@ -18,6 +18,8 @@ struct FilmLayout {
     let duration: Double, width, height: Int, voice: [Voice], events: [Event], scenes: [Scene], bed: String, problems: [String], palette: String
     /// Scenes whose code stops, never ends or draws differently each time. These cannot go in a film.
     let broken: Set<Int>
+    /// The film as the graphics chip needs it, or nil when only the page can draw it.
+    var plan: String? = nil
     func faults(of scene: Int) -> [String] { problems.filter { $0.hasPrefix("Scene \(scene):") }.map { String($0.drop { $0 != ":" }.dropFirst(2)) } }
 }
 
@@ -166,7 +168,8 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
                     heard: ($0["heard"] as? [[Any]] ?? []).map { ($0.first as? String ?? "", n($0.last)) })
             },
             bed: o["bed"] as? String ?? "calm", problems: o["problems"] as? [String] ?? [], palette: o["palette"] as? String ?? "",
-            broken: Set((o["broken"] as? [NSNumber] ?? []).map(\.intValue)))
+            broken: Set((o["broken"] as? [NSNumber] ?? []).map(\.intValue)),
+            plan: (o["plan"] as? [String: Any]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.map { String(decoding: $0, as: UTF8.self) })
     }
 
     func picture(at time: Double) async throws -> CGImage {

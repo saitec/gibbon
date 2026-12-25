@@ -392,7 +392,8 @@ final class Cutter {
         defer { stages.dropFirst().forEach { $0.close() } }
         // On a busy Mac, pages open slowly. Better to start drawing with a few than to sit at 0%.
         let began = Date()
-        for _ in 0..<extra where Date().timeIntervalSince(began) < 6 {
+        // The graphics chip draws the whole film by itself. More pages would only sit there.
+        for _ in 0..<(Chip.can(layout) ? 0 : extra) where Date().timeIntervalSince(began) < 6 {
             let more = FilmStage(take: take)
             stages.append(more)
             _ = try await more.open(film: film, words: words, pixels: pixels)

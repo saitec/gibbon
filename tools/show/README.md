@@ -4,8 +4,8 @@ The moving pictures in [the guide](../../docs/guide.md) aren't screen recordings
 
 | Scene | What happens in it |
 |---|---|
+| `gibbon-flow` | The whole trip: ⌥2, the notch, Quick Edit, a look, the film. [The flow page](../../docs/flow.md) is cut from it |
 | `gibbon-make` | A take gets a style, the gibbon hangs about, the film plays |
-| `gibbon-record` | ⌥2, talk, ⌥2, and the take opens |
 | `gibbon-quick` | Ums and silences go, 0:34 becomes 0:27 |
 | `gibbon-chat` | Claude is asked for a film and makes one |
 | `gibbon-share` | Into a folder, then into a team chat |
@@ -33,7 +33,7 @@ Then look at one:
 npx vite playground --config playground/vite.config.ts --port 5391 --strictPort
 ```
 
-Open `http://localhost:5391/?capture=gibbon-make`. When you're happy, [`export.sh`](export.sh) records all six and writes the PNG, GIF and MP4 files into `docs/show`. The card is a still, so take that one with the kit's `scripts/film.mjs --still`.
+Open `http://localhost:5391/?capture=gibbon-make`. When you're happy, [`export.sh`](export.sh) records all six, cuts `record` and the eight steps out of the flow, and writes the PNG, GIF and MP4 files into `docs/show`. Changed just one? Put its name at the end, like `flow`. The card is a still, so take that one with the kit's `scripts/film.mjs --still`.
 
 ## House rules
 

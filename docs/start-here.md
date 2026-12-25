@@ -8,7 +8,7 @@ Been away for a while? This page gets you from zero to a running Gibbon in about
 git clone https://github.com/saitec/gibbon.git
 ```
 
-You need a Mac with Apple silicon, macOS 26.4 or newer, and Apple's Command Line Tools for Xcode 26. The tests also want [uv](https://docs.astral.sh/uv/), Node and ffmpeg.
+You need a Mac with Apple silicon, macOS 26.4 or newer, and Apple's Command Line Tools for Xcode 26. The tests also want [uv](https://docs.astral.sh/uv/), Node and ffmpeg. [Rust](https://rustup.rs) is optional: with it, Quick Edits are drawn on the graphics chip and finish about twice as fast. Without it, Gibbon builds fine and does them the slow way.
 
 ## 2. Build it and open it
 

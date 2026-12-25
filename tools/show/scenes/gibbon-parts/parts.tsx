@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
-import { CircleDot, Copy, Download, Earth, Film, Folder, LayoutGrid, Scan, Scissors, Search, Share, Video, WandSparkles, X } from 'lucide-react'
+import { CircleDot, Copy, Download, Earth, Film, Folder, LayoutGrid, Pause, RotateCcw, Scan, Scissors, Search, Share, Trash2, Video, WandSparkles, X } from 'lucide-react'
 import { Bar, Text, Window, clock } from '../../kit'
 import { StillContext } from '../../kit/reduced-motion'
 import thumbs from './art/thumbs.json'
@@ -48,7 +48,7 @@ export function Clip({ id, play = true, from = 0, className, style, children }: 
   return <div ref={el} className={`gb-clip ${className ?? ''}`} style={{ backgroundImage: `url(${pic(s.file)})`, backgroundSize: `${s.cols * 100}% ${rows * 100}%`, ...style }}>{children}</div>
 }
 
-const ICONS = { film: Film, take: CircleDot, folder: Folder, all: LayoutGrid, search: Search, share: Share, copy: Copy, save: Download, cam: Video, area: Scan, close: X, quick: Scissors, motion: WandSparkles, world: Earth }
+const ICONS = { film: Film, take: CircleDot, folder: Folder, all: LayoutGrid, search: Search, share: Share, copy: Copy, save: Download, cam: Video, area: Scan, close: X, quick: Scissors, motion: WandSparkles, world: Earth, bin: Trash2, again: RotateCcw, pause: Pause }
 export function Glyph({ name, size = 16 }: { name: keyof typeof ICONS; size?: number }) {
   const I = ICONS[name]
   return <I size={size} strokeWidth={1.75} absoluteStrokeWidth aria-hidden />

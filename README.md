@@ -16,9 +16,9 @@ Pick up the camera. Talk. Ramble a bit, it's fine. Press the key again and Gibbo
 
 You don't touch a timeline. You barely touch the mouse.
 
-<a href="docs/show/make.mp4"><img src="docs/show/make.gif" alt="A finished recording gets a style, a gibbon hangs about while the film is made, then the film plays"></a>
+<a href="docs/show/flow.mp4"><img src="docs/show/flow.gif" alt="A key opens the notch, a gibbon counts you in, the take becomes a Quick Edit, and the film is copied"></a>
 
-<sub>A drawing of the app, sped up. [The guide](docs/guide.md) has one for every part.</sub>
+<sub>A drawing of the app, sped up. [See it one step at a time](docs/flow.md), or read [the guide](docs/guide.md).</sub>
 
 ## Three ways to swing
 
@@ -164,6 +164,7 @@ There's more: `--type agentic` (that's Motion Video), `--type immersive --credit
 |---|---|
 | [`App/Cut`](App/Cut) | The film maker, the agent desk and the window. Start here |
 | [`Film`](Film) | The looks and scenes, drawn by the Mac's own web view |
+| [`Draw`](Draw) | The Quick Edit looks again, in Rust, drawn on the graphics chip. That's the quick part |
 | [`Styles`](Styles) | Talking heads and channels, one small file each |
 | [`Previews`](Previews) | The moving thumbnails |
 | [`Mascot`](Mascot) | The gibbon, in clay and in ASCII |

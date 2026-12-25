@@ -121,7 +121,7 @@
         }
         private static let groups: [(String, () async -> Void)] = [
             ("format", format), ("camera", camera), ("screen", screen), ("facecam", facecam), ("shelf", shelf), ("cut", cut), ("templates", templates),
-            ("cutter", cutter), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card), ("pass", pass),
+            ("cutter", cutter), ("chip", chip), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card), ("pass", pass),
             ("agents", agents),
             ("notch", { for (name, work) in NotchChecks.all { await one(name, work) } }),
             ("setup", { for (name, work) in PassChecks.all { await one(name, work) } }),
@@ -680,6 +680,75 @@
                 return done && Home.films(of: c.take.session).count == 1 && size > 5000
             }
             await one("a finished film is found beside its take") { let c = try fresh(); try FileManager.default.createDirectory(at: c.take.workFolder, withIntermediateDirectories: true); let to = c.take.workFolder.appendingPathComponent("quick-pop-wide.mp4"); try FileManager.default.copyItem(at: clip(tall: false), to: to); return Home.films(of: c.take.session).map(\.lastPathComponent) == ["quick-pop-wide.mp4"] }
+        }
+
+        // MARK: Drawing on the graphics chip
+
+        private static func chip() async {
+            let words = said("This is a small plan. It has two parts, and that is all of it.")
+            func fresh() throws -> Cutter { Cutter(take: Take(session: try session(clip(tall: false)))) }
+            func film(_ look: String = "lab", _ shape: String = "16:9") -> [String: Any] { QuickCut.film(words: words, presses: [], camera: false, face: false, look: look, shape: shape, seconds: 0) }
+            func laid(_ film: [String: Any], _ take: Take) async throws -> (FilmStage, FilmLayout) { let s = FilmStage(take: take); return (s, try await s.open(film: film, words: words, pixels: 1920)) }
+            guard let probe = try? await laid(film(), fresh().take), Chip.can(probe.1) else { print("chip: built without Rust, so there is nothing to check"); return }
+            probe.0.close()
+            /// The most the two ways are apart at any of these moments, in steps out of 255.
+            func apart(_ plan: [String: Any], at parts: [Double]) async throws -> Int {
+                let take = try fresh().take, (stage, layout) = try await laid(plan, take); defer { stage.close(); Chip.off = false }
+                var made: [URL] = []; defer { made.forEach { try? FileManager.default.removeItem(at: $0) } }
+                for off in [false, true] {
+                    Chip.off = off; let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4"); made.append(to)
+                    try await FilmMaker.render(stages: [stage], layout: layout, take: take, to: to) { _ in }
+                }
+                let long = [await length(made[0]), await length(made[1])]
+                guard abs(long[0] - long[1]) < 0.05 else { print("  \(long)"); return 255 }
+                var worst = 0
+                for part in parts {
+                    var small: [[UInt8]] = []
+                    for url in made {
+                        let eye = AVAssetImageGenerator(asset: AVURLAsset(url: url)); eye.requestedTimeToleranceBefore = .zero; eye.requestedTimeToleranceAfter = .zero
+                        let image = try await eye.image(at: CMTime(seconds: long[0] * part, preferredTimescale: 600)).image; var bytes = [UInt8](repeating: 0, count: 320 * 180 * 4)
+                        CGContext(data: &bytes, width: 320, height: 180, bitsPerComponent: 8, bytesPerRow: 1280, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)?.draw(image, in: CGRect(x: 0, y: 0, width: 320, height: 180)); small.append(bytes)
+                    }
+                    worst = max(worst, zip(small[0], small[1]).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) } / (320 * 180 * 3))
+                }
+                return worst
+            }
+            await one("the chip and the page draw the same film", limit: 60) { try await apart(film(), at: [0.02, 0.3, 0.6, 0.97]) <= 2 }
+            for card in Template.of(.quick) {
+                guard let look = card.look else { continue }
+                await one("\(card.name) looks the same drawn both ways", limit: 60) {
+                    // The page's snapshots leave the perspective out of a tilted window. The chip doesn't, so those two looks only agree roughly.
+                    let off = try await apart(film(look), at: [0.02, 0.5, 0.97]), most = ["stage", "daylight"].contains(look) ? 12 : 3
+                    if off > most { print("  \(look) is \(off) apart") }
+                    return off <= most
+                }
+            }
+            await one("the chip takes every card in every shape", limit: 60) {
+                let take = try fresh().take
+                for card in Template.of(.quick) { for shape in FilmShape.allCases { let (stage, layout) = try await laid(film(card.look ?? "", shape.rawValue), take); stage.close(); if !Chip.can(layout) { print("  not \(card.name), \(shape)"); return false } } }
+                return true
+            }
+            await one("a film the chip can't paint goes to the page") {
+                let take = try fresh().take; var titled = film(); var scenes = titled["scenes"] as! [[String: Any]]; scenes[0]["text"] = "This is a small plan"; titled["scenes"] = scenes
+                let (stage, layout) = try await laid(titled, take); stage.close(); return !Chip.can(layout)
+            }
+            await one("when the chip gives up, the page still makes the film", limit: 60) {
+                let take = try fresh().take; let (stage, layout) = try await laid(film(), take); defer { stage.close() }; var bad = layout
+                for plan in ["", "{}", "[1,", "{\"scenes\":[]}"] {
+                    bad.plan = plan; let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4"); defer { try? FileManager.default.removeItem(at: to) }
+                    if try await Chip.draw(bad, take: take, fps: 30, frames: 10, to: to, progress: { _ in }) || FileManager.default.fileExists(atPath: to.path) { return false }
+                }
+                bad.plan = "{}"; let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4"); defer { try? FileManager.default.removeItem(at: to) }
+                try await FilmMaker.render(stages: [stage], layout: bad, take: take, to: to) { _ in }
+                return await length(to) > 1
+            }
+            await one("stop ends the chip's drawing right away") {
+                let take = try fresh().take, (stage, layout) = try await laid(film(), take); defer { stage.close() }
+                let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4"); defer { try? FileManager.default.removeItem(at: to) }
+                let job = Task { try await Chip.draw(layout, take: take, fps: 30, frames: 100_000, to: to) { _ in } }
+                try await Task.sleep(for: .milliseconds(700)); let since = Date(); job.cancel()
+                do { _ = try await job.value; return false } catch { return Date().timeIntervalSince(since) < 2 }
+            }
         }
 
         // MARK: Going through the cuts

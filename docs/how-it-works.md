@@ -24,7 +24,7 @@ Apple's own speech model writes down your words, on the Mac. Gibbon cuts gaps ov
 1. **The plan.** Your agent gets the transcript, a sheet of stills and a brief. It picks what to keep and orders the scenes. Gibbon checks the plan: does every word fit, was every number really said, is anything repeated? If not, it goes back once with a list.
 2. **The scenes.** Each new scene is a small piece of code, written against [a one-page kit](../Film/kit.md): layers with depth, 3D shapes, your screen, you cut out of your background, any word timed to when you said it. A scene that breaks goes back with the error.
 3. **The critic.** Your agent looks at the whole draft, picks the weak scenes, and gets one go at each.
-4. **The film.** Gibbon draws every frame, ducks the music under your voice, and lands at about -15 LUFS.
+4. **The film.** Gibbon draws every frame. Quick Edits are drawn in Rust on the graphics chip ([`Draw`](../Draw)), everything else in the Mac's own web view ([`Film`](../Film)). If the chip can't take a film, the web view does it instead. Then it ducks the music under your voice, and lands at about -15 LUFS.
 
 If a scene still won't work after that, Gibbon swaps in a ready-made one. You always get a film.
 

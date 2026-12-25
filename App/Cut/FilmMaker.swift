@@ -15,8 +15,9 @@ enum FilmMaker {
             reel.drop()
             toss(picture, sound)
         }
-        try await reel.open(picture)
         let frames = Int(layout.duration * Double(fps))
+        if try await !Chip.draw(layout, take: take, fps: fps, frames: frames, to: picture, progress: progress) {
+        try await reel.open(picture)
         // Most of the time goes to waiting for WebKit, so several stages each draw every n-th frame, a little ahead.
         var waiting: [Task<CGImage, any Error>] = []
         defer { waiting.forEach { $0.cancel() } }
@@ -42,6 +43,7 @@ enum FilmMaker {
             progress(Double(frame + 1) / Double(frames))
         }
         try await reel.finish()
+        }
         try await mix(layout: layout, take: take, to: sound)
 
         let both = AVMutableComposition()

@@ -13,6 +13,16 @@ for f in MemberImportVisibility DisableOutwardActorInference InferSendableFromCa
 done
 [[ $M = debug ]] && FLAGS+=(-Onone -D DEBUG -g) || FLAGS+=(-O -wmo -gnone)
 find App -name '*.swift' | sort > $B/files
+
+# The part that draws films on the graphics chip is Rust. Without Rust the app still builds, and the page draws every film.
+RUSTC=${RUSTC:-$(command -v rustc || ls -d ~/.cargo/bin/rustc(N) ~/Claude/rust-*/bin/rustc(N) 2>/dev/null | tail -1)}
+if [[ -n $RUSTC ]]; then
+  D=build/draw; mkdir -p $D
+  if [[ ! -f $D/libgibbon_draw.a || -n $(find Draw Film/ground.js -newer $D/libgibbon_draw.a -type f -print -quit) ]]; then
+    MACOSX_DEPLOYMENT_TARGET=26.4 $RUSTC --edition 2021 --crate-type staticlib -O -C codegen-units=1 -o $D/libgibbon_draw.a Draw/draw.rs
+  fi
+  FLAGS+=(-D CHIP -L $D -lgibbon_draw)
+fi
 if [[ $M = debug ]]; then
   # Debug remembers what it built, so a small change takes seconds and not minutes.
   mkdir -p $B/o
@@ -21,6 +31,8 @@ if [[ $M = debug ]]; then
     print '}'; } > $B/map.json
   # Only pictures or scene files changed? Then there is nothing to compile, and the compiler stumbles when it is asked to do nothing.
   STAMP=$(print -r -- "$FLAGS" $(<$B/files) | shasum | cut -c1-40)
+  # New Rust has to be linked in again, and Swift doesn't notice it by itself.
+  [[ -n $RUSTC && build/draw/libgibbon_draw.a -nt $B/$NAME ]] && rm -f $B/$NAME $B/o/App-Cut-Chip.o
   if [[ ! -x $B/$NAME || $(cat $B/stamp 2>/dev/null) != $STAMP || -n $(find App build.sh -newer $B/$NAME \( -name '*.swift' -o -name build.sh \) -print -quit) ]]; then
   swiftc $FLAGS -incremental -enable-batch-mode -output-file-map $B/map.json -j 8 -emit-executable -o $B/$NAME @$B/files
   print -r -- $STAMP > $B/stamp

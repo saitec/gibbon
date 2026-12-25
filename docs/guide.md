@@ -2,7 +2,7 @@
 
 What Gibbon is, what it's good for, and how to use every part of it. About a ten minute read, or skip to the bit you need.
 
-**On this page:** [The short version](#the-short-version) · [Record](#1-record) · [Pick an edit](#2-pick-an-edit) · [Quick Edit](#3-quick-edit) · [Motion Video](#4-motion-video) · [Immersive Video](#5-immersive-video) · [Styles](#6-styles) · [From a chat](#7-edit-from-claude-or-chatgpt) · [Share](#8-share-and-tidy-up) · [Terminal](#9-the-terminal) · [Privacy](#10-what-leaves-your-mac) · [When it sulks](#11-when-it-sulks) · [All the pictures](#12-pictures-you-can-use)
+**On this page:** [The short version](#the-short-version) · [The whole trip](flow.md) · [Record](#1-record) · [Pick an edit](#2-pick-an-edit) · [Quick Edit](#3-quick-edit) · [Motion Video](#4-motion-video) · [Immersive Video](#5-immersive-video) · [Styles](#6-styles) · [From a chat](#7-edit-from-claude-or-chatgpt) · [Share](#8-share-and-tidy-up) · [Terminal](#9-the-terminal) · [Privacy](#10-what-leaves-your-mac) · [When it sulks](#11-when-it-sulks) · [All the pictures](#12-pictures-you-can-use)
 
 <a href="show/make.mp4"><img src="show/make.gif" alt="A finished recording gets a style, a gibbon hangs about while the film is made, then the film plays"></a>
 
@@ -21,6 +21,8 @@ You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is
 `screen recorder` · `camera recorder` · `keyboard shortcut` · `menu bar app` · `macOS`
 
 ## 1. Record
+
+<a href="show/record.mp4"><img src="show/record.gif" alt="A key opens the notch, a gibbon counts down, the time and voice show while you talk, and the take opens in Gibbon"></a>
 
 <img src="images/recorder.png" alt="The recorder card three times: ready with your camera, recording just you, and recording the screen">
 
@@ -77,7 +79,7 @@ Each choice opens its templates. Hover on a card and it plays. Then set the shap
 
 <a href="show/quick.mp4"><img src="show/quick.gif" alt="The ums and repeats in a transcript turn red and vanish, the silences in the sound close up, and 0:34 becomes 0:27"></a>
 
-This one happens on your Mac, with no account and no internet.
+This one happens on your Mac, with no account and no internet. All six looks are drawn on the graphics chip, so our 34-second demo is done in about 8 seconds on a quiet Mac.
 
 - **Ums, repeats and dead air go.** Our demo take went from 34 seconds to 27. It leaves a little room round each cut, so you still sound like a person.
 - **It zooms where you clicked.** Nobody has to squint at a button.
@@ -223,6 +225,8 @@ Writing about Gibbon, or pitching it to a friend? Take these.
 
 | Scene | Still | GIF | Video |
 |---|---|---|---|
+| The whole trip, [step by step](flow.md) | [PNG](show/flow.png) | [GIF](show/flow.gif) | [MP4](show/flow.mp4) |
+| Record in the notch | [PNG](show/record.png) | [GIF](show/record.gif) | [MP4](show/record.mp4) |
 | Make a film | [PNG](show/make.png) | [GIF](show/make.gif) | [MP4](show/make.mp4) |
 | Quick Edit | [PNG](show/quick.png) | [GIF](show/quick.gif) | [MP4](show/quick.mp4) |
 | Styles | [PNG](show/styles.png) | [GIF](show/styles.gif) | [MP4](show/styles.mp4) |

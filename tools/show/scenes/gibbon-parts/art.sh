@@ -41,3 +41,7 @@ a=n.abs(n.frombuffer(sys.stdin.buffer.read(),n.int16).astype(float)); k=8000//4
 b=[float(a[i:i+k].mean()) for i in range(0,len(a),k)]; m=n.percentile(b,96)
 json.dump([round(min(1,x/m),2) for x in b],open('$A/voice.json','w')); print(len(b))"
 cp $G/Fonts/Outfit.ttf $A/
+# The gibbon's own films from the notch, just as the app has them.
+for m in climb-71 play-112 cheer-82; do uv run -q --with pillow python -c "
+import sys;from PIL import Image
+i=Image.open(sys.argv[1]).convert('RGBA');i.resize((i.width*2//3,i.height*2//3),Image.LANCZOS).save(sys.argv[2],quality=88)" $G/Mascot/app/move-$m.webp $A/move-${m%-*}.webp; done

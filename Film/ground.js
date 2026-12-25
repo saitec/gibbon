@@ -94,6 +94,7 @@ export function ground(root, T, W, H) {
   n.className = 'grain';
   root.append(n);
   return {
+    plan: { mode: MODES.indexOf(T.bg), colour: hex, part: q },
     draw(t) {
       gl.uniform1f(u('t'), t);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

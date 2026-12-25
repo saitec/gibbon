@@ -141,7 +141,81 @@ export async function load(film, words, host) {
     bed: T.bed,
     overflow: overflow(),
     faults,
+    plan: plan(at),
     broken: F.scenes.filter((s) => s.dead).map((s) => s.i),
+  };
+}
+/** Everything Draw/ needs to paint this film on the graphics chip: measured here, painted there, on a picture whose short side is 1080.
+ *  Null when it can't paint it yet. */
+function plan(dur) {
+  const { T, scenes } = F;
+  if (!scenes.every((s, i) => s.shot && (!i || s.join || ['cut', 'dark', 'dissolve', 'slide'].includes(T.cut)))) return null;
+  const px = (v) => (parseFloat(v) || 0) / U,
+    rgb = (c) => {
+      const n = (c.match(/-?[\d.]+(e-?\d+)?/g) || [0, 0, 0]).map(Number),
+        k = c.startsWith('color') ? 1 : 255;
+      return [n[0] / k, n[1] / k, n[2] / k, n[3] ?? 1];
+    },
+    box = (e) => {
+      const b = e.getBoundingClientRect(),
+        c = getComputedStyle(e),
+        line = c.outlineStyle === 'none' ? 0 : px(c.outlineWidth);
+      return {
+        at: [b.left / U, b.top / U, b.right / U, b.bottom / U],
+        corner: c.borderTopLeftRadius.endsWith('%') ? b.width / U / 2 : Math.min(px(c.borderTopLeftRadius), b.width / U / 2, b.height / U / 2),
+        line,
+        lineColour: rgb(c.outlineColor),
+        fill: rgb(c.backgroundColor),
+      };
+    };
+  return {
+    dur,
+    size: [W / U, H / U],
+    point: U,
+    ground: G.plan,
+    cut: T.cut,
+    scenes: scenes.map((s, i) => {
+      const { el, casts, you, ...shot } = s.shot;
+      s.el.style.display = '';
+      const pane = { ...box(el), ...shot, casts: casts.map(([y, b, a]) => [y, b, T.shade * a]) },
+        face = you ? { ...box(you.el), crop: you.crop } : null,
+        says = (s.says || []).map(({ p, words, ...c }) => {
+          p.style.display = '';
+          const foot = $('i', '', p);
+          foot.style.cssText = 'display:inline-block;width:0;height:0';
+          const st = getComputedStyle(p),
+            end = words.at(-1).e.getBoundingClientRect(),
+            base = foot.getBoundingClientRect().bottom - end.top;
+          foot.remove();
+          const out = {
+              ...c,
+              ...box(p),
+              ink: rgb(st.color),
+              font: st.fontFamily,
+              size: parseFloat(st.fontSize),
+              track: parseFloat(st.letterSpacing) || 0,
+              tall: end.height / U,
+              words: words.map(({ e, w, t }) => {
+                const b = e.getBoundingClientRect();
+                return { w, t, x: b.left / U, y: b.top / U, wide: b.width / U, base: (b.top + base) / U };
+              }),
+            };
+          p.style.display = 'none';
+          return out;
+        });
+      s.el.style.display = 'none';
+      return {
+        at: s.at,
+        dur: s.dur,
+        join: !!s.join,
+        nextJoins: !!scenes[i + 1]?.join,
+        pane,
+        face,
+        says,
+        own: s.at0 != null ? [s.at0, s.speed || 1] : null,
+        voice: F.segments.filter((q) => q.at < s.at + s.dur && q.at >= s.at - 0.01).map((q) => [q.at, q.src0, q.src1]),
+      };
+    }),
   };
 }
 function overflow() {
@@ -310,6 +384,7 @@ function captions(s) {
         }),
       };
     });
+  s.says = all.map((c, i) => ({ from: c.from, to: c.to, p: c.p, words: c.ws.map((w, k) => ({ e: w.e, t: w.t, w: groups[i][k].w })) }));
   s.draw = async (t) => {
     await old(t);
     for (const c of all) {
@@ -629,6 +704,19 @@ const KIND = {
       zt = s.zoom || 1,
       zs = s.zoomAt != null ? cl(s.zoomAt, 0.2, Math.max(0.3, s.dur - 1.4)) : 0.5 + (s.dur - 1) * 0.25;
     if (zt > 1.05) ev('click', zs + 0.45);
+    if (!ty && !T.mirror)
+      s.shot = {
+        el: win,
+        from: 'screen',
+        crop: c,
+        casts: T.line ? [] : [[50, 120, 1], [3, 8, 0.8]],
+        point: z,
+        far: zt,
+        when: zs,
+        back: !!s.zoomOut,
+        tilt: T.tilt,
+        you: you && { el: you, crop: [0, 0, 1, 1] },
+      };
     s.draw = async (t) => {
       await f.draw(srcAt(s, t));
       if (eye) await eye.draw(srcAt(s, t));
@@ -649,6 +737,8 @@ const KIND = {
       wrap = $('div', 'face ' + (full ? 'full' : ''), s.in),
       f = footage(wrap, s, media.size.camera ? 'camera' : 'screen', s.crop),
       under = shade(wrap, [40, 90]);
+    if (!s.text)
+      s.shot = { el: wrap, from: media.size.camera ? 'camera' : 'screen', face: true, full, crop: s.crop || [0, 0, 1, 1], casts: full ? [] : [[40, 90, 1], [3, 8, 0.8]] };
     const ty = s.text ? type(s, s.in, s.text, '', 0.8) : null;
     if (s.i === 0 && ty) ev('land', ty.first);
     s.draw = async (t) => {
