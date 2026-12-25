@@ -4,7 +4,7 @@
 
 - One key to record screen or camera, a hand editor, a 16 MB DMG
 - Quick Edit, Motion Video and Immersive Video, in wide, tall and square
-- After a recording: three choices, 21 templates, a 3D gibbon to wait with, and a link at the end if you want one
+- After a recording: three choices, 21 templates, a clay gibbon at a cutting desk to wait with, and a link at the end if you want one
 - 163 test cases, from a pulled cable to forty presses in a row
 - 16 looks, 10 talking styles, 8 channels, and any skill file or video you drop in
 - Gibbon as an MCP, tested end to end with a stand-in for the chat

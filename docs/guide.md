@@ -87,7 +87,7 @@ Here Claude or ChatGPT takes the scissors. It reads what you said, plans a story
 1. Choose **Motion Video**.
 2. The first time, press **Use Claude** or **Use ChatGPT**. That adds Gibbon to the app you already have. Gibbon never sees a password.
 3. Pick a template. **3D Object Lab**, **Giant Words Behind** and **Torn Paper Collage** are good first ones.
-4. Press **Make it**. A clay gibbon hangs about while you wait, and scenes show up as they're drawn.
+4. Press **Make it**. A clay gibbon gets to work at his cutting desk while you wait. New scenes get pegged up behind him as they're drawn, and his reels fill as the film gets closer.
 
 If a scene won't work, it goes back once to be fixed. If it still won't work, Gibbon uses a ready-made one, so you always get a film.
 

@@ -14,6 +14,11 @@ nonisolated final class FrameReader: @unchecked Sendable {
     private var reader: AVAssetReader?, output: AVAssetReaderTrackOutput?
     private var kept: [Frame] = [], newest = -1.0, first = -1.0, limit = Double.infinity, ended = false
     private var jpegs: [Double: Data] = [:]
+    // The Mac has only so many video decoders. When they run out it does not say no, it just never answers.
+    private let lock = NSLock()
+    private var live: AVAssetReader?, turn = 0, gaveUp = false
+    /// How many times a read had to be given up. For the checks.
+    nonisolated(unsafe) static var stuck = 0
 
     private static let paint = CIContext(options: [.cacheIntermediates: false])
     private static let shelf = NSMapTable<NSString, FrameReader>.strongToWeakObjects()
@@ -35,6 +40,19 @@ nonisolated final class FrameReader: @unchecked Sendable {
         self.track = track
         self.size = size
     }
+    deinit { reader?.cancelReading() }
+
+    /// Runs one wait on the decoder, and ends it when no answer comes. From then on this file is read the slower way.
+    private func waiting<T>(_ work: () -> T) -> T {
+        let mine = lock.withLock { live = reader; turn += 1; return turn }
+        DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 4) { [weak self] in
+            guard let self else { return }
+            let late: AVAssetReader? = lock.withLock { guard self.turn == mine, let late = self.live else { return nil }; self.gaveUp = true; Self.stuck += 1; return late }
+            late?.cancelReading()
+        }
+        defer { lock.withLock { live = nil; turn += 1 } }
+        return work()
+    }
 
     /// The frame showing at `time`, as a JPEG. Nil when it could not be read.
     func jpeg(at time: Double) async -> Data? {
@@ -42,6 +60,7 @@ nonisolated final class FrameReader: @unchecked Sendable {
     }
 
     private func find(_ time: Double) -> Data? {
+        if lock.withLock({ gaveUp }) { return nil }
         let time = time + 0.001
         func shown() -> Frame? { kept.last { $0.at <= time && time < $0.until } }
         limit = time + 1
@@ -49,7 +68,7 @@ nonisolated final class FrameReader: @unchecked Sendable {
         // A film asks in order. Anything else is a cut: start again there. A still screen may not have sent a frame for a while, so then from further back.
         var tries = [0.5, 4, .infinity][...]
         if frame == nil, reader != nil, !ended, time >= newest, time < newest + 1.5 { frame = readOn(shown) }
-        while frame == nil, let back = tries.popFirst() {
+        while frame == nil, !lock.withLock({ gaveUp }), let back = tries.popFirst() {
             begin(max(0, time - back))
             frame = readOn(shown)
             // Before the very first frame there is only the first frame.
@@ -93,7 +112,7 @@ nonisolated final class FrameReader: @unchecked Sendable {
         (reader, output, newest, first, ended) = (new, out, time - 1, -1, false)
     }
     private func read() {
-        guard let sample = output?.copyNextSampleBuffer(), let picture = CMSampleBufferGetImageBuffer(sample) else {
+        guard let sample = waiting({ output?.copyNextSampleBuffer() }), let picture = CMSampleBufferGetImageBuffer(sample) else {
             ended = true
             if first >= 0, let i = kept.lastIndex(where: { $0.at == newest }) { kept[i].until = .infinity }
             return

@@ -4,6 +4,7 @@
 #if DEBUG
     import AVFoundation
     import SwiftUI
+    import WebKit
 
     @MainActor
     enum WindowShots {
@@ -62,6 +63,55 @@
                             try? map.representation(using: .png, properties: [:])?.write(to: folder.appendingPathComponent("\(name)-\(dark ? "dark" : "light").png"))
                         }
                         window.close()
+                    }
+                }
+                exit(0)
+            }
+        }
+        /// The waiting scene in the Mac's own WebKit, every act by night and by day, and how long one frame takes.
+        static func waits(into folder: URL) {
+            let page = WaitPage(), web = page.open(cold: ProcessInfo.processInfo.environment["COLD"].flatMap(Int.init)), shape = (ProcessInfo.processInfo.environment["SIZE"] ?? "1000x780").split(separator: "x").compactMap { Double($0) }, size = CGSize(width: shape[0], height: shape[1])
+            let window = NSWindow(contentRect: CGRect(origin: CGPoint(x: -9000, y: -9000), size: size), styleMask: .borderless, backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false
+            window.contentView = web
+            window.orderBack(nil)
+            let drafts = ["pop", "field", "grid", "stage", "press"].compactMap { id in
+                Bundle.main.url(forResource: id, withExtension: "webp", subdirectory: "Previews/looks").flatMap { CGImageSourceCreateWithURL($0 as CFURL, nil) }
+                    .flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }.map { Cutter.Draft(id: id, picture: $0.small(420)) }
+            }
+            let began = Date()
+            Task {
+                while !page.ready, -began.timeIntervalSinceNow < 30 { try? await Task.sleep(for: .milliseconds(50)) }
+                print(page.ready ? "ready in \(String(format: "%.2f", -began.timeIntervalSinceNow)) s" : "it never opened")
+                if let cost = try? await web.callAsyncJavaScript("return JSON.stringify(WAIT.cost())", arguments: [:], in: nil, contentWorld: .page) { print(cost) }
+                if ProcessInfo.processInfo.environment["COLD"] != nil { exit(0) }
+                // LOAD=seconds plays the print act at its real pace, to see what it costs a film made at the same time.
+                if let load = ProcessInfo.processInfo.environment["LOAD"].flatMap(Double.init) {
+                    page.show(act: .print, value: 0.5, drafts: drafts, spot: CGRect(x: 0, y: 0, width: size.width, height: size.height - 330), night: true, still: false)
+                    var spent = 0.0, count = 0.0
+                    while -began.timeIntervalSinceNow < load {
+                        let ms = try? await web.callAsyncJavaScript("const a = performance.now(); WAIT.draw(a / 1000, .1, 3); WAIT.E.r.getContext().finish(); return performance.now() - a", arguments: [:], in: nil, contentWorld: .page) as? Double
+                        spent += ms ?? 0; count += 1
+                        try? await Task.sleep(for: .milliseconds(max(1, 100 - Int(ms ?? 0))))
+                    }
+                    print("\(Int(count)) frames, \(String(format: "%.1f", spent / max(1, count))) ms each")
+                    exit(0)
+                }
+                for night in [true, false] {
+                    for act in WaitAct.allCases {
+                        page.show(act: act, value: 0.55, drafts: drafts, spot: CGRect(x: 0, y: 0, width: size.width, height: size.height - 330), night: night, still: false)
+                        try? await Task.sleep(for: .milliseconds(250))
+                        do {
+                            let said = try await web.callAsyncJavaScript("""
+                                for (let i = 0; i < 30; i++) WAIT.settle(i / 12, 1 / 12);
+                                const px = new Uint8Array(4), gl = WAIT.E.r.getContext(), a = performance.now(); let t = 2.5;
+                                for (let i = 0; i < 10; i++) { WAIT.draw(t += 1 / 12, 1 / 12, 4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
+                                return ((performance.now() - a) / 10).toFixed(1) + ' ms a frame at ' + WAIT.E.w + ' x ' + WAIT.E.h;
+                                """, arguments: [:], in: nil, contentWorld: .page)
+                            print(act.rawValue, night ? "night" : "day", said ?? "")
+                            let picture = try await web.takeSnapshot(configuration: nil)
+                            if let tiff = picture.tiffRepresentation { try NSBitmapImageRep(data: tiff)?.representation(using: .jpeg, properties: [.compressionFactor: 0.9])?.write(to: folder.appendingPathComponent("\(act.rawValue)-\(night ? "night" : "day").jpg")) }
+                        } catch { print(act.rawValue, error) }
                     }
                 }
                 exit(0)

@@ -19,7 +19,12 @@ if [[ $M = debug ]]; then
   { print '{'; print "\"\": {\"swift-dependencies\": \"$B/o/all.swiftdeps\", \"swiftmodule\": \"$B/o/all.swiftmodule\"}"
     while read -r f; do o=$B/o/${${f%.swift}//\//-}; print ",\"$f\": {\"object\": \"$o.o\", \"swift-dependencies\": \"$o.swiftdeps\"}"; done < $B/files
     print '}'; } > $B/map.json
+  # Only pictures or scene files changed? Then there is nothing to compile, and the compiler stumbles when it is asked to do nothing.
+  STAMP=$(print -r -- "$FLAGS" $(<$B/files) | shasum | cut -c1-40)
+  if [[ ! -x $B/$NAME || $(cat $B/stamp 2>/dev/null) != $STAMP || -n $(find App build.sh -newer $B/$NAME \( -name '*.swift' -o -name build.sh \) -print -quit) ]]; then
   swiftc $FLAGS -incremental -enable-batch-mode -output-file-map $B/map.json -j 8 -emit-executable -o $B/$NAME @$B/files
+  print -r -- $STAMP > $B/stamp
+  fi
 else
   swiftc $FLAGS -num-threads 10 -o $B/$NAME @$B/files
 fi
@@ -33,7 +38,7 @@ cp Sound/*.m4a $R/Sound/
 cp -R Previews/* $R/Previews/
 cp -R Styles/* $R/Styles/
 cp Fonts/Outfit.ttf $R/
-cp Mascot/app/* $R/Mascot/
+cp Mascot/app/* Mascot/reel.png $R/Mascot/
 cp Looks/MenuBarIcon*.png Looks/$NAME.icns LICENSE NOTICE.md LICENSE-Screendrop-CC0 $R/
 cp -R App/InputSounds $R/
 find App -name '*.metal' -exec cp {} $R/ \;

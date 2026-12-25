@@ -362,7 +362,7 @@ struct ReviewPage: View {
         if working {
             Button { home.making = true } label: {
                 HStack(spacing: 8) {
-                    ProgressView().controlSize(.small)
+                    ReelSpin(size: 20)
                     Text("Gibbon is on it")
                 }
             }.buttonStyle(GlassKey(tall: true))

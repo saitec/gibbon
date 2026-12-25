@@ -5,6 +5,7 @@
 #if DEBUG
     import AVFoundation
     import AppKit
+    import WebKit
 
     /// A camera made of code. `trouble` is what goes wrong.
     nonisolated final class FakeLens: CameraLens, @unchecked Sendable {
@@ -123,7 +124,7 @@
             ("cutter", cutter), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card),
         ]
         /// A case that hangs is a case that fails.
-        private static func one(_ name: String, in place: String? = nil, _ work: @escaping () async throws -> Bool) async {
+        private static func one(_ name: String, in place: String? = nil, limit: Double = 25, _ work: @escaping () async throws -> Bool) async {
             var passed: Bool?
             var why = ""
             let job = Task {
@@ -133,14 +134,16 @@
                 }
             }
             _ = Watch.since()
-            let until = Date().addingTimeInterval(25)
+            let until = Date().addingTimeInterval(limit)
             while passed == nil, Date() < until { try? await Task.sleep(for: .milliseconds(3)) }
             if passed == nil {
                 job.cancel()
                 why = " (it never came back)"
             }
+            let took = Date().timeIntervalSince(until.addingTimeInterval(-limit)); if took > 8 { print("slow \(place ?? group): \(name) took \(Int(took)) s") }
             let fine = passed == true, still = Watch.since()
             if still > 300 { print("slow \(place ?? group): \(name) held the window \(still) ms") }
+            if FrameReader.stuck > 0, place ?? group != "cutter" || !name.hasPrefix("forty") { print("slow \(place ?? group): \(name) gave up \(FrameReader.stuck) reads"); FrameReader.stuck = 0 }
             if fine { good += 1 } else { bad.append("\(place ?? group): \(name)\(why)") }
             if !fine || good <= 400 { print(fine ? "pass" : "FAIL", "\(place ?? group): \(name)\(why)") }
         }
@@ -598,6 +601,17 @@
                 let w = QuickCut.silence(30, [.init(time: 2, x: 0, y: 0), .init(time: 12, x: 0, y: 0), .init(time: 29, x: 0, y: 0)])
                 return w.count == 2 && w[0].start == 0 && w[0].end == w[1].start && near(w[1].start, 10.8) && near(w[1].end, 29.8)
             }
+            await one("forty films open at once all still answer, and give the decoder back", limit: 60) {
+                // The Mac runs out of decoders and says nothing. A film then stood at 100% for good.
+                let folder = place("forty"); try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                let copies = try (0..<40).map { n in let to = folder.appendingPathComponent("\(n).mp4"); try FileManager.default.copyItem(at: clip(tall: false), to: to); return to }
+                var open: [FrameReader] = []; for url in copies { if let r = await FrameReader.of(url) { open.append(r) } }
+                let before = FrameReader.stuck; var got = 0
+                await withTaskGroup(of: Bool.self) { all in for r in open { all.addTask { await r.jpeg(at: 0.3) != nil } }; for await one in all where one { got += 1 } }
+                print("  \(got) of \(open.count) read fast, \(FrameReader.stuck - before) gave up"); open = []
+                guard let again = await FrameReader.of(copies[0]) else { return false }
+                return await again.jpeg(at: 0.3) != nil
+            }
             await one("frames read in order are the frames that were asked for") {
                 // Each made-up frame has its own shade, so a wrong frame shows.
                 let url = try await movie(320, 180, seconds: 6)
@@ -703,7 +717,7 @@
             func made() async throws -> (Cutter, URL)? {
                 let s = try session(clip(tall: false)), c = Cutter(take: Take(session: s))
                 try saveWords(said("This is a small plan. It has two parts. Here is the one. And here is the other."), c); c.pick(.quick); c.start()
-                guard await until(22, { if case .working = c.stage { false } else { true } }), case .done(let film) = c.stage else { return nil }
+                guard await until(22, { if case .working = c.stage { false } else { true } }), case .done(let film) = c.stage else { throw CutError("the film stopped at: \(c.stage)") }
                 return (c, film)
             }
             func again(_ c: Cutter, _ film: URL) async -> Cutter { let n = Cutter(take: c.take); n.engine = .claudeApp; n.errand = .revise(film); n.start(); _ = await until(22, { if case .working = n.stage { false } else { true } }); return n }
@@ -742,10 +756,10 @@
                 r.notes = [.init(version: 1, ref: "c1", at: 0.2, text: "Hm")]; r.hold("c1", 1); try r.save(film); c.start(); guard await until(22, { if case .working = c.stage { false } else { true } }), let now = Review.load(film) else { return false }
                 return now.versions.count == 2 && now.waiting == 0 && now.latest?.changes.map(\.text) == ["Started over"] && Set(now.versions[0].cuts.map(\.ref)).isDisjoint(with: now.versions[1].cuts.map(\.ref))
             }
-            await one("approving hands over the whole folder") {
+            await one("approving hands over the whole folder", limit: 70) {        // draws the whole film again in 4K
                 guard let (c, film) = try await made(), Review.load(film) != nil else { return false }
                 let to = place("out"), n = Cutter(take: c.take); n.errand = .deliver(film, version: 1, to: to, title: "My plan"); n.start()
-                guard await until(24, { if case .working = n.stage { false } else { true } }), n.stage == .done(film), let folder = n.delivered else { return false }
+                guard await until(65, { if case .working = n.stage { false } else { true } }), n.stage == .done(film), let folder = n.delivered else { return false }
                 let files = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), track = try await AVURLAsset(url: folder.appendingPathComponent("My plan, 4K.mp4")).loadTracks(withMediaType: .video)[0]
                 let size = try await track.load(.naturalSize), srt = try String(contentsOf: folder.appendingPathComponent("My plan.srt"), encoding: .utf8)
                 return files.isSuperset(of: ["My plan, 4K.mp4", "My plan.mp4", "My plan.srt", "My plan, picture 1.png"]) && size.width == 3840 && srt.contains("This is a small plan.") && srt.hasPrefix("1\n00:00:00,") && Review.load(film)?.approved == 1
@@ -886,6 +900,33 @@
 
         private static func ship() async {
             await one("the waiting gibbon draws on this Mac") { await GibbonWait.complaint().map { print($0); return false } ?? true }
+            await one("every step of a film has its own thing to do") {
+                let says: [(String, WaitAct)] = [("Getting ready", .listen), ("Listening to what you said", .listen), ("Watching the recording", .think), ("Claude is choosing the story", .think), ("Claude is reading your notes", .think), ("Claude is drawing 6 new scenes", .draw), ("Sloosh is making 3 pictures and clips", .draw), ("Fixing the story", .cut), ("Putting it together", .cut), ("Drawing every frame", .print)]
+                return says.allSatisfy { WaitAct.of($0.0) == $0.1 } && WaitAct.of("Drawing every frame", chat: true) == .think
+            }
+            // The first time ever, the Mac builds the shaders, and a busy Mac takes its time. The Metal gibbon is on screen until then.
+            await one("the cutting desk opens, moves and closes", limit: 130) {
+                let page = WaitPage(), web = page.open(), window = NSWindow(contentRect: CGRect(x: -9000, y: -9000, width: 640, height: 480), styleMask: .borderless, backing: .buffered, defer: false)
+                window.isReleasedWhenClosed = false; window.contentView = web; window.orderBack(nil); defer { page.close(); window.close() }
+                guard await until(120, { page.ready }) else { let at = try await web.callAsyncJavaScript("return document.readyState + ' ' + performance.now() + ' ' + JSON.stringify(window.marks ?? 0)", arguments: [:], in: nil, contentWorld: .page); throw CutError("the page got to: \(at ?? "nothing")") }
+                for act in WaitAct.allCases { page.show(act: act, value: 0.5, drafts: [], spot: CGRect(x: 0, y: 0, width: 640, height: 300), night: true, still: false); try await Task.sleep(for: .milliseconds(120)) }
+                // Drawn by hand, because a window nobody can see gets no turns from WebKit.
+                let lit = try await web.callAsyncJavaScript("""
+                    const c = document.querySelector('canvas'), look = async t => { WAIT.draw(t, .1, 3); const s = Object.assign(document.createElement('canvas'), { width: 40, height: 30 }).getContext('2d'); s.drawImage(c, 0, 0, 40, 30); return [...s.getImageData(0, 0, 40, 30).data]; };
+                    const a = await look(1), b = await look(2.3); return JSON.stringify([Math.max(...a.filter((_, i) => i % 4 < 3)), a.reduce((n, v, i) => n + (Math.abs(v - b[i]) > 6), 0), WAIT.now.act === 'print' ? 1 : 0]);
+                    """, arguments: [:], in: nil, contentWorld: .page) as? String
+                let n = try JSONDecoder().decode([Double].self, from: Data((lit ?? "[]").utf8)); guard n.count == 3, n[0] > 120, n[1] > 20, n[2] == 1 else { throw CutError("it drew \(n)") }; return true
+            }
+            await one("the desk set up ahead of time is the one that gets used, at the new size", limit: 130) {
+                WaitPage.getReady(); let page = WaitPage.take(), web = page.open(); defer { page.close() }
+                guard WaitPage.take() !== page, web === page.open(), await until(120, { page.ready }) else { return false }
+                let window = NSWindow(contentRect: CGRect(x: -9000, y: -9000, width: 1180, height: 700), styleMask: .borderless, backing: .buffered, defer: false)
+                window.isReleasedWhenClosed = false; window.contentView = web; window.orderBack(nil); defer { window.close() }
+                var wide = 0.0
+                for _ in 0..<60 { wide = try await web.callAsyncJavaScript("WAIT.draw(1, .1, 1); return WAIT.cost().size[0] / WAIT.cost().size[1]", arguments: [:], in: nil, contentWorld: .page) as? Double ?? 0; if abs(wide - 1180 / (700 * 0.62 * 1.32)) < 0.03 { return true }; try await Task.sleep(for: .milliseconds(50)) }
+                throw CutError("the picture stayed \(wide) wide")
+            }
+            await one("the little reel has all twelve turns") { ReelSpin.turns.count == 12 }
             await one("every pose of the gibbon is there") { ["hang", "hang-blink", "camera", "film", "sit"].allSatisfy { GibbonPicture.image($0) != nil } }
             await one("18 styles load") { EditStyle.all.count == 18 }
             await one("the film engine is there") { ["film.js", "made.js", "three.js", "index.html", "kit.md"].allSatisfy { FileManager.default.fileExists(atPath: Bundle.main.resourceURL!.appendingPathComponent("Film/\($0)").path) } }

@@ -89,7 +89,7 @@ private struct HomeRoom: View {
                 if item.isVideo, let film = home.film, home.review(film) != nil { ReviewPage(item: item, home: home, film: film).id(film) } else if item.isVideo { WatchPage(item: item, home: home).id(id) } else { PicturePage(item: item, home: home).id(id) }
             } else {
                 VStack(spacing: 12) {
-                    ProgressView()
+                    ReelSpin(size: 56)
                     Text("Fetching it").foregroundStyle(.secondary)
                 }
             }
@@ -197,7 +197,7 @@ private struct Pane: View {
             CaptureLibraryThumbnail(item: item, fills: true).frame(width: 32, height: 22).clipShape(.rect(cornerRadius: 5))
             Text(item.title).font(.system(size: 14)).lineLimit(1)
             Spacer(minLength: 0)
-            if working(item) { ProgressView().controlSize(.mini) }
+            if working(item) { ReelSpin(size: 15) }
         }
         .badge(home.place == .item(item.id) ? 0 : films.count).tag(Spot.item(item.id)).draggable(item.id)
         .contextMenu { ItemMenu(item: item, home: home, model: model) }

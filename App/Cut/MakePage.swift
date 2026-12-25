@@ -29,6 +29,9 @@ struct MakePage: View {
             }
         }
         .foregroundStyle(Sloosh.words).animation(still ? .easeOut(duration: 0.15) : .spring(response: 0.36, dampingFraction: 1), value: step)
+        // A second in, so it never fights with the page sliding open.
+        .task { try? await Task.sleep(for: .seconds(1)); if !Task.isCancelled, step != .wait { WaitPage.getReady() } }
+        .onDisappear { WaitPage.putAway() }
     }
     /// Forward goes right and back comes from the left, so it is clear where the last step went.
     private func move(_ side: CGFloat) -> AnyTransition { still ? .opacity : .offset(x: side * 40).combined(with: .opacity) }
@@ -193,7 +196,7 @@ private struct TemplateStep: View {
     private var plus: some View {
         Button { opening = true } label: {
             VStack(spacing: 7) {
-                if busy { ProgressView().controlSize(.regular) } else { Image(systemName: "plus").font(.system(size: 26, weight: .bold)) }
+                if busy { ReelSpin(size: 40) } else { Image(systemName: "plus").font(.system(size: 26, weight: .bold)) }
                 Text(busy ? "Studying it" : "Add a style").font(.system(size: 15, weight: .bold))
                 Text("A video you love, or a skill file").font(.system(size: 12)).foregroundStyle(.secondary).multilineTextAlignment(.center)
             }
@@ -321,19 +324,21 @@ private struct TemplateStep: View {
 private struct WaitStep: View {
     let cutter: Cutter, close: () -> Void
     @State private var words: CGFloat = 330
+    @State private var live = false
 
     var body: some View {
         GeometryReader { room in
             let edge = room.safeAreaInsets
             ZStack(alignment: .bottom) {
-                GibbonWait(spot: CGRect(x: edge.leading, y: edge.top, width: room.size.width, height: max(60, room.size.height - words)))
+                WaitRoom(
+                    act: step.act, value: step.value, drafts: cutter.drafts, spot: CGRect(x: edge.leading, y: edge.top, width: room.size.width, height: max(60, room.size.height - words)), live: $live)
                     .ignoresSafeArea().accessibilityHidden(true)
                 VStack(spacing: 0) {
                     Text("Yeah, working on it.").font(.system(size: 44, weight: .bold)).tracking(-1.4)
                     Text(cutter.kind == .quick ? "This one is quick. Hang on." : "This is going to take a little while.\nI'll share it with you once it's done.")
                         .font(.system(size: 18, weight: .medium)).multilineTextAlignment(.center).opacity(0.8).padding(.top, 6)
                     if case .working(let text, let value) = cutter.stage { progress(text, value).padding(.top, 20) }
-                    if !cutter.drafts.isEmpty { drafts(room.size.width).padding(.top, 14) }
+                    if !cutter.drafts.isEmpty, !live { drafts(room.size.width).padding(.top, 14) }
                     foot.padding(.top, 16)
                 }
                 .padding(.bottom, 24).frame(maxWidth: .infinity).onGeometryChange(for: CGFloat.self) { $0.size.height } action: { words = $0 }
@@ -342,6 +347,10 @@ private struct WaitStep: View {
         }
     }
 
+    private var step: (act: WaitAct, value: Double?) {
+        guard case .working(let text, let value) = cutter.stage else { return (.think, nil) }
+        return (WaitAct.of(text, chat: cutter.waitsForChat), value)
+    }
     private func progress(_ text: String, _ value: Double?) -> some View {
         VStack(spacing: 10) {
             HStack(spacing: 10) {

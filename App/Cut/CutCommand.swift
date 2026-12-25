@@ -14,6 +14,10 @@ enum CutCommand {
                 WindowShots.cards(face: URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]))
                 return true
             }
+            if let at = a.firstIndex(of: "--wait-shots"), a.count > at + 1 {
+                WindowShots.waits(into: URL(fileURLWithPath: a[at + 1]))
+                return true
+            }
             if let at = a.firstIndex(of: "--cut-shots"), a.count > at + 2 {
                 WindowShots.cuts(URL(fileURLWithPath: a[at + 1]), into: URL(fileURLWithPath: a[at + 2]))
                 return true

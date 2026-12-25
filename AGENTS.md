@@ -36,6 +36,7 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 - **No `box-shadow` on anything that moves in a film.** WebKit blurs it again for every frame. Use `shade()` in `Film/film.js`.
 - **Written scenes are untrusted.** They run in a sealed page with no internet. `test/seal.py` tries fifteen ways out. If you add a browser feature, add its escape to that test.
 - **Never put a number or a quote on screen that the person didn't say.** `FILM.check` in `Film/film.js` enforces it.
+- **Never wait on the Mac's video decoder without a way out.** It has only a few, and when they run out it doesn't say no, it just never answers. See `waiting` in `App/Cut/FrameReader.swift`.
 - **No whooshes. No sound effect twice in one film.**
 - **Every choice gets a moving thumbnail.** Add a look, a talking style or a channel, then run `uv run tools/previews.py`. The first frame is the still, so make it the best moment.
 - **Don't call things "Yours".**
@@ -59,7 +60,8 @@ Gibbon is a tiny Mac app: one key records, then the take becomes a film. Three e
 | Going through a film's cuts | `App/Cut/ReviewPage.swift` (the page), `Review.swift` (cuts, notes, versions), `Revise.swift` (the next version), `docs/cuts.md` (the spec) |
 | What opens after a recording: three choices, templates, the wait | `App/Cut/MakePage.swift` |
 | The templates | `App/Cut/Template.swift`, worlds drawn in `tools/previews/worlds` |
-| The 3D gibbon you wait with | `App/Cut/GibbonWait.swift` |
+| The clay gibbon you wait with | `Film/wait.js` draws him, `App/Cut/WaitRoom.swift` puts him in the window. `App/Cut/GibbonWait.swift` covers until he's ready |
+| The little reel for short waits | `tools/reel.py` |
 | The card you record with, before and during | `App/Cut/RecorderCard.swift`, in the panel from `App/RecordingBarPresenter.swift` |
 | A camera take, from key to file | `App/Cut/CameraTake.swift`, then `Lens.swift` for the real camera |
 | Reading a recording's frames for a film | `App/Cut/FrameReader.swift` |

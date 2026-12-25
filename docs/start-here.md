@@ -31,7 +31,7 @@ Press **⌥2**, talk for ten seconds, press **⌥2** again. macOS asks for the c
 | The page where you go through a film's cuts | [`App/Cut/ReviewPage.swift`](../App/Cut/ReviewPage.swift) |
 | The page where you watch and share a recording | [`App/Cut/WatchPage.swift`](../App/Cut/WatchPage.swift) |
 | The folders on the left | [`App/Cut/HomeWindow.swift`](../App/Cut/HomeWindow.swift) |
-| The 3D gibbon you wait with | [`App/Cut/GibbonWait.swift`](../App/Cut/GibbonWait.swift) |
+| The clay gibbon you wait with | [`Film/wait.js`](../Film/wait.js), shown by [`App/Cut/WaitRoom.swift`](../App/Cut/WaitRoom.swift) |
 | How a take is recorded | [`App/Cut/CameraTake.swift`](../App/Cut/CameraTake.swift) |
 | How a film is put together | [`App/Cut/Compose.swift`](../App/Cut/Compose.swift) |
 | How a film looks | [`Film/film.js`](../Film/film.js) |

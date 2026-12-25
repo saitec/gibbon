@@ -233,7 +233,7 @@ private struct Running: View {
             VStack(spacing: 14) {
                 HStack(spacing: 9) {
                     if let busy {
-                        ProgressView().controlSize(.small)
+                        ReelSpin(size: 20)
                         Text(busy).font(.system(size: 17, weight: .semibold))
                     } else {
                         Circle().fill(Color(nsColor: paused ? .systemGray : .systemRed)).frame(width: 10, height: 10)
@@ -286,7 +286,7 @@ private struct Face: View {
         ZStack {
             if let face = pose?.face { Color.black.overlay { Image(nsImage: face).resizable().scaledToFill() } } else if on {
                 Color.black
-                ProgressView().controlSize(.small).colorScheme(.dark)
+                ReelSpin(size: 30)
                 if pose == nil { Mirror() }
             } else {
                 wash

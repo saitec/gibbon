@@ -113,7 +113,7 @@ struct WatchPage: View {
                 if let cutter, case .working = cutter.stage {
                     Button { home.making = true } label: {
                         HStack(spacing: 7) {
-                            ProgressView().controlSize(.mini)
+                            ReelSpin(size: 16)
                             Text("Gibbon is on it")
                         }
                     }.buttonStyle(.glass)
@@ -143,7 +143,7 @@ struct WatchPage: View {
                     HStack(spacing: 10) {
                         Button { sum(agent, talk) } label: {
                             HStack(spacing: 7) {
-                                if asking { ProgressView().controlSize(.mini) } else { Image(systemName: "text.append") }
+                                if asking { ReelSpin(size: 16) } else { Image(systemName: "text.append") }
                                 Text(asking ? "\(agent.name) is reading" : "Sum it up")
                             }
                         }.buttonStyle(.glass).controlSize(.large).disabled(asking)
@@ -184,7 +184,7 @@ struct WatchPage: View {
             }
         } else if listening {
             HStack(spacing: 9) {
-                ProgressView().controlSize(.small)
+                ReelSpin(size: 22)
                 Text("Gibbon is listening to it").font(.system(size: 14)).foregroundStyle(.secondary)
             }
         } else {
