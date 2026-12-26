@@ -1,0 +1,128 @@
+{
+ "id": "built-in-stages",
+ "group": "films",
+ "name": "Built in stages",
+ "line": "See it done, then built up",
+ "pace": "slow",
+ "shot": 7.3,
+ "best": "You're explaining what's under the finished thing, layer by layer.",
+ "grammar": [
+  "Measured on films of 22.6 to 36.6 s: 1 or 2 shots, 0 to 2.7 cuts a minute. One goes through five stages in 36.6 s, which is about 7.3 s a stage.",
+  "Show the finished object for 1 to 2 s, then strip it back to the bare base in one go.",
+  "Build it up again in four or five named stages, each adding one kind of part. Parts drop straight down into their final spot.",
+  "Keep a small stage list on the left edge and light up the current one. If the list moves on, the object has to change too.",
+  "At about 45%, turn the outer skin see-through for one stage so the hidden part can be seen working.",
+  "Move either the camera or the parts, never both in the same second."
+ ],
+ "stage": {
+  "speaker": "The voice names each stage as its parts land. The recorded screen goes on as the final outer layer, a real panel fixed to the front. Face appears full frame for one line between the see-through stage and the finish.",
+  "captions": "The stage list in small type, 3.5% of frame height, current item in the accent. No other type.",
+  "graphics": "One solid 3D object made from grouped parts: wire outline, plain clay, then finished surface.",
+  "colour": "Brown-black room, wire lines in orange, clay in pale grey, full colour only when it's complete.",
+  "wide": "Stage list down the left 20%, object on the right 70%.",
+  "tall": "Object in the top 65%, stage list as a row of short names under it."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "done",
+   "cut": "The complete object, full colour",
+   "in": "starts complete",
+   "out": "colour drains out",
+   "sound": "none"
+  },
+  {
+   "from": 0.06,
+   "to": 0.12,
+   "job": "strip",
+   "cut": "Everything lifts away and leaves the base outline",
+   "in": "parts rise and leave",
+   "out": "outline holds",
+   "sound": "metal parts tipped in a tray"
+  },
+  {
+   "from": 0.12,
+   "to": 0.3,
+   "job": "stage one and two",
+   "cut": "Base, then main frame",
+   "in": "each group drops in",
+   "out": "locks in place",
+   "sound": "bolt tightening"
+  },
+  {
+   "from": 0.3,
+   "to": 0.46,
+   "job": "stage three",
+   "cut": "The part most people forget",
+   "in": "drops in slower than the rest",
+   "out": "camera moves closer",
+   "sound": "rubber mallet"
+  },
+  {
+   "from": 0.46,
+   "to": 0.64,
+   "job": "see-through",
+   "cut": "Skin goes clear and the inside does its job",
+   "in": "skin fades to thin glass",
+   "out": "camera backs out",
+   "sound": "soft motor hum"
+  },
+  {
+   "from": 0.64,
+   "to": 0.72,
+   "job": "why",
+   "cut": "The speaker says why that hidden part matters",
+   "in": "straight cut to face",
+   "out": "straight cut back",
+   "sound": "none"
+  },
+  {
+   "from": 0.72,
+   "to": 0.88,
+   "job": "last stage",
+   "cut": "Outer layer and the real screen panel go on",
+   "in": "panel slides into its slot",
+   "out": "light warms up",
+   "sound": "panel clicking home"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "done again",
+   "cut": "Same view as the first shot, now with meaning",
+   "in": "slow turn of 15 degrees",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "A steady soft beat you could build to. Hand tool sounds, each once.",
+ "avoid": [
+  "Starting on parts nobody recognises",
+  "Labels drifting away from their part",
+  "Everything flying at once"
+ ],
+ "look": "render",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-0222",
+   "refs": "https://refs.video/v/2106064200535859685",
+   "measured": {
+    "seconds": 23.95,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-0245",
+   "refs": "https://refs.video/v/2105350783416021472",
+   "measured": {
+    "seconds": 36.616,
+    "cuts_per_min": 1.6
+   }
+  },
+  {
+   "id": "2096082580554777041"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "id": "best-bits",
+ "group": "films",
+ "name": "Best bits",
+ "line": "Everything you made, on beat",
+ "pace": "fast",
+ "shot": 1.3,
+ "best": "You're showing off lots of finished work, or a whole year of it, in under a minute.",
+ "grammar": [
+  "Measured across ten reels of 15 to 55 s: 10 to 50 shots, 32.9 to 58.8 cuts a minute. The middle is about 46, so roughly 1.3 s a shot.",
+  "The first 2 s are a small show of their own: a dot becomes a ring, then the ring becomes the frame of the first piece.",
+  "Never put two similar pieces next to each other. Change the size, the colour or flat against solid at every cut.",
+  "Cut in groups: three or four quick ones, then one that rests for 2 to 3 s.",
+  "Save the fastest run, four shots under half a second each, for just before the end.",
+  "Bring back the opening ring to close, with the name held for 2 to 6 s."
+ ],
+ "stage": {
+  "speaker": "The voice speaks in short lines over the resting shots and stays out of the bursts. The recorded screen gives most of the pieces: pull out as many different moments as you can. The face shows up twice, each time as one more piece.",
+  "captions": "One word per group, 10% of frame height, always in the same corner. None during bursts.",
+  "graphics": "Real crops of the recording, full frame, with drawn or 3D scenes between them only if there aren't enough pieces.",
+  "colour": "Black and white swap behind the pieces on each group. The work brings the colour.",
+  "wide": "Pieces fill the frame, or sit in pairs split down the middle.",
+  "tall": "Pieces fill the width in one, two or three stacked strips."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "ring",
+   "cut": "A dot opens into a ring, then into a frame",
+   "in": "moving on frame one",
+   "out": "frame reaches the edges",
+   "sound": "rimshot"
+  },
+  {
+   "from": 0.06,
+   "to": 0.25,
+   "job": "group one",
+   "cut": "Three quick pieces, then one that rests",
+   "in": "cut on the beat",
+   "out": "rest 2 s",
+   "sound": "none"
+  },
+  {
+   "from": 0.25,
+   "to": 0.32,
+   "job": "hello",
+   "cut": "The face, one line about what this is",
+   "in": "straight cut",
+   "out": "straight cut",
+   "sound": "finger snap"
+  },
+  {
+   "from": 0.32,
+   "to": 0.5,
+   "job": "group two",
+   "cut": "Very different pieces, larger crops",
+   "in": "cut on the beat",
+   "out": "rest 2 s",
+   "sound": "camera flash pop"
+  },
+  {
+   "from": 0.5,
+   "to": 0.68,
+   "job": "group three",
+   "cut": "Split frames, two or three at once",
+   "in": "strips slide into place",
+   "out": "rest 2 s",
+   "sound": "none"
+  },
+  {
+   "from": 0.68,
+   "to": 0.82,
+   "job": "calm",
+   "cut": "The piece they're proudest of, whole",
+   "in": "straight cut",
+   "out": "hold until the voice finishes",
+   "sound": "none"
+  },
+  {
+   "from": 0.82,
+   "to": 0.9,
+   "job": "burst",
+   "cut": "Four pieces under half a second each",
+   "in": "cut on every beat",
+   "out": "last one freezes",
+   "sound": "snare roll"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "ring again",
+   "cut": "Pieces shrink into the ring, name in the middle",
+   "in": "ring closes",
+   "out": "hold still",
+   "sound": "deep drum hit"
+  }
+ ],
+ "sound": "The music runs the edit. Pick a track with an obvious beat, and dip it 14 dB when the voice comes in.",
+ "avoid": [
+  "The same kind of piece twice in a row",
+  "Every cut the same length",
+  "Work that isn't theirs"
+ ],
+ "look": "flip",
+ "depth": "mix",
+ "references": [
+  {
+   "ref": "REF-0005",
+   "refs": "https://refs.video/v/2103315922098470926",
+   "measured": {
+    "seconds": 15,
+    "shots": 10,
+    "cuts_per_min": 36
+   }
+  },
+  {
+   "ref": "REF-1043",
+   "refs": "https://refs.video/v/yt-jkPVT55GAOo",
+   "measured": {
+    "seconds": 40,
+    "shots": 23
+   }
+  },
+  {
+   "ref": "REF-1047",
+   "refs": "https://refs.video/v/yt-gQldOO6KiU8",
+   "measured": {
+    "seconds": 50,
+    "shots": 50
+   }
+  },
+  {
+   "ref": "REF-0091",
+   "refs": "https://refs.video/v/2103403361022419005",
+   "measured": {
+    "seconds": 15,
+    "cuts_per_min": 55.9
+   }
+  },
+  {
+   "ref": "REF-1044",
+   "refs": "https://refs.video/v/yt-wPnohSQBNlk",
+   "measured": {
+    "cuts_per_min": 40.2
+   }
+  },
+  {
+   "ref": "REF-2363",
+   "refs": "https://refs.video/v/1874500962494341305",
+   "measured": {
+    "cuts_per_min": 51.3
+   }
+  },
+  {
+   "ref": "REF-0980",
+   "refs": "https://refs.video/v/yt-X4J6BI3v5S4"
+  },
+  {
+   "ref": "REF-1050",
+   "refs": "https://refs.video/v/yt-hszNZTElIzE"
+  },
+  {
+   "ref": "REF-0981",
+   "refs": "https://refs.video/v/yt-XPEKUaoGO_o"
+  },
+  {
+   "ref": "REF-0993",
+   "refs": "https://refs.video/v/yt-LvmWCj2MCCA"
+  }
+ ]
+}

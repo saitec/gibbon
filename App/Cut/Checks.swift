@@ -106,10 +106,12 @@
             clips[false] = try! await movie(320, 180, seconds: 1)
             clips[true] = try! await movie(180, 320, seconds: 1)
             if let only, !groups.contains(where: { $0.0 == only }) { print("FAIL there is no group called \(only)"); return false }
+            setvbuf(stdout, nil, _IOLBF, 0)
             for round in 1...rounds {
                 let before = good, broken = bad.count, began = Date()
                 if rounds == 1 || round == 1 { print("Round \(round)") }
-                for (name, cases) in groups where only == nil || only == name {
+                // Drawing every look twice takes minutes, so those only run when they're asked for. `chip` does a few of them every time.
+                for (name, cases) in groups where only == nil ? !name.hasPrefix("drawn") : only == name {
                     group = name
                     await cases()
                 }
@@ -122,7 +124,7 @@
         private static let groups: [(String, () async -> Void)] = [
             ("format", format), ("camera", camera), ("screen", screen), ("facecam", facecam), ("shelf", shelf), ("cut", cut), ("templates", templates),
             ("cutter", cutter), ("chip", chip), ("review", review), ("home", home), ("links", links), ("words", words), ("skills", skills), ("ship", ship), ("card", card), ("pass", pass),
-            ("agents", agents),
+            ("agents", agents), ("drawn-1", { await drawing(0) }), ("drawn-2", { await drawing(1) }), ("drawn-3", { await drawing(2) }), ("drawn-4", { await drawing(3) }),
             ("notch", { for (name, work) in NotchChecks.all { await one(name, work) } }),
             ("setup", { for (name, work) in PassChecks.all { await one(name, work) } }),
         ]
@@ -580,7 +582,7 @@
 
         private static func templates() async {
             for kind in EditKind.allCases {
-                await one("\(kind.name) has 3 to 10 templates") { (3...10).contains(Template.of(kind).count) }
+                await one("\(kind.name) has plenty to choose from") { Template.of(kind).count >= [EditKind.quick: 40, .agentic: 90, .immersive: 6][kind]! }
                 await one("every \(kind.name) template has a moving card") {
                     Template.of(kind).allSatisfy { t in Bundle.main.url(forResource: t.card.id, withExtension: "webp", subdirectory: "Previews/\(t.card.group)").map { CGImageSourceGetCount(CGImageSourceCreateWithURL($0 as CFURL, nil)!) > 6 } ?? false }
                 }
@@ -590,6 +592,16 @@
             await one("no two in one edit share a name") { EditKind.allCases.allSatisfy { k in Set(Template.of(k).map(\.name)).count == Template.of(k).count } }
             await one("every look and style they name is real") { Template.all.allSatisfy { t in (t.look == nil || Look.all.contains { $0.id == t.look }) && (t.style == nil || EditStyle.named(t.style) != nil) } }
             await one("every world leaves the speaker alone") { Template.of(.immersive).allSatisfy { $0.brief.contains("Leave the speaker exactly as recorded") } }
+            await one("a style's own look and depth are real") { EditStyle.all.allSatisfy { s in (s.look == nil || Look.all.contains { $0.id == s.look }) && (s.depth == nil || Depth(style: s.depth!) != nil) } }
+            await one("every caption style has a moving card") { (Caption.all.map(\.id) + ["pick"]).allSatisfy { Bundle.main.url(forResource: $0, withExtension: "webp", subdirectory: "Previews/captions") != nil } }
+            await one("every kind of music is there to play") { Bed.allCases.allSatisfy { $0 == .none || Bundle.main.url(forResource: "bed-" + $0.rawValue, withExtension: "m4a", subdirectory: "Sound") != nil } }
+            await one("the first shelf is full of real things") { Template.starters.count == 16 }
+            await one("every shelf has cards, and no two share an id") {
+                let c = Cutter(take: Take(session: try session(clip(tall: false))))
+                for kind in EditKind.allCases { c.kind = kind; let all = Shelf.of(kind).map { $0.cards(c) }; if all.contains(where: \.isEmpty) || Set(all.joined().map(\.id)).count != all.joined().count { return false } }
+                return true
+            }
+            await one("search looks at what a style is for") { let c = Cutter(take: Take(session: try session(clip(tall: false)))); c.kind = .agentic; return Shelf.of(.agentic).flatMap { $0.cards(c) }.contains { $0.fits(["map"]) } && !Shelf.stories.cards(c).contains { $0.fits(["zzzz"]) } }
             await one("nothing is called Yours") { !Template.all.contains { ($0.name + $0.line).lowercased().contains("yours") } }
         }
 
@@ -684,6 +696,13 @@
 
         // MARK: Drawing on the graphics chip
 
+        /// All 46 looks and 22 ways to set words take a while, so they come in four parts to run side by side: `drawn-1` to `drawn-4`.
+        private static var drawn: (looks: [String], captions: [String])?
+        private static func drawing(_ n: Int) async {
+            func share(_ all: [String]) -> [String] { all.enumerated().filter { $0.offset % 4 == n }.map(\.element) }
+            drawn = (share(Look.all.map(\.id)), share(Caption.all.map(\.id))); defer { drawn = nil }
+            await chip()
+        }
         private static func chip() async {
             let words = said("This is a small plan. It has two parts, and that is all of it.")
             func fresh() throws -> Cutter { Cutter(take: Take(session: try session(clip(tall: false)))) }
@@ -692,7 +711,7 @@
             guard let probe = try? await laid(film(), fresh().take), Chip.can(probe.1) else { print("chip: built without Rust, so there is nothing to check"); return }
             probe.0.close()
             /// The most the two ways are apart at any of these moments, in steps out of 255.
-            func apart(_ plan: [String: Any], at parts: [Double]) async throws -> Int {
+            func apart(_ plan: [String: Any], at parts: [Double], words strip: Bool = false) async throws -> Int {
                 let take = try fresh().take, (stage, layout) = try await laid(plan, take); defer { stage.close(); Chip.off = false }
                 var made: [URL] = []; defer { made.forEach { try? FileManager.default.removeItem(at: $0) } }
                 for off in [false, true] {
@@ -709,23 +728,33 @@
                         let image = try await eye.image(at: CMTime(seconds: long[0] * part, preferredTimescale: 600)).image; var bytes = [UInt8](repeating: 0, count: 320 * 180 * 4)
                         CGContext(data: &bytes, width: 320, height: 180, bitsPerComponent: 8, bytesPerRow: 1280, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)?.draw(image, in: CGRect(x: 0, y: 0, width: 320, height: 180)); small.append(bytes)
                     }
-                    worst = max(worst, zip(small[0], small[1]).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) } / (320 * 180 * 3))
+                    // Only where the words are: below the window, left of the face.
+                    if strip { small = small.map { picture in (148..<174).flatMap { row in picture[(row * 320 + 60) * 4..<(row * 320 + 246) * 4] } } }
+                    worst = max(worst, zip(small[0], small[1]).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) } / (small[0].count / 4 * 3))
                 }
                 return worst
             }
-            await one("the chip and the page draw the same film", limit: 60) { try await apart(film(), at: [0.02, 0.3, 0.6, 0.97]) <= 2 }
-            for card in Template.of(.quick) {
-                guard let look = card.look else { continue }
-                await one("\(card.name) looks the same drawn both ways", limit: 60) {
-                    // The page's snapshots leave the perspective out of a tilted window. The chip doesn't, so those two looks only agree roughly.
-                    let off = try await apart(film(look), at: [0.02, 0.5, 0.97]), most = ["stage", "daylight"].contains(look) ? 12 : 3
+            if drawn == nil { await one("the chip and the page draw the same film", limit: 60) { try await apart(film(), at: [0.02, 0.3, 0.6, 0.97]) <= 2 } }
+            let six = ["daylight", "fireside", "stage", "pop", "press", "scrap"], part = drawn
+            for look in ProcessInfo.processInfo.environment["SAY"] != nil ? [] : Look.all.map(\.id) where part == nil ? six.contains(look) : part!.looks.contains(look) {
+                await one("\(look) looks the same drawn both ways", limit: 60) {
+                    // The page's snapshots leave the perspective out of a tilted window. The chip doesn't, so those looks only agree roughly.
+                    let off = try await apart(film(look), at: [0.02, 0.5, 0.97]), most = ["stage", "daylight", "sessions", "signal", "gold", "render", "mat", "mosaic", "cutaway", "cosmos"].contains(look) ? 12 : 3
                     if off > most { print("  \(look) is \(off) apart") }
                     return off <= most
                 }
             }
+            for caption in part?.captions ?? ["goldword", "mint"] {
+                await one("\(caption) captions look the same drawn both ways", limit: 60) {
+                    var said = film("lab"); said["say"] = caption; let off = try await apart(said, at: [0.3, 0.45, 0.6, 0.75], words: true)
+                    print("  \(caption) is \(off) apart"); return off <= 2
+                }
+            }
+            if part != nil { return }
             await one("the chip takes every card in every shape", limit: 60) {
                 let take = try fresh().take
-                for card in Template.of(.quick) { for shape in FilmShape.allCases { let (stage, layout) = try await laid(film(card.look ?? "", shape.rawValue), take); stage.close(); if !Chip.can(layout) { print("  not \(card.name), \(shape)"); return false } } }
+                // Classic keynote stands on a mirror, which only the page can draw.
+                for card in Template.of(.quick) where card.look != "classic" { for shape in FilmShape.allCases { let (stage, layout) = try await laid(film(card.look ?? "", shape.rawValue), take); stage.close(); if !Chip.can(layout) { print("  not \(card.name), \(shape)"); return false } } }
                 return true
             }
             await one("a film the chip can't paint goes to the page") {
@@ -741,6 +770,21 @@
                 bad.plan = "{}"; let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4"); defer { try? FileManager.default.removeItem(at: to) }
                 try await FilmMaker.render(stages: [stage], layout: bad, take: take, to: to) { _ in }
                 return await length(to) > 1
+            }
+            await one("a film still ends while forty others hold on to the video decoders", limit: 60) {
+                // A decoder that never answers at all is checked in Draw/footage.rs. This is as close as the real ones get.
+                let take = try fresh().take, (stage, layout) = try await laid(film(), take); defer { stage.close() }
+                let to = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4"); defer { try? FileManager.default.removeItem(at: to) }
+                var held: [AVAssetReader] = []; defer { held.forEach { $0.cancelReading() } }
+                for _ in 0..<40 {
+                    let asset = AVURLAsset(url: clip(tall: false)); guard let track = try await asset.loadTracks(withMediaType: .video).first else { return false }
+                    let reader = try AVAssetReader(asset: asset); reader.add(AVAssetReaderTrackOutput(track: track, outputSettings: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange])); reader.startReading(); held.append(reader)
+                    // A decoder is only taken with the first picture.
+                    nonisolated(unsafe) let out = reader.outputs[0]; Thread.detachNewThread { _ = out.copyNextSampleBuffer() }
+                }
+                try await Task.sleep(for: .seconds(1))
+                let since = Date(), done = try await Chip.draw(layout, take: take, fps: 30, frames: 20, to: to) { _ in }
+                print("  \(done ? "drawn anyway" : "handed over to the page") after \(Int(Date().timeIntervalSince(since))) s"); return Date().timeIntervalSince(since) < 20
             }
             await one("stop ends the chip's drawing right away") {
                 let take = try fresh().take, (stage, layout) = try await laid(film(), take); defer { stage.close() }
@@ -1127,7 +1171,7 @@
             }
             await one("the little reel has all twelve turns") { ReelSpin.turns.count == 12 }
             await one("every pose of the gibbon is there") { ["hang", "hang-blink", "camera", "film", "sit"].allSatisfy { GibbonPicture.image($0) != nil } }
-            await one("18 styles load") { EditStyle.all.count == 18 }
+            await one("every style file loads") { EditStyle.all.count == (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "Styles/stories") ?? []).count + (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "Styles/films") ?? []).count + 18 && EditStyle.all.count > 90 }
             await one("the film engine is there") { ["film.js", "made.js", "three.js", "index.html", "kit.md"].allSatisfy { FileManager.default.fileExists(atPath: Bundle.main.resourceURL!.appendingPathComponent("Film/\($0)").path) } }
             await one("the Mac is told why the camera and microphone are needed") { ["NSCameraUsageDescription", "NSMicrophoneUsageDescription"].allSatisfy { Bundle.main.object(forInfoDictionaryKey: $0) != nil } }
             await one("the four keys are different") { let all = CaptureHotkeyAction.allCases.map { CaptureHotkeyPreferences.shortcut(for: $0).displayString }; return Set(all).count == all.count }

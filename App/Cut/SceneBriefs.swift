@@ -11,6 +11,8 @@ nonisolated enum Depth: String, CaseIterable, Identifiable, Sendable {
     case layered = "2.5d"
     case solid = "3d"
     case ready
+    /// How the style files say it.
+    init?(style: String) { self.init(rawValue: ["flat": "2d", "layered": "2.5d", "solid": "3d"][style] ?? style) }
     var id: Self { self }
     var name: String {
         switch self {

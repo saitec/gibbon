@@ -1,0 +1,146 @@
+{
+ "id": "proof-before-name",
+ "group": "films",
+ "name": "Proof before name",
+ "line": "What it does, then what it is",
+ "pace": "fast",
+ "shot": 2.05,
+ "best": "You want people curious about something new, and you have real moments of it working.",
+ "grammar": [
+  "Measured across six teasers of 30 to 72 s: 16 to 29 shots, 15.1 to 48 cuts a minute. The middle is about 29, so roughly 2.05 s a shot.",
+  "Start inside a result. No name, no logo, no \"introducing\" until 80% of the film.",
+  "Give three different proofs, each one a wide picture of the result followed by a close one of the detail that makes it real.",
+  "Change the conditions once, at about half way, from day to night or from calm to busy, so the third proof feels bigger.",
+  "Show a piece of the thing itself at 60 to 85%, a corner or an edge, for under 1 s.",
+  "Then slow right down. The name sits alone and still for about 5 s."
+ ],
+ "stage": {
+  "speaker": "The voice gives short lines, one per proof, and never says the name early. The recorded screen is shown in crops that hide the app's name until the end. The face, side lit and close, says one line at the turn.",
+  "captions": "None until the name, except one short true line quoted from the person if it helps. Name at 12% of frame height.",
+  "graphics": "Real crops cut against drawn or 3D wide scenes of the result. One idea per picture.",
+  "colour": "Teal evening with amber lights. The first half is lighter; after the turn only the lamps are left.",
+  "wide": "Wide shots with the subject low and small, close shots filling the frame edge to edge.",
+  "tall": "Wide shots stack sky, subject and ground. Close shots crop to the middle."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.13,
+   "job": "inside it",
+   "cut": "A result already happening, held long enough to take in",
+   "in": "moving on frame one",
+   "out": "straight cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.13,
+   "to": 0.3,
+   "job": "proof one",
+   "cut": "Wide result, then the close detail",
+   "in": "straight cut",
+   "out": "cut on the detail",
+   "sound": "switch flipped"
+  },
+  {
+   "from": 0.3,
+   "to": 0.48,
+   "job": "proof two",
+   "cut": "A different place or task, same pair of shots",
+   "in": "straight cut",
+   "out": "light starts to drop",
+   "sound": "rope creak"
+  },
+  {
+   "from": 0.48,
+   "to": 0.56,
+   "job": "turn",
+   "cut": "The face, one line, evening light now",
+   "in": "straight cut",
+   "out": "breath",
+   "sound": "none"
+  },
+  {
+   "from": 0.56,
+   "to": 0.72,
+   "job": "proof three",
+   "cut": "The biggest test, shots getting shorter to about 1 s",
+   "in": "straight cut",
+   "out": "cut before it's over",
+   "sound": "engine turning over"
+  },
+  {
+   "from": 0.72,
+   "to": 0.8,
+   "job": "a clue",
+   "cut": "A corner of the real thing, under 1 s, then dark",
+   "in": "light slides across",
+   "out": "black for half a second",
+   "sound": "none"
+  },
+  {
+   "from": 0.8,
+   "to": 1,
+   "job": "name",
+   "cut": "The name alone, small mark or date under it if it was said",
+   "in": "fades up over 1 s",
+   "out": "hold 5 s",
+   "sound": "low horn, one note"
+  }
+ ],
+ "sound": "Music that adds a part with each proof and falls away completely under the name.",
+ "avoid": [
+  "Pretty shots that prove nothing",
+  "Giving the name away early",
+  "Cuts so fast the proof can't be read"
+ ],
+ "look": "dusk",
+ "depth": "mix",
+ "references": [
+  {
+   "ref": "REF-2073",
+   "refs": "https://refs.video/v/yt-eivX03iH90A",
+   "measured": {
+    "cuts_per_min": 48
+   }
+  },
+  {
+   "ref": "REF-2214",
+   "refs": "https://refs.video/v/yt-lMg_WIjKD5E",
+   "measured": {
+    "seconds": 50,
+    "cuts_per_min": 33.6
+   }
+  },
+  {
+   "ref": "REF-2493",
+   "refs": "https://refs.video/v/yt-UDBWa7grUjQ",
+   "measured": {
+    "seconds": 52,
+    "cuts_per_min": 17.4
+   }
+  },
+  {
+   "ref": "REF-2002",
+   "refs": "https://refs.video/v/yt-W5ugoiHDaOA",
+   "measured": {
+    "seconds": 43,
+    "cuts_per_min": 25.1
+   }
+  },
+  {
+   "ref": "REF-2649",
+   "refs": "https://refs.video/v/yt-XJth5qZgD1w",
+   "measured": {
+    "seconds": 72,
+    "cuts_per_min": 15.1
+   }
+  },
+  {
+   "id": "yt-XxH6SJiznW8",
+   "measured": {
+    "seconds": 34,
+    "cuts_per_min": 33.9
+   }
+  }
+ ]
+}

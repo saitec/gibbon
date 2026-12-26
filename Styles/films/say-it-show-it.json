@@ -1,0 +1,120 @@
+{
+ "id": "say-it-show-it",
+ "group": "films",
+ "name": "Say it, show it",
+ "line": "A claim, then its proof",
+ "pace": "medium",
+ "shot": 3.06,
+ "best": "You're talking to camera about something on your screen, and people might not believe you.",
+ "grammar": [
+  "Measured across three films of 49 to 54 s: 16 to 25 shots, 17.3 to 26.7 cuts a minute, 169 to 177 words a minute. The most watched runs 19.6, so about 3.06 s a shot.",
+  "Open on the face for 3 to 9 s, uncut, with the doubt or the verdict said straight.",
+  "After that, work in pairs: the face says it, the screen proves it. The proof starts no more than half a second after the claim ends.",
+  "Give the screen about half of the running time. In the most watched film it's roughly 24 s of 49.",
+  "Crop the screen until the thing that changes is at least a third of the frame, and hold it until it has been read once.",
+  "End with the finished result, one look back at the person, then one action on a plain card for 4 to 6 s."
+ ],
+ "stage": {
+  "speaker": "A real face recording and a real screen recording, both full frame, taking turns. The face sits a little off centre, room kept. With no camera, the same rhythm runs between big spoken words and the screen.",
+  "captions": "A short heading over each proof, 2 to 5 words, naming the job. Regular captions only while the face is up, 4.5% of frame height.",
+  "graphics": "Clean crops of the recorded screen with one ring or underline on the change. No drawn scenes needed.",
+  "colour": "White surround with one soft ribbon of colour that moves from the face shot into the screen shot.",
+  "wide": "Face at 45% of frame width on alternating sides, screens filling 90%.",
+  "tall": "Face fills the frame; screens sit in the upper 70% with the heading under them."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.14,
+   "job": "doubt",
+   "cut": "The face, one unbroken line",
+   "in": "already talking",
+   "out": "cut on the last word",
+   "sound": "none"
+  },
+  {
+   "from": 0.14,
+   "to": 0.24,
+   "job": "what it is",
+   "cut": "First look at the real screen, wide",
+   "in": "straight cut",
+   "out": "push to one area",
+   "sound": "single key press"
+  },
+  {
+   "from": 0.24,
+   "to": 0.42,
+   "job": "proof one",
+   "cut": "Claim on the face, then the action and result",
+   "in": "pairs of about 3 s each",
+   "out": "cut on the result",
+   "sound": "mouse click"
+  },
+  {
+   "from": 0.42,
+   "to": 0.6,
+   "job": "proof two",
+   "cut": "Same pair on the next step, other side of the frame",
+   "in": "straight cut",
+   "out": "cut on the result",
+   "sound": "page turned"
+  },
+  {
+   "from": 0.6,
+   "to": 0.74,
+   "job": "proof three",
+   "cut": "The step that saves the most effort, held longer",
+   "in": "straight cut",
+   "out": "hold to the end of the change",
+   "sound": "none"
+  },
+  {
+   "from": 0.74,
+   "to": 0.88,
+   "job": "result and reaction",
+   "cut": "The finished thing, then the person's verdict",
+   "in": "pull back to all of it",
+   "out": "let the last word land",
+   "sound": "stamp on paper"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "one action",
+   "cut": "Plain card with a single next step",
+   "in": "straight cut",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "Light pulse under a clear voice, 16 dB down. It carries on across the cuts so the pairs feel joined.",
+ "avoid": [
+  "A claim with no screen after it",
+  "Tiny interface text in a quick cut",
+  "Asking for three things at the end"
+ ],
+ "look": "sessions",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-2207",
+   "refs": "https://refs.video/v/yt-kl1YSWjquGk",
+   "measured": {
+    "seconds": 49,
+    "shots": 17,
+    "cuts_per_min": 19.6
+   }
+  },
+  {
+   "ref": "REF-2046",
+   "refs": "https://refs.video/v/yt-UC5XJ4tD8O0"
+  },
+  {
+   "ref": "REF-2210",
+   "refs": "https://refs.video/v/yt-nMpXJrMR85Y",
+   "measured": {
+    "cuts_per_min": 26.7
+   }
+  }
+ ]
+}

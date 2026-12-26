@@ -1,0 +1,46 @@
+{
+ "id": "block-countdown",
+ "group": "stories",
+ "name": "Block countdown",
+ "line": "A toy town running out",
+ "pace": "fast",
+ "shot": 1.5,
+ "best": "Anything with a limit: time, money, tries, patience, and the trick that got you past it.",
+ "grammar": [
+  "Measured on a 112 s story: 73 shots, a median of 1.5 s, 57 straight cuts and five zooms of 2 to 3 frames, at 261 words a minute. Quick, but each view is easy to read.",
+  "State the limit in the first line and hang it on something in the scene straight away. The counter lives in the world, on a chest plate or a sign, never as an overlay.",
+  "Count only with numbers the person said. If they gave none, use a stack of blocks that gets shorter and show no digits.",
+  "Show the trick early, in a small harmless moment about a quarter of the way in. It should look like a joke until it is needed.",
+  "As the limit drops, keep the thing at risk and the person in separate views, then bring them into one frame when it is solved.",
+  "Hit empty at about 65%: everything stops for a full second. Then the early trick comes back and the same rule works in their favour."
+ ],
+ "stage": {
+  "speaker": "Their face sits on the front of a block figure's head, square-cropped, always talking in time. For the limit, the zero and the answer, cut to the real recording full frame with the blocky counter standing next to them. A screen recording is a billboard in town, then a flat full-width view.",
+  "captions": "One word at a time at 68% down, chunky sans, white with a thick dark outline, cap height 4 to 5% of frame height. A real number the person says jumps to 6%.",
+  "graphics": "Cube hills, houses, trees and carts with no fine detail. Dark counter plates with light digits or a stack of ten blocks. One prop rolls or falls from scene to scene.",
+  "colour": "Clear blue sky and green ground. Dark plates for the counter, and one hot colour that shows only when it runs low.",
+  "wide": "Town runs left to right like a side view of a street, person entering left, the thing at risk far right.",
+  "tall": "Street climbs from the bottom to the top, so distance reads as height. Counter at mid-frame, captions below it."
+ },
+ "beats": [
+  {"from": 0, "to": 0.1, "job": "the limit", "cut": "Wide town with counters on everybody, then closer on the speaker's own", "in": "already moving", "out": "straight cut", "sound": "wooden block clack"},
+  {"from": 0.1, "to": 0.18, "job": "getting by", "cut": "Three or four quick ways the person stretched it, one view each", "in": "straight cut per clause", "out": "straight cut", "sound": "none"},
+  {"from": 0.18, "to": 0.27, "job": "how low", "cut": "Speaker full frame, then their counter close, nearly empty", "in": "five frame flash", "out": "hold on the counter", "sound": "abacus bead"},
+  {"from": 0.27, "to": 0.39, "job": "plant the trick", "cut": "The odd little habit or tool that will matter later, shown as a light moment", "in": "view tips upside down or sideways for one shot", "out": "straight cut", "sound": "none"},
+  {"from": 0.39, "to": 0.55, "job": "trouble rolls", "cut": "The thing at risk starts to move away down the street, person seen far behind", "in": "wide view first", "out": "straight cut", "sound": "cart wheel on stones"},
+  {"from": 0.55, "to": 0.69, "job": "to zero", "cut": "Run, counter, run, counter, each one lower, then everything freezes", "in": "two frame zooms", "out": "one second of stillness", "sound": "stone settling"},
+  {"from": 0.69, "to": 0.86, "job": "the trick", "cut": "The early habit comes back and beats the limit, person and thing in one frame at last", "in": "same framing as when it was planted", "out": "straight cut", "sound": "cork pop"},
+  {"from": 0.86, "to": 1, "job": "pass it on", "cut": "Speaker full frame with the takeaway, then others in town copying the trick", "in": "straight cut", "out": "hard stop on a wide", "sound": "none"}
+ ],
+ "sound": "Light plucked strings, thinner as the counter falls, silent at zero, warm again after.",
+ "avoid": [
+  "Digits the person never said",
+  "Copying a known block game's blocks, faces or font",
+  "Explaining the trick when it is planted"
+ ],
+ "look": "voxel",
+ "depth": "solid",
+ "references": [
+  {"id": "ig-Deo_lQhs48L", "title": "The Million-Step Town", "by": "@craftee_films", "source": "https://www.instagram.com/reel/Deo_lQhs48L/", "refs": "https://refs.video/channels/craftee-films", "measured": {"seconds": 112.31, "shots": 73, "wpm": 261}}
+ ]
+}

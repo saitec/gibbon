@@ -1,0 +1,41 @@
+{
+ "id": "bigger-behind-it",
+ "group": "stories",
+ "name": "Bigger behind it",
+ "line": "Pull back. That was tiny",
+ "pace": "slow",
+ "shot": 8.71,
+ "best": "You keep thinking you've seen the big thing, then there's a bigger one: markets, risks, plans.",
+ "grammar": [
+  "Measured on a 5 minute film: 30 segments, middle length 8.7 s, and nearly every join is one unbroken pull back. Most of that time is a hold, with quick moves in between.",
+  "Fade up from black on one small lit object on a thin line, visible inside the first second. Its name and value sit small beside it.",
+  "To bring in the next thing, pull the camera back and let it slide in from the right edge already partly out of frame. The old one shrinks beside it and never leaves early.",
+  "Change what things are made of as they grow: stone, then something that glows, then a black shape with a lit rim, then haze. Scale reads faster when the material changes too.",
+  "Names go top left at 5 to 12% cap height and stay fixed to their object while it's read, then shrink away with it.",
+  "Before the last one, go almost fully black for up to 10 s of near silence. Then bring the last thing in bright and fast, and stop the music under it."
+ ],
+ "stage": {
+  "speaker": "Their recording is the first small lit object: face or screen on a round plate standing on the line, about 20% of frame height. Each pull back makes it smaller until it's a point of light. It returns full frame for the closing line, on black.",
+  "captions": "No running captions while things move. Name and value only, top left. In the dark stretch, one spoken sentence appears centred at 5% cap height.",
+  "graphics": "One thin line for the floor with a faint reflection under it, round solid bodies for each part of the story, one key light from the upper left, soft glow only on things that are meant to be hot or urgent.",
+  "colour": "Black space, pale labels, stone greys first, then warm orange light, then no colour, then one bright white and gold ending.",
+  "wide": "Line at 70% down. New body fills the right 60%, the last one sits left under its name.",
+  "tall": "The camera pulls back and up: new body rises behind and above the old one, names sit just above the line on the left, speaker's point of light stays bottom centre."
+ },
+ "beats": [
+  {"from": 0, "to": 0.06, "job": "the small thing", "cut": "Speaker's plate alone on the line, first name beside it", "in": "fade up from black in under 1 s", "out": "no cut", "sound": "soft bass note"},
+  {"from": 0.06, "to": 0.34, "job": "familiar steps", "cut": "Two or three bodies people already know, each a little bigger, 8 to 10 s each", "in": "slides in from the right as the view pulls back", "out": "stays in frame, shrinking", "sound": "stone rolling to a stop"},
+  {"from": 0.34, "to": 0.58, "job": "new league", "cut": "The first glowing one lights up everything before it", "in": "its light arrives before it does", "out": "faster pull back", "sound": "gas flame catching"},
+  {"from": 0.58, "to": 0.7, "job": "dark giant", "cut": "A black shape with a thin lit rim; the speaker names the part nobody likes to talk about", "in": "covers the light from the right", "out": "view keeps backing away", "sound": "none"},
+  {"from": 0.7, "to": 0.82, "job": "nothing", "cut": "Near black, one sentence, the speaker's point of light still just visible", "in": "last rim fades", "out": "hold", "sound": "none"},
+  {"from": 0.82, "to": 0.92, "job": "the biggest", "cut": "Brightest frame of the film, too large to fit, name lands once it stops", "in": "fast sideways reveal", "out": "hard cut to black", "sound": "low orchestra hit"},
+  {"from": 0.92, "to": 1, "job": "so what", "cut": "Speaker full frame, or one line of plain text on black", "in": "hard cut", "out": "stays up in silence", "sound": "none"}
+ ],
+ "sound": "A driving major key bed near 129 beats a minute that fills out with each new body and drops to silence before the close.",
+ "avoid": ["Pretending ideas have exact sizes; say it's a feeling if there's no number", "Hard cuts between two bodies", "Pushing in, the camera only ever backs away"],
+ "look": "cosmos",
+ "depth": "solid",
+ "references": [
+  {"id": "yt-i93Z7zljQ7I", "title": "Universe Size Comparison 3D", "by": "Alex Evett", "source": "https://www.youtube.com/watch?v=i93Z7zljQ7I", "refs": "https://refs.video/channels/alex-evett", "measured": {"seconds": 307.5, "shots": 30}}
+ ]
+}

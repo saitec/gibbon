@@ -15,7 +15,7 @@ struct FilmLayout {
         let at, length: Double
         let heard: [(word: String, time: Double)]
     }
-    let duration: Double, width, height: Int, voice: [Voice], events: [Event], scenes: [Scene], bed: String, problems: [String], palette: String
+    let duration: Double, width, height: Int, voice: [Voice], events: [Event], scenes: [Scene], bed, sounds: String, problems: [String], palette: String
     /// Scenes whose code stops, never ends or draws differently each time. These cannot go in a film.
     let broken: Set<Int>
     /// The film as the graphics chip needs it, or nil when only the page can draw it.
@@ -167,7 +167,7 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
                     kind: $0["kind"] as? String ?? "", at: n($0["at"]), length: n($0["dur"]),
                     heard: ($0["heard"] as? [[Any]] ?? []).map { ($0.first as? String ?? "", n($0.last)) })
             },
-            bed: o["bed"] as? String ?? "calm", problems: o["problems"] as? [String] ?? [], palette: o["palette"] as? String ?? "",
+            bed: o["bed"] as? String ?? "calm", sounds: o["sounds"] as? String ?? "", problems: o["problems"] as? [String] ?? [], palette: o["palette"] as? String ?? "",
             broken: Set((o["broken"] as? [NSNumber] ?? []).map(\.intValue)),
             plan: (o["plan"] as? [String: Any]).flatMap { try? JSONSerialization.data(withJSONObject: $0) }.map { String(decoding: $0, as: UTF8.self) })
     }
@@ -297,7 +297,7 @@ final class FilmStage: NSObject, WKURLSchemeHandler, WKNavigationDelegate, WKScr
                 ["png": "image/png", "webp": "image/webp"][url.pathExtension] ?? "image/jpeg"
             )
         }
-        guard ["index.html", "film.js", "ground.js", "templates.js", "made.js", "three.js", "letters.js"].contains(name),
+        guard ["index.html", "film.js", "ground.js", "templates.js", "made.js", "captions.js", "three.js", "letters.js"].contains(name),
             let file = Bundle.main.resourceURL?.appendingPathComponent("Film/\(name)")
         else { throw CutError("Unknown file.") }
         return (try Data(contentsOf: file), name.hasSuffix("html") ? "text/html" : "text/javascript")

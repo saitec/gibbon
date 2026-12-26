@@ -1,0 +1,140 @@
+{
+ "id": "unfinished-line",
+ "group": "films",
+ "name": "Unfinished line",
+ "line": "A sentence that makes you wait",
+ "pace": "fast",
+ "shot": 1.8,
+ "best": "One announcement with a twist in it, told almost only with words.",
+ "grammar": [
+  "Measured across five teasers of 14 to 30 s: three have no cuts, the other two run 25.9 and 41 a minute. Going by those two, new words land about every 1.8 s.",
+  "Put half a sentence on screen by the first half second and leave a visible gap where the rest should be.",
+  "Every new piece must change what the line seemed to mean. If it only adds detail, drop it.",
+  "Keep words already read in the same place. New ones arrive beside or below them, so eyes travel once.",
+  "Hold each piece for its reading time plus half a second. Before the answer, leave 2 to 3 s where nothing moves.",
+  "The answer, at 60 to 70%, is the only picture in the film. Then a plain card with one next step."
+ ],
+ "stage": {
+  "speaker": "The voice says the line slowly and stops where the gap is. The recorded screen or the face is the answer picture, full frame, seen once. No other shot of the person.",
+  "captions": "The words are the picture: 1 to 5 at a time, 12 to 18% of frame height, left edge fixed.",
+  "graphics": "A blank bar where the missing words go. It fills, empties or changes length as the line grows.",
+  "colour": "Black with white type and one red bar. The answer picture brings full colour.",
+  "wide": "Line starts at 10% from the left, middle height, and grows to the right.",
+  "tall": "One or two words per row, building down from 30% to 65% of the height."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.14,
+   "job": "half a line",
+   "cut": "First words and an empty red bar",
+   "in": "there by half a second",
+   "out": "bar waits",
+   "sound": "heavy typewriter key"
+  },
+  {
+   "from": 0.14,
+   "to": 0.3,
+   "job": "it changes",
+   "cut": "A few words land and turn the meaning",
+   "in": "words snap in beside the first",
+   "out": "bar gets shorter",
+   "sound": "pencil snapped in two"
+  },
+  {
+   "from": 0.3,
+   "to": 0.46,
+   "job": "it changes again",
+   "cut": "Another piece, the opposite of what you guessed",
+   "in": "older words dim to 40%",
+   "out": "bar gets longer",
+   "sound": "none"
+  },
+  {
+   "from": 0.46,
+   "to": 0.6,
+   "job": "wait",
+   "cut": "Nothing moves but the bar, blinking slowly",
+   "in": "hold",
+   "out": "bar goes solid",
+   "sound": "clock tick, once"
+  },
+  {
+   "from": 0.6,
+   "to": 0.76,
+   "job": "answer",
+   "cut": "The real screen or the face, full frame",
+   "in": "bar opens into the picture",
+   "out": "hold until it's understood",
+   "sound": "big low drum"
+  },
+  {
+   "from": 0.76,
+   "to": 0.84,
+   "job": "whole line",
+   "cut": "The full sentence, finally complete",
+   "in": "straight cut to black",
+   "out": "hold for reading",
+   "sound": "none"
+  },
+  {
+   "from": 0.84,
+   "to": 1,
+   "job": "next step",
+   "cut": "One date, link or request the person gave",
+   "in": "straight cut",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "Mostly quiet, one low pulse. Each sound marks a word landing, and the wait is truly silent.",
+ "avoid": [
+  "Words that leave before you've read them",
+  "Filler phrases that don't turn the line",
+  "More than one picture"
+ ],
+ "look": "stare",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-0834",
+   "refs": "https://refs.video/v/yt-OMVpP-Zam1A",
+   "measured": {
+    "seconds": 30,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-0844",
+   "refs": "https://refs.video/v/yt-PmV-IMX0YNQ",
+   "measured": {
+    "seconds": 30,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2197",
+   "refs": "https://refs.video/v/yt-nyq4CocUfRU",
+   "measured": {
+    "seconds": 25,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2426",
+   "refs": "https://refs.video/v/yt-1CJ1ZTFawH8",
+   "measured": {
+    "seconds": 19,
+    "cuts_per_min": 41
+   }
+  },
+  {
+   "ref": "REF-0975",
+   "refs": "https://refs.video/v/yt-eB2lagODyWE",
+   "measured": {
+    "seconds": 14,
+    "cuts_per_min": 25.9
+   }
+  }
+ ]
+}

@@ -125,6 +125,10 @@ final class Cutter {
     /// Set by the desk: a question is lying there and no chat has come for it.
     var waitsForChat = false
     var look: String?
+    /// How the words are set. Without one, the look brings its own.
+    var caption: String?
+    /// What plays underneath. Without one, the look brings its own.
+    var bed: Bed?
     var shape: FilmShape = .wide
     var wish = ""
     /// The template's words, then the person's own. Theirs come last because they win.
@@ -223,7 +227,7 @@ final class Cutter {
             [
                 "kind": kind.rawValue, "look": look ?? "", "style": style?.id ?? "", "skills": skills.map(\.name), "depth": depth.rawValue,
                 "clips": clips.rawValue, "credits": credits, "shape": shape.rawValue, "quickSeconds": quickSeconds,
-                "template": template?.id ?? "", "link": wantsLink,
+                "template": template?.id ?? "", "caption": caption ?? "", "bed": bed?.rawValue ?? "", "link": wantsLink,
             ] as [String: Any], forKey: Brand.Key.choices)
     }
     func recall() {
@@ -234,6 +238,8 @@ final class Cutter {
         wantsLink = saved["link"] as? Bool ?? true
         look = Look.all.first { $0.id == text("look") }?.id
         style = EditStyle.named(text("style"))
+        caption = Caption.named(text("caption"))?.id
+        bed = Bed(rawValue: text("bed"))
         depth = Depth(rawValue: text("depth")) ?? .mix
         clips = ClipModel(rawValue: text("clips")) ?? .muse
         credits = saved["credits"] as? Int ?? 40
@@ -256,7 +262,7 @@ final class Cutter {
     func pick(_ kind: EditKind) {
         self.kind = kind
         if kind == .immersive, depth == .ready { depth = .mix }
-        if template == nil, look == nil, style == nil, skills.isEmpty { template = Template.of(kind).first }
+        if template == nil, look == nil, style == nil, skills.isEmpty { template = (kind == .agentic ? Template.starters : Template.of(kind)).first }
         picked = true
     }
 
@@ -295,9 +301,11 @@ final class Cutter {
         }
         // Nobody talking is fine. The whole take gets the look and the close-ups, without captions.
         if quiet { words = QuickCut.silence(duration, presses) }
-        let film = QuickCut.film(
+        var film = QuickCut.film(
             words: words, presses: presses, camera: take.isCamera, face: take.camera != nil, look: look, shape: shape.rawValue,
             seconds: quiet ? 0 : Double(quickSeconds), talking: !quiet)
+        film["say"] = caption
+        film["bed"] = bed?.rawValue
         let stagehand = FilmStage(take: take)
         defer { stagehand.close() }
         let layout = try await stagehand.open(film: film, words: words, pixels: pixels)
@@ -326,6 +334,8 @@ final class Cutter {
         if var ready = plan.map({ Plan.checked($0, keepingCode: true) }) {
             if let look { ready["template"] = look }
             ready["aspect"] = shape.rawValue
+            if let caption { ready["say"] = caption }
+            if let bed { ready["bed"] = bed.rawValue }
             film = ready
         } else if depth != .ready || kind == .immersive, !briefOnly {
             film = try await compose(engine, words: words, duration: duration, stage: stagehand)
@@ -407,6 +417,8 @@ final class Cutter {
         film["aspect"] = shape.rawValue
         film["limit"] = Int(Double(seconds) * 1.35)
         if let look { film["template"] = look }
+        if let caption { film["say"] = caption }
+        if let bed { film["bed"] = bed.rawValue }
         return Plan.checked(film)
     }
 

@@ -1,0 +1,125 @@
+{
+ "id": "harder-each-time",
+ "group": "films",
+ "name": "Harder each time",
+ "line": "Easy one, tough one, wow",
+ "pace": "medium",
+ "shot": 4.6,
+ "best": "You can really show it working and want each test to beat the last.",
+ "grammar": [
+  "Measured on five films of 57 to 131 s: 10 to 26 shots, anywhere from 4.1 to 21.1 cuts a minute. The middle works out near 13, so about 4.6 s a shot, with the hardest task held for close to 8 s.",
+  "Start in the middle of doing something. The most watched one has its first action 0.3 s in.",
+  "Give every test the same three pictures: before, the moment of doing it, after. Never cut out the moment it works.",
+  "Change what makes it hard each time, such as more, messier or faster, not only the backdrop.",
+  "Put a small mark on a strip along the bottom after each pass, so people feel the climb.",
+  "After the hardest one, go back to the opening picture and end quietly."
+ ],
+ "stage": {
+  "speaker": "The recorded screen is the evidence, so it plays large and uncut for each test. The face appears for 2 to 3 s between tests, saying what's coming next. These films are speechless; here the voice introduces a test, then goes quiet while it runs.",
+  "captions": "One factual label per test, 2 to 5 words, 5% of frame height, top left.",
+  "graphics": "Real recording first. Before each test, a plain 3D stand-in shows what is about to be tried.",
+  "colour": "Warm off-white around the footage, orange for the pass marks, the footage left as it is.",
+  "wide": "Footage fills 80% of the width, pass strip along the bottom 6%.",
+  "tall": "Footage in the middle, label above, pass strip below."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "already doing it",
+   "cut": "The real thing in action, no introduction",
+   "in": "mid-action",
+   "out": "cut on the result",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.26,
+   "job": "easy",
+   "cut": "Simple test: before, doing, after",
+   "in": "wide view first",
+   "out": "pass mark lands",
+   "sound": "pencil tick"
+  },
+  {
+   "from": 0.26,
+   "to": 0.44,
+   "job": "harder",
+   "cut": "Same thing with one extra difficulty",
+   "in": "short line from the face",
+   "out": "pass mark lands",
+   "sound": "small bell"
+  },
+  {
+   "from": 0.44,
+   "to": 0.62,
+   "job": "different kind of hard",
+   "cut": "New sort of problem",
+   "in": "stand-in shows the setup",
+   "out": "pass mark lands",
+   "sound": "hand clap"
+  },
+  {
+   "from": 0.62,
+   "to": 0.85,
+   "job": "hardest",
+   "cut": "The full task in one unbroken take, voice off",
+   "in": "hold before it starts",
+   "out": "hold after it works",
+   "sound": "none"
+  },
+  {
+   "from": 0.85,
+   "to": 1,
+   "job": "quiet",
+   "cut": "Back to the opening picture, all marks filled",
+   "in": "straight cut",
+   "out": "hold still",
+   "sound": "slow exhale of an accordion"
+  }
+ ],
+ "sound": "Music climbs one layer per test and drops out for the hardest. Keep the real sound of the recording.",
+ "avoid": [
+  "Cutting away before it works",
+  "New scenery with the same easy test",
+  "Labels claiming things nobody can see"
+ ],
+ "look": "reel",
+ "depth": "mix",
+ "references": [
+  {
+   "ref": "REF-1689",
+   "refs": "https://refs.video/v/yt-1ONE4l_pgHw",
+   "measured": {
+    "shots": 21,
+    "cuts_per_min": 21.1
+   }
+  },
+  {
+   "ref": "REF-2323",
+   "refs": "https://refs.video/v/yt-wlkCQXHEgjA",
+   "measured": {
+    "seconds": 121,
+    "cuts_per_min": 5.5
+   }
+  },
+  {
+   "ref": "REF-1514",
+   "refs": "https://refs.video/v/yt-cpraXaw7dyc"
+  },
+  {
+   "id": "2072362538671706314",
+   "measured": {
+    "seconds": 76.629,
+    "shots": 26
+   }
+  },
+  {
+   "id": "yt-6Zbhvaac68Y",
+   "measured": {
+    "seconds": 131,
+    "cuts_per_min": 4.1
+   }
+  }
+ ]
+}

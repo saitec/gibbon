@@ -1,0 +1,148 @@
+{
+ "id": "tiny-rescue",
+ "group": "films",
+ "name": "Tiny rescue",
+ "line": "Problem, tap, phew",
+ "pace": "fast",
+ "shot": 3,
+ "best": "You've got 15 to 20 seconds and one small annoyance your thing gets rid of.",
+ "grammar": [
+  "Measured across seven ads, all 15 s: 4 to 7 shots, 12 to 24 cuts a minute. The most watched one runs 20, so 3 s a shot.",
+  "Show the annoyance in the first second, as one oversized object that clearly doesn't fit where it is.",
+  "Hold that picture 2.6 s with no words on it. The voice may start, but the type waits.",
+  "Put a phone on screen between 15 and 55%, screen at least 45% of frame height, showing the one tap that answers that exact problem.",
+  "Show the object sorted before you say the benefit. Picture first, claim second.",
+  "Finish with one line on flat black for the last 2 to 3 s. Six shots in total is plenty."
+ ],
+ "stage": {
+  "speaker": "The source films are acted. Here the first shot is the person's own face, held in a tight crop while a huge drawn 3D object squeezes in beside them. The recorded screen plays on the phone. No recorded face means the object carries shot one.",
+  "captions": "No type for the first 2.6 s. Then one benefit line, 8% of frame height, at the end. Nothing in between but the screen itself.",
+  "graphics": "One oversized object built from simple 3D shapes, one phone, one plain card.",
+  "colour": "Yellow behind the problem, the screen's own colours in the middle, solid black for the last line.",
+  "wide": "Face on the left 40%, object pushing in from the right, phone centred when it arrives.",
+  "tall": "Face on top, object rising from below until it nearly covers the chin, phone filling 60% of the height."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.17,
+   "job": "squeeze",
+   "cut": "The face, still, with the object taking up the room",
+   "in": "object already half in",
+   "out": "hold without words",
+   "sound": "rubber squeak"
+  },
+  {
+   "from": 0.17,
+   "to": 0.33,
+   "job": "worse",
+   "cut": "A side view shows how big the problem really is",
+   "in": "straight cut",
+   "out": "object wobbles and stops",
+   "sound": "heavy thump"
+  },
+  {
+   "from": 0.33,
+   "to": 0.53,
+   "job": "tap",
+   "cut": "Phone with the real screen, one action",
+   "in": "phone rises into frame",
+   "out": "cut on the tap",
+   "sound": "screen tap"
+  },
+  {
+   "from": 0.53,
+   "to": 0.7,
+   "job": "fixed",
+   "cut": "The object shrinks to fit, or rolls away",
+   "in": "change starts at once",
+   "out": "object settles",
+   "sound": "ping of a bicycle bell"
+  },
+  {
+   "from": 0.7,
+   "to": 0.83,
+   "job": "phew",
+   "cut": "Face again, wide open space around it",
+   "in": "straight cut",
+   "out": "one beat of quiet",
+   "sound": "none"
+  },
+  {
+   "from": 0.83,
+   "to": 1,
+   "job": "line",
+   "cut": "One benefit line on black",
+   "in": "straight cut",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "Two or three dry bass notes and practical sounds. Leave a real gap before the last line.",
+ "avoid": [
+  "A general claim in the first shot",
+  "A phone screen too small to read",
+  "Going back to the problem once it's solved"
+ ],
+ "look": "pop",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-2417",
+   "refs": "https://refs.video/v/yt-EG7LY9doubU",
+   "measured": {
+    "seconds": 15,
+    "shots": 6,
+    "cuts_per_min": 20
+   }
+  },
+  {
+   "ref": "REF-2419",
+   "refs": "https://refs.video/v/yt-Ck6f9-nyKUU",
+   "measured": {
+    "seconds": 15,
+    "shots": 6,
+    "cuts_per_min": 20
+   }
+  },
+  {
+   "ref": "REF-2416",
+   "refs": "https://refs.video/v/yt-5wm14LWZDkI",
+   "measured": {
+    "seconds": 15
+   }
+  },
+  {
+   "ref": "REF-2418",
+   "refs": "https://refs.video/v/yt-83_IFyBu3Ms",
+   "measured": {
+    "seconds": 15
+   }
+  },
+  {
+   "ref": "REF-2694",
+   "refs": "https://refs.video/v/yt-zTTLu_TwZ_w",
+   "measured": {
+    "seconds": 15
+   }
+  },
+  {
+   "ref": "REF-2611",
+   "refs": "https://refs.video/v/yt-ev9OUI0Yy8A",
+   "measured": {
+    "seconds": 15,
+    "shots": 7,
+    "cuts_per_min": 24
+   }
+  },
+  {
+   "ref": "REF-2632",
+   "refs": "https://refs.video/v/yt-jVVJalJRKEw",
+   "measured": {
+    "seconds": 15,
+    "shots": 4,
+    "cuts_per_min": 12
+   }
+  }
+ ]
+}

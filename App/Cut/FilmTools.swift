@@ -40,6 +40,8 @@ enum FilmTools {
                         "A ready-made starting point. quick- goes with quick, motion- with agentic, world- with immersive. It sets the type too."),
                     "style": choice(styles, "An editing style to follow."),
                     "look": choice(Look.all.map(\.id), "Fonts, colours and backgrounds. Leave it out to choose while planning."),
+                    "captions": choice(Caption.all.map(\.id), "How the spoken words are set. Leave it out and the look brings its own."),
+                    "music": choice(Bed.allCases.map(\.rawValue), "What plays underneath. Leave it out and the look brings its own."),
                     "shape": choice(FilmShape.allCases.map(\.rawValue), "16:9 like Loom, 9:16 like Reels, or 1:1."),
                     "seconds": ["type": "integer", "description": "How long the film should be. For quick, leave it out to keep every good bit."],
                     "wish": ["type": "string", "description": "Anything else the person asked for, in their words."],
@@ -90,7 +92,7 @@ enum FilmTools {
             throw CutError("There is no recording yet. Ask the person to press Gibbon's key, talk, and press it again.")
         }
 
-        let chosen = ["type", "template", "style", "look", "shape", "seconds", "wish"].contains { arguments[$0] != nil }
+        let chosen = ["type", "template", "style", "look", "captions", "music", "shape", "seconds", "wish"].contains { arguments[$0] != nil }
         if let running = window.cutter, case .working = running.stage {
             if running.engine.isApp, !chosen, running.take.session.directoryURL == session.directoryURL { return }
             guard running.engine.isApp else { throw CutError("Gibbon is already busy with a film. Try again when it is done.") }
@@ -111,6 +113,8 @@ enum FilmTools {
         }
         if let style = arguments["style"]?.stringValue { cutter.style = EditStyle.named(style) }
         if let look = arguments["look"]?.stringValue { cutter.look = Look.all.first { $0.id == look }?.id }
+        if let caption = arguments["captions"]?.stringValue { cutter.caption = Caption.named(caption)?.id }
+        if let bed = arguments["music"]?.stringValue { cutter.bed = Bed(rawValue: bed) }
         if let shape = arguments["shape"]?.stringValue.flatMap(FilmShape.init) { cutter.shape = shape }
         if let seconds = arguments["seconds"]?.intValue {
             cutter.seconds = min(180, max(8, seconds))

@@ -1,0 +1,133 @@
+{
+ "id": "loose-windows",
+ "group": "films",
+ "name": "Loose windows",
+ "line": "Your screen, lifted into parts",
+ "pace": "slow",
+ "shot": 4.8,
+ "best": "A good looking tool demo where the whole screen is too busy to follow.",
+ "grammar": [
+  "Measured across four films of 46 to 90 s: 1 to 18 shots, 0 to 12.5 cuts a minute. The busiest and most watched runs 12.5, so about 4.8 s between pictures.",
+  "Lift one part of the screen off the page, such as a button, a text box or a list, and float it alone at three times its real size.",
+  "Let each part turn into the next: the button widens into the text box, the text box becomes the progress row. Same corner radius all through.",
+  "Show at least three honest in-between states. Never jump from the question to the finished thing.",
+  "One accent colour marks whatever is active. Parts that aren't in use fall back, smaller and slightly blurred.",
+  "At 70 to 92%, bring every result together as a wall of real screens, then settle on one."
+ ],
+ "stage": {
+  "speaker": "The source films have no speech. Here the voice carries the why while the parts carry the how. The recorded screen is cut into live pieces that stay in sync. Face is one more floating card, 20% of frame width, and leaves once the work starts.",
+  "captions": "Titles of 2 to 5 words between parts, 7% of frame height, alone on the background. Nothing on top of the parts.",
+  "graphics": "Rounded cards cut from the real recording, on four depth layers with soft fixed shading.",
+  "colour": "Misty pale ground, white cards, one accent taken from the recorded app itself.",
+  "wide": "Active part centred at 50 to 60% of the width, waiting parts at the edges.",
+  "tall": "Parts stack from top to bottom, active one at 45% down and full width."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "one part",
+   "cut": "A single button from the real screen, huge",
+   "in": "already floating",
+   "out": "it is pressed and widens",
+   "sound": "plastic button press"
+  },
+  {
+   "from": 0.1,
+   "to": 0.26,
+   "job": "the ask",
+   "cut": "It becomes the text box and the request is typed",
+   "in": "edges stretch into place",
+   "out": "box shrinks and rises",
+   "sound": "quiet typing"
+  },
+  {
+   "from": 0.26,
+   "to": 0.45,
+   "job": "working",
+   "cut": "Progress row and first pieces of the result",
+   "in": "rows slide in from behind",
+   "out": "one row comes forward",
+   "sound": "small gear tick"
+  },
+  {
+   "from": 0.45,
+   "to": 0.62,
+   "job": "adjust it",
+   "cut": "One setting changed, the result updates beside it",
+   "in": "setting moves to the front",
+   "out": "both fall back",
+   "sound": "slider reaching its stop"
+  },
+  {
+   "from": 0.62,
+   "to": 0.74,
+   "job": "title",
+   "cut": "One short line on the empty ground",
+   "in": "fades up on the voice",
+   "out": "fades down",
+   "sound": "none"
+  },
+  {
+   "from": 0.74,
+   "to": 0.92,
+   "job": "wall",
+   "cut": "All the real results spread out in a grid",
+   "in": "camera backs away",
+   "out": "stop on one",
+   "sound": "cards laid on felt"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "one",
+   "cut": "The best result alone with one line under it",
+   "in": "others drop out of focus",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "A soft tonal bed. Interface sounds only when something really changes state, each one different.",
+ "avoid": [
+  "Fake cursor moves",
+  "A results wall that has nothing to do with the request",
+  "Text too small for a phone"
+ ],
+ "look": "lab",
+ "depth": "layered",
+ "references": [
+  {
+   "ref": "REF-0399",
+   "refs": "https://refs.video/v/2045156267690213649",
+   "measured": {
+    "shots": 18,
+    "cuts_per_min": 12.5
+   }
+  },
+  {
+   "ref": "REF-0618",
+   "refs": "https://refs.video/v/yt-R1cF4T4lgI4",
+   "measured": {
+    "seconds": 90,
+    "cuts_per_min": 4.7
+   }
+  },
+  {
+   "ref": "REF-0450",
+   "refs": "https://refs.video/v/2061845949170045346",
+   "measured": {
+    "seconds": 46.466,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-0575",
+   "refs": "https://refs.video/v/yt-An8IM-kPyms",
+   "measured": {
+    "seconds": 64,
+    "cuts_per_min": 0.9
+   }
+  }
+ ]
+}

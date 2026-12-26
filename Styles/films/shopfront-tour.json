@@ -1,0 +1,114 @@
+{
+ "id": "shopfront-tour",
+ "group": "films",
+ "name": "Shopfront tour",
+ "line": "Finished shop first, then how",
+ "pace": "medium",
+ "shot": 3.55,
+ "best": "You're showing a business or a shop tool, and the nice result is easier to want than the settings page.",
+ "grammar": [
+  "Measured across three films of 57 to 64 s: 17 to 19 shots each, 15.1 to 18.1 cuts a minute, so a new picture about every 3.55 s, under 124 to 143 words a minute.",
+  "Show the finished thing inside the first 3 s. Two or three products slide together into a scene, and the finished page is up before the first sentence ends.",
+  "Alternate sides: one shot of what the customer sees, then one shot of the screen where the person changed it. Never more than two operator screens in a row.",
+  "Crop every screen to the one control being talked about, so it fills at least half the frame width.",
+  "Follow the order of running the thing: set up, stock, sell, grow. Skip any step the person didn't mention.",
+  "Come back to the first picture at the end, now complete, and hold it with one line for 4 to 7 s."
+ ],
+ "stage": {
+  "speaker": "Voice leads throughout. The face shows twice, in a rounded card 30% of frame width: once in the first 10% and once just before the end.",
+  "captions": "One short benefit label per shot, 2 to 4 words, 5% of frame height, lower left. No running subtitles over a screen crop.",
+  "graphics": "The recorded screen on a laptop or phone, and simple 3D stand-ins for the products being talked about: boxes, bottles, bags. Plain shapes, no made-up brands or prices.",
+  "colour": "Warm, saturated products on a pale ground. Screens stay clean and white so the two are never confused.",
+  "wide": "Product scene fills the frame; screen crops sit on the right 60% with the label on the left.",
+  "tall": "Screen crop in the top 60%, products or face below, label between them."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "show the prize",
+   "cut": "Products slide together, then the finished page appears among them",
+   "in": "products enter from both sides and settle",
+   "out": "push into the page",
+   "sound": "box set down on wood"
+  },
+  {
+   "from": 0.1,
+   "to": 0.25,
+   "job": "start",
+   "cut": "Real screen recording, cropped to the first setup step",
+   "in": "page becomes the laptop screen",
+   "out": "cut on the click",
+   "sound": "mouse click"
+  },
+  {
+   "from": 0.25,
+   "to": 0.42,
+   "job": "stock it",
+   "cut": "Operator screen, then the same item as a customer sees it",
+   "in": "straight cut",
+   "out": "item keeps its position across the cut",
+   "sound": "paper label pressed flat"
+  },
+  {
+   "from": 0.42,
+   "to": 0.6,
+   "job": "sell it",
+   "cut": "Customer view first, then the matching order screen",
+   "in": "straight cut",
+   "out": "cut on the result",
+   "sound": "till drawer closing"
+  },
+  {
+   "from": 0.6,
+   "to": 0.85,
+   "job": "run it",
+   "cut": "Three quick crops of the screens the person named",
+   "in": "each crop holds 3 to 4 s",
+   "out": "pull back from the last one",
+   "sound": "none"
+  },
+  {
+   "from": 0.85,
+   "to": 1,
+   "job": "back to the prize",
+   "cut": "The opening scene, complete, with one closing line held still",
+   "in": "camera pulls back out of the screen",
+   "out": "hold to the end",
+   "sound": "one soft piano note"
+  }
+ ],
+ "sound": "A light steady rhythm under the voice from start to end, about 16 dB lower. Small object sounds only when something is set down.",
+ "avoid": [
+  "Opening on a logo or a list of features",
+  "Dashboards too small to read",
+  "Invented sales figures or product prices"
+ ],
+ "look": "daylight",
+ "depth": "mix",
+ "references": [
+  {
+   "ref": "REF-1877",
+   "refs": "https://refs.video/v/yt-H3Uk9WAOI08",
+   "measured": {
+    "shots": 17,
+    "cuts_per_min": 16.9
+   }
+  },
+  {
+   "ref": "REF-1959",
+   "refs": "https://refs.video/v/yt-NqWP-pl1CfQ",
+   "measured": {
+    "shots": 19,
+    "cuts_per_min": 18.1
+   }
+  },
+  {
+   "ref": "REF-1781",
+   "refs": "https://refs.video/v/yt-89CI8bOsdXQ",
+   "measured": {
+    "cuts_per_min": 15.1
+   }
+  }
+ ]
+}

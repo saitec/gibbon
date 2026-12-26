@@ -1,0 +1,129 @@
+{
+ "id": "close-then-whole",
+ "group": "films",
+ "name": "Close, then whole",
+ "line": "Bits first, full thing later",
+ "pace": "medium",
+ "shot": 3.3,
+ "best": "You're showing a thing that does one clever move and it deserves some suspense.",
+ "grammar": [
+  "Measured on films of 35 to 38 s: 4 to 17 shots, 5.1 to 25.6 cuts a minute. The middle of the set is about 18, so roughly 3.3 s a shot. Two of them hold the first close view for 3.84 s.",
+  "Open so close that only an edge, a curve or a surface is visible. The whole thing stays hidden until 20 to 35% of the film.",
+  "Bring it together with an action, such as a click, a fold or a light coming on, never a plain cut to a beauty shot.",
+  "Spend the middle 45% on the one clever move, seen from two or three sides, and make its effect visible around it.",
+  "A claim gets one line of 2 to 5 words, on screen at the same time as the move that proves it.",
+  "Take the last 7 to 10 s slowly: the whole thing, its name, nothing else."
+ ],
+ "stage": {
+  "speaker": "These films have no speech, so the voice stays sparse, with a second of quiet between lines. The recorded screen is the surface seen in extreme close-up at the start, then lives on the device. Face only as a dim reflection-sized card, or not at all.",
+  "captions": "Short lines in thin type, 4.5% of frame height, lower third, only during a proof.",
+  "graphics": "One 3D laptop, phone or panel with the real screen on it, plus simple rings or lines that show the effect of the move.",
+  "colour": "Misty dark with warm gold on the edges. The screen is the only cool light.",
+  "wide": "Close views cross the frame corner to corner. The full object sits centred at 60% of the width.",
+  "tall": "Close views run bottom to top. The full object takes the middle 50% of the height."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "edge",
+   "cut": "One lit edge, moving slowly",
+   "in": "already very close",
+   "out": "light slides off it",
+   "sound": "none"
+  },
+  {
+   "from": 0.12,
+   "to": 0.22,
+   "job": "another bit",
+   "cut": "A corner or a crop of the real screen, still not clear what it is",
+   "in": "straight cut",
+   "out": "hold in half dark",
+   "sound": "fingertip on glass"
+  },
+  {
+   "from": 0.22,
+   "to": 0.34,
+   "job": "it comes together",
+   "cut": "One action and the whole outline shows",
+   "in": "triggered by the click",
+   "out": "settle",
+   "sound": "hinge clicking"
+  },
+  {
+   "from": 0.34,
+   "to": 0.5,
+   "job": "the move",
+   "cut": "The clever thing, seen from the side",
+   "in": "starts from rest",
+   "out": "finish the full move",
+   "sound": "magnet snapping shut"
+  },
+  {
+   "from": 0.5,
+   "to": 0.62,
+   "job": "what it does",
+   "cut": "Same move from above with its effect drawn as rings or lines",
+   "in": "cut on the action",
+   "out": "rings fade",
+   "sound": "none"
+  },
+  {
+   "from": 0.62,
+   "to": 0.74,
+   "job": "on the screen",
+   "cut": "The real recording, close enough to read",
+   "in": "push towards the glass",
+   "out": "pull back",
+   "sound": "soft tap"
+  },
+  {
+   "from": 0.74,
+   "to": 1,
+   "job": "whole thing",
+   "cut": "The full object, then its name beneath",
+   "in": "slow drift to a stop",
+   "out": "hold still",
+   "sound": "deep piano note"
+  }
+ ],
+ "sound": "Slow music with space in it, and one clear contact sound for each real contact.",
+ "avoid": [
+  "Teasing so long there's no proof left",
+  "Numbers with nothing happening behind them",
+  "Text sitting on top of the object at the end"
+ ],
+ "look": "gold",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-1938",
+   "refs": "https://refs.video/v/yt-PyB191uRES8",
+   "measured": {
+    "shots": 17,
+    "cuts_per_min": 25.6
+   }
+  },
+  {
+   "ref": "REF-0843",
+   "refs": "https://refs.video/v/yt-3vvJeRHe3sk",
+   "measured": {
+    "cuts_per_min": 12
+   }
+  },
+  {
+   "ref": "REF-2460",
+   "refs": "https://refs.video/v/yt-3wHzRUYsjNY",
+   "measured": {
+    "cuts_per_min": 23.9
+   }
+  },
+  {
+   "id": "yt-chn5IsMArmE",
+   "measured": {
+    "shots": 4,
+    "cuts_per_min": 5.1
+   }
+  }
+ ]
+}

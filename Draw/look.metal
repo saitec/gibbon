@@ -21,7 +21,7 @@ struct Frame {
     float4 word;     // how far down it still is, corner, line, on or off
     float4 boxFill, boxEdge;
     float4 page;     // where the caption's picture lies, and its size
-    float4 split;    // where the words not said yet start: x, top of that line, its height
+    float4 split;    // where the words not said yet start: x, top of that line, its height, how much of them shows
     float4 kind;     // the pane's footage: wide, old. The face's: wide, old
 };
 struct Spot { float4 at [[position]]; };
@@ -112,7 +112,7 @@ fragment float4 look(Spot in [[stage_in]], constant Frame &f [[buffer(0)]],
         if (f.word.z > 0) s = over(s, f.boxEdge.rgb, f.boxEdge.a * saturate(saturate(.5 - line_box(m, half_, f.word.y, f.word.z) * unit) - in_));
         s = over(s, f.boxFill.rgb, f.boxFill.a * in_);
         bool said = q.y < f.split.y || (q.y < f.split.y + f.split.z && q.x < f.split.x);
-        float4 ink = words.sample(clear, (q - f.page.xy) / f.page.zw) * (said ? 1 : .38);
+        float4 ink = words.sample(clear, (q - f.page.xy) / f.page.zw) * (said ? 1 : f.split.w);
         s = s * (1 - ink.a) + ink;
     }
     float3 c = s.rgb * f.scene.z + room.sample(soft, in.at.xy / f.size.xy).rgb * (1 - s.a * f.scene.z);

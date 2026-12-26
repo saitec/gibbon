@@ -1,0 +1,108 @@
+{
+ "id": "quiet-loop",
+ "group": "films",
+ "name": "Quiet loop",
+ "line": "One picture, softly breathing",
+ "pace": "slow",
+ "shot": 3.7,
+ "best": "A calm thought or a small announcement that people can leave playing.",
+ "grammar": [
+  "Measured on three films of 14.8 to 21.1 s: one shot each and no cuts. In the most watched, a shape forms by 3.7 s and a name can be read by 7.4 s, so something resolves about every 3.7 s.",
+  "One subject, one position, one rule of movement. Pick the rule first: a line passing over it, tiles turning, or light filling it from below.",
+  "Repeat that rule four or five times. Each pass leaves the picture a little more complete.",
+  "Never add a second object. If the voice brings up something new, show it as a change inside the same subject.",
+  "Words come only after the picture makes sense, at about half way, and there are fewer than five.",
+  "Make the last frame match the first so it can loop without a jump."
+ ],
+ "stage": {
+  "speaker": "The voice is soft and unhurried, one short sentence per pass. The recorded screen or the face is what the subject is made of: seen through tiles or strips that clear with each pass, until it's whole.",
+  "captions": "One name or phrase, 6% of frame height, under the subject. It fades with the last pass.",
+  "graphics": "A single flat shape or grid, up to about 200 pieces, all following the same rule.",
+  "colour": "Warm black and orange, brightest at the leading edge of each pass.",
+  "wide": "Subject centred and filling 50% of the width, plain space around it.",
+  "tall": "Subject in the top 60%, phrase at 75% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.18,
+   "job": "first pass",
+   "cut": "A hint of the subject, half lit",
+   "in": "movement has already begun",
+   "out": "pass finishes",
+   "sound": "low felt drum"
+  },
+  {
+   "from": 0.18,
+   "to": 0.38,
+   "job": "second pass",
+   "cut": "Now you can tell it's a face or a screen",
+   "in": "same movement again",
+   "out": "short rest",
+   "sound": "none"
+  },
+  {
+   "from": 0.38,
+   "to": 0.58,
+   "job": "third pass",
+   "cut": "The subject is clear, and the phrase appears",
+   "in": "same movement again",
+   "out": "short rest",
+   "sound": "singing bowl, soft"
+  },
+  {
+   "from": 0.58,
+   "to": 0.8,
+   "job": "whole",
+   "cut": "The full real picture, clean",
+   "in": "last pieces turn",
+   "out": "hold through one full sentence",
+   "sound": "none"
+  },
+  {
+   "from": 0.8,
+   "to": 1,
+   "job": "back again",
+   "cut": "Pieces turn away in the same order",
+   "in": "same movement in reverse",
+   "out": "last frame equals the first",
+   "sound": "none"
+  }
+ ],
+ "sound": "Room tone and one soft pad that starts and ends on the same note, so the loop has no seam.",
+ "avoid": [
+  "A second subject",
+  "A paragraph of text",
+  "Movement that needs explaining"
+ ],
+ "look": "amber",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-0344",
+   "refs": "https://refs.video/v/2053939702110269822",
+   "measured": {
+    "seconds": 14.791,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-0421",
+   "refs": "https://refs.video/v/2082811982034747827",
+   "measured": {
+    "seconds": 21.087,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "id": "2031790691890630749",
+   "measured": {
+    "seconds": 20,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  }
+ ]
+}

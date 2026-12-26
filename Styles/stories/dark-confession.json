@@ -1,0 +1,122 @@
+{
+ "id": "dark-confession",
+ "group": "stories",
+ "name": "Lights Out",
+ "line": "A confession in the near dark",
+ "pace": "medium",
+ "shot": 2.0,
+ "look": "noir",
+ "depth": "layered",
+ "best": "Owning up to a mistake, a doubt or a fear, told slowly by one voice.",
+ "grammar": [
+  "Measured on a 173.01 s sung film: 65 shots, median 2.00 s, from 0.27 s to a last picture of 19.27 s, at about 110 words a minute. Words cover 73% of it, so gaps are allowed.",
+  "Keep most of the frame near black. Light one edge of one thing: a cheek, a hand, a chair. In the darkest cards about nine tenths of the frame holds nothing at all.",
+  "Open on four small lit shapes floating in the dark for 3 s, each one standing for part of the story. Then cut to a face so close it fills the frame.",
+  "Put the words where the light is not. Blocky letters snap in on the syllable, 8 to 14% of frame height, and one turning phrase in the film grows to 29% and runs the full width.",
+  "Join pictures through black. One black frame, then the next picture is already there; save a single white flash for the moment the story turns.",
+  "Near 65%, show the thing being feared from the front and let it turn out to be the speaker, or something they made. Then hold the last picture four times longer than any other."
+ ],
+ "stage": {
+  "speaker": "The face take, darkened and lit from one side, close enough to crop the forehead. It sits off centre and moves closer by a few percent each time it comes back.",
+  "captions": "Only the phrases that carry weight, two to five words, in pixel-like block capitals. They sit in the empty half of the frame and leave with the picture.",
+  "graphics": "Four small lit shapes, plain silhouettes, reflections in dark glass, a doorway. A screen recording is the only light in a dark room: a monitor glow, with the real clip readable on it.",
+  "colour": "Near black with warm rust light on skin and cool violet in the shadows. White for words. One red, kept for the turn.",
+  "wide": "Face on one third, words in the dark on the other two. Swap sides at each new part.",
+  "tall": "Face in the lower 60%, words in the black above it."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "four marks",
+   "cut": "Four small lit shapes drift in the dark",
+   "in": "picture comes up from black",
+   "out": "cut on the first word",
+   "sound": "low hum"
+  },
+  {
+   "from": 0.05,
+   "to": 0.13,
+   "job": "who is talking",
+   "cut": "Extreme close face take, then a title card with a few plain words",
+   "in": "face fills the frame at once",
+   "out": "1 black frame",
+   "sound": "light switch"
+  },
+  {
+   "from": 0.13,
+   "to": 0.3,
+   "job": "what I believed",
+   "cut": "Face and hands close up, with the phrase in the empty side",
+   "in": "fades up over 1 black frame",
+   "out": "words leave with the picture",
+   "sound": "none"
+  },
+  {
+   "from": 0.3,
+   "to": 0.45,
+   "job": "who it touched",
+   "cut": "Silhouettes appear one at a time as they are named, then one stands alone",
+   "in": "one per spoken phrase",
+   "out": "cut close",
+   "sound": "single glass note"
+  },
+  {
+   "from": 0.45,
+   "to": 0.56,
+   "job": "doubt",
+   "cut": "The key phrase grows until it runs edge to edge over the face",
+   "in": "grows in three steps",
+   "out": "black",
+   "sound": "floorboard creak"
+  },
+  {
+   "from": 0.56,
+   "to": 0.78,
+   "job": "the turn",
+   "cut": "Quick shots of 0.5 to 1 s, then the feared shape turns to the front: it is the speaker",
+   "in": "picture dips darker between shots",
+   "out": "one white flash",
+   "sound": "heartbeat thump"
+  },
+  {
+   "from": 0.78,
+   "to": 0.88,
+   "job": "owning it",
+   "cut": "Face take, lit a little more, says it straight with no words on screen",
+   "in": "light comes up on one side",
+   "out": "slow pull back",
+   "sound": "none"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "empty room",
+   "cut": "One wide picture holds and the lit shapes go out one by one",
+   "in": "camera locked",
+   "out": "last light stays on",
+   "sound": "bulb cooling tick"
+  }
+ ],
+ "sound": "Slow, close voice over a minor-key bass near 97 beats a minute with a high glassy note. Layers drop away over the last picture until one is left.",
+ "avoid": [
+  "Jump scares or gore",
+  "Turning a real person into the villain",
+  "Captions on every word, which kills the quiet",
+  "Making the confession bigger than what was said"
+ ],
+ "references": [
+  {
+   "id": "yt-9PD1PpZ2q78",
+   "title": "Stuck Inside: Dark Animated Lyric Film",
+   "by": "Kapi Animations",
+   "source": "https://www.youtube.com/watch?v=9PD1PpZ2q78",
+   "refs": "https://refs.video/channels/kapi-animations",
+   "measured": {
+    "seconds": 173.01,
+    "shots": 65,
+    "wpm": 110
+   }
+  }
+ ]
+}

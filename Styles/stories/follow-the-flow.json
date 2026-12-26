@@ -1,0 +1,121 @@
+{
+ "id": "follow-the-flow",
+ "group": "stories",
+ "name": "Follow the Flow",
+ "line": "Ride one drop round the loop",
+ "pace": "medium",
+ "shot": 2.27,
+ "best": "Processes that go round: money, orders, messages, water. Best when it ends in advice people can use.",
+ "grammar": [
+  "Measured on a 100.7 s reel: 39 shots, median 2.27 s, 3 hard cuts, 26 joins with no cut you can see, about 178 words a minute.",
+  "Pick the one thing that travels and draw it as hundreds of small bright white dashes. They never stop, even when the camera does.",
+  "Travel with the stream inside one open box. Keep a rail, an edge or a corner in view through every move so the room stays the same room.",
+  "Go round the loop fully once and end up where you started. Say that it is the same stuff coming back.",
+  "At about 38% stop for one long close look, up to 10 s, at the thing that really does the work, and strike out the wrong guess with a plain cross.",
+  "Spend the last fifth on what to do about it: three short close views, one tip each."
+ ],
+ "stage": {
+  "speaker": "The voice leads. The face opens for one line and returns for the tips in the lower left at about 30% of frame width. A screen recording becomes a lit panel on the wall of the box, and the stream enters and leaves through it.",
+  "captions": "Two to five words at about 76% down, white, bold, cap height near 2.5% of frame height. The word being said sits on a small rounded orange block; it turns blue once the film moves to consequences.",
+  "graphics": "One open fronted box, a stream of dashes, a pump or gate at each turn, tiny part names beside parts.",
+  "colour": "Cool greys and charcoal, white stream. Orange block for how it works, blue block for what goes wrong and what to do.",
+  "wide": "Box seen from the front, loop running clockwise across the full width. Captions centred low.",
+  "tall": "Box fills the frame, loop runs up one side and down the other. Captions at 76% down, clear of the app buttons."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "the odd fact",
+   "cut": "The box opens and the camera moves into it while the surprising truth is said",
+   "in": "front panel drops away",
+   "out": "push carries on inside",
+   "sound": "panel click"
+  },
+  {
+   "from": 0.06,
+   "to": 0.21,
+   "job": "where it starts",
+   "cut": "A small pool, then the push that sends it out",
+   "in": "stream lights up",
+   "out": "ride along with it",
+   "sound": "motor starting low"
+  },
+  {
+   "from": 0.21,
+   "to": 0.37,
+   "job": "round the loop",
+   "cut": "Follow the stream up, across and back down to the pool",
+   "in": "camera keeps pace",
+   "out": "arrive where we began",
+   "sound": "trickle"
+  },
+  {
+   "from": 0.37,
+   "to": 0.48,
+   "job": "what really does it",
+   "cut": "Long close look at the working surface; the wrong guess gets a cross",
+   "in": "slow push",
+   "out": "slow pull",
+   "sound": "chalk cross"
+  },
+  {
+   "from": 0.48,
+   "to": 0.65,
+   "job": "what goes wrong",
+   "cut": "One wrong input and what it does to the stream",
+   "in": "stream changes speed",
+   "out": "whole box fills or stalls",
+   "sound": "dull thud"
+  },
+  {
+   "from": 0.65,
+   "to": 0.82,
+   "job": "the trade",
+   "cut": "Same box, two settings, one after the other",
+   "in": "setting flips in place",
+   "out": "flips back",
+   "sound": "dial notch"
+  },
+  {
+   "from": 0.82,
+   "to": 0.94,
+   "job": "what to do",
+   "cut": "Three close views with the speaker beside them, one tip each",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "once more",
+   "cut": "Whole box, stream running clean",
+   "in": "0.5 s dissolve",
+   "out": "hold on the closed front",
+   "sound": "door shutting softly"
+  }
+ ],
+ "sound": "A low hum that belongs to the box, a little brighter after the fix. Small wet and mechanical sounds under the voice.",
+ "avoid": [
+  "A stream that stops when the camera stops",
+  "Moving to a different room mid loop",
+  "Giving tips the speaker didn't give"
+ ],
+ "look": "lab",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-13529",
+   "title": "Dishwasher cutaway: the reused water loop",
+   "by": "@so.thats.how",
+   "source": "https://www.instagram.com/reel/DefaHbRqQf7/",
+   "refs": "https://refs.video/channels/so-thats-how",
+   "measured": {
+    "seconds": 100.73,
+    "shots": 39,
+    "wpm": 178
+   }
+  }
+ ]
+}

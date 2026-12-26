@@ -1,0 +1,41 @@
+{
+ "id": "count-every-one",
+ "group": "stories",
+ "name": "Count every one",
+ "line": "One icon, times a thousand",
+ "pace": "medium",
+ "shot": 5.8,
+ "best": "A puzzle, a chance or a surprising number, where the answer sounds wrong until you see it worked out.",
+ "grammar": [
+  "Measured on an 85.5 s vertical film: 11 shots, middle length 5.8 s, one hard cut, 172 words a minute. One 34 s stretch is a single worked example with a still camera.",
+  "Show one thin outlined icon for about a second, then multiply it into the full amount in 1.3 s while a counter top left runs up. Draw the real number of them, not a rough crowd.",
+  "Put one small ring round the one that matters. Accent colour means the thing being talked about now, and only one thing has it at a time.",
+  "Let the obvious answer fall apart: the field loosens, breaks into gaps and clears, and a short row of icons is left standing.",
+  "Shrink the problem to four icons and work it through as a grid of circles, filling each one as the voice says it. Then double it: four, eight, sixteen, until the bars pass a dashed target line.",
+  "Bring the full field back with the counter running to its final size, the ring still on the one."
+ ],
+ "stage": {
+  "speaker": "Head and shoulders in a thin drawn frame at the bottom 22% of the picture, tinted towards the ground colour. They leave during the worked example so the grid has the space, and come back for the answer. A screen recording can be the single icon at the start, traced as a thin outline.",
+  "captions": "One to three words at a time at 70% down, cap height 2 to 3%, fixed-width type, the current word in the accent colour and the rest white.",
+  "graphics": "Thin even outlines on a faint ruled ground, two counters (amount top left, helpers top right), circles that fill, plain bars. Blur the drawing slightly for half a second when it changes to the next one, and keep words sharp.",
+  "colour": "One deep ground for the whole film, pale lines, one warm accent, one green used only for yes.",
+  "wide": "Field on the left 55%, working on the right 40%, captions under both, speaker bottom right.",
+  "tall": "Counters at 14% down, drawing from 20 to 62%, caption at 70%, speaker below it."
+ },
+ "beats": [
+  {"from": 0, "to": 0.08, "job": "how many", "cut": "One icon becomes the whole field, counter runs up, ring lands on one", "in": "icon already on screen", "out": "field dims", "sound": "abacus beads"},
+  {"from": 0.08, "to": 0.2, "job": "the rule", "cut": "Simple outline figures show what you're allowed to do and how long you have", "in": "soft blur change over 0.7 s", "out": "figures fade", "sound": "clock tick, once"},
+  {"from": 0.2, "to": 0.35, "job": "wrong guess", "cut": "Field returns for the obvious answer, then breaks up and leaves the short row", "in": "field fades up", "out": "everything clears to empty ground", "sound": "handful of beads dropped"},
+  {"from": 0.35, "to": 0.58, "job": "try it small", "cut": "Four icons, two rows of circles, each case filled and read out in turn", "in": "icons draw on", "out": "grid shrinks to make room", "sound": "pencil dot per filled circle"},
+  {"from": 0.58, "to": 0.75, "job": "double it", "cut": "Grid widens twice, then turns into bars that climb past the dashed line", "in": "same grid, no cut", "out": "hard cut", "sound": "none"},
+  {"from": 0.75, "to": 0.9, "job": "back to full size", "cut": "The same rule runs on the whole field: half goes, half again, until the ring is left", "in": "hard cut to labelled icons", "out": "field fills in", "sound": "drawer closing"},
+  {"from": 0.9, "to": 1, "job": "bigger still", "cut": "Counter jumps to the largest true number, then a 0.5 s push into the field", "in": "counter rolls", "out": "stops dead on one icon", "sound": "low mallet note"}
+ ],
+ "sound": "Almost dry voice over a faint low tone, with small desk ticks placed between words and never on a number.",
+ "avoid": ["Sums you haven't checked", "Two accent colours at once", "Skipping the small worked example"],
+ "look": "blueprint",
+ "depth": "flat",
+ "references": [
+  {"id": "ig-DeMZ0gRMydH", "title": "The One-in-a-Thousand Bottle Puzzle", "by": "@mathomaly", "source": "https://www.instagram.com/reel/DeMZ0gRMydH/", "refs": "https://refs.video/channels/mathomaly", "measured": {"seconds": 85.5, "shots": 11, "wpm": 172}}
+ ]
+}

@@ -1,6 +1,7 @@
 // Gibbon film engine. A film is data; every frame is a pure function of its time. No clocks, no CSS transitions, no randomness.
 import { TEMPLATES } from './templates.js';
 import { ground } from './ground.js';
+import { CAPTIONS, hot, small } from './captions.js';
 const $ = (t, c, p, x) => {
   const e = document.createElement(t);
   if (c) e.className = c;
@@ -49,6 +50,8 @@ export async function load(film, words, host) {
   if (H === W) root.dataset.square = 1;
   if (T.paper) root.dataset.paper = 1;
   if (T.line) root.dataset.line = 1;
+  for (const k of ['caps', 'slant', 'slab', 'hard']) if (T[k]) root.dataset[k] = 1;
+  if (CAPTIONS[film.say]) T.say = film.say;
   if (['fast', 'medium', 'slow'].includes(film.pace)) T.pace = film.pace;
   G = ground(root, T, W, H);
   const written = film.scenes.some((s) => s.module) ? await import('./made.js') : null;
@@ -91,6 +94,8 @@ export async function load(film, words, host) {
   for (const s of scenes) {
     s.el = $('section', 'scene ' + s.kind, root);
     s.in = $('div', 'in', s.el);
+    if (T.turn && s.i % 2) for (const k in T.turn) s.el.style.setProperty('--' + k, T.turn[k]);
+    if (T.turn) s.el.style.color = 'var(--ink)';
     globalThis.webkit?.messageHandlers?.building?.postMessage(s.i);
     const ev = (k, t) => events.push({ t: s.at + t, kind: k, scene: s.i });
     let done = false;
@@ -138,7 +143,8 @@ export async function load(film, words, host) {
       heard: s.ws.map((w) => [w.n, +w.t.toFixed(2)]),
       drawn: s.made ? s.made.said().slice(0, 60) : undefined,
     })),
-    bed: T.bed,
+    bed: film.bed || T.bed,
+    sounds: T.sounds,
     overflow: overflow(),
     faults,
     plan: plan(at),
@@ -177,27 +183,46 @@ function plan(dur) {
     scenes: scenes.map((s, i) => {
       const { el, casts, you, ...shot } = s.shot;
       s.el.style.display = '';
+      // One caption at a time. A taller one still showing would push the others out of place.
+      for (const c of s.says || []) c.p.style.display = 'none';
       const pane = { ...box(el), ...shot, casts: casts.map(([y, b, a]) => [y, b, T.shade * a]) },
         face = you ? { ...box(you.el), crop: you.crop } : null,
-        says = (s.says || []).map(({ p, words, ...c }) => {
+        says = (s.says || []).map(({ p, words, rest, glow, from, to }) => {
           p.style.display = '';
-          const foot = $('i', '', p);
-          foot.style.cssText = 'display:inline-block;width:0;height:0';
-          const st = getComputedStyle(p),
-            end = words.at(-1).e.getBoundingClientRect(),
-            base = foot.getBoundingClientRect().bottom - end.top;
-          foot.remove();
-          const out = {
-              ...c,
+          const size = parseFloat(getComputedStyle(p).fontSize),
+            out = {
+              from,
+              to,
               ...box(p),
-              ink: rgb(st.color),
-              font: st.fontFamily,
-              size: parseFloat(st.fontSize),
-              track: parseFloat(st.letterSpacing) || 0,
-              tall: end.height / U,
+              rest,
+              glow: glow && [...[1, 3, 5].map((i) => parseInt((glow.length === 4 ? glow.replace(/\w/g, '$&$&') : glow).slice(i, i + 2), 16) / 255), size * 0.3],
               words: words.map(({ e, w, t }) => {
-                const b = e.getBoundingClientRect();
-                return { w, t, x: b.left / U, y: b.top / U, wide: b.width / U, base: (b.top + base) / U };
+                const st = getComputedStyle(e),
+                  foot = $('i', '', e);
+                foot.style.cssText = 'display:inline-block;width:0;height:0;letter-spacing:0';
+                const base = foot.getBoundingClientRect().bottom / U;
+                foot.remove();
+                const b = e.getBoundingClientRect(),
+                  pad = px(st.paddingLeft),
+                  fill = rgb(st.backgroundColor);
+                return {
+                  w,
+                  t,
+                  x: b.left / U + pad,
+                  y: b.top / U,
+                  wide: b.width / U - 2 * pad,
+                  tall: b.height / U,
+                  left: b.left / U,
+                  base,
+                  ink: rgb(st.color),
+                  font: st.fontFamily,
+                  weight: +st.fontWeight,
+                  italic: st.fontStyle === 'italic',
+                  size: parseFloat(st.fontSize),
+                  track: parseFloat(st.letterSpacing) || 0,
+                  glow: !!glow && st.textShadow !== 'none',
+                  box: st.backgroundColor.endsWith(', 0)') ? null : { at: [b.left / U, b.top / U, b.right / U, b.bottom / U], corner: Math.min(px(st.borderTopLeftRadius), b.height / U / 2, b.width / U / 2), fill },
+                };
               }),
             };
           p.style.display = 'none';
@@ -356,35 +381,88 @@ const show = (e, k, y = 40) => {
   e.style.transform = `translateY(${(1 - o) * y * U}px) scale(${mix(0.965, 1, o)})`;
 };
 
-// running captions: the words themselves, a few at a time, on the look's own ground so they read over any picture
+// How bright a colour looks, 0 to 1, and how far two are apart, 1 to 21.
+const light = (c) => {
+  const f = [1, 3, 5].map((i) => parseInt(c.length === 4 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
+};
+const apart = (a, b) => (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05);
+/** The same colour, moved towards black or white until it can be read on `on`. */
+function readable(c, on, least = 3) {
+  const end = light(on) > 0.3 ? 0 : 255,
+    n = [1, 3, 5].map((i) => parseInt(c.length === 4 ? c[(i + 1) / 2] + c[(i + 1) / 2] : c.slice(i, i + 2), 16));
+  for (let k = 0; k <= 1; k += 0.08) {
+    const v = '#' + n.map((x) => Math.round(mix(x, end, k)).toString(16).padStart(2, '0')).join('');
+    if (apart(v, on) >= least) return v;
+  }
+  return end ? '#ffffff' : '#000000';
+}
+// running captions: the words themselves, a few at a time, in the look's own way of saying them (captions.js)
 function captions(s) {
-  const groups = [];
+  const T = F.T.turn && s.i % 2 ? { ...F.T, ...F.T.turn } : F.T,
+    C = CAPTIONS[T.say] || CAPTIONS.plain,
+    most = (C.words || [3, 5])[H > W ? 0 : 1],
+    rest = C.rest ?? 0.38,
+    groups = [];
   let g = [];
   s.ws.forEach((w, i) => {
     g.push(w);
     const n = s.ws[i + 1];
-    if (!n || g.length >= (H > W ? 3 : 5) || /[.,!?;:]$/.test(w.w) || n.t - w.e > 0.45) {
+    if (!n || g.length >= most || /[.,!?;:]$/.test(w.w) || n.t - w.e > 0.45) {
       groups.push(g);
       g = [];
     }
   });
   if (!groups.length) return;
-  const box = $('div', 'said', s.el),
+  const loud = T.accent === T.ink ? (light(T.ground) > 0.3 ? '#d8402a' : '#ffb02e') : T.accent,
+    colour = (c) => (c === 'accent' ? loud : T[c] || c),
+    under = colour(C.box || 'ground'),
+    box = $('div', 'said', s.el),
     old = s.draw,
+    how = (e, h) => {
+      if (h.font) e.style.fontFamily = h.font;
+      if (h.weight) e.style.fontWeight = h.weight;
+      if (h.italic) e.style.fontStyle = 'italic';
+      if (h.size) e.style.fontSize = h.size + 'em';
+      if (h.track != null) e.style.letterSpacing = h.track + 'em';
+      if (h.box) {
+        e.style.background = colour(h.box);
+        e.style.padding = '.02em .2em .06em';
+        e.style.borderRadius = (h.corner || 0) * U + 'px';
+        if (C.glow) e.style.textShadow = 'none';
+      }
+      if (h.ink) e.style.color = readable(colour(h.ink), h.box ? colour(h.box) : under);
+    },
     all = groups.map((g, i) => {
-      const p = $('div', '', box);
+      const p = $('div', C === CAPTIONS.plain ? '' : 'styled', box),
+        big = hot(g.map((w) => w.w), C);
+      if (C !== CAPTIONS.plain) {
+        how(p, { font: C.font, weight: C.weight, size: C.size, track: C.track });
+        p.style.color = C.box ? readable(C.over ? (light(under) > 0.3 ? '#111111' : '#ffffff') : colour(C.ink), under) : T.ink;
+        p.style.background = C.box ? under : 'none';
+        if (C.box) p.style.borderRadius = (C.corner || 0) * U + 'px';
+        if (C.pad) p.style.padding = `${C.pad[0]}em ${C.pad[1]}em ${C.pad[0] + 0.05}em`;
+        if (C.glow) p.style.textShadow = Array(5).fill(`0 0 .3em ${T.ground}`).join();
+        if (C.stack) p.style.lineHeight = 1;
+      }
       return {
         p,
         from: g[0].t - 0.05,
         to: groups[i + 1] ? groups[i + 1][0].t - 0.05 : s.dur,
-        ws: g.map((w) => {
-          const e = $('span', '', p, w.w);
+        ws: g.map((w, k) => {
+          const on = big.includes(k),
+            text = C.caps || (on && C.hot?.caps) ? w.w.toUpperCase() : w.w;
+          if (C.stack && on && k && !big.includes(k - 1)) $('br', '', p);
+          const e = $('span', '', p, text);
+          if (on && C.hot) how(e, C.hot);
+          else if (C.soft && small(w.w)) how(e, C.soft);
           p.append(' ');
+          if (C.stack && on && k + 1 < g.length && !big.includes(k + 1)) $('br', '', p);
           return { e, t: w.t - 0.04 };
         }),
       };
     });
-  s.says = all.map((c, i) => ({ from: c.from, to: c.to, p: c.p, words: c.ws.map((w, k) => ({ e: w.e, t: w.t, w: groups[i][k].w })) }));
+  s.says = all.map((c) => ({ from: c.from, to: c.to, rest, glow: C.glow ? T.ground : null, p: c.p, words: c.ws.map((w) => ({ e: w.e, t: w.t, w: w.e.textContent })) }));
   s.draw = async (t) => {
     await old(t);
     for (const c of all) {
@@ -392,7 +470,7 @@ function captions(s) {
       c.p.style.display = on ? '' : 'none';
       if (on) {
         c.p.style.transform = `translateY(${(1 - out(seg(t, c.from, 0.22))) * 14 * U}px)`;
-        c.ws.forEach((w) => (w.e.style.opacity = t >= w.t ? 1 : 0.38));
+        c.ws.forEach((w) => (w.e.style.opacity = t >= w.t ? 1 : rest));
       }
     }
   };
@@ -895,7 +973,7 @@ export async function seek(t) {
       o = last ? seg(l, s.dur - 0.5, 0.5) : F.scenes[s.i + 1].join ? 0 : seg(l, s.dur - 0.17, 0.17);
     await s.draw(l);
     const [a, b] = s.made || s.kind === 'media' ? [`opacity:${i}`, `opacity:${1 - o}`] : c(i, o);
-    s.el.style.cssText = o > 0 ? b || '' : i < 1 ? a : '';
+    s.el.style.cssText = (s.tone ||= F.T.turn ? (s.i % 2 ? Object.entries(F.T.turn).map(([k, v]) => `--${k}:${v};`).join('') : '') + 'color:var(--ink);' : '') + (o > 0 ? b || '' : i < 1 ? a : '');
     s.in.style.setProperty('--d', l / s.dur);
   }
   const e = F.scenes.at(-1),
@@ -958,4 +1036,4 @@ export function check(film, words, layout) {
   return [...new Set(out)];
 }
 const norm2 = (s) => String(s).split(/\s+/).map(norm).filter(Boolean).join(' ');
-window.FILM = { load, seek, check, TEMPLATES };
+window.FILM = { load, seek, check, TEMPLATES, CAPTIONS };

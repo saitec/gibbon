@@ -1,0 +1,142 @@
+{
+ "id": "one-lamp",
+ "group": "films",
+ "name": "One lamp, one object",
+ "line": "Light walks around it slowly",
+ "pace": "slow",
+ "shot": 6,
+ "best": "A short, quiet tease for one thing, with hardly anything said.",
+ "grammar": [
+  "Measured across eight teasers of 13 to 35 s: 1 to 6 shots, 0 to 13 cuts a minute, and most never cut. The light shows something new every 3 to 13 s, so plan about 6 s.",
+  "Keep 85% of the frame black. One narrow light does all the work, and it moves while the object stays put.",
+  "Each pass of the light adds one fact: an edge, then a surface, then the outline.",
+  "Something recognisable has to be visible inside the first 2 s, even if it's only a thin curve.",
+  "Hold the clearest view for at least 5 s, then let the light go out before any words appear.",
+  "The words get their own black frame: a name and one date or line, still until the end."
+ ],
+ "stage": {
+  "speaker": "One or two sentences of voice in the whole film, with silence around them. The object is a laptop or phone carrying the real recorded screen, which wakes up in the clearest view. The face can be the object: lit from one side, cut out from the room.",
+  "captions": "None during the light passes. Then the name at 10% of frame height and one small line under it.",
+  "graphics": "One 3D object, one moving light, a faint reflection on the floor.",
+  "colour": "Black and white, plus the screen's own glow.",
+  "wide": "Object fills 60% of the width, a little below the middle.",
+  "tall": "Object stands upright or tilts towards the camera, filling 65% of the height."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.18,
+   "job": "a line of light",
+   "cut": "One edge shows, nothing else",
+   "in": "light already touching the edge",
+   "out": "light moves along it",
+   "sound": "none"
+  },
+  {
+   "from": 0.18,
+   "to": 0.38,
+   "job": "surface",
+   "cut": "Light crosses the front and shows what it's made of",
+   "in": "same shot",
+   "out": "light slips round the back",
+   "sound": "glass hum"
+  },
+  {
+   "from": 0.38,
+   "to": 0.52,
+   "job": "outline",
+   "cut": "Lit from behind, the full outline",
+   "in": "light rises behind it",
+   "out": "dims by half",
+   "sound": "none"
+  },
+  {
+   "from": 0.52,
+   "to": 0.74,
+   "job": "awake",
+   "cut": "The screen comes on with the real recording",
+   "in": "glow spreads onto the floor",
+   "out": "hold 5 s",
+   "sound": "soft power-on click"
+  },
+  {
+   "from": 0.74,
+   "to": 0.8,
+   "job": "dark",
+   "cut": "Everything off",
+   "in": "light fades over 1 s",
+   "out": "black",
+   "sound": "none"
+  },
+  {
+   "from": 0.8,
+   "to": 1,
+   "job": "name",
+   "cut": "Name, then one small line",
+   "in": "fades up",
+   "out": "hold still",
+   "sound": "single low piano key"
+  }
+ ],
+ "sound": "A dark held note, barely there. Two or three real sounds in the whole film.",
+ "avoid": [
+  "So dark there's nothing to look at",
+  "Three pretty angles of the same thing",
+  "A last card that leaves before you've read it"
+ ],
+ "look": "stage",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-0856",
+   "refs": "https://refs.video/v/yt-eSBwmBHCQwI",
+   "measured": {
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2496",
+   "refs": "https://refs.video/v/yt-FM5QlBMF3uo",
+   "measured": {
+    "seconds": 35,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2110",
+   "refs": "https://refs.video/v/yt-_KFCojyH3R4",
+   "measured": {
+    "seconds": 14,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-0845",
+   "refs": "https://refs.video/v/yt-GNuXueQ1BYc",
+   "measured": {
+    "seconds": 15,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2601",
+   "refs": "https://refs.video/v/yt-bcRYXUGuJOw",
+   "measured": {
+    "seconds": 23,
+    "cuts_per_min": 13
+   }
+  },
+  {
+   "ref": "REF-1146",
+   "refs": "https://refs.video/v/yt-RsLNQF14iVQ"
+  },
+  {
+   "ref": "REF-2432",
+   "refs": "https://refs.video/v/yt-6CbgnH-X_5A"
+  },
+  {
+   "ref": "REF-2454",
+   "refs": "https://refs.video/v/yt-5DVAS835jQI"
+  }
+ ]
+}

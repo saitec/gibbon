@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 /// One way of cutting a film, read from Styles/<group>/<id>.json. Adding a style means adding a file and a preview, never code.
 /// Numbers were measured on public videos. A style carries pace, framing and structure, and links to what it was measured on.
 nonisolated struct EditStyle: Identifiable, Sendable, Equatable, Decodable {
-    enum Group: String, Sendable, Decodable { case talking, channels }
+    enum Group: String, Sendable, Decodable { case stories, films, talking, channels }
     struct Beat: Sendable, Equatable, Decodable {
         let from, to: Double
         let job, cut: String
@@ -17,11 +17,11 @@ nonisolated struct EditStyle: Identifiable, Sendable, Equatable, Decodable {
     let id: String, group: Group, name, line, pace: String
     /// Median or average seconds between cuts.
     let shot: Double
-    let best: String?, grammar: [String], stage: [String: String]?, beats: [Beat]?, sound: String?, avoid: [String]?
+    let best: String?, look: String?, depth: String?, grammar: [String], stage: [String: String]?, beats: [Beat]?, sound: String?, avoid: [String]?
 
     static let all: [EditStyle] = {
         let root = Bundle.main.resourceURL?.appendingPathComponent("Styles")
-        return [Group.talking, .channels].flatMap { group -> [EditStyle] in
+        return [Group.stories, .films, .talking, .channels].flatMap { group -> [EditStyle] in
             let files =
                 root.flatMap {
                     try? FileManager.default.contentsOfDirectory(at: $0.appendingPathComponent(group.rawValue), includingPropertiesForKeys: nil)
@@ -273,7 +273,9 @@ nonisolated extension Director {
         var parts: [String] = []
         if let style {
             parts.append(
-                (style.group == .channels
+                (style.group == .stories || style.group == .films
+                    ? "Tell it as \"\(style.name)\": \(style.line). The recording is the script: every line heard in the film is one the person really said, in the order that tells it best, and what they showed on screen appears inside the story as itself. Characters and places are new and simple, made for this film. Where this asks for something this film has no way to draw, use the closest thing it does have."
+                    : style.group == .channels
                     ? "Cut it the way \(style.name) paces and builds a video. Borrow only the editing: rhythm, order, framing and how ideas become pictures. Never use the channel's name, logo, characters, music, catchphrases, or anyone's face or voice, and do not recreate a scene from it."
                     : "Edit it as \"\(style.name)\": \(style.line). The person talking is the subject, so they are seen or heard in every scene. Where this asks for something this film has no way to draw, use the closest thing it does have.")
                     + "\n\(style.recipe)\nSet \"pace\" to \"\(style.pace)\".")

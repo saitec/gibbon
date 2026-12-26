@@ -1,7 +1,7 @@
 //! Reads a recording straight through and hands each picture to the graphics chip where it lies. Nothing is copied.
 use crate::mac::*;
-use std::sync::{atomic::{AtomicBool, AtomicU64, Ordering}, Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::sync::{mpsc, Arc};
+use std::time::Duration;
 
 pub struct Picture { pub shape: f64, pub luma: Own, pub chroma: Own, pub video_light: bool, pub wide: bool, pub old: bool, at: f64, _hold: (Own, Own, Own) }
 
@@ -9,41 +9,31 @@ pub struct Footage {
     asset: Own, track: Own, cache: Own,
     reader: Option<Own>, out: Option<Own>,
     now: Option<Arc<Picture>>, next: Option<Arc<Picture>>, ended: bool,
-    guard: Arc<Guard>,
+    waiter: Waiter,
 }
 
-/// The Mac has only a few video decoders. When they run out it doesn't say no, it just never answers.
-/// So every wait is timed, and one that takes too long is ended from outside.
-struct Guard { live: Mutex<Option<Own>>, since: AtomicU64, gave_up: AtomicBool, over: AtomicBool, born: Instant }
-impl Guard {
-    fn new() -> Arc<Guard> {
-        let g = Arc::new(Guard { live: Mutex::new(None), since: AtomicU64::new(0), gave_up: false.into(), over: false.into(), born: Instant::now() });
-        let mine = g.clone();
+/// The Mac has only a few video decoders. When they run out it doesn't say no, it just never answers, and it doesn't always listen to "stop" either.
+/// So the waiting happens on a thread of its own. No answer in four seconds and we walk away from it.
+type Job = Box<dyn FnOnce() -> Option<Own> + Send>;
+struct Waiter { ask: mpsc::Sender<Job>, answer: mpsc::Receiver<Option<Own>> }
+impl Waiter {
+    fn new() -> Waiter {
+        let ((ask, asked), (tell, answer)) = (mpsc::channel::<Job>(), mpsc::channel());
         std::thread::spawn(move || {
-            while !mine.over.load(Ordering::Relaxed) {
-                std::thread::sleep(Duration::from_millis(200));
-                let since = mine.since.load(Ordering::Acquire);
-                if since > 0 && mine.born.elapsed().as_millis() as u64 > since + 4000 {
-                    mine.gave_up.store(true, Ordering::Release);
-                    if let Some(r) = mine.live.lock().unwrap().take() {
-                        unsafe { msg!(r.0, c"cancelReading"; ()) }
-                    }
-                }
+            for job in asked {
+                let _pool = Pool::new();
+                if tell.send(job()).is_err() { break }
             }
         });
-        g
+        Waiter { ask, answer }
     }
-    fn timed<T>(&self, work: impl FnOnce() -> T) -> T {
-        self.since.store((self.born.elapsed().as_millis() as u64).max(1), Ordering::Release);
-        let v = work();
-        self.since.store(0, Ordering::Release);
-        v
+    fn next(&self, job: impl FnOnce() -> Option<Own> + Send + 'static) -> Result<Option<Own>, String> {
+        self.ask.send(Box::new(job)).ok().and_then(|_| self.answer.recv_timeout(Duration::from_secs(4)).ok()).ok_or_else(|| "The Mac's video decoder stopped answering.".into())
     }
 }
 impl Drop for Footage {
     fn drop(&mut self) {
         self.stop();
-        self.guard.over.store(true, Ordering::Relaxed);
     }
 }
 
@@ -57,7 +47,7 @@ impl Footage {
             if turn != (Turn { a: 1.0, b: 0.0, c: 0.0, d: 1.0, x: 0.0, y: 0.0 }) {
                 return Err("The recording is turned.".into());
             }
-            Ok(Footage { asset, track, cache: cache.clone(), reader: None, out: None, now: None, next: None, ended: true, guard: Guard::new() })
+            Ok(Footage { asset, track, cache: cache.clone(), reader: None, out: None, now: None, next: None, ended: true, waiter: Waiter::new() })
         }
     }
 
@@ -82,7 +72,6 @@ impl Footage {
     }
 
     fn stop(&mut self) {
-        self.guard.live.lock().unwrap().take();
         if let Some(r) = self.reader.take() {
             unsafe { msg!(r.0, c"cancelReading"; ()) }
         }
@@ -104,7 +93,6 @@ impl Footage {
             msg!(reader.0, c"addOutput:", out.0 => Id; ());
             msg!(reader.0, c"setTimeRange:", Range { start: Time::at((from * 600.0) as i64, 600), length: Time::FOREVER } => Range; ());
             if !msg!(reader.0, c"startReading"; bool) { return Err(trouble(msg!(reader.0, c"error"; Id), "The recording could not be read.")) }
-            *self.guard.live.lock().unwrap() = Some(reader.clone());
             (self.reader, self.out, self.ended) = (Some(reader), Some(out), false);
         }
         self.now = self.read()?;
@@ -114,8 +102,8 @@ impl Footage {
     fn read(&mut self) -> Result<Option<Arc<Picture>>, String> {
         loop {
             let Some(out) = self.out.as_ref().filter(|_| !self.ended) else { return Ok(None) };
-            let sample = self.guard.timed(|| unsafe { Own::new(msg!(out.0, c"copyNextSampleBuffer"; Id)) });
-            if self.guard.gave_up.load(Ordering::Acquire) { return Err("The Mac's video decoder stopped answering.".into()) }
+            let out = out.clone();
+            let sample = self.waiter.next(move || { let out = out; unsafe { Own::new(msg!(out.0, c"copyNextSampleBuffer"; Id)) } })?;
             let Some(sample) = sample else {
                 self.ended = true;
                 // 3 is "failed". Running out of pictures is not.
@@ -151,5 +139,17 @@ impl Footage {
             old: is(&named(kCVImageBufferYCbCrMatrixKey), kCVImageBufferYCbCrMatrix_ITU_R_601_4),
             luma, chroma, video_light, at, _hold: (a, b, image),
         })
+    }
+}
+
+#[cfg(test)]
+mod checks {
+    use super::*;
+    #[test]
+    fn a_decoder_that_never_answers_is_left_behind() {
+        let since = std::time::Instant::now();
+        assert!(Waiter::new().next(|| None).is_ok(), "the end of a recording is an answer too");
+        assert!(Waiter::new().next(|| { std::thread::sleep(Duration::from_secs(600)); None }).is_err());
+        assert!(since.elapsed() < Duration::from_secs(6));
     }
 }

@@ -119,6 +119,10 @@ impl Time {
 #[derive(Clone, Copy)]
 pub struct Range { pub start: Time, pub length: Time }
 #[repr(C)]
+pub struct Rect { pub x: f64, pub y: f64, pub w: f64, pub h: f64 }
+#[repr(C)]
+pub struct Size { pub w: f64, pub h: f64 }
+#[repr(C)]
 #[derive(Clone, Copy, PartialEq)]
 pub struct Turn { pub a: f64, pub b: f64, pub c: f64, pub d: f64, pub x: f64, pub y: f64 }
 
@@ -189,6 +193,13 @@ extern "C" {
     pub fn CGBitmapContextCreate(data: *mut u8, w: usize, h: usize, bits: usize, row: usize, space: Id, info: u32) -> Id;
     pub fn CGContextScaleCTM(c: Id, x: f64, y: f64);
     pub fn CGContextSetRGBFillColor(c: Id, r: f64, g: f64, b: f64, a: f64);
+    pub fn CGContextSaveGState(c: Id);
+    pub fn CGContextRestoreGState(c: Id);
+    pub fn CGContextAddPath(c: Id, path: Id);
+    pub fn CGContextFillPath(c: Id);
+    pub fn CGPathCreateWithRoundedRect(r: Rect, across: f64, down: f64, m: *const Turn) -> Id;
+    pub fn CGContextSetShadowWithColor(c: Id, by: Size, blur: f64, colour: Id);
+    pub fn CGColorCreateSRGB(r: f64, g: f64, b: f64, a: f64) -> Id;
     pub fn CGContextSetTextPosition(c: Id, x: f64, y: f64);
     pub fn CGContextSetShouldSmoothFonts(c: Id, on: bool);
     pub fn CGContextSetAllowsFontSmoothing(c: Id, on: bool);

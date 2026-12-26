@@ -29,7 +29,19 @@ impl Shape {
         Shape { mid: [(l + r) / 2.0, (t + b) / 2.0], half: [(r - l) / 2.0, (b - t) / 2.0], corner: j.n("corner"), line: j.n("line"), colour: list(j.get("lineColour")), fill: list(j.get("fill")) }
     }
 }
-struct Caption { from: f64, to: f64, shape: Shape, words: Vec<[f64; 3]>, tall: f64 }
+struct Caption { from: f64, to: f64, shape: Shape, words: Vec<[f64; 4]>, rest: f64 }
+/// When each word is said, where it starts, and how high and tall its line is. A line is as tall as its tallest word.
+fn rows(words: &[Json]) -> Vec<[f64; 4]> {
+    let mut all: Vec<[f64; 4]> = words.iter().map(|w| [w.n("t"), w.n("left"), w.n("y"), w.n("y") + w.n("tall")]).collect();
+    let mut from = 0;
+    for i in 0..=all.len() {
+        if i < all.len() && (i == from || all[i][1] > all[i - 1][1]) { continue }
+        let (top, foot) = all[from..i].iter().fold((1e6f64, 0f64), |(a, b), w| (a.min(w[2]), b.max(w[3])));
+        for w in &mut all[from..i] { (w[2], w[3]) = (top, foot - top) }
+        from = i;
+    }
+    all
+}
 struct Scene {
     at: f64, dur: f64, join: bool, next_joins: bool, voice: Vec<[f64; 3]>, own: Option<[f64; 2]>,
     pane: Shape, camera: bool, talks: bool, full: bool, crop: [f64; 4], casts: [[f64; 3]; 2], point: [f64; 2], far: f64, when: f64, back: bool, tilt: f64,
@@ -48,8 +60,8 @@ impl Scene {
             point: list(p.get("point")), far: p.get("far").num().unwrap_or(1.0), when: p.n("when"), back: p.yes("back"), tilt: p.n("tilt"),
             face: matches!(j.get("face"), Json::Map(_)).then(|| (Shape::read(j.get("face"), Some(unit)), list(j.get("face").get("crop")))),
             says: j.get("says").list().iter().map(|c| Caption {
-                from: c.n("from"), to: c.n("to"), shape: Shape::read(c, Some(unit)), tall: c.n("tall"),
-                words: c.get("words").list().iter().map(|w| [w.n("t"), w.n("x"), w.n("y")]).collect(),
+                from: c.n("from"), to: c.n("to"), shape: Shape::read(c, Some(unit)), rest: c.n("rest"),
+                words: rows(c.get("words").list()),
             }).collect(),
         }
     }
@@ -186,8 +198,10 @@ fn film(o: &Order, mut tick: impl FnMut(i64) -> bool) -> Result<(), String> {
     // Every caption is set before the first frame, so a film that can't be painted says so right away.
     let mut lines = Vec::with_capacity(scenes.len());
     for s in plan.get("scenes").list() {
-        lines.push(s.get("says").list().iter().map(|c| words::Line::set(&chip.device, c, unit, dots)).collect::<Result<Vec<_>, _>>()?);
+        lines.push(s.get("says").list().iter().map(|c| words::Line::set(&chip.device, c, unit, dots, usize::MAX)).collect::<Result<Vec<_>, _>>()?);
     }
+    let says = |at: usize, i: usize| plan.get("scenes").list().get(at).and_then(|s| s.get("says").list().get(i));
+    let mut part: Option<((usize, usize, usize), words::Line)> = None;
     let reel = reel::Reel::open(o.to, o.w, o.h, o.fps)?;
     let mut going: VecDeque<Going> = VecDeque::new();
     let land = |g: Going| -> Result<(), String> {
@@ -265,8 +279,21 @@ fn film(o: &Order, mut tick: impl FnMut(i64) -> bool) -> Result<(), String> {
             n.extend([x - w, y - h, x + w, y + h, (1.0 - out(seg(l, c.from, 0.22))) * 14.0, c.shape.corner, c.shape.line, 1.0]);
             n.extend(c.shape.fill.into_iter().chain(c.shape.colour).chain(line.page.map(f64::from)));
             // The first word not said yet. Half a space before it, so no letter is cut.
-            n.extend(c.words.iter().find(|w| l < w[0]).map_or([0.0, 1e6, 0.0, 0.0], |w| [w[1] - 4.0, w[2] - c.tall * 0.05, c.tall * 1.1, 0.0]));
+            let next = c.words.iter().position(|w| l < w[0]);
             words = line.picture.0;
+            n.extend(match next {
+                // Words that wait out of sight aren't painted yet. Hiding them would still show the edge of a big one's halo.
+                Some(k) if c.rest == 0.0 => {
+                    if part.as_ref().is_none_or(|p| p.0 != (at, i, k)) {
+                        let json = says(at, i).ok_or("A caption has gone missing.")?;
+                        part = Some(((at, i, k), words::Line::set(&chip.device, json, unit, dots, k)?));
+                    }
+                    if let Some((_, some)) = &part { words = some.picture.0 }
+                    [0.0, 1e6, 0.0, 1.0]
+                }
+                Some(k) => { let w = c.words[k]; [w[1] - 4.0, w[2], w[3], c.rest] }
+                None => [0.0, 1e6, 0.0, 1.0],
+            });
         } else { n.extend([0.0; 24]) }
         n.extend([f(picture.wide), f(picture.old), f(you.wide), f(you.old)]);
         let n: Vec<f32> = n.into_iter().map(|v| v as f32).collect();
@@ -278,7 +305,7 @@ fn film(o: &Order, mut tick: impl FnMut(i64) -> bool) -> Result<(), String> {
             let hold = Own::new(hold).ok_or("A frame could not reach the graphics chip.")?;
             let jobs = Own::keep(msg!(chip.queue.0, c"commandBuffer"; Id)).ok_or("The graphics chip is busy.")?;
             let room = &rooms[frame as usize % rooms.len()];
-            let how = [rw as f64, rh as f64, t, rh as f64 / 1080.0, hue[0], hue[1], hue[2], ground.n("mode")].map(|v| v as f32);
+            let how = [rw as f64, rh as f64, t, rh as f64 / 1080.0, hue[0], hue[1], hue[2], ground.n("mode") + ground.n("turn") * (at % 2) as f64].map(|v| v as f32);
             chip.paint(jobs.0, &chip.room, room.0, &how, &[]);
             let from = [room.0, picture.luma.0, picture.chroma.0, you.luma.0, you.chroma.0, words, noise[beat as usize % 4].0];
             chip.paint(jobs.0, &chip.look, CVMetalTextureGetTexture(hold.0), &n, &from);

@@ -1,0 +1,42 @@
+{
+ "id": "countdown-map",
+ "group": "stories",
+ "name": "Countdown map",
+ "line": "Fly to each one, last to first",
+ "pace": "slow",
+ "shot": 9.67,
+ "best": "A top five or top seven, especially places, teams or parts of a product that sit side by side.",
+ "grammar": [
+  "Measured on a 90 s film: 10 phases, middle length 9.7 s, and no hard cuts at all. Each stop is about 2 to 3 s of travel, then 7 s of holding still.",
+  "Open on the whole map for 5 s and build the title over it in three lines, one line at a time, then clear it before anything moves.",
+  "Travel in one move: pull back a little, cross the map, push in until the place fills about half the frame. Stop fully before any text shows up.",
+  "Wake the place up when you arrive. It drops its plain colour for its own colour and pattern, and gets its own weather: snow, rain, sun or dust.",
+  "Pin the facts in the same two spots at every stop: name on a small flag top right, rank and value bottom right. Value lands about 2 s after the name.",
+  "Finished places keep their colours when you pull back, so the map fills in as the countdown goes. Slow down for the last two and end on everything lit at once."
+ ],
+ "stage": {
+  "speaker": "A round window of the speaker sits bottom left at 16% of frame height during travel and grows to 28% at each stop. Screen recordings open inside the shape of the place, as if the land were a window. They're full frame once, for the reason behind number one.",
+  "captions": "Title lines at 9 to 10% cap height, heavy and outlined. Flag name at 5%. One short caption line across the bottom centre at 4% while the speaker gives the reason.",
+  "graphics": "One big flat map with dark outlines and drifting clouds, a flag, a rank number, a value with its unit. If the list isn't places, draw it as islands, one per item, sized the same.",
+  "colour": "Banded sea blue with sand or green land to start. Each item gets one strong colour nobody else has, and keeps it to the end.",
+  "wide": "Place centred slightly left, flag top right, rank and value bottom right, speaker bottom left.",
+  "tall": "Place in the middle 50%, flag above it, rank and value stacked right under it, speaker window bottom left above the caption line."
+ },
+ "beats": [
+  {"from": 0, "to": 0.06, "job": "the promise", "cut": "Whole map, clouds, three title lines one after another", "in": "starts on the map", "out": "title fades, camera starts", "sound": "marimba pluck per line"},
+  {"from": 0.06, "to": 0.17, "job": "last place", "cut": "Push into the first stop, colour and weather switch on, name then value", "in": "camera arrives and stops", "out": "pull back to the full map", "sound": "flag snapping once"},
+  {"from": 0.17, "to": 0.2, "job": "get your bearings", "cut": "Full map for 2 to 3 s with one place lit", "in": "no cut", "out": "camera drifts to the next one", "sound": "none"},
+  {"from": 0.2, "to": 0.68, "job": "climb the list", "cut": "Same three steps for each: travel, wake up, read. A different weather every time", "in": "crosses the map", "out": "pulls back a third of the way", "sound": "rubber stamp on the rank"},
+  {"from": 0.68, "to": 0.72, "job": "breath", "cut": "Whole map again, only two still plain", "in": "wide pull back", "out": "slow push", "sound": "none"},
+  {"from": 0.72, "to": 0.84, "job": "second", "cut": "Second place, held a little longer, the winner's edge just in frame", "in": "camera arrives and stops", "out": "slides sideways to its neighbour", "sound": "hand drum tap"},
+  {"from": 0.84, "to": 0.97, "job": "first", "cut": "The winner fills the frame, rank and value come last, the speaker says why", "in": "slowest move of the film", "out": "gentle pull back", "sound": "bright brass note"},
+  {"from": 0.97, "to": 1, "job": "all together", "cut": "Every place lit on one map", "in": "no cut", "out": "stop, still", "sound": "none"}
+ ],
+ "sound": "Light marimba and hand percussion that thins out while the camera travels and fills in when it stops.",
+ "avoid": ["Faces drawn on countries", "Text on screen while the camera moves", "Mixing years or units in one ranking", "Real borders for things that aren't places"],
+ "look": "atlas",
+ "depth": "flat",
+ "references": [
+  {"id": "yt-HkKZghxGakQ", "title": "Poorest to Richest Continents", "by": "Map animation X", "source": "https://www.youtube.com/watch?v=HkKZghxGakQ", "refs": "https://refs.video/channels/map-animation-x", "measured": {"seconds": 90, "shots": 10}}
+ ]
+}

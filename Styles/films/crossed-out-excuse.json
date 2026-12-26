@@ -1,0 +1,133 @@
+{
+ "id": "crossed-out-excuse",
+ "group": "films",
+ "name": "Crossed-out excuse",
+ "line": "One line, struck and rewritten",
+ "pace": "medium",
+ "shot": 2.5,
+ "best": "You're changing people's minds about a \"can't\", \"no time\" or \"too hard\" you mentioned.",
+ "grammar": [
+  "Measured across four films of 30 to 60 s: 10 to 26 shots, 18 to 28 cuts a minute. The most watched one runs 24, so about 2.5 s a shot.",
+  "Hold a nearly empty card for the first 4 s: one short sentence in the middle, 7% of frame height, saying what stops people.",
+  "A small moving thing crosses the card and strikes out one word. What's left must read as the opposite, so work out the word before you draw anything.",
+  "Then prove the new line with two or three different moments, 2 to 3 s a shot. One moment may run to 9 s if it earns it.",
+  "Hold back how it works until 67 to 83% of the film. People should care before they see the screen.",
+  "Bring the card back for the close, same type and same position, with the new line on it."
+ ],
+ "stage": {
+  "speaker": "The source films use actors meeting each other. Here the moments are the person's own face, slowed and cropped close, between drawn scenes of what they described. The recorded screen is the late reveal, one clean shot of 5 s or so.",
+  "captions": "The card sentence is the only big type. In the middle, repeat its last two or three words small under each moment.",
+  "graphics": "The card, a small moving marker taken from the subject (a cursor, a parcel, a paper plane), and layered drawn scenes with a warm foreground.",
+  "colour": "White card, black type. Scenes in warm brown and orange light. The white only comes back for the ending.",
+  "wide": "Sentence on one line, centred. Moments use the full width.",
+  "tall": "Sentence on two or three lines, marker crossing the middle one. Moments cropped to one subject."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "excuse",
+   "cut": "White card with the sentence, still",
+   "in": "sentence is already there",
+   "out": "marker enters from the left",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.16,
+   "job": "strike",
+   "cut": "Marker runs through one word and the line changes meaning",
+   "in": "marker keeps a steady speed",
+   "out": "straight cut to warmth",
+   "sound": "pencil line across paper"
+  },
+  {
+   "from": 0.16,
+   "to": 0.35,
+   "job": "first moment",
+   "cut": "A drawn scene of the first thing that becomes possible",
+   "in": "cut into movement",
+   "out": "hold on the detail",
+   "sound": "door opening"
+  },
+  {
+   "from": 0.35,
+   "to": 0.52,
+   "job": "second moment",
+   "cut": "The speaker, close, saying the part that matters most",
+   "in": "straight cut",
+   "out": "let the breath finish",
+   "sound": "none"
+  },
+  {
+   "from": 0.52,
+   "to": 0.68,
+   "job": "third moment",
+   "cut": "A different place and a different kind of result",
+   "in": "cut on movement",
+   "out": "slow for the last second",
+   "sound": "cup on a saucer"
+  },
+  {
+   "from": 0.68,
+   "to": 0.84,
+   "job": "how",
+   "cut": "The real screen, one action, start to result",
+   "in": "first screen of the film",
+   "out": "cut on the result",
+   "sound": "mouse click"
+  },
+  {
+   "from": 0.84,
+   "to": 1,
+   "job": "card again",
+   "cut": "White card with the new line only",
+   "in": "same position as the opening",
+   "out": "hold still for 3 s",
+   "sound": "one warm guitar note"
+  }
+ ],
+ "sound": "A warm song-like bed that starts on the strike and carries the film, ducked under the voice.",
+ "avoid": [
+  "Showing the tool before the reason",
+  "A strike that doesn't change the meaning",
+  "The same moment three times"
+ ],
+ "look": "reel",
+ "depth": "layered",
+ "references": [
+  {
+   "ref": "REF-2515",
+   "refs": "https://refs.video/v/yt-JszSnaa1YDM",
+   "measured": {
+    "shots": 13,
+    "cuts_per_min": 24
+   }
+  },
+  {
+   "ref": "REF-2413",
+   "refs": "https://refs.video/v/yt-C4w1TIRs3rU",
+   "measured": {
+    "shots": 10,
+    "cuts_per_min": 18
+   }
+  },
+  {
+   "ref": "REF-2697",
+   "refs": "https://refs.video/v/yt-y7KENDxBFaU",
+   "measured": {
+    "shots": 15,
+    "cuts_per_min": 28
+   }
+  },
+  {
+   "ref": "REF-1029",
+   "refs": "https://refs.video/v/yt-uc_2DQdrcb0",
+   "measured": {
+    "seconds": 60,
+    "shots": 26,
+    "cuts_per_min": 25
+   }
+  }
+ ]
+}

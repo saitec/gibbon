@@ -1,0 +1,128 @@
+{
+ "id": "zoom-ladder",
+ "group": "films",
+ "name": "Zoom ladder",
+ "line": "Everyday thing, then inside it",
+ "pace": "slow",
+ "shot": 7,
+ "best": "You're explaining why something happens and the reason is too small, too big or too hidden to film.",
+ "grammar": [
+  "Measured across four lessons of 275 to 356 s: only 0.5 to 1.1 hard cuts a minute, at 135 to 184 words a minute. The drawing keeps changing inside each shot, so add or change one thing about every 7 s.",
+  "Start with a puzzle about something ordinary, and draw what it costs a person before any theory. Take no more than 10% of the film.",
+  "Move by scale: room, object, part, tiny part. Each step zooms into something already in the picture, so the last scene is always still there at the edge.",
+  "Choose two props in the first scene and carry them down every step. They're how people know where they are.",
+  "Give each colour one meaning for the whole film, four colours at most. Cause is always an arrow.",
+  "At about 80%, zoom all the way back to the first scene and answer the opening puzzle there."
+ ],
+ "stage": {
+  "speaker": "Calm voice throughout. The face opens the film for about 4 s in an oval frame drawn into the first scene, and returns there for the answer. A recorded screen can be the ordinary object the zoom starts from.",
+  "captions": "Only key words and numbers that were said, 1 to 4 words, set next to the part they name. The voice is not transcribed.",
+  "graphics": "Flat drawn shapes on four depth layers. The zoom pushes near layers past the camera while the next scale opens inside a prop.",
+  "colour": "Cream paper with four quiet colours: people, object, cause, result.",
+  "wide": "Prop in the centre, words in the outer thirds, previous scale visible as a soft rim.",
+  "tall": "The ladder reads top to bottom: older scales slide up and out, the new one opens below."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "puzzle",
+   "cut": "An ordinary scene with the two props and something odd happening",
+   "in": "scene is already drawn",
+   "out": "hold on the odd part",
+   "sound": "small brass bell"
+  },
+  {
+   "from": 0.1,
+   "to": 0.28,
+   "job": "normal",
+   "cut": "How it usually works, drawn simply",
+   "in": "parts appear one at a time",
+   "out": "push into one prop",
+   "sound": "pencil on paper"
+  },
+  {
+   "from": 0.28,
+   "to": 0.45,
+   "job": "one step in",
+   "cut": "The inside of that prop, with the first cause arrow",
+   "in": "new scene opens through the prop",
+   "out": "push again",
+   "sound": "soft cork pop"
+  },
+  {
+   "from": 0.45,
+   "to": 0.58,
+   "job": "deepest",
+   "cut": "The smallest part, large in frame, doing the one move that explains it",
+   "in": "fills the frame",
+   "out": "hold for a full sentence",
+   "sound": "none"
+  },
+  {
+   "from": 0.58,
+   "to": 0.8,
+   "job": "test it",
+   "cut": "Same model, a second case the person mentioned",
+   "in": "one thing in the drawing changes",
+   "out": "begin the pull back",
+   "sound": "wooden peg placed"
+  },
+  {
+   "from": 0.8,
+   "to": 0.93,
+   "job": "back up",
+   "cut": "Through every scale in reverse to the first scene",
+   "in": "one unbroken pull back",
+   "out": "settle on the props",
+   "sound": "none"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "answer",
+   "cut": "The odd thing now makes sense, with one short line",
+   "in": "last piece drawn in",
+   "out": "hold still",
+   "sound": "warm piano chord"
+  }
+ ],
+ "sound": "A quiet instrumental bed that thins out at the deepest step. Small dry sounds as parts appear.",
+ "avoid": [
+  "A new drawing style for every topic",
+  "Opening on a definition",
+  "Pretty movement that explains nothing"
+ ],
+ "look": "field",
+ "depth": "layered",
+ "references": [
+  {
+   "ref": "REF-0684",
+   "refs": "https://refs.video/v/yt-e-P5IFTqB98",
+   "measured": {
+    "seconds": 356
+   }
+  },
+  {
+   "ref": "REF-1518",
+   "refs": "https://refs.video/v/yt-dqONk48l5vY",
+   "measured": {
+    "seconds": 275
+   }
+  },
+  {
+   "ref": "REF-0736",
+   "refs": "https://refs.video/v/yt-rcOFV4y5z8c",
+   "measured": {
+    "seconds": 284
+   }
+  },
+  {
+   "ref": "REF-1517",
+   "refs": "https://refs.video/v/yt-gedoSfZvBgE",
+   "measured": {
+    "seconds": 345
+   }
+  }
+ ]
+}

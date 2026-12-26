@@ -124,10 +124,12 @@ enum CutCommand {
                 cutter.style = EditStyle.named(value("style"))
                 cutter.clips = value("clips").flatMap(ClipModel.init) ?? .muse
                 cutter.skills = SkillStore.all().filter { (value("skill") ?? "").components(separatedBy: ",").contains($0.name) }
-                cutter.depth = value("depth").flatMap(Depth.init) ?? .mix
+                cutter.depth = value("depth").flatMap(Depth.init(rawValue:)) ?? .mix
                 cutter.credits = value("credits").flatMap { Int($0) } ?? 40
                 if let folder = value("answers") { Harness.answers = URL(fileURLWithPath: folder) }
                 cutter.look = value("look")
+                cutter.caption = value("captions")
+                cutter.bed = value("music").flatMap(Bed.init)
                 cutter.shape = value("shape").flatMap(FilmShape.init) ?? .wide
                 cutter.seconds = value("seconds").flatMap { Int($0) } ?? 45
                 cutter.quickSeconds = value("seconds").flatMap { Int($0) } ?? 0

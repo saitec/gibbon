@@ -1,0 +1,113 @@
+{
+ "id": "four-check-ins",
+ "group": "stories",
+ "name": "Four Check-ins",
+ "line": "One test, four check-ins",
+ "pace": "fast",
+ "shot": 1.65,
+ "best": "Progress over time: a habit, a product, a skill. Any story with real check-ins along the way.",
+ "grammar": [
+  "Measured on a 33.2 s reel: 20 shots, median 1.65 s, 17 hard cuts, 186 words a minute, and the camera locked in 17 of 20 shots.",
+  "Pick one test and one camera position. Repeat both at every check-in, so the only thing that changes is the result.",
+  "Open each check-in with a plain card for 0.7 s: its name in two huge stacked words, nothing else.",
+  "Leave the card's words faintly on the wall behind the next few pictures, at about 15% strength, so the time stays in view.",
+  "Show the early failure up close with one thin red bar across the gap.",
+  "At the third check-in go under the skin: the part that explains the change glows orange inside the dark figure for about 7 s."
+ ],
+ "stage": {
+  "speaker": "The voice tells the check-ins. The real face opens and closes the film in the figure's place. If the speaker recorded the same screen at different times, those real frames are the check-ins, matched for size and position. With no earlier recording, a plain faceless figure or object does the test.",
+  "captions": "One word at a time at 15 to 20% down, heavy condensed sans, cap height 5% of frame height, swapped in one frame. Cards use 9%.",
+  "graphics": "One figure or object, one wall, four cards, one red gap bar, one orange glow, one side by side split with matching measure lines.",
+  "colour": "One pale colour for wall and floor, its dark shade for the subject and words. Orange and red are the only outsiders.",
+  "wide": "Subject in the right half, word at top left, ghost card words filling the wall.",
+  "tall": "Subject centred and filling the lower 75%, word above the head."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.13,
+   "job": "the question",
+   "cut": "The test being done, camera still, while the speaker asks what will change",
+   "in": "already moving",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.13,
+   "to": 0.38,
+   "job": "check-in one",
+   "cut": "Card, then the test, then the red bar on what goes wrong",
+   "in": "card cuts in for 0.7 s",
+   "out": "hard cut",
+   "sound": "rubber band stretch"
+  },
+  {
+   "from": 0.38,
+   "to": 0.54,
+   "job": "check-in two",
+   "cut": "Card, same view, one small thing is better",
+   "in": "card cuts in",
+   "out": "hard cut",
+   "sound": "light tap"
+  },
+  {
+   "from": 0.54,
+   "to": 0.79,
+   "job": "check-in three: why",
+   "cut": "Card, then inside the subject, orange glow on the part doing the work",
+   "in": "card, then 0.7 s dissolve inside",
+   "out": "hard cut",
+   "sound": "low heartbeat"
+  },
+  {
+   "from": 0.79,
+   "to": 0.88,
+   "job": "check-in four",
+   "cut": "Card, same view, the test now looks easy",
+   "in": "card cuts in",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.88,
+   "to": 0.94,
+   "job": "side by side",
+   "cut": "First and last in one frame, same scale, thin lines marking the difference",
+   "in": "split appears whole",
+   "out": "hold 2 s",
+   "sound": "stopwatch stop"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "sign off",
+   "cut": "Speaker says the one thing to do",
+   "in": "hard cut",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "A soft marimba pulse near 83 beats a minute, low under fast talking. It thins out for the inside view.",
+ "avoid": [
+  "Changing size or angle in the side by side",
+  "A result the speaker didn't get",
+  "Cards that stay longer than a second",
+  "Medical claims nobody made"
+ ],
+ "look": "blocks",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "tt-7684690335829724430",
+   "title": "Four weeks of wall angels, explained in 3D",
+   "by": "@swolotips",
+   "source": "https://www.tiktok.com/@swolotips/video/7684690335829724430",
+   "refs": "https://refs.video/channels/swolotips",
+   "measured": {
+    "seconds": 33.17,
+    "shots": 20,
+    "wpm": 186
+   }
+  }
+ ]
+}

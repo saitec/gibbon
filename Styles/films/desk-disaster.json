@@ -1,0 +1,115 @@
+{
+ "id": "desk-disaster",
+ "group": "films",
+ "name": "Desk disaster",
+ "line": "The mess, the fix, the relief",
+ "pace": "medium",
+ "shot": 9.2,
+ "best": "There's a work headache everyone knows, and you have a real screen that fixes it.",
+ "grammar": [
+  "Measured across five ads of 30 to 37 s: 4 to 6 shots, 4.9 to 9.7 cuts a minute, 154 to 178 words a minute. The most watched one runs 6.5, so about 9.2 s a shot.",
+  "Turn the complaint into one physical joke on a desk: too many tasks becomes a paper pile that bends the table. It must read with the sound off in 2 s.",
+  "Finish the joke by 18% of the film. It sets up the problem and gets out of the way.",
+  "Spend 55 to 60% of the film on the real screen, in one or two long shots with at least two visible changes.",
+  "Go back to the exact same desk and camera angle near the end, with the mess reversed.",
+  "End on one plain card with 3 to 6 words, held about 5 s."
+ ],
+ "stage": {
+  "speaker": "The source films use actors. Here the person's own face recording is the character: a cutout sitting behind a drawn 3D desk in the first and last scenes. With no face recording, the desk plays the scene alone.",
+  "captions": "Big short captions only during the desk scenes, 6% of frame height, low centre. During the screen part, one label per action.",
+  "graphics": "One 3D desk with one prop that misbehaves, then the recorded screen on the laptop that was sitting on that desk all along.",
+  "colour": "Cream room, thick ink outlines, one loud colour for the prop that's causing trouble. The screen keeps its own colours.",
+  "wide": "Desk runs the full width, speaker centred behind it, prop on the right third.",
+  "tall": "Speaker in the upper half, desk edge at 60% down, prop piled in front of them."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.08,
+   "job": "joke",
+   "cut": "The prop goes wrong in one move",
+   "in": "already moving on frame one",
+   "out": "hold on the mess",
+   "sound": "paper stack slumping"
+  },
+  {
+   "from": 0.08,
+   "to": 0.2,
+   "job": "name it",
+   "cut": "The speaker says the problem from behind the mess",
+   "in": "slow push of 5%",
+   "out": "push into the laptop",
+   "sound": "chair creak"
+  },
+  {
+   "from": 0.2,
+   "to": 0.45,
+   "job": "first fix",
+   "cut": "The real screen, first action and its result",
+   "in": "laptop screen fills the frame",
+   "out": "pan across the same screen",
+   "sound": "mouse click"
+  },
+  {
+   "from": 0.45,
+   "to": 0.72,
+   "job": "second fix",
+   "cut": "The next real action, shown through to its result",
+   "in": "straight cut",
+   "out": "pull back out of the laptop",
+   "sound": "drawer sliding shut"
+  },
+  {
+   "from": 0.72,
+   "to": 0.87,
+   "job": "relief",
+   "cut": "Same desk, same angle, now clear; the prop does one small reverse joke",
+   "in": "pull back ends on the opening frame",
+   "out": "hold a beat of quiet",
+   "sound": "mug set down"
+  },
+  {
+   "from": 0.87,
+   "to": 1,
+   "job": "card",
+   "cut": "One line on a flat colour",
+   "in": "straight cut",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "A dry plucked bass or light piano under a brisk voice. The joke gets the only loud sound.",
+ "avoid": [
+  "A joke that has nothing to do with the fix",
+  "A desk scene longer than the real screen part",
+  "Fake software in place of the real recording"
+ ],
+ "look": "toon",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-2129",
+   "refs": "https://refs.video/v/yt-cFdsvxr15XY",
+   "measured": {
+    "shots": 5,
+    "cuts_per_min": 6.5
+   }
+  },
+  {
+   "ref": "REF-1886",
+   "refs": "https://refs.video/v/yt-H_Zd3RnVQkk"
+  },
+  {
+   "ref": "REF-2208",
+   "refs": "https://refs.video/v/yt-hRxM3qeWYOA"
+  },
+  {
+   "ref": "REF-1719",
+   "refs": "https://refs.video/v/yt-1Qz1RXvJIug"
+  },
+  {
+   "ref": "REF-2209",
+   "refs": "https://refs.video/v/yt-kLSVv6u3w4o"
+  }
+ ]
+}

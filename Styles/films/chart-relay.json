@@ -1,0 +1,136 @@
+{
+ "id": "chart-relay",
+ "group": "films",
+ "name": "Chart relay",
+ "line": "Next number, same frame, go",
+ "pace": "medium",
+ "shot": 4,
+ "best": "You mentioned four to six different numbers and each one deserves its own moment.",
+ "grammar": [
+  "Measured across five uncut films of about 24 s: five or six charts each, one after another, 0 cuts, with a new chart every 4 s.",
+  "Build one dashboard and never move it: title on top, line in the middle, large value below. Only what's inside it changes.",
+  "Each turn runs the same way. Title and unit switch at once, the line draws for about 3 s, then it rests for 1 s.",
+  "A bright dot rides the front of the line and the large value follows it exactly.",
+  "Give each number its own colour and icon, so the change registers without a cut.",
+  "Put the number with the sharpest jump or drop last, and leave its final value up."
+ ],
+ "stage": {
+  "speaker": "The voice introduces each number just as its title switches. The face is a round picture at the end of the title bar, 10% of frame height, always there. If the numbers are on the recorded screen, flash that crop inside the frame first.",
+  "captions": "Title of 2 to 4 words at 5% of frame height, value at 14%, with its unit. No subtitles.",
+  "graphics": "One line chart frame with fixed edges. Only draw points the person gave: with just a start and an end, draw a straight line and mark those two.",
+  "colour": "Black with one bright colour per turn: green, blue, amber, pink, red. Grid lines at 15%.",
+  "wide": "Chart on the left 65%, value large on the right.",
+  "tall": "Title in the top 15%, chart through the middle 50%, value below it."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.17,
+   "job": "first number",
+   "cut": "The whole dashboard and the first line drawing itself",
+   "in": "already drawing",
+   "out": "rest 1 s",
+   "sound": "plucked string, low"
+  },
+  {
+   "from": 0.17,
+   "to": 0.34,
+   "job": "second",
+   "cut": "Same frame, new colour, new line",
+   "in": "title and unit switch together",
+   "out": "rest 1 s",
+   "sound": "plucked string, one step up"
+  },
+  {
+   "from": 0.34,
+   "to": 0.5,
+   "job": "third",
+   "cut": "A line with a different shape",
+   "in": "same switch",
+   "out": "rest 1 s",
+   "sound": "muted guitar note"
+  },
+  {
+   "from": 0.5,
+   "to": 0.67,
+   "job": "fourth",
+   "cut": "Something people wouldn't expect",
+   "in": "same switch",
+   "out": "rest 1 s",
+   "sound": "none"
+  },
+  {
+   "from": 0.67,
+   "to": 0.84,
+   "job": "fifth",
+   "cut": "The one that affects people most",
+   "in": "same switch",
+   "out": "rest a bit longer",
+   "sound": "kalimba note"
+  },
+  {
+   "from": 0.84,
+   "to": 1,
+   "job": "last one",
+   "cut": "The sharpest change, then its value alone in full brightness",
+   "in": "line draws slower",
+   "out": "hold the value",
+   "sound": "kick drum, once"
+  }
+ ],
+ "sound": "A dry steady pulse at one hit a second. One note as each line lands, higher or lower to match the value.",
+ "avoid": [
+  "Moving the frame between charts",
+  "Missing units or dates",
+  "Filling in points nobody gave"
+ ],
+ "look": "arena",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-2677",
+   "refs": "https://refs.video/v/yt-ghSMd_GZat8",
+   "measured": {
+    "seconds": 24,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2478",
+   "refs": "https://refs.video/v/yt-BVxaqMy0uTA",
+   "measured": {
+    "seconds": 24,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2482",
+   "refs": "https://refs.video/v/yt-71-iyG_6Y1Y",
+   "measured": {
+    "seconds": 24,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2679",
+   "refs": "https://refs.video/v/yt-ZXEz1T6ToZA",
+   "measured": {
+    "seconds": 24,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2479",
+   "refs": "https://refs.video/v/yt-6WMO9RNtIEs",
+   "measured": {
+    "seconds": 24,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  }
+ ]
+}

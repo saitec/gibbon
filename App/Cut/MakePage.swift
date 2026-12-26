@@ -123,12 +123,13 @@ private struct TemplateStep: View {
     @State private var opening = false
     @State private var over = false
     @State private var busy = false
-    @State private var all = false
+    @State private var find = ""
     @State private var naming = false
     @State private var adding = false
     @State private var trouble = ""
     @State private var command = Engine.command
-    @State private var shelf = StylePicker.Shelf.looks
+    @State private var shelf = Shelf.looks
+    @FocusState private var finding: Bool
     @State private var cloud = CloudUploader.shared
     private var engine: Engine { cutter.engine }
 
@@ -142,13 +143,23 @@ private struct TemplateStep: View {
                     Text(trouble.isEmpty ? help : trouble).font(.system(size: 15)).foregroundStyle(.secondary).lineLimit(2)
                 }
                 Spacer()
+                HStack(spacing: 7) {
+                    Image(systemName: "magnifyingglass").font(.system(size: 13, weight: .semibold)).foregroundStyle(.secondary)
+                    TextField("Find a style", text: $find).textFieldStyle(.plain).font(.system(size: 14)).focused($finding)
+                    if !find.isEmpty {
+                        Button { find = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }.buttonStyle(.plain).accessibilityLabel("Clear")
+                    }
+                }
+                .padding(.horizontal, 13).frame(width: 220, height: 36).glass(.capsule)
+                .background { Button("Find a style") { finding = true }.keyboardShortcut("f").opacity(0).accessibilityHidden(true) }
                 Shut(act: close)
             }
-            .padding(.horizontal, 32).padding(.top, 8).padding(.bottom, 16)
+            .padding(.horizontal, 32).padding(.top, 8).padding(.bottom, 12)
+            if find.isEmpty { ShelfRow(cutter: cutter, open: $shelf).padding(.horizontal, 26).padding(.bottom, 12) }
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 220, maximum: 380), spacing: 14)], spacing: 14) {
-                    plus
-                    ForEach(skills) { skill in
+                    if find.isEmpty, shelf == Shelf.of(cutter.kind).first { plus }
+                    ForEach(find.isEmpty && shelf == Shelf.of(cutter.kind).first ? skills : []) { skill in
                         let on = cutter.skills.contains(skill)
                         StyleCard(name: skill.name, line: skill.line, source: .stills(skill.stills), chosen: on, words: skill.opening) {
                             if on { cutter.skills.removeAll { $0 == skill } } else { cutter.skills.append(skill) }
@@ -163,17 +174,20 @@ private struct TemplateStep: View {
                         }
                     }
                     .opacity(cutter.kind == .quick ? 0.45 : 1).disabled(cutter.kind == .quick)
-                    ForEach(Template.of(cutter.kind)) { one in
-                        StyleCard(name: one.name, line: one.line, source: Thumb.shipped(one.card.group, one.card.id), chosen: cutter.template == one) {
-                            cutter.template = cutter.template == one ? nil : one
-                        }
+                    ForEach(cards) { one in
+                        StyleCard(name: one.name, line: one.line, source: one.source, chosen: one.chosen, shot: one.shot, pick: one.pick).help(one.more.isEmpty ? one.line : one.more)
                     }
                 }
                 .padding(.horizontal, 32).padding(.vertical, 3).padding(.bottom, 20)
+                if !find.isEmpty, cards.isEmpty {
+                    Text("Nothing called that. Try a feeling, like calm, or a thing, like map.").font(.system(size: 15)).foregroundStyle(.secondary).padding(.top, 30)
+                }
             }
+            .id(find.isEmpty ? shelf.rawValue : "found")
             .scrollEdgeEffectStyle(.soft, for: .bottom)
             bar
         }
+        .onAppear { settle() }.onChange(of: cutter.kind) { settle() }
         .sheet(isPresented: $adding) { AgentSheet { if Desk.shared.current == .agent { use(.agent) } } }
         .fileImporter(isPresented: $opening, allowedContentTypes: SkillStore.types, allowsMultipleSelection: true) {
             if case .success(let files) = $0 { add(files) }
@@ -236,7 +250,7 @@ private struct TemplateStep: View {
                 }.buttonStyle(GlassKey(main: true, tall: true)).keyboardShortcut(.defaultAction)
             }
         }
-        .padding(16).glassEffect(.regular, in: .rect(cornerRadius: 26)).padding(.horizontal, 24).padding(.bottom, 20)
+        .padding(16).glass(.rect(cornerRadius: 26)).padding(.horizontal, 24).padding(.bottom, 20)
     }
 
     @ViewBuilder private func choices(full: Bool) -> some View {
@@ -244,6 +258,11 @@ private struct TemplateStep: View {
             ForEach(FilmShape.allCases) { shape in Button("\(shape.name), \(shape.rawValue)") { cutter.shape = shape } }
             Divider()
             Toggle("Save in 4K", isOn: Binding(get: { cutter.pixels > 1920 }, set: { cutter.pixels = $0 ? 3840 : 1920 }))
+        }
+        Pill(title: cutter.bed?.name ?? "Music that fits", icon: "music.note") {
+            Button("Music that fits the look") { cutter.bed = nil }
+            Divider()
+            ForEach(Bed.allCases) { one in Button(one.name) { cutter.bed = one } }
         }
         if cutter.kind == .quick {
             Pill(title: cutter.quickSeconds == 0 ? "All the good bits" : "Best \(cutter.quickSeconds) sec", icon: "timer") {
@@ -279,13 +298,6 @@ private struct TemplateStep: View {
                 }.help("How deep the new scenes look")
             }
         }
-        if full {
-            Button { all = true } label: {
-                Label("More styles", systemImage: "square.grid.2x2").font(.system(size: 13, weight: .medium)).padding(.horizontal, 10).frame(height: 28)
-                    .background(Sloosh.quiet, in: .rect(cornerRadius: 10)).contentShape(.rect)
-            }
-            .buttonStyle(.plain).popover(isPresented: $all, arrowEdge: .top) { StylePicker(cutter: cutter, shelf: $shelf).padding(16).frame(width: 440) }
-        }
         if cloud.isConfigured {
             Toggle(isOn: $cutter.wantsLink) { Label("Make a link", systemImage: "link").font(.system(size: 13, weight: .medium)) }.toggleStyle(.checkbox)
                 .help("Puts the film on your own storage when it is done. Anyone with the link can watch.")
@@ -299,11 +311,25 @@ private struct TemplateStep: View {
         cutter.engine = choice
         Engine.preferred = choice
     }
+    /// Each edit has its own shelves. Start on the first one.
+    private func settle() { if !Shelf.of(cutter.kind).contains(shelf) || cutter.kind != .quick { shelf = Shelf.of(cutter.kind)[0] } }
+    /// The open shelf, or everything that fits the search, whichever shelf it lies on.
+    private var cards: [Shelf.Card] {
+        let words = find.split(separator: " ").map(String.init)
+        guard !words.isEmpty else { return shelf.cards(cutter) }
+        return Shelf.of(cutter.kind).filter { $0 != .starters }.flatMap { $0.cards(cutter) }.filter { $0.fits(words) }
+    }
+    /// What the film will be made of, in a line.
+    private var chosen: String? {
+        let look = Look.all.first { $0.id == cutter.look }?.name, parts = [cutter.template?.name ?? cutter.style?.name, cutter.kind == .quick ? nil : look.map { "in \($0)" }, Caption.named(cutter.caption).map { "with \($0.name) captions" }]
+        return parts[0] == nil && cutter.caption == nil && look == nil ? nil : parts.compactMap(\.self).joined(separator: ", ")
+    }
     private var help: String {
+        if let chosen { return chosen + (cutter.skills.isEmpty ? "" : ", plus \(cutter.skills.map(\.name).joined(separator: ", "))") }
         switch cutter.kind {
-        case .quick: "Pick how it should look. The cutting happens on this Mac."
-        case .agentic: "Pick a style. \(engine.name) draws the film on your own plan."
-        case .immersive: "Pick a world. \(engine.name) builds it, Sloosh films it."
+        case .quick: return "Pick how it should look. The cutting happens on this Mac."
+        case .agentic: return "Pick a style. \(engine.name) draws the film on your own plan."
+        case .immersive: return "Pick a world. \(engine.name) builds it, Sloosh films it."
         }
     }
     private func add(_ files: [URL]) {

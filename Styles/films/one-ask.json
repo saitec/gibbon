@@ -1,0 +1,108 @@
+{
+ "id": "one-ask",
+ "group": "films",
+ "name": "One ask, one result",
+ "line": "Type it, watch it happen",
+ "pace": "slow",
+ "shot": 6,
+ "best": "You typed one thing into a tool and it made something you can click.",
+ "grammar": [
+  "Measured on two films of 24.6 and 39.9 s with no voice: 1 shot with no cuts, and 7.3 cuts a minute. The picture itself changes about every 6 s, so pace by screen changes, not cuts.",
+  "Make the request readable within 4 s, at 6% of frame height or more, and keep it pinned at the top for the whole film.",
+  "Show the waiting honestly but squeeze it: keep every state change, trim the still time between them to under 2 s.",
+  "Let the result build in the same place the request was typed, so cause and effect share one picture.",
+  "By 75% the result must be finished, then use it: one real click that makes it do something.",
+  "The cursor is the star. Enlarge it 1.5 times and never cut while it is moving."
+ ],
+ "stage": {
+  "speaker": "The source films are silent. Here the voice reads the request aloud, then talks over the wait and the result. No face, except a small still-framed face card for the first 3 s if there is one.",
+  "captions": "The request itself is the caption, in a fixed-width face along the top. Voice subtitles stay off; three tiny state labels are allowed.",
+  "graphics": "One recorded screen from start to end, plus the pinned request line. A thin bar shows which state we're in: asked, working, done.",
+  "colour": "Green on black for the pinned line, real screen colours below it.",
+  "wide": "Request pinned across the top 14%, recording fills the rest.",
+  "tall": "Request wraps to three lines in the top 22%, recording cropped tall below it."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "ask",
+   "cut": "The request is typed at reading speed",
+   "in": "cursor blinking in an empty field",
+   "out": "cursor travels to the send button",
+   "sound": "mechanical key taps"
+  },
+  {
+   "from": 0.12,
+   "to": 0.2,
+   "job": "send",
+   "cut": "One press, and the line pins itself to the top",
+   "in": "button enlarged",
+   "out": "line slides up and stops",
+   "sound": "single deep click"
+  },
+  {
+   "from": 0.2,
+   "to": 0.42,
+   "job": "work",
+   "cut": "The real working states, still time trimmed",
+   "in": "screen starts to change",
+   "out": "trim lands on each new state",
+   "sound": "quiet hard drive ticking"
+  },
+  {
+   "from": 0.42,
+   "to": 0.7,
+   "job": "result arrives",
+   "cut": "The output fills in, largest part first",
+   "in": "builds where the request was",
+   "out": "camera pushes 10% closer",
+   "sound": "none"
+  },
+  {
+   "from": 0.7,
+   "to": 0.9,
+   "job": "use it",
+   "cut": "Cursor clicks the result and it responds",
+   "in": "cursor crosses the frame in one line",
+   "out": "hold on the response",
+   "sound": "wooden switch"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "end",
+   "cut": "Request on top, finished thing below, nothing moving",
+   "in": "everything settles",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "Near silence. Real key and click sounds, and at most one low held note under the wait.",
+ "avoid": [
+  "Typing so fast nobody can read it",
+  "Jumping from the ask to a finished result",
+  "Ending before the result is used"
+ ],
+ "look": "terminal",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-0244",
+   "refs": "https://refs.video/v/1894092430560965029",
+   "measured": {
+    "seconds": 39.866,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-0474",
+   "refs": "https://refs.video/v/2093077548649570777",
+   "measured": {
+    "seconds": 24.633,
+    "cuts_per_min": 7.3
+   }
+  }
+ ]
+}

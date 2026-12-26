@@ -236,7 +236,8 @@
                         exit(0)
                     }
                     window.orderBack(nil)
-                    for (title, set) in states {
+                    let wanted = ProcessInfo.processInfo.environment["ONLY"]?.split(separator: ",").map(String.init)
+                    for (title, set) in states where wanted?.contains(title) ?? true {
                         set()
                         try? await Task.sleep(for: .milliseconds(1300))
                         guard let view = window.contentView?.superview, let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { continue }

@@ -1,0 +1,127 @@
+{
+ "id": "edit-to-live",
+ "group": "films",
+ "name": "Edit to live",
+ "line": "One edit becomes a real page",
+ "pace": "slow",
+ "shot": 9.4,
+ "best": "You made something in an editor and want people to see it go from a rough edit to live.",
+ "grammar": [
+  "Measured across three films of 37 to 59 s: 4 to 13 shots, 4.9 to 12.2 cuts a minute. The middle one runs 5 shots at 6.4, so hold about 9.4 s before a cut.",
+  "Open on one edit you can read from across a room, such as a word being typed into a button that fills a third of the frame.",
+  "Show the finished page by about 20% of the film, then go back and show how it got there.",
+  "Pick three edits at most. Each one is control, change, result, all in the same shot with no cut in between.",
+  "Keep long holds busy with the real cursor: something on screen should change every 2 to 3 s.",
+  "Give the last button its own moment at about 88%: enlarge it until it takes a quarter of the frame, press it, then show the page on a phone."
+ ],
+ "stage": {
+  "speaker": "Mostly voice over the recorded screen. The face is a small round picture, 14% of frame height, in the bottom corner away from the cursor. Leave it out while a button is enlarged.",
+  "captions": "Only the words that name an edit, 1 to 3 words beside the control, 4.5% of frame height.",
+  "graphics": "The real recording enlarged in place. A thin outline round the thing being edited. At the end the same page sits on a desktop panel and a phone side by side.",
+  "colour": "Dark, quiet surroundings. The object being edited is the brightest thing on screen; one accent for the final button.",
+  "wide": "Editor fills the frame, crop never wider than half the recorded screen.",
+  "tall": "The edited object sits in the upper half, its control in the lower half, both cut from the same recording and in sync."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "one edit",
+   "cut": "A single word or shape is changed, huge in frame",
+   "in": "starts mid-typing",
+   "out": "pull back to show the page",
+   "sound": "soft key press"
+  },
+  {
+   "from": 0.12,
+   "to": 0.22,
+   "job": "the finished page",
+   "cut": "The whole page scrolls slowly once",
+   "in": "pull back continues",
+   "out": "dip into the editor",
+   "sound": "none"
+  },
+  {
+   "from": 0.22,
+   "to": 0.45,
+   "job": "first edit",
+   "cut": "Control enlarged, cursor acts, page updates",
+   "in": "push to the control",
+   "out": "slide along the same screen",
+   "sound": "mouse click"
+  },
+  {
+   "from": 0.45,
+   "to": 0.62,
+   "job": "second edit",
+   "cut": "Structure or parts move into place",
+   "in": "camera pans within the screen",
+   "out": "hold for a breath",
+   "sound": "wooden block set down"
+  },
+  {
+   "from": 0.62,
+   "to": 0.76,
+   "job": "third edit",
+   "cut": "The page narrows from desktop width to phone width",
+   "in": "edges move in together",
+   "out": "straight cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.76,
+   "to": 0.9,
+   "job": "press it",
+   "cut": "The final button fills a quarter of the frame and is pressed",
+   "in": "button grows from its real place",
+   "out": "cut on the press",
+   "sound": "latch closing"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "live",
+   "cut": "Desktop and phone show the same page, one line of invitation",
+   "in": "both slide up 4% and settle",
+   "out": "hold still",
+   "sound": "glass tapped once"
+  }
+ ],
+ "sound": "One low held tone or a slow synth line under a calm voice. Real clicks where the cursor clicks.",
+ "avoid": [
+  "A pretty page with no edit shown behind it",
+  "Cursor moves too small to see",
+  "Touring every control in the menu"
+ ],
+ "look": "midnight",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-0542",
+   "refs": "https://refs.video/v/yt-8AHPXm9Y6mI",
+   "measured": {
+    "seconds": 38,
+    "shots": 5,
+    "cuts_per_min": 6.4
+   }
+  },
+  {
+   "ref": "REF-0657",
+   "refs": "https://refs.video/v/yt-bv936eeoxmQ",
+   "measured": {
+    "seconds": 59,
+    "shots": 13,
+    "cuts_per_min": 12.2
+   }
+  },
+  {
+   "ref": "REF-0536",
+   "refs": "https://refs.video/v/yt-6xJWQRVl9nw",
+   "measured": {
+    "seconds": 37,
+    "shots": 4,
+    "cuts_per_min": 4.9
+   }
+  }
+ ]
+}

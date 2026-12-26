@@ -28,8 +28,9 @@ nonisolated struct Template: Identifiable, Sendable, Equatable {
     private static let rules =
         "Build the world once in \"art\", with the exact size, place and colour of its landmarks, and keep every made scene inside it, so the film feels like one trip through one place. Move between ideas by moving the camera. Make at most two video shots and use them for moments a camera could not reach. Leave the speaker exactly as recorded: never redraw them, change what they do, or put them somewhere they were not. No generated people."
 
-    static let all: [Template] =
-        [
+    /// Six with a name of their own come first. After that, every other look.
+    private static let quicks: [Template] = {
+        let first = [
             quick("daylight", "Clean", "Bright, friendly, out of the way"),
             quick("fireside", "Just you", "Warm and close, big on your face"),
             quick("stage", "Keynote", "Black stage, big words"),
@@ -37,11 +38,28 @@ nonisolated struct Template: Identifiable, Sendable, Equatable {
             quick("press", "Front page", "Your news, set like news"),
             quick("scrap", "Scrapbook", "Paper, tape, a bit wonky"),
         ]
-        + [
+        return first + Look.all.filter { look in !first.contains { $0.look == look.id } }.map { quick($0.id, $0.name, $0.use) }
+    }()
+    /// Every way of cutting there is. Newer styles say themselves which look and how much depth suits them.
+    private static let motions: [Template] = {
+        let first = [
             motion("object-lab", "stage", .solid), motion("giant-words", "pop", .layered), motion("cutout-proof", nil, .layered),
             motion("torn-paper", "scrap", .layered), motion("growing-diagram", "blueprint", .flat), motion("kurzgesagt", "blocks", .flat),
             motion("vox", "press", .mix), motion("johnny-harris", "field", .layered), motion("fireship", "terminal", .mix),
+            motion("calm-chapters", "fireside", .layered), motion("demo-tour", "midnight", .layered), motion("grid-card", "grid", .flat),
+            motion("marked-page", "press", .layered), motion("step-cards", "daylight", .flat), motion("3blue1brown", "chalk", .flat),
+            motion("bill-wurtz", "blocks", .flat), motion("oversimplified", "toon", .flat), motion("reallifelore", "atlas", .layered),
         ].compactMap(\.self)
+        return first + EditStyle.all.filter { style in !first.contains { $0.style == style.id } }.compactMap { motion($0.id, $0.look, $0.depth.flatMap(Depth.init(style:)) ?? .mix) }
+    }()
+    /// What a new person sees first: one good one of every sort.
+    static let starters: [Template] = [
+        "weak-link", "one-long-zoom", "giant-words", "one-big-place", "cutout-proof", "this-or-that", "object-lab", "side-slice", "torn-paper", "storybook-stage", "one-lamp", "countdown-map", "growing-diagram",
+        "cracked-clay", "opening-credits", "live-race",
+    ].compactMap { named("motion-" + $0) }
+
+    static let all: [Template] =
+        quicks + motions
         + [
             world(
                 "place", "3D world", "One big place, built from your words",

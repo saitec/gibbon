@@ -1,0 +1,118 @@
+{
+ "id": "same-chart",
+ "group": "films",
+ "name": "Same chart, moving",
+ "line": "One chart, only the data moves",
+ "pace": "slow",
+ "shot": 7,
+ "best": "You said several numbers of the same kind and want people to feel which one wins.",
+ "grammar": [
+  "Measured across three films of 30 to 42 s: one shot each, no cuts at all. The big visible turns land roughly 4 to 14 s apart, so plan a new state about every 7 s.",
+  "Pick one shape and one rule, such as bigger circle means more. Show the rule with the first number and never change it.",
+  "The chart keeps the same position, size and scale for the whole film. Only the marks move, grow or swap places.",
+  "Keep one large counter, 12% of frame height, for the year, rank or step. It stays in one corner so eyes know where to look.",
+  "Slow to half speed as the biggest change happens, and add its label only after the mark stops.",
+  "One camera tilt is allowed after 85%, no more than 25 degrees, to show the finished pattern from the side."
+ ],
+ "stage": {
+  "speaker": "The voice reads the change as it happens. Face in a small square card at the lower left, 18% of frame width, and it never covers a mark. If the numbers came from the recorded screen, show that screen for the first 3 s as the source.",
+  "captions": "No running subtitles. Value and unit beside the mark that's being talked about, 5% of frame height.",
+  "graphics": "Circles, tiles or bars built only from numbers the person said or showed. Units always on screen, plus a small line saying where they came from.",
+  "colour": "White ground, blue marks, and one strong contrast colour saved for the mark that wins. Colours never swap meaning.",
+  "wide": "Chart takes the right 70%, counter top left, face lower left.",
+  "tall": "Counter on top, chart in the middle 60%, face in the bottom left corner."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "teach the rule",
+   "cut": "Question on top, first mark drawn, a short note on what size means",
+   "in": "chart fades up whole",
+   "out": "hold until the voice moves on",
+   "sound": "none"
+  },
+  {
+   "from": 0.12,
+   "to": 0.4,
+   "job": "build",
+   "cut": "Marks arrive and change as each number is said",
+   "in": "mark grows from its base",
+   "out": "counter steps on",
+   "sound": "soft wooden tick"
+  },
+  {
+   "from": 0.4,
+   "to": 0.65,
+   "job": "keep going",
+   "cut": "Same marks keep moving, one starts to pull away",
+   "in": "no change of picture",
+   "out": "movement slows",
+   "sound": "none"
+  },
+  {
+   "from": 0.65,
+   "to": 0.82,
+   "job": "the turn",
+   "cut": "The winner passes the rest at half speed, then gets its label",
+   "in": "winner changes colour once",
+   "out": "stop dead",
+   "sound": "low drum tap"
+  },
+  {
+   "from": 0.82,
+   "to": 0.92,
+   "job": "see it again",
+   "cut": "Camera tilts to show the full pattern",
+   "in": "slow tilt over 2 s",
+   "out": "tilt settles",
+   "sound": "none"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "hold",
+   "cut": "Final chart with its value, unit and source",
+   "in": "nothing moves",
+   "out": "hold still",
+   "sound": "single bell note"
+  }
+ ],
+ "sound": "Plain instrumental bed, very low. A tick only when a number lands, and never more than one kind of tick.",
+ "avoid": [
+  "Rescaling the chart halfway through",
+  "Numbers nobody said",
+  "Colours that change meaning"
+ ],
+ "look": "cobalt",
+ "depth": "mix",
+ "references": [
+  {
+   "ref": "REF-2554",
+   "refs": "https://refs.video/v/yt-TtIrFvWoY8E",
+   "measured": {
+    "seconds": 30,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2675",
+   "refs": "https://refs.video/v/yt-enKUxdTZDHU",
+   "measured": {
+    "seconds": 30,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "ref": "REF-2485",
+   "refs": "https://refs.video/v/yt-Ct0woSYjoIg",
+   "measured": {
+    "seconds": 42,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  }
+ ]
+}

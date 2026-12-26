@@ -77,6 +77,8 @@ nonisolated enum Plan {
     static func checked(_ film: [String: Any], keepingCode: Bool = false) -> [String: Any] {
         var film = film
         if !Look.all.contains(where: { $0.id == film["template"] as? String }) { film["template"] = Look.all[0].id }
+        if Bed(rawValue: film["bed"] as? String ?? "") == nil { film["bed"] = nil }
+        if Caption.named(film["say"] as? String) == nil { film["say"] = nil }
         if !keepingCode { film["media"] = nil }
         film["scenes"] = (film["scenes"] as? [Any] ?? []).compactMap { $0 as? [String: Any] }.prefix(40).map { scene in
             var scene = scene

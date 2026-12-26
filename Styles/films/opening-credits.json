@@ -1,0 +1,132 @@
+{
+ "id": "opening-credits",
+ "group": "films",
+ "name": "Opening credits",
+ "line": "Your story as a title sequence",
+ "pace": "slow",
+ "shot": 4.2,
+ "best": "A personal story or a big project that should feel like the start of a show.",
+ "grammar": [
+  "Measured across four sequences of 79 to 103 s: from 3 slow shots to 41 quick ones, 1.5 to 23.3 cuts a minute. The middle is about 14, so roughly 4.2 s a shot.",
+  "Make the whole world from one material, such as card, thread or metal, and use nothing else.",
+  "Visit four or five small places, one per part of the story. In each, something grows, folds or turns before the cut.",
+  "Put short lines in empty corners at 3 to 4% of frame height, like credits, and swap sides each time.",
+  "Around the halfway point change the light from warm to cold, or back again, exactly when the story turns.",
+  "Keep the title secret until 75 to 88%, let the objects form it, then leave it up for 4 s or more."
+ ],
+ "stage": {
+  "speaker": "The source sequences have no narration. Here the voice tells the story slowly, with 2 s of quiet between places. The face is printed onto something in the world, like a photo standing in the card. The recorded screen appears as a lit window in one of the places.",
+  "captions": "Small credit lines using real words from the recording, such as places, dates and names they said. The title is the only big type, 14% of frame height.",
+  "graphics": "Little 3D landscapes with the camera low, near floor level, so small things look tall. Parts rise out of the floor.",
+  "colour": "Brown card and warm side light, turning to cold blue light at the halfway point. One red thread runs through every place.",
+  "wide": "Main object on one third, credit line in the opposite corner.",
+  "tall": "Main object in the lower half, credit line in the top quarter."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "material",
+   "cut": "Very close on the material as it starts to move",
+   "in": "moving on frame one",
+   "out": "camera lifts",
+   "sound": "card creaking"
+  },
+  {
+   "from": 0.06,
+   "to": 0.22,
+   "job": "place one",
+   "cut": "Where it started, rising out of the ground",
+   "in": "parts fold up",
+   "out": "follow the red thread",
+   "sound": "none"
+  },
+  {
+   "from": 0.22,
+   "to": 0.38,
+   "job": "place two",
+   "cut": "The next part, camera sliding low",
+   "in": "thread leads in",
+   "out": "pass behind an object",
+   "sound": "small cog turning"
+  },
+  {
+   "from": 0.38,
+   "to": 0.52,
+   "job": "the turn",
+   "cut": "Light goes cold, something falls or closes",
+   "in": "light changes in one shot",
+   "out": "hold on the quiet",
+   "sound": "paper wall falling flat"
+  },
+  {
+   "from": 0.52,
+   "to": 0.66,
+   "job": "place three",
+   "cut": "The hard part, larger shapes, less space",
+   "in": "straight cut",
+   "out": "thread pulls tight",
+   "sound": "none"
+  },
+  {
+   "from": 0.66,
+   "to": 0.78,
+   "job": "face",
+   "cut": "The photo of the person standing in the world, warm light returns",
+   "in": "slow push",
+   "out": "tilt up",
+   "sound": "match struck"
+  },
+  {
+   "from": 0.78,
+   "to": 1,
+   "job": "title",
+   "cut": "Everything seen so far folds together into the title",
+   "in": "pieces travel in from each place",
+   "out": "hold 4 s or more",
+   "sound": "strings, final chord"
+  }
+ ],
+ "sound": "One piece of music with a beginning, a turn and an ending. Fit the turn to the halfway point and the last chord to the title.",
+ "avoid": [
+  "Showing the title early",
+  "Mixing several art styles",
+  "Credit lines that fight with the picture"
+ ],
+ "look": "kraft",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-1579",
+   "refs": "https://refs.video/v/yt-s7L2PVdrb_8",
+   "measured": {
+    "shots": 17,
+    "cuts_per_min": 9.5
+   }
+  },
+  {
+   "ref": "REF-1509",
+   "refs": "https://refs.video/v/yt-l2wj6lJtg_8",
+   "measured": {
+    "shots": 30,
+    "cuts_per_min": 19.3
+   }
+  },
+  {
+   "ref": "REF-1591",
+   "refs": "https://refs.video/v/yt-q8Ea2tysrrc",
+   "measured": {
+    "shots": 41,
+    "cuts_per_min": 23.3
+   }
+  },
+  {
+   "ref": "REF-1270",
+   "refs": "https://refs.video/v/yt-8SWhBsbxmpk",
+   "measured": {
+    "shots": 3,
+    "cuts_per_min": 1.5
+   }
+  }
+ ]
+}

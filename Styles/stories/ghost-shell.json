@@ -1,0 +1,113 @@
+{
+ "id": "ghost-shell",
+ "group": "stories",
+ "name": "Ghost Shell",
+ "line": "Shell fades, real cause shows",
+ "pace": "medium",
+ "shot": 2.1,
+ "best": "Short answers to 'how does it do that?', where the real cause is hidden and people blame the wrong thing.",
+ "grammar": [
+  "Measured on an 18.7 s reel: 5 shots, median 2.1 s, longest 11.6 s, no visible cut at all, 182 words a minute.",
+  "Show the everyday thing doing its job in the first 2.4 s and ask how. Don't hint at the answer.",
+  "Fade the shell to thin glass outlines in place. The working parts stay solid and stay exactly where they were.",
+  "Follow one piece until it meets the hidden part, then stay there for more than half the film.",
+  "Draw two paths at the contact: coral arrow and cross for where it can't go, mint arrow for where it has to go.",
+  "Give the answer as a correction in two short lines, then bring the shell back."
+ ],
+ "stage": {
+  "speaker": "The voice asks and answers. The face can take the first 2 s and the last 2 s. If a screen was recorded, its outer window is the shell: fade it to an outline and keep solid only the one real part being explained.",
+  "captions": "Two to four words at 72% down, rounded bold sans, cap height 2.5 to 3.5% of frame height. White, with the key word coloured to match its part. Swaps on the phrase in 3 frames.",
+  "graphics": "One object, one glass shell, one solid moving part in yellow, one pale receiving part, two arrows and a cross. Nothing else.",
+  "colour": "Navy almost black. Yellow for the mover, mint for the true path, coral for the blocked one. The colours keep those jobs throughout.",
+  "wide": "Object centred at half the width, captions under it. Leave both sides dark.",
+  "tall": "Object in the top 65%, captions below it with empty navy under them."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.13,
+   "job": "the puzzle",
+   "cut": "Whole object does its thing once while the question is asked",
+   "in": "starts mid action",
+   "out": "object resets",
+   "sound": "press and clunk"
+  },
+  {
+   "from": 0.13,
+   "to": 0.27,
+   "job": "fade the shell",
+   "cut": "Outer body turns to glass, the yellow part starts moving",
+   "in": "fade over 0.8 s in place",
+   "out": "camera follows the part",
+   "sound": "none"
+  },
+  {
+   "from": 0.27,
+   "to": 0.45,
+   "job": "go under",
+   "cut": "Slide down to the hidden part waiting there",
+   "in": "one tilt down",
+   "out": "settle",
+   "sound": "quiet knock"
+  },
+  {
+   "from": 0.45,
+   "to": 0.6,
+   "job": "contact",
+   "cut": "The moving part arrives and meets the shape",
+   "in": "ease in 35% closer",
+   "out": "hold",
+   "sound": "metal touch"
+  },
+  {
+   "from": 0.6,
+   "to": 0.75,
+   "job": "no way through",
+   "cut": "Coral cross on the blocked path, then mint arrows on the real one",
+   "in": "arrow draws in 6 frames",
+   "out": "coral fades",
+   "sound": "two soft plucks"
+  },
+  {
+   "from": 0.75,
+   "to": 0.9,
+   "job": "the correction",
+   "cut": "Still on the contact, two short lines name the true cause",
+   "in": "caption swap",
+   "out": "pull back begins",
+   "sound": "none"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "whole again",
+   "cut": "Shell returns, object works once more",
+   "in": "pull back over 1.4 s",
+   "out": "stop on the finished action",
+   "sound": "one held note"
+  }
+ ],
+ "sound": "A few muted plucks and a thin pad. One dry sound at the moment of contact.",
+ "avoid": [
+  "A second mystery",
+  "Cutting away before the contact is clear",
+  "Swapping what the colours mean",
+  "A cause the speaker didn't state"
+ ],
+ "look": "midnight",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "ig-Dew13r9FUtk",
+   "title": "How does a staple fold itself?",
+   "by": "See Through Works",
+   "source": "https://www.instagram.com/reel/Dew13r9FUtk/",
+   "refs": "https://refs.video/channels/seethroughworks",
+   "measured": {
+    "seconds": 18.71,
+    "shots": 5,
+    "wpm": 182
+   }
+  }
+ ]
+}

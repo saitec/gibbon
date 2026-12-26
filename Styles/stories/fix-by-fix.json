@@ -1,0 +1,113 @@
+{
+ "id": "fix-by-fix",
+ "group": "stories",
+ "name": "Fix by Fix",
+ "line": "Each problem bends the build",
+ "pace": "fast",
+ "shot": 2.63,
+ "best": "How a decision, a design or a product ended up the shape it is, one problem at a time.",
+ "grammar": [
+  "Measured on a 66 s film: 18 shots, median 2.63 s, 14 joins with no visible cut, about 211 words a minute, voice over 90% of it.",
+  "Flash the finished thing for 3 frames, then cut to the empty ground it had to fit on.",
+  "Keep one model on one piece of land from start to end. Each fix changes the model already there; nothing gets a fresh start.",
+  "Work in pairs: plain white blocks try an answer, the trouble spot turns solid red, the blocks move to fix it. Four or five pairs.",
+  "Begin with rough blocks and add detail only once the shape stops changing: floors, then windows, then trees.",
+  "For the last and hardest problem draw one measure line with the figure the speaker gave, then solve it with one new piece."
+ ],
+ "stage": {
+  "speaker": "The voice argues it through. The face opens each new problem in a small square at the top left, about 22% of frame width, and goes once the red shows. A real screen recording can stand on the land as a billboard when the build is software, its real panels becoming the blocks.",
+  "captions": "One word at a time, dead centre over the model, white with a dark edge, cap height 3% of frame height.",
+  "graphics": "One terrain, one set of blocks that turns into the finished model, solid red problem zones, one measure line.",
+  "colour": "Sand ground, deep green water, cream blocks. Red only ever means a problem, and it goes when the problem goes.",
+  "wide": "High angle view with the land running off both sides and the build in the middle third.",
+  "tall": "Steeper angle so the build stacks up the frame, ground at the bottom third."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.02,
+   "job": "answer first",
+   "cut": "The finished thing for a blink",
+   "in": "on screen at once",
+   "out": "hard cut after 3 frames",
+   "sound": "none"
+  },
+  {
+   "from": 0.02,
+   "to": 0.15,
+   "job": "the empty ground",
+   "cut": "Circle the site and say what makes it hard",
+   "in": "hard cut",
+   "out": "drift stops",
+   "sound": "gravel underfoot"
+  },
+  {
+   "from": 0.15,
+   "to": 0.37,
+   "job": "first try fails",
+   "cut": "White blocks drop in, a red zone shows why it is wrong, blocks shift",
+   "in": "blocks slide in and stop",
+   "out": "blocks move to a new spot",
+   "sound": "block set down"
+  },
+  {
+   "from": 0.37,
+   "to": 0.65,
+   "job": "it takes shape",
+   "cut": "Two more problems, two more fixes, detail starts to appear",
+   "in": "red fills the area",
+   "out": "red clears as the shape bends",
+   "sound": "wood on stone"
+  },
+  {
+   "from": 0.65,
+   "to": 0.7,
+   "job": "looks done",
+   "cut": "A calm full view with everything working",
+   "in": "slow pull back",
+   "out": "hold",
+   "sound": "none"
+  },
+  {
+   "from": 0.7,
+   "to": 0.89,
+   "job": "the last snag",
+   "cut": "Red again, a measure line stretches across the gap",
+   "in": "line draws end to end",
+   "out": "quick push to the gap",
+   "sound": "tape measure click"
+  },
+  {
+   "from": 0.89,
+   "to": 1,
+   "job": "one last piece",
+   "cut": "The missing piece slots in, then back to the picture from the first blink",
+   "in": "close view",
+   "out": "wide, hard stop",
+   "sound": "bolt tightening"
+  }
+ ],
+ "sound": "A thin low pad and light wood taps. Dry building sounds when a block lands, never on a camera move.",
+ "avoid": [
+  "Starting a new model for each idea",
+  "Red used for decoration",
+  "Problems the speaker didn't have",
+  "Figures nobody said"
+ ],
+ "look": "atlas",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "tt-7682410123205119265",
+   "title": "How Do You Build a Hotel in an 88m Pit?",
+   "by": "@voltrex44",
+   "source": "https://www.tiktok.com/@voltrex44/video/7682410123205119265",
+   "refs": "https://refs.video/channels/voltrex44",
+   "measured": {
+    "seconds": 66.13,
+    "shots": 18,
+    "wpm": 211
+   }
+  }
+ ]
+}

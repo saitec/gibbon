@@ -81,7 +81,53 @@ Your agent gets your words, a sheet of stills and a manual on how to draw. It an
 
 Got the Sloosh connector in the same chat? Then it can make the pictures and clips for an Immersive edit too. [All the details are here](docs/mcp.md), including how to add Claude Code, Codex or anything else that speaks MCP.
 
-## Sixteen looks
+## 168 styles to pick from
+
+Every one has a moving card, so you see it before you pick it. They sit on shelves, with a search over the top. Type "map" or "money" and see what turns up. Or don't pick anything, and Gibbon goes with what fits.
+
+| Shelf | How many | What it changes |
+|---|---|---|
+| [Looks](#46-looks) | 46 | Colour, type, background, music and sounds |
+| [Stories](#48-ways-to-tell-it) | 48 | How the idea is told, shot by shot |
+| [Ads and launches](#28-ads-and-launches) | 28 | The same, for something you're selling or shipping |
+| [You talking](#ten-ways-to-be-a-talking-head) | 10 | Where you sit and how the words behave |
+| [Channels](#or-cut-it-like-a-channel-you-love) | 8 | Pace borrowed from people who are good at this |
+| [Captions](#22-ways-to-write-what-you-said) | 22 | How your words show up |
+| Worlds | 6 | The 3D places in an Immersive Video |
+
+There's a music picker too, with twelve tracks. Looks and captions work in every edit. The rest are for Motion Video and Immersive Video, because somebody has to draw them.
+
+## 46 looks
+
+<table>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/gold.webp" alt="Gold launch"><br><b>Gold launch</b><br><sub>How a launch went, with the proof on screen.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/noir.webp" alt="Crimson noir"><br><b>Crimson noir</b><br><sub>A serious point, said to a dark room.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/comic.webp" alt="Romance comic"><br><b>Romance comic</b><br><sub>A silly story, told with a very straight face.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/dusk.webp" alt="Teal dusk"><br><b>Teal dusk</b><br><sub>Trust, growth, small businesses. Warm and clear.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/marble.webp" alt="Marble grid"><br><b>Marble grid</b><br><sub>Dry humour. Old wisdom about modern chores.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/chalk.webp" alt="Chalkboard"><br><b>Chalkboard</b><br><sub>Teaching a thing properly, from the start.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/atlas.webp" alt="Atlas"><br><b>Atlas</b><br><sub>Places, routes and how things spread.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/voxel.webp" alt="Block world"><br><b>Block world</b><br><sub>Counting, building, seeing how big a thing is.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/cobalt.webp" alt="Cobalt paper"><br><b>Cobalt paper</b><br><sub>Clear offers, services, clean explainers.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/redline.webp" alt="Red pen"><br><b>Red pen</b><br><sub>Reading a document together and marking what matters.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/clay.webp" alt="Soft clay"><br><b>Soft clay</b><br><sub>Kind little stories with round corners.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/kiln.webp" alt="Kiln"><br><b>Kiln</b><br><sub>Big energy, one colour, sun on the wall.</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/looks/cosmos.webp" alt="Deep space"><br><b>Deep space</b><br><sub>Very big ideas and very big numbers.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/notebook.webp" alt="Ruled notebook"><br><b>Ruled notebook</b><br><sub>Working something out, one line at a time.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/signal.webp" alt="Live signal"><br><b>Live signal</b><br><sub>News about a product, live or cancelled.</sub></td>
+<td width="25%" valign="top"><img src="Previews/looks/ink.webp" alt="Dark fable"><br><b>Dark fable</b><br><sub>Myths, warnings and other bedtime stories.</sub></td>
+</tr>
+</table>
+
+<details>
+<summary>And some more of them</summary>
 
 <table>
 <tr>
@@ -109,6 +155,63 @@ Got the Sloosh connector in the same chat? Then it can make the pictures and cli
 <td width="25%" valign="top"><img src="Previews/looks/fireside.webp" alt="Fireside"><br><b>Fireside</b><br><sub>You talking, with the screen as proof.</sub></td>
 </tr>
 </table>
+
+</details>
+
+## 48 ways to tell it
+
+<table>
+<tr>
+<td width="25%" valign="top"><img src="Previews/stories/weak-link.webp" alt="The Weak Link"><br><b>The Weak Link</b><br><sub>One part goes, the rest follow</sub></td>
+<td width="25%" valign="top"><img src="Previews/stories/one-long-zoom.webp" alt="One Long Zoom"><br><b>One Long Zoom</b><br><sub>Far away, down to the spot</sub></td>
+<td width="25%" valign="top"><img src="Previews/stories/one-big-place.webp" alt="One Big Place"><br><b>One Big Place</b><br><sub>Tour one drawn place</sub></td>
+<td width="25%" valign="top"><img src="Previews/stories/this-or-that.webp" alt="This Or That"><br><b>This Or That</b><br><sub>Two choices, one moving needle</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/stories/storybook-stage.webp" alt="Storybook stage"><br><b>Storybook stage</b><br><sub>Paper people on an open book</sub></td>
+<td width="25%" valign="top"><img src="Previews/stories/countdown-map.webp" alt="Countdown map"><br><b>Countdown map</b><br><sub>Fly to each one, last to first</sub></td>
+<td width="25%" valign="top"><img src="Previews/stories/cracked-clay.webp" alt="Cracked Clay"><br><b>Cracked Clay</b><br><sub>Plain shell, something inside</sub></td>
+<td width="25%" valign="top"><img src="Previews/stories/side-slice.webp" alt="Side Slice"><br><b>Side Slice</b><br><sub>One full turn, sliced open</sub></td>
+</tr>
+</table>
+
+## 28 ads and launches
+
+<table>
+<tr>
+<td width="25%" valign="top"><img src="Previews/films/opening-credits.webp" alt="Opening credits"><br><b>Opening credits</b><br><sub>Your story as a title sequence</sub></td>
+<td width="25%" valign="top"><img src="Previews/films/one-lamp.webp" alt="One lamp, one object"><br><b>One lamp, one object</b><br><sub>Light walks around it slowly</sub></td>
+<td width="25%" valign="top"><img src="Previews/films/pocket-world.webp" alt="Pocket world"><br><b>Pocket world</b><br><sub>One walk through every part</sub></td>
+<td width="25%" valign="top"><img src="Previews/films/tiny-rescue.webp" alt="Tiny rescue"><br><b>Tiny rescue</b><br><sub>Problem, tap, phew</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/films/knob-and-needle.webp" alt="Knob and needle"><br><b>Knob and needle</b><br><sub>Change one thing, see it react</sub></td>
+<td width="25%" valign="top"><img src="Previews/films/room-that-grows.webp" alt="Room that grows"><br><b>Room that grows</b><br><sub>A cramped model opens right up</sub></td>
+<td width="25%" valign="top"><img src="Previews/films/crossed-out-excuse.webp" alt="Crossed-out excuse"><br><b>Crossed-out excuse</b><br><sub>One line, struck and rewritten</sub></td>
+<td width="25%" valign="top"><img src="Previews/films/mark-on-everything.webp" alt="Mark on everything"><br><b>Mark on everything</b><br><sub>One little shape goes places</sub></td>
+</tr>
+</table>
+
+The stories and ads were studied shot by shot from films in the [Refs Video](https://refs.video) library, then written up in our own words. Every recipe links to the films it came from. [See them all](Styles).
+
+## 22 ways to write what you said
+
+<table>
+<tr>
+<td width="25%" valign="top"><img src="Previews/captions/skew.webp" alt="Hot slant"><br><b>Hot slant</b><br><sub>One big slanted word a line</sub></td>
+<td width="25%" valign="top"><img src="Previews/captions/cobalt.webp" alt="Big and small"><br><b>Big and small</b><br><sub>Tight stack, the key word tall</sub></td>
+<td width="25%" valign="top"><img src="Previews/captions/bigword.webp" alt="The one word"><br><b>The one word</b><br><sub>Thin line, then one huge word</sub></td>
+<td width="25%" valign="top"><img src="Previews/captions/marker.webp" alt="Marker word"><br><b>Marker word</b><br><sub>A calm line, one word scribbled</sub></td>
+</tr>
+<tr>
+<td width="25%" valign="top"><img src="Previews/captions/goldword.webp" alt="Gold hero"><br><b>Gold hero</b><br><sub>Small, big in gold, small</sub></td>
+<td width="25%" valign="top"><img src="Previews/captions/mint.webp" alt="Mint card"><br><b>Mint card</b><br><sub>Soft card, key words in black</sub></td>
+<td width="25%" valign="top"><img src="Previews/captions/script.webp" alt="Gold script"><br><b>Gold script</b><br><sub>One word in proper handwriting</sub></td>
+<td width="25%" valign="top"><img src="Previews/captions/label.webp" alt="Paper label"><br><b>Paper label</b><br><sub>A strip of paper with your words</sub></td>
+</tr>
+</table>
+
+Several of these, and a good part of the music and small sounds, started in [AI Video Library](https://github.com/Aaryan6/ai-video-library) by Aaryan6.
 
 ## Ten ways to be a talking head
 
@@ -167,7 +270,7 @@ There's more: `--type agentic` (that's Motion Video), `--type immersive --credit
 | [`App/Cut`](App/Cut) | The film maker, the agent desk and the window. Start here |
 | [`Film`](Film) | The looks and scenes, drawn by the Mac's own web view |
 | [`Draw`](Draw) | The Quick Edit looks again, in Rust, drawn on the graphics chip. That's the quick part |
-| [`Styles`](Styles) | Talking heads and channels, one small file each |
+| [`Styles`](Styles) | Stories, ads, talking heads and channels, one small file each |
 | [`Previews`](Previews) | The moving thumbnails |
 | [`Mascot`](Mascot) | The gibbon, in clay and in ASCII |
 | [`docs/show`](docs/show) | Mock-ups as PNG, GIF and MP4, and a social card. Free to use. [How they're drawn](tools/show/README.md) |

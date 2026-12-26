@@ -1,0 +1,118 @@
+{
+ "id": "room-that-grows",
+ "group": "films",
+ "name": "Room that grows",
+ "line": "A cramped model opens right up",
+ "pace": "slow",
+ "shot": 7.5,
+ "best": "Something was tight, limited or crowded and now there's space.",
+ "grammar": [
+  "Measured across three films of 15 to 30 s: 2 to 4 shots, 4 to 6 cuts a minute, 7.5 s a shot on average.",
+  "Build one small room as a tabletop model, seen from above at about 35 degrees. The camera stays put; the walls do the moving.",
+  "Add three things the person said they had to fit in, one at a time, until the floor is full. Done by 47% of the film.",
+  "Then stop the voice for 4 to 7 s while the walls slide out and the floor grows, all in one shot.",
+  "Keep one lamp or chair on the same spot before and after, so the new size can be measured against it.",
+  "Show one new thing happening in the open space before any line about the benefit."
+ ],
+ "stage": {
+  "speaker": "The voice narrates and then goes quiet for the opening move. The face is a framed picture on the model's back wall, or the recorded screen is, and it grows with the room. It's lit like part of the set.",
+  "captions": "None on the model while it moves. One line at the end, 7% of frame height.",
+  "graphics": "One clay or painted wood model with walls, floor and three to six props. Things slide, fold and settle, and nothing pops into being.",
+  "colour": "Grey-blue while it's cramped, warm cream and green once it opens. The shared lamp stays one bright colour.",
+  "wide": "Model centred with 25% empty space either side, which is where the walls will go.",
+  "tall": "The room starts as a narrow tower and opens downwards into two or three floors."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.15,
+   "job": "small room",
+   "cut": "The model with one person-sized prop inside",
+   "in": "tiny settle in the first second",
+   "out": "hold",
+   "sound": "none"
+  },
+  {
+   "from": 0.15,
+   "to": 0.45,
+   "job": "fill it",
+   "cut": "Three demands arrive, each named by the voice",
+   "in": "each is lowered into place",
+   "out": "last one barely fits",
+   "sound": "wooden block tapped in"
+  },
+  {
+   "from": 0.45,
+   "to": 0.5,
+   "job": "stuck",
+   "cut": "Nothing can move, voice stops",
+   "in": "half a second of stillness",
+   "out": "a wall trembles",
+   "sound": "none"
+  },
+  {
+   "from": 0.5,
+   "to": 0.7,
+   "job": "open",
+   "cut": "Walls slide out, floor unrolls, props spread apart",
+   "in": "one linked move",
+   "out": "last wall settles",
+   "sound": "wooden drawer running open"
+  },
+  {
+   "from": 0.7,
+   "to": 0.86,
+   "job": "live in it",
+   "cut": "One new activity in the middle of the space",
+   "in": "prop starts moving",
+   "out": "hold on it",
+   "sound": "soft ball bounce"
+  },
+  {
+   "from": 0.86,
+   "to": 1,
+   "job": "line",
+   "cut": "Plain card with one line, small model below it",
+   "in": "straight cut",
+   "out": "hold still",
+   "sound": "felt piano note"
+  }
+ ],
+ "sound": "A light toy-like bed that drops to almost nothing while the room opens.",
+ "avoid": [
+  "Turning the camera during the change",
+  "Talking over the opening move",
+  "A prettier room with nothing new going on in it"
+ ],
+ "look": "clay",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-1524",
+   "refs": "https://refs.video/v/yt-or4P0p_ojkM",
+   "measured": {
+    "seconds": 15,
+    "shots": 2,
+    "cuts_per_min": 4
+   }
+  },
+  {
+   "ref": "REF-1435",
+   "refs": "https://refs.video/v/yt-WLkbFQfBr5g",
+   "measured": {
+    "seconds": 15,
+    "shots": 2,
+    "cuts_per_min": 4
+   }
+  },
+  {
+   "ref": "REF-1365",
+   "refs": "https://refs.video/v/yt-GFM_3D8GdXs",
+   "measured": {
+    "seconds": 30,
+    "shots": 4,
+    "cuts_per_min": 6
+   }
+  }
+ ]
+}

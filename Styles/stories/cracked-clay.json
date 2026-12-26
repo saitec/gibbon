@@ -1,0 +1,113 @@
+{
+ "id": "cracked-clay",
+ "group": "stories",
+ "name": "Cracked Clay",
+ "line": "Plain shell, something inside",
+ "pace": "fast",
+ "shot": 1.04,
+ "best": "True stories with a hidden truth: what a thing, a job or a person turned out to be underneath.",
+ "grammar": [
+  "Measured on a 74 s fable: 70 shots, median 1.04 s, none over 2.1 s, 67 hard cuts, 209 words a minute, camera locked in 49 shots.",
+  "Model everything in clay with thumb marks left in. Move it on twos, about 12 pictures a second, and never smooth it.",
+  "Cut in threes: small wide, very close detail, face reacting. About one second each, on the end of a phrase.",
+  "Plant one clue that doesn't fit early on, then hold back. A crack at 17%, a glint at 35%, the shell coming off at 37%.",
+  "Give the shell coming off the longest shot of the film, 2 s. Pieces drop off one by one, then cut to the bits on the floor.",
+  "Two thirds in, change to a new pale set and tell it again about the viewer, with one small bright prop that means the hidden thing."
+ ],
+ "stage": {
+  "speaker": "The voice is the storyteller. The real face appears twice, on a tiny screen inside the set: once when the story is said to be true, once for the last line. Screen recordings play on that same little screen, close enough to read.",
+  "captions": "Two to six words in one or two centred lines at 75 to 80% down, fat yellow serif with a dark edge, cap height 2.5 to 3% of frame height, changed on the phrase.",
+  "graphics": "One clay object with a shell and something bright inside, one or two clay people with big worried eyes, cloth, rope, crumbs, a torch.",
+  "colour": "Terracotta against teal for the story. Sage and peach for the second half. Shiny gold is saved for what was hidden.",
+  "wide": "Object on the left, faces enter from the right, shallow focus on a deep set.",
+  "tall": "One subject per picture, filling 70% of the height, caption low."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "nothing special",
+   "cut": "A brush on clay, then the whole object, then somebody finds it oddly heavy",
+   "in": "very close, hands moving",
+   "out": "hard cut",
+   "sound": "brush on clay"
+  },
+  {
+   "from": 0.1,
+   "to": 0.19,
+   "job": "the slip",
+   "cut": "It gets knocked or dropped and a crack opens",
+   "in": "quick wide",
+   "out": "close on the crack",
+   "sound": "dry crack"
+  },
+  {
+   "from": 0.19,
+   "to": 0.35,
+   "job": "left alone",
+   "cut": "Covered for the night, then a torch finds a glint",
+   "in": "light drops to blue",
+   "out": "torch stops on the crack",
+   "sound": "rain on cloth"
+  },
+  {
+   "from": 0.35,
+   "to": 0.46,
+   "job": "off comes the shell",
+   "cut": "Piece by piece, then what was under it all along",
+   "in": "hand enters",
+   "out": "crumbs on the floor",
+   "sound": "clay bits on tile"
+  },
+  {
+   "from": 0.46,
+   "to": 0.66,
+   "job": "why it was hidden",
+   "cut": "Back in time: who covered it, and what from",
+   "in": "0.25 s dissolve",
+   "out": "set goes dark",
+   "sound": "wooden door bar"
+  },
+  {
+   "from": 0.66,
+   "to": 0.87,
+   "job": "now you",
+   "cut": "New pale set, a clay person covering up their own bright thing",
+   "in": "hard cut, new colours",
+   "out": "the last bright patch goes",
+   "sound": "thumb squashing clay"
+  },
+  {
+   "from": 0.87,
+   "to": 1,
+   "job": "find the crack",
+   "cut": "A mirror, a small gap, the bright bit still there, then the speaker",
+   "in": "close on a hand",
+   "out": "face lifts, hard stop",
+   "sound": "one piano note"
+  }
+ ],
+ "sound": "Felt piano and bowed glass, very sparse. Small handmade sounds in the gaps between words.",
+ "avoid": [
+  "Smooth computer motion",
+  "Showing the inside before the crack",
+  "Passing off a fable as history: only tell what the speaker says is true",
+  "Sacred figures as props"
+ ],
+ "look": "clay",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "ig-DdpkQ8PMKCL",
+   "title": "The golden Buddha under clay",
+   "by": "@clayrified_",
+   "source": "https://www.instagram.com/reel/DdpkQ8PMKCL/",
+   "refs": "https://refs.video/channels/clayrified",
+   "measured": {
+    "seconds": 73.93,
+    "shots": 70,
+    "wpm": 209
+   }
+  }
+ ]
+}

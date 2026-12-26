@@ -1,0 +1,122 @@
+{
+ "id": "knob-and-needle",
+ "group": "films",
+ "name": "Knob and needle",
+ "line": "Change one thing, see it react",
+ "pace": "medium",
+ "shot": 1.9,
+ "best": "You found out that one setting, habit or choice changes everything after it.",
+ "grammar": [
+  "Measured on three demos of 30.9 to 38.6 s: 1 to 5 shots, 0 to 7.8 cuts a minute. The clearest one never cuts but has 18 changes in 34.8 s, so something reacts about every 1.9 s.",
+  "Control on the left, result on the right, both on screen the whole time and never swapped.",
+  "Show a result inside the first second, before anyone explains the control.",
+  "Move one control at a time. It moves first, the result follows 0.2 s later, then both hold for at least 1 s.",
+  "Repeat with three different settings, each giving a result that looks obviously different.",
+  "End on the best setting, with the control and the result both lit and everything else dimmed to 30%."
+ ],
+ "stage": {
+  "speaker": "Voice calls out each change just before it happens. If the recording shows real settings being changed, use it as the result side. The face sits in a small card above the control, 16% of frame width, and is hidden on tall films until the end.",
+  "captions": "Two fixed labels: the control's name and the result's name. The setting in use is shown in words, or as a number only if it was said.",
+  "graphics": "One big knob, slider or switch, one drawn line joining it to the result, one result that moves.",
+  "colour": "Warm black with lime for whatever is active right now. Everything waiting is dull grey.",
+  "wide": "Control in the left 32%, result in the right 60%, line between them.",
+  "tall": "Result in the top 58%, control below it within thumb reach."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "it reacts",
+   "cut": "The result jumps once on its own",
+   "in": "moving inside the first second",
+   "out": "settle",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.25,
+   "job": "meet the knob",
+   "cut": "The control lights up and turns a little, the result follows",
+   "in": "line draws from knob to result",
+   "out": "hold",
+   "sound": "knob clicking round"
+  },
+  {
+   "from": 0.25,
+   "to": 0.42,
+   "job": "too little",
+   "cut": "Control at its lowest, weak result",
+   "in": "knob turns before the voice ends",
+   "out": "hold 1 s",
+   "sound": "dull thud"
+  },
+  {
+   "from": 0.42,
+   "to": 0.58,
+   "job": "too much",
+   "cut": "Control at its highest, result breaks or overflows",
+   "in": "same move the other way",
+   "out": "hold 1 s",
+   "sound": "spring overstretching"
+  },
+  {
+   "from": 0.58,
+   "to": 0.76,
+   "job": "just right",
+   "cut": "Small careful moves until the result is steady",
+   "in": "three small steps",
+   "out": "line stays lit",
+   "sound": "ratchet, slow"
+  },
+  {
+   "from": 0.76,
+   "to": 0.9,
+   "job": "for real",
+   "cut": "The recorded screen or the face, showing it in real life",
+   "in": "result side becomes the recording",
+   "out": "cut on the finished result",
+   "sound": "none"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "both lit",
+   "cut": "Control and result only, dimmed surroundings",
+   "in": "fade the rest down",
+   "out": "hold still",
+   "sound": "one clear marimba note"
+  }
+ ],
+ "sound": "Dry and close, like sitting at a workbench. Very light pulse underneath.",
+ "avoid": [
+  "Two controls moving together",
+  "Showing the result and hiding what caused it",
+  "Made-up readings on the dial"
+ ],
+ "look": "signal",
+ "depth": "flat",
+ "references": [
+  {
+   "id": "2053275774900416880",
+   "measured": {
+    "seconds": 34.8,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "id": "2103786580838420912",
+   "measured": {
+    "shots": 5,
+    "cuts_per_min": 7.8
+   }
+  },
+  {
+   "id": "2086800825217606073",
+   "measured": {
+    "shots": 3,
+    "cuts_per_min": 3.1
+   }
+  }
+ ]
+}

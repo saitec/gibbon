@@ -1,0 +1,113 @@
+{
+ "id": "sliced-open",
+ "group": "films",
+ "name": "Sliced open",
+ "line": "Cut it open, follow one thing",
+ "pace": "slow",
+ "shot": 5,
+ "best": "There's a process with an input and an output and nobody ever sees the middle.",
+ "grammar": [
+  "Measured on films of 10, 31 and 55 s: 1 to 3 shots, 0 to 3.9 cuts a minute. Inside the shot a new stage shows up every 2 to 10 s, so plan about 5 s a stage.",
+  "Show the whole object for no more than 10% of the film, then slice the front off or slide the shell away in one move.",
+  "Pick one thing to follow, such as a glowing ball for a message or an order. It enters from the left and always travels right.",
+  "Never turn the camera past 20 degrees once the object is open. The way in and the way out must stay on the same sides.",
+  "Change the followed thing at each stage: colour, shape or size. By the end it must look clearly different from how it went in.",
+  "Hold the before and after versions together for the last 10%."
+ ],
+ "stage": {
+  "speaker": "The source films have no voice. Here the voice names each stage as the ball reaches it. The recorded screen is a panel set into the last chamber, showing the real output. Face only as a small card before the shell opens.",
+  "captions": "One label per chamber, 1 to 3 words on a thin leader line, 4.5% of frame height. Gone once the ball leaves.",
+  "graphics": "A solid 3D block or machine with two to four open chambers, matte shell, one bright ball. It's a picture of the process, so never pass it off as real hardware.",
+  "colour": "Neutral grey studio and grey shell. The input is orange and the output is blue; nothing else gets colour.",
+  "wide": "Object spans 80% of the width, travel from left to right.",
+  "tall": "Stand the object upright and let the thing drop from top to bottom."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "whole thing",
+   "cut": "The closed object, turning slightly",
+   "in": "slow drift in",
+   "out": "shell starts to part",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.22,
+   "job": "open",
+   "cut": "The front slides off to show the chambers",
+   "in": "shell moves out in one piece",
+   "out": "stop facing the way in",
+   "sound": "metal latch"
+  },
+  {
+   "from": 0.22,
+   "to": 0.4,
+   "job": "goes in",
+   "cut": "The orange ball enters and is named",
+   "in": "rolls in from the edge",
+   "out": "follow it across",
+   "sound": "steel ball on metal"
+  },
+  {
+   "from": 0.4,
+   "to": 0.66,
+   "job": "gets changed",
+   "cut": "Two or three chambers, each doing one visible thing",
+   "in": "ball stops in each chamber",
+   "out": "moves on when the voice does",
+   "sound": "slow gear clicks"
+  },
+  {
+   "from": 0.66,
+   "to": 0.88,
+   "job": "comes out",
+   "cut": "The changed thing leaves on the far side, beside the real screen result",
+   "in": "colour turns to blue",
+   "out": "roll to a stop",
+   "sound": "glass marble in a dish"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "before and after",
+   "cut": "Input and output side by side, object closed behind them",
+   "in": "shell slides back",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "Low room hum or a held synth note. Every other sound comes from a part you can see moving.",
+ "avoid": [
+  "Swapping the direction of travel",
+  "A spinning object with nothing changing inside",
+  "Too many parts pulled out to follow"
+ ],
+ "look": "cutaway",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-0932",
+   "refs": "https://refs.video/v/yt-eDZRcRMPzOk",
+   "measured": {
+    "seconds": 55
+   }
+  },
+  {
+   "ref": "REF-1215",
+   "refs": "https://refs.video/v/yt-iBdQYMI_Pa4",
+   "measured": {
+    "seconds": 31
+   }
+  },
+  {
+   "ref": "REF-1059",
+   "refs": "https://refs.video/v/yt-ANNWzARfqkE",
+   "measured": {
+    "seconds": 10,
+    "shots": 1
+   }
+  }
+ ]
+}

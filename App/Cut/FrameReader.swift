@@ -16,7 +16,8 @@ nonisolated final class FrameReader: @unchecked Sendable {
     private var jpegs: [Double: Data] = [:]
     // The Mac has only so many video decoders. When they run out it does not say no, it just never answers.
     private let lock = NSLock()
-    private var live: AVAssetReader?, turn = 0, gaveUp = false
+    private let decoder = DispatchQueue(label: "ai.sloosh.gibbon.decoder", qos: .userInitiated)
+    private var gaveUp = false
     /// How many times a read had to be given up. For the checks.
     nonisolated(unsafe) static var stuck = 0
 
@@ -42,16 +43,17 @@ nonisolated final class FrameReader: @unchecked Sendable {
     }
     deinit { reader?.cancelReading() }
 
-    /// Runs one wait on the decoder, and ends it when no answer comes. From then on this file is read the slower way.
-    private func waiting<T>(_ work: () -> T) -> T {
-        let mine = lock.withLock { live = reader; turn += 1; return turn }
-        DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 4) { [weak self] in
-            guard let self else { return }
-            let late: AVAssetReader? = lock.withLock { guard self.turn == mine, let late = self.live else { return nil }; self.gaveUp = true; Self.stuck += 1; return late }
-            late?.cancelReading()
-        }
-        defer { lock.withLock { live = nil; turn += 1 } }
-        return work()
+    /// The next picture, waited for on a thread of its own. No answer in four seconds and we walk away: "stop" doesn't always wake it.
+    /// From then on this file is read the slower way.
+    private func waiting(_ out: AVAssetReaderTrackOutput) -> CMSampleBuffer? {
+        final class Answer: @unchecked Sendable { var sample: CMSampleBuffer?; let came = DispatchSemaphore(value: 0) }
+        nonisolated(unsafe) let out = out
+        let answer = Answer()
+        decoder.async { answer.sample = out.copyNextSampleBuffer(); answer.came.signal() }
+        if answer.came.wait(timeout: .now() + 4) == .success { return answer.sample }
+        lock.withLock { gaveUp = true; Self.stuck += 1 }
+        reader?.cancelReading()
+        return nil
     }
 
     /// The frame showing at `time`, as a JPEG. Nil when it could not be read.
@@ -112,7 +114,7 @@ nonisolated final class FrameReader: @unchecked Sendable {
         (reader, output, newest, first, ended) = (new, out, time - 1, -1, false)
     }
     private func read() {
-        guard let sample = waiting({ output?.copyNextSampleBuffer() }), let picture = CMSampleBufferGetImageBuffer(sample) else {
+        guard let sample = output.flatMap(waiting), let picture = CMSampleBufferGetImageBuffer(sample) else {
             ended = true
             if first >= 0, let i = kept.lastIndex(where: { $0.at == newest }) { kept[i].until = .infinity }
             return

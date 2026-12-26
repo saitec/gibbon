@@ -1,0 +1,132 @@
+{
+ "id": "pocket-world",
+ "group": "films",
+ "name": "Pocket world",
+ "line": "One walk through every part",
+ "pace": "slow",
+ "shot": 8,
+ "best": "You've got four or five parts to cover and they all belong to one thing.",
+ "grammar": [
+  "Measured on tours of 24.5 to 48.6 s: 1 to 3 shots, 0 to 3.2 cuts a minute. On the 48.6 s one, new places arrive about 8 to 11 s apart, so plan a stop every 8 s.",
+  "The world is finished and already moving on frame one. No title, no loading, no build-up.",
+  "Join all the stops with one path and never leave it. The camera keeps the same height and speed, about one frame width every 3 s, and slows at each stop.",
+  "Keep a tiny map in one corner, 14% of frame width, with a dot showing where we are. It never moves or hides.",
+  "Give each stop its own ground colour and one landmark, so you could tell them apart from a thumbnail.",
+  "Save the oddest looking place for last, and stand still in it for 3 s."
+ ],
+ "stage": {
+  "speaker": "The voice is the guide. The recorded screen stands beside the path as a big billboard at the stop it belongs to. The face is a small badge next to the map, 12% of frame width.",
+  "captions": "A signpost at each stop with 1 to 3 words, built into the world, 6% of frame height when the camera is closest.",
+  "graphics": "One long blocky 3D strip of land with a path, four or five zones, one landmark each and a corner map.",
+  "colour": "Blue sky all the way through. Ground changes by zone: grass, sand, snow, stone, water.",
+  "wide": "Path runs left to right with the camera slightly above it; map top right.",
+  "tall": "Path climbs away from the camera and the next landmark is always visible at the top; map top left."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.08,
+   "job": "already there",
+   "cut": "The world in full view, camera moving along the path",
+   "in": "moving on frame one",
+   "out": "carry on",
+   "sound": "none"
+  },
+  {
+   "from": 0.08,
+   "to": 0.27,
+   "job": "stop one",
+   "cut": "First landmark, sign and one thing happening",
+   "in": "slow down as it nears",
+   "out": "speed up along the path",
+   "sound": "footsteps on gravel"
+  },
+  {
+   "from": 0.27,
+   "to": 0.46,
+   "job": "stop two",
+   "cut": "New ground colour, second landmark, screen on a billboard",
+   "in": "ground changes under the camera",
+   "out": "carry on",
+   "sound": "wooden gate latch"
+  },
+  {
+   "from": 0.46,
+   "to": 0.64,
+   "job": "stop three",
+   "cut": "Third zone, looks very different from the second",
+   "in": "round a bend or over a hill",
+   "out": "carry on",
+   "sound": "small splash"
+  },
+  {
+   "from": 0.64,
+   "to": 0.8,
+   "job": "stop four",
+   "cut": "Fourth zone, map nearly complete",
+   "in": "slow down again",
+   "out": "rise a little",
+   "sound": "snow crunch"
+  },
+  {
+   "from": 0.8,
+   "to": 0.93,
+   "job": "last place",
+   "cut": "The strangest looking zone, landmark in the centre",
+   "in": "path ends here",
+   "out": "camera stops",
+   "sound": "none"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "look back",
+   "cut": "The whole path behind us, all stops visible",
+   "in": "slow lift",
+   "out": "hold still",
+   "sound": "distant bell"
+  }
+ ],
+ "sound": "Outdoor air and a light plucked tune. Each stop gets one sound of its own.",
+ "avoid": [
+  "Jumping between places that aren't joined up",
+  "Signs that cover the landmark",
+  "The same scenery from start to end"
+ ],
+ "look": "voxel",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-0069",
+   "refs": "https://refs.video/v/2103494418477260830",
+   "measured": {
+    "seconds": 48.6,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "id": "1852089772329869436",
+   "measured": {
+    "seconds": 24.533,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "id": "2102566466121797767",
+   "measured": {
+    "seconds": 26.8,
+    "shots": 1
+   }
+  },
+  {
+   "id": "2074283600103571575",
+   "measured": {
+    "seconds": 37.883,
+    "shots": 3,
+    "cuts_per_min": 3.2
+   }
+  }
+ ]
+}

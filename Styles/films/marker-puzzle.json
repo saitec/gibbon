@@ -1,0 +1,120 @@
+{
+ "id": "marker-puzzle",
+ "group": "films",
+ "name": "Marker puzzle",
+ "line": "Two facts that can't both fit",
+ "pace": "fast",
+ "shot": 1.6,
+ "best": "Something you said sounds wrong at first and turns out to be right.",
+ "grammar": [
+  "Measured across seven lessons of 121 to 214 s: 97 to 129 shots each, 29.2 to 47.6 cuts a minute, 200 to 216 words a minute. That's a jump in the drawing about every 1.6 s.",
+  "Draw both sides of the clash in the first 12%, left and right on one page, with the same two or three little icons.",
+  "Each stroke is finished on the word it draws. If the voice is ahead, skip the line drawing in and show it done.",
+  "Try the obvious answer first, then cross it out with one line. Leave the crossed-out version visible.",
+  "Fix the same diagram instead of starting a new one. The missing piece goes on in the second colour, used nowhere else before that moment.",
+  "When the hard part is complete, stop everything for 3 to 4 s so people can read it."
+ ],
+ "stage": {
+  "speaker": "The voice runs quick and close. The face is cut in for about 1 s at the clash and again at the answer, full frame, no effects. A recorded screen can be taped to the page as one of the two facts.",
+  "captions": "Handwritten labels of 1 to 3 words as part of the drawing. No separate subtitles.",
+  "graphics": "Black marker lines drawing themselves, stick people, boxes, arrows, and one paper strip or cutout for the key moment. No drawn hand is needed.",
+  "colour": "White or lined paper, black ink, then one accent held back for the missing piece.",
+  "wide": "Fact one on the left, fact two on the right, the working diagram grows in the middle.",
+  "tall": "Facts stacked top and bottom with the diagram between them."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "clash",
+   "cut": "Two small drawings that disagree, with a question mark between",
+   "in": "first stroke on frame one",
+   "out": "jump to a close crop",
+   "sound": "marker squeak"
+  },
+  {
+   "from": 0.12,
+   "to": 0.3,
+   "job": "obvious try",
+   "cut": "A quick diagram of the easy answer",
+   "in": "strokes land on the words",
+   "out": "one line crosses it out",
+   "sound": "pen cap click"
+  },
+  {
+   "from": 0.3,
+   "to": 0.45,
+   "job": "look closer",
+   "cut": "Same diagram, cropped in, with parts added",
+   "in": "jump closer by 20%",
+   "out": "hold on the gap",
+   "sound": "none"
+  },
+  {
+   "from": 0.45,
+   "to": 0.58,
+   "job": "missing piece",
+   "cut": "The second colour appears and joins the two sides",
+   "in": "paper strip placed by itself",
+   "out": "freeze for 3 s",
+   "sound": "paper strip tearing"
+  },
+  {
+   "from": 0.58,
+   "to": 0.8,
+   "job": "test it",
+   "cut": "A harder case run through the fixed diagram",
+   "in": "small redraws in place",
+   "out": "tick beside it",
+   "sound": "none"
+  },
+  {
+   "from": 0.8,
+   "to": 0.94,
+   "job": "answer",
+   "cut": "Both first drawings, now linked",
+   "in": "jump back to the wide page",
+   "out": "hold",
+   "sound": "knuckle tap on a desk"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "last doodle",
+   "cut": "One small drawing that sums it up",
+   "in": "drawn in four strokes",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Quiet picked guitar or light keys under a fast voice. Pen sounds stay soft and stop when the drawing stops.",
+ "avoid": [
+  "A brand new sketch for each sentence",
+  "Using the second colour early",
+  "Drawings that turn up after the word"
+ ],
+ "look": "notebook",
+ "depth": "flat",
+ "references": [
+  {
+   "ref": "REF-2013",
+   "refs": "https://refs.video/v/yt-XayNKY944lY"
+  },
+  {
+   "ref": "REF-1933",
+   "refs": "https://refs.video/v/yt-LHvR1fRTW8g"
+  },
+  {
+   "ref": "REF-2094",
+   "refs": "https://refs.video/v/yt-_bcfxty39Cw"
+  },
+  {
+   "ref": "REF-1656",
+   "refs": "https://refs.video/v/yt-0iJZ_QGMLD0"
+  },
+  {
+   "ref": "REF-2093",
+   "refs": "https://refs.video/v/yt-dAaHHGHuy1c"
+  }
+ ]
+}

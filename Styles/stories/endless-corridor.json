@@ -1,0 +1,41 @@
+{
+ "id": "endless-corridor",
+ "group": "stories",
+ "name": "Endless corridor",
+ "line": "Walk past bigger and bigger",
+ "pace": "medium",
+ "shot": 1.6,
+ "best": "A number is too big to feel, and you want to walk people up to it from one.",
+ "grammar": [
+  "Measured on a 7 minute film: 111 segments, middle length 1.6 s, but 94 of the 110 joins have no visible cut. It's one long camera move with stops.",
+  "Start tight on a card for a single unit, then pull back in steps (move, hold, move, hold) for about 13 s until that card is a tenth of its first size.",
+  "Each amount is a solid block with a pale card at its foot: number first, then the noun, then one short note. Build the block from that many real pieces while you can, and wrap it in a picture of the thing after that.",
+  "Move sideways along the row and a little forward. The last block must still be on the left when the next one fills the right.",
+  "Keep a running total top left at 8 to 11% of frame height, ticking up while the camera travels and stopping when it stops.",
+  "At the turn, empty the hall: dip to 2% light, then one lone symbol or word on black, with nothing beside it."
+ ],
+ "stage": {
+  "speaker": "The voice leads the walk. The speaker's cutout stands next to the first card as the number one, life size, and stays there, so every pull back makes them smaller. Screen recordings are the front face of a block. Their full frame face returns once, in the empty hall.",
+  "captions": "No running captions. Card text only: number at 10% cap height, noun and note at 4 to 7%. Running total top left.",
+  "graphics": "Cubes, tiled walls and stacked slabs in one row on a dark floor, pale cards tilted about 10 degrees to the camera, soft light on the current block, the rest falling into black.",
+  "colour": "Near black hall, pale cards with dark type, colour only from the pictures on the blocks. The empty part is black and white.",
+  "wide": "Current block on the right two thirds, older ones receding left, total top left, card bottom centre.",
+  "tall": "The row runs away from the camera instead of sideways: current block in the middle, older ones smaller above and behind it, card across the bottom fifth."
+ },
+ "beats": [
+  {"from": 0, "to": 0.05, "job": "one", "cut": "Tight on the speaker beside a card for one unit", "in": "close, slightly tilted", "out": "quick pull back in 8 frames", "sound": "light switch"},
+  {"from": 0.05, "to": 0.15, "job": "learn the rule", "cut": "Stepped pull back past the first few small blocks", "in": "no cut", "out": "camera settles", "sound": "stone set on stone"},
+  {"from": 0.15, "to": 0.45, "job": "things you know", "cut": "Travel along the row, a stop of 1 to 5 s at each block, total ticking up", "in": "no cut, camera moves on", "out": "next block covers the frame edge", "sound": "mechanical counter ticks"},
+  {"from": 0.45, "to": 0.7, "job": "walls", "cut": "Blocks taller than the frame, passed faster, first ones now specks", "in": "2 frame flash at the biggest jump", "out": "camera slows to a stop", "sound": "deep room thud"},
+  {"from": 0.7, "to": 0.78, "job": "look back", "cut": "Turn round: the whole row in one view with the speaker as a dot at the start", "in": "slow turn", "out": "lights drop to 2%", "sound": "none"},
+  {"from": 0.78, "to": 0.92, "job": "empty hall", "cut": "One symbol or one short word on black, quarter of the frame high; the speaker says what it means", "in": "grows from a point", "out": "hold", "sound": "single low bell"},
+  {"from": 0.92, "to": 1, "job": "back to one", "cut": "The first card again, same framing as the opening", "in": "fade up from black", "out": "slow fade", "sound": "none"}
+ ],
+ "sound": "A low electronic hum that gets thicker as the blocks grow, then drops to almost nothing in the empty hall.",
+ "avoid": ["Amounts the person didn't say or show", "Cutting where the camera could walk", "Losing sight of the block before", "Cards too small to read"],
+ "look": "stage",
+ "depth": "solid",
+ "references": [
+  {"id": "yt-RJS3Z2DYEO4", "title": "Beyond Infinity Number Comparison", "by": "Reigarw Comparisons", "source": "https://www.youtube.com/watch?v=RJS3Z2DYEO4", "refs": "https://refs.video/channels/reigarw-comparisons", "measured": {"seconds": 419.98, "shots": 111}}
+ ]
+}

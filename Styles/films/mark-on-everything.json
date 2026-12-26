@@ -1,0 +1,127 @@
+{
+ "id": "mark-on-everything",
+ "group": "films",
+ "name": "Mark on everything",
+ "line": "One little shape goes places",
+ "pace": "fast",
+ "shot": 1.78,
+ "best": "You're introducing a name, a project or an idea that fits in one simple shape.",
+ "grammar": [
+  "Measured across four films of 16 to 20 s: 7 to 14 shots, 22.5 to 39 cuts a minute. The most watched runs 33.8, so about 1.78 s a shot.",
+  "Start with one dot, line or square and build the full shape from it within 2 to 5 s. Every piece on screen ends up in the shape.",
+  "Show it finished, alone and still, for a full second before it goes anywhere.",
+  "Then put it in three or four very different places, such as a sign, a screen, a cap or a wall, at half a second to 1.5 s each.",
+  "The shape's proportions never change. Only the colour, the material and what it's on do.",
+  "Hold the last place for 3 to 3.5 s with the name readable beside it."
+ ],
+ "stage": {
+  "speaker": "The source films have no speech and run short. Here the voice says what the thing is while the shape gets built. The recorded screen is one of the places the shape lands. The face gets one shot, with the shape as a small sticker in the corner.",
+  "captions": "The name once it's built and again at the end, 9% of frame height. No other words.",
+  "graphics": "The person's own mark if they gave one, or a plain geometric shape that stands for the idea. Flat drawing first, then simple 3D objects wearing it.",
+  "colour": "Two flat colours and white, swapping jobs at each cut.",
+  "wide": "Shape centred, taking 45% of the height, objects cropped large.",
+  "tall": "Shape at 40% down, name under it, objects filling the width."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "first piece",
+   "cut": "One dot or line on flat colour, already moving",
+   "in": "moving on frame one",
+   "out": "splits into parts",
+   "sound": "small wooden click"
+  },
+  {
+   "from": 0.12,
+   "to": 0.3,
+   "job": "build it",
+   "cut": "The parts slide and turn into the finished shape",
+   "in": "each part goes straight to its place",
+   "out": "stops dead",
+   "sound": "brass piece set down"
+  },
+  {
+   "from": 0.3,
+   "to": 0.4,
+   "job": "meet it",
+   "cut": "Finished shape alone, name appears beside it",
+   "in": "name slides 3% and stops",
+   "out": "hold 1 s",
+   "sound": "none"
+  },
+  {
+   "from": 0.4,
+   "to": 0.58,
+   "job": "try it on",
+   "cut": "Colour, outline and solid versions in quick cuts",
+   "in": "straight cuts, same position",
+   "out": "last one turns solid",
+   "sound": "stapler"
+  },
+  {
+   "from": 0.58,
+   "to": 0.76,
+   "job": "out there",
+   "cut": "On an object, then on the recorded screen",
+   "in": "straight cut",
+   "out": "straight cut",
+   "sound": "sticker rubbed flat"
+  },
+  {
+   "from": 0.76,
+   "to": 0.84,
+   "job": "person",
+   "cut": "The face, saying what it's for, with the small shape beside it",
+   "in": "straight cut",
+   "out": "straight cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.84,
+   "to": 1,
+   "job": "home",
+   "cut": "The best place for it, large, with the name",
+   "in": "slow drift in",
+   "out": "hold 3 s",
+   "sound": "bright chord on keys"
+  }
+ ],
+ "sound": "A short beat with a clear count. Cuts sit on it, and the voice sits on top.",
+ "avoid": [
+  "Taking it places before people know the shape",
+  "Stretching the shape to fit",
+  "A last shot too short to read the name"
+ ],
+ "look": "blocks",
+ "depth": "mix",
+ "references": [
+  {
+   "ref": "REF-0332",
+   "refs": "https://refs.video/v/1975920588372771249",
+   "measured": {
+    "shots": 10,
+    "cuts_per_min": 33.8
+   }
+  },
+  {
+   "ref": "REF-0378",
+   "refs": "https://refs.video/v/1995495003062448621",
+   "measured": {
+    "shots": 14,
+    "cuts_per_min": 39
+   }
+  },
+  {
+   "ref": "REF-0402",
+   "refs": "https://refs.video/v/2049126632267403351"
+  },
+  {
+   "ref": "REF-0379",
+   "refs": "https://refs.video/v/2003103841898975293",
+   "measured": {
+    "cuts_per_min": 22.5
+   }
+  }
+ ]
+}

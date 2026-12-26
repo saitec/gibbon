@@ -1,0 +1,116 @@
+{
+ "id": "one-shape-changes",
+ "group": "films",
+ "name": "One shape changes",
+ "line": "A single thing keeps becoming",
+ "pace": "slow",
+ "shot": 9,
+ "best": "Your story is about one thing turning into another: an idea, a job, a product.",
+ "grammar": [
+  "Measured on three films of 19.8 to 42.9 s: 1 or 2 shots, 0 to 3 cuts a minute. On the longest, the big changes land around 11, 20 and 29 s, so one new shape about every 9 s.",
+  "One object, dead centre, half the frame height. It's readable on frame one and starts changing within 3 s.",
+  "Change the outline each time, not only the colour. If two shapes would cast the same shadow, pick another one.",
+  "Each change takes 1.5 to 2.5 s, then the new shape holds for at least 4 s while the voice explains it.",
+  "Keep the material and light the same all the way through, so people believe it's still the same thing.",
+  "For the last 25%, move in close enough to see what it's made of, or let it fold back into the first shape."
+ ],
+ "stage": {
+  "speaker": "The voice drives it, with a change starting on the word it stands for. The face comes in only for the final line, small and centred where the object was. The recorded screen can be one of the shapes: a flat sheet that curls up.",
+  "captions": "One word per shape, 5% of frame height, well below the object. It leaves before the next change begins.",
+  "graphics": "One 3D form made of many small pieces, or one solid that bends. Nothing else in the frame.",
+  "colour": "Near black with one pale light, and a single accent that moves from the edge to the core as the film goes on.",
+  "wide": "Object in the middle third with both sides left empty.",
+  "tall": "Object at 42% down, the word at 78% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.07,
+   "job": "first shape",
+   "cut": "The starting form, lit from one side",
+   "in": "already on screen",
+   "out": "a corner begins to lift",
+   "sound": "none"
+  },
+  {
+   "from": 0.07,
+   "to": 0.3,
+   "job": "second shape",
+   "cut": "It becomes the next thing the voice names",
+   "in": "pieces slide along the surface",
+   "out": "hold 4 s",
+   "sound": "glass beads shifting"
+  },
+  {
+   "from": 0.3,
+   "to": 0.52,
+   "job": "third shape",
+   "cut": "A clearly different outline, with depth",
+   "in": "folds through its own centre",
+   "out": "hold 4 s",
+   "sound": "rope pulled tight"
+  },
+  {
+   "from": 0.52,
+   "to": 0.74,
+   "job": "fourth shape",
+   "cut": "The most surprising one, camera still",
+   "in": "turns inside out",
+   "out": "hold 4 s",
+   "sound": "ice cracking softly"
+  },
+  {
+   "from": 0.74,
+   "to": 0.92,
+   "job": "look closer",
+   "cut": "Camera moves in until single pieces are visible",
+   "in": "one slow push",
+   "out": "stop",
+   "sound": "none"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "rest",
+   "cut": "First or last shape alone, with the closing line",
+   "in": "pieces settle",
+   "out": "hold still",
+   "sound": "low bell"
+  }
+ ],
+ "sound": "One long low note that shifts pitch slightly with each shape. Quiet textures only as pieces really move.",
+ "avoid": [
+  "Cutting during a change",
+  "Only the colour changing",
+  "Glow so strong the edges vanish"
+ ],
+ "look": "cosmos",
+ "depth": "solid",
+ "references": [
+  {
+   "ref": "REF-2358",
+   "refs": "https://refs.video/v/1798665416375722306",
+   "measured": {
+    "seconds": 34.2,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "id": "1943716076329558181",
+   "measured": {
+    "seconds": 42.883,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  },
+  {
+   "id": "1994242343570989325",
+   "measured": {
+    "seconds": 19.783,
+    "shots": 2,
+    "cuts_per_min": 3
+   }
+  }
+ ]
+}

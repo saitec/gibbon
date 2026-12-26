@@ -1,0 +1,162 @@
+{
+ "id": "what-it-cost",
+ "group": "films",
+ "name": "What it cost",
+ "line": "The cheap way, then the bill",
+ "pace": "medium",
+ "shot": 2.65,
+ "best": "You tried the easy option, it backfired, and there's a better one.",
+ "grammar": [
+  "Measured across twelve films of 42 to 48 s: 14 to 20 shots, 18.6 to 26.2 cuts a minute. The middle runs 22.6, so about 2.65 s a shot.",
+  "Tuck the better option into the background of the first scene, under 10% of the frame, and don't mention it.",
+  "Tell the bad choice as a chain of three or four small things going wrong to one object. Show the object in every shot.",
+  "No totals until the damage is done. The first cost line lands between 46 and 64%.",
+  "The second cost line lands 9 to 11 s later in the same type, same size and same spot, so people compare them without help.",
+  "Use only costs the person said: money, hours or a lost weekend. If they gave no number, write it in words."
+ ],
+ "stage": {
+  "speaker": "The source films are acted dramas. Here the person tells the story in their own voice over drawn scenes, and the face returns, half in shadow, for the moment it went wrong and for the last dry line. The recorded screen is the better option when it's finally shown.",
+  "captions": "Two plain white cost lines, 6% of frame height, low left. Everything else stays off the picture.",
+  "graphics": "Layered dark scenes with one valued object in its own colour, getting more battered each time.",
+  "colour": "Blue-black scenes with the object in crimson. The better option is the only warm light in the picture.",
+  "wide": "Object on the right third, cost lines at the lower left, both in the same place every time.",
+  "tall": "Object at mid height, cost lines at 75% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.12,
+   "job": "quiet start",
+   "cut": "The object, brand new, with the better option small in the background",
+   "in": "slow drift",
+   "out": "straight cut",
+   "sound": "rain on a window"
+  },
+  {
+   "from": 0.12,
+   "to": 0.24,
+   "job": "the choice",
+   "cut": "The cheaper way is picked",
+   "in": "close on the choice",
+   "out": "straight cut",
+   "sound": "coin put on a counter"
+  },
+  {
+   "from": 0.24,
+   "to": 0.46,
+   "job": "it goes wrong",
+   "cut": "Three or four shots, object worse in each",
+   "in": "each cut lands on a small knock",
+   "out": "slow down for the last one",
+   "sound": "strap snapping"
+  },
+  {
+   "from": 0.46,
+   "to": 0.6,
+   "job": "look at it",
+   "cut": "Speaker's face, then the damage, with the first cost line",
+   "in": "line fades up after 1 s of quiet",
+   "out": "hold",
+   "sound": "none"
+  },
+  {
+   "from": 0.6,
+   "to": 0.78,
+   "job": "the other way",
+   "cut": "Back to the first scene, now lit; the real screen and the second cost line",
+   "in": "light comes on",
+   "out": "hold both numbers in mind",
+   "sound": "light switch"
+  },
+  {
+   "from": 0.78,
+   "to": 0.92,
+   "job": "dry line",
+   "cut": "The speaker says what they'd do next time",
+   "in": "straight cut",
+   "out": "leave a pause",
+   "sound": "none"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "rest",
+   "cut": "The object, mended or replaced, on its own",
+   "in": "slow drift",
+   "out": "fade to dark",
+   "sound": "single cello pluck"
+  }
+ ],
+ "sound": "Low strings or sparse piano, nearly still. Small real sounds for each thing that goes wrong.",
+ "avoid": [
+  "Giving away the cheap price early",
+  "Any price the person didn't say",
+  "Making the person look stupid for choosing it"
+ ],
+ "look": "noir",
+ "depth": "layered",
+ "references": [
+  {
+   "ref": "REF-2425",
+   "refs": "https://refs.video/v/yt-4rCXOwu6RVA",
+   "measured": {
+    "seconds": 44,
+    "shots": 20,
+    "cuts_per_min": 26.2
+   }
+  },
+  {
+   "ref": "REF-2608",
+   "refs": "https://refs.video/v/yt-XxDKQcgvZso",
+   "measured": {
+    "shots": 14,
+    "cuts_per_min": 18.6
+   }
+  },
+  {
+   "ref": "REF-2428",
+   "refs": "https://refs.video/v/yt-DiSvb6_msas",
+   "measured": {
+    "seconds": 48,
+    "shots": 19,
+    "cuts_per_min": 22.6
+   }
+  },
+  {
+   "ref": "REF-2424",
+   "refs": "https://refs.video/v/yt-3v2nCQBCxvs"
+  },
+  {
+   "ref": "REF-2524",
+   "refs": "https://refs.video/v/yt-F6CFCARyEv8"
+  },
+  {
+   "ref": "REF-2525",
+   "refs": "https://refs.video/v/yt-PlTF-alOcas"
+  },
+  {
+   "ref": "REF-2700",
+   "refs": "https://refs.video/v/yt-uhmvnMwqCAw"
+  },
+  {
+   "ref": "REF-2526",
+   "refs": "https://refs.video/v/yt-FQC3jnZx8Bs"
+  },
+  {
+   "ref": "REF-2609",
+   "refs": "https://refs.video/v/yt-fo3giSiNj88"
+  },
+  {
+   "ref": "REF-2523",
+   "refs": "https://refs.video/v/yt-W1jZUwA2oAY"
+  },
+  {
+   "ref": "REF-2527",
+   "refs": "https://refs.video/v/yt-W8YidDJaulU"
+  },
+  {
+   "ref": "REF-2522",
+   "refs": "https://refs.video/v/yt-QC_5kTU2L3w"
+  }
+ ]
+}

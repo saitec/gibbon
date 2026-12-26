@@ -24,11 +24,16 @@ extension Sloosh {
 /// The Mac's glass button. `main` is the one thing to press next.
 struct GlassKey: PrimitiveButtonStyle {
     var main = false, tall = false
-    func makeBody(configuration: Configuration) -> some View {
+    @MainActor func makeBody(configuration: Configuration) -> some View {
         let button = Button(role: configuration.role, action: configuration.trigger) {
             configuration.label.font(.system(size: tall ? 15 : 13, weight: .semibold)).lineLimit(1)
         }.controlSize(tall ? .extraLarge : .large)
+        #if DEBUG
+            if main, Sloosh.flat { return AnyView(button.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)) }
+            return AnyView(Group { if main { button.buttonStyle(.glassProminent) } else { button.buttonStyle(.glass) } })
+        #else
         if main { button.buttonStyle(.glassProminent) } else { button.buttonStyle(.glass) }
+        #endif
     }
 }
 
@@ -89,3 +94,17 @@ struct HangingGibbon: View {
         }
     }
 }
+
+extension View {
+    /// The Mac's own glass. A page with glass on it can't be photographed by the page itself, so the pictures for checking a layout (FLAT=1) use plain material.
+    @ViewBuilder func glass(_ shape: some Shape) -> some View {
+        #if DEBUG
+            if Sloosh.flat { background(.regularMaterial, in: shape) } else { glassEffect(.regular, in: shape) }
+        #else
+            glassEffect(.regular, in: shape)
+        #endif
+    }
+}
+#if DEBUG
+    extension Sloosh { static let flat = ProcessInfo.processInfo.environment["FLAT"] != nil }
+#endif

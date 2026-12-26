@@ -85,6 +85,18 @@ enum FilmMaker {
         "button": ["mechanical-lock-heavy", "click-clap-medium"], "end": ["props-book-close", "impact-light-soft"],
     ]
 
+    /// Paper looks sound like paper, playful looks like toys. Whatever a set doesn't have comes from the usual one.
+    private static let sets: [String: [String: [String]]] = [
+        "paper": [
+            "card": ["play-paper-flick", "foley-paper-touch", "play-paper-slide", "foley-card-touch"], "land": ["play-tape-rip", "props-book-close"], "step": ["play-marker", "props-page-turn"],
+            "pile": ["money-notes"], "snap": ["click-clip-firm"], "end": ["props-book-close"],
+        ],
+        "play": [
+            "card": ["play-pop-up", "foley-plastic-touch", "foley-card-touch"], "land": ["impact-light-soft", "play-success"], "step": ["click-clip-soft", "play-ding"], "count": ["play-bling", "money-coin-stack"],
+            "snap": ["click-snap-firm"], "end": ["play-sparkle"],
+        ],
+    ]
+
     static func mix(layout: FilmLayout, take: Take, to url: URL) async throws {
         let whole = AVMutableComposition()
         let length = CMTime(seconds: layout.duration, preferredTimescale: 48_000)
@@ -161,7 +173,7 @@ enum FilmMaker {
         var used = Set<String>()
         var last = -1.0
         for event in layout.events where event.time - last > 0.16 && event.time < layout.duration - 0.3 {
-            guard let name = effects[event.kind]?.first(where: { !used.contains($0) }),
+            guard let name = ((sets[layout.sounds]?[event.kind] ?? []) + (effects[event.kind] ?? [])).first(where: { !used.contains($0) }),
                 let file = Bundle.main.resourceURL?.appendingPathComponent("Sound/\(name).m4a"),
                 let sound = try? await open(file).loadTracks(withMediaType: .audio).first
             else { continue }

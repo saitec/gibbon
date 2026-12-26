@@ -1,0 +1,113 @@
+{
+ "id": "bead-swarm",
+ "group": "stories",
+ "name": "Bead Swarm",
+ "line": "Thousands of beads, one idea",
+ "pace": "slow",
+ "shot": 30.0,
+ "best": "One idea that grows, splits or falls into place, such as a team, a habit or a pile of data.",
+ "grammar": [
+  "Measured on a 30 s film: one single shot, no cuts, locked camera looking down at an angle, a new picture on every one of 30 frames a second.",
+  "Build one shape out of a few thousand small round beads in neat rings and float it over a pale round plate. The plate and the camera never move.",
+  "Open with a steady bob: down for about a second, up for about a second, three times over the first 6 s, almost touching the plate each time. Ease in on the way down, ease out on the way up.",
+  "Then change the shape only when the speaker changes the idea. Start from the middle: it sinks into a bowl, the rim stays, then the rows pull apart until single beads can be seen.",
+  "Colour belongs to the bead, not the place: yellow in the middle, orange, then red at the rim. When the shape turns inside out, the colours show where each bead came from.",
+  "Keep a second shape hidden inside. Show it at about halfway and leave it standing in the middle to the end: that is the point of the talk."
+ ],
+ "stage": {
+  "speaker": "The face sits flat on the plate like a coin at the start, about 45% of frame width, then the beads lift off it and take over. A screen recording lies on the plate the same way and stays readable under the open rows.",
+  "captions": "One short phrase at a time in the empty dark above the beads, 8 to 16% down, cap height 2.5% of frame height, plain medium sans, off-white. No phrase during a big shape change.",
+  "graphics": "Real 3D beads with a small highlight each, soft shadows on the plate and a dim reflection below. Everything sharp, no blur.",
+  "colour": "Near black for about 60% of the frame, pale grey plate, beads from yellow through orange to red. No other colour.",
+  "wide": "Plate in the middle, 55% of the width, phrases to the left at mid height.",
+  "tall": "Plate 92% of the width with its middle at about 55% down, beads between 23 and 60% down, words above."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "who is talking",
+   "cut": "Speaker lies on the plate; beads hover over the top",
+   "in": "beads already bobbing",
+   "out": "beads drop and cover the face",
+   "sound": "a handful of beads settling"
+  },
+  {
+   "from": 0.1,
+   "to": 0.25,
+   "job": "the idea",
+   "cut": "Full flat disc of beads bobs over the plate",
+   "in": "keeps moving",
+   "out": "middle starts to sink",
+   "sound": "one soft glass note"
+  },
+  {
+   "from": 0.25,
+   "to": 0.42,
+   "job": "it bends",
+   "cut": "Middle pulls down into a bowl while the rim holds",
+   "in": "centre first, rim after",
+   "out": "keeps moving",
+   "sound": "none"
+  },
+  {
+   "from": 0.42,
+   "to": 0.55,
+   "job": "it opens",
+   "cut": "Rows spread and single beads can be counted",
+   "in": "outer rows let go first",
+   "out": "keeps moving",
+   "sound": "fine grain ticking"
+  },
+  {
+   "from": 0.55,
+   "to": 0.75,
+   "job": "the inside",
+   "cut": "A small yellow shape stands up in the middle of the bowl",
+   "in": "rises on the key word",
+   "out": "stays",
+   "sound": "low warm bell"
+  },
+  {
+   "from": 0.75,
+   "to": 0.92,
+   "job": "the whole",
+   "cut": "Outer beads swing wide and slow around the still middle",
+   "in": "rows drift apart",
+   "out": "slows",
+   "sound": "none"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "last look",
+   "cut": "All motion eases down with the middle shape clear",
+   "in": "nothing new",
+   "out": "hard stop, no fade",
+   "sound": "a final single bead tap"
+  }
+ ],
+ "sound": "One held airy tone with a few glass notes when the shape changes. No beat and no build-up.",
+ "avoid": [
+  "Loose glitter with no order to it",
+  "Moving the camera",
+  "Changing the shape on a timer when the speaker has not moved on",
+  "Putting words over the beads"
+ ],
+ "look": "render",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "ig-DbT3dhhIj6q",
+   "title": "Bouncing Orb Canopy",
+   "by": "@particlesflow",
+   "source": "https://www.instagram.com/reel/DbT3dhhIj6q/",
+   "refs": "https://refs.video/channels/particlesflow",
+   "measured": {
+    "seconds": 30.02,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  }
+ ]
+}
