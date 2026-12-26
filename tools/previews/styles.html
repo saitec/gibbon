@@ -59,5 +59,6 @@ window.PREVIEWS={
  'bill-wurtz'(){ const L=[[0,'#f7e000','forty','#e6007e',60,50,150],[.42,'#00c2d7','tabs','#fff',330,190,170],[.84,'#ff5ea8','why','#fff200',90,210,190],[1.2,'#2b2bd9','why','#00ffa8',420,30,190],[1.55,'#fff','','#111',0,0,0],[2.1,'#36d95a','one place','#1b1b9e',70,140,148]].map(([a,b,w,c,x,y,z])=>{const e=shot('background:'+b);add(`left:${x}px;top:${y}px;color:${c};font:700 ${z}px 'Times New Roman',serif;white-space:nowrap`,w,e);return [a,e]}),f=L[4][1],s=svg('<path d="M250 330V150h300v180zM250 190h300" fill="#ffd9ec" stroke="#111" stroke-width="7"/><path d="M330 240v14M470 240v14M350 290q50 30 100 0" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/><path d="M280 330l-22 60M520 330l22 60" stroke="#111" stroke-width="8"/>','inset:0;width:800px;height:450px',f);
   return t=>{cut(t,...L);s.style.transform=`rotate(${Math.floor(t*10)%2?6:-6}deg)`}},
 };
-window.start=async id=>{S.innerHTML='';S.style.transform='';const draw=PREVIEWS[id]();await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));window.draw=draw};
+// Newer styles keep their card in a file of its own: cards/<id>.js, which sets PREVIEWS[id].
+window.start=async id=>{if(!PREVIEWS[id])await new Promise((ok,no)=>{const e=document.createElement('script');e.src=`/cards/${id}.js`;e.onload=ok;e.onerror=()=>no(Error('no card for '+id));document.head.append(e)});S.innerHTML='';S.style.transform='';const draw=PREVIEWS[id]();await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));window.draw=draw};
 </script>

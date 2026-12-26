@@ -1,0 +1,38 @@
+// best 1.75
+// He only wants to reach the box. The pencil turns round and rubs out the bridge.
+PREVIEWS['pencil-joke'] = () => {
+  const c = document.createElement('canvas'); c.width = 800; c.height = 450; c.style.cssText = 'position:absolute;left:0;top:0'; S.append(c); const g = c.getContext('2d');
+  const rnd = i => { const v = Math.sin(i * 91.7 + 1) * 4375.5; return v - Math.floor(v) }; let f = 0;
+  const page = document.createElement('canvas'); page.width = 800; page.height = 450; { const p = page.getContext('2d'); p.fillStyle = '#fbfaf5'; p.fillRect(0, 0, 800, 450); for (let i = 0; i < 1500; i++) { p.fillStyle = i % 2 ? '#0000000a' : '#a08a5010'; p.fillRect(rnd(i) * 800, rnd(i + 5e3) * 450, 1 + rnd(i + 9e3) * 9, 1) } p.fillStyle = '#a9c8e6'; for (let y = 40; y < 450; y += 41) p.fillRect(0, y, 800, 2.5); p.fillStyle = '#ee9a9a'; p.fillRect(58, 0, 3, 450) }
+  const pen = (pts, w = 8, q = '#2b2c30', s = 0) => { g.lineCap = g.lineJoin = 'round'; for (const [o, a] of [[0, .92], [1.8, .4]]) { g.globalAlpha = a; g.lineWidth = w * (o ? .6 : 1); g.strokeStyle = q; g.beginPath(); pts.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x + o + (rnd(i + s + f * 13) - .5) * 3, y + o + (rnd(i + s + f * 13 + 70) - .5) * 3)); g.stroke() } g.globalAlpha = 1 };
+  const ring = (x, y, r, n = 14) => [...Array(n + 1)].map((_, i) => [x + Math.cos(i / n * 6.283) * r, y + Math.sin(i / n * 6.283) * r]);
+  const EDGE = [250, 560], Y = 329;
+  const man = (x, y, run, scared, t) => { const s = Math.sin(run), hip = [x, y - 62], neck = [x + 3, y - 118]; pen([hip, neck], 10, '#2b2c30', 1); pen(ring(x + 5, y - 146, 28), 8, '#2b2c30', 9);
+    pen([hip, [x + 22 * s + 8, y - 34], [x + 34 * s, y - 2], [x + 34 * s + 12, y - 2]], 10, '#2b2c30', 2); pen([hip, [x - 22 * s + 8, y - 34], [x - 34 * s, y - 2], [x - 34 * s + 12, y - 2]], 10, '#2b2c30', 3);
+    if (scared) { pen([neck, [x - 34, y - 138], [x - 44, y - 176]], 9, '#2b2c30', 4); pen([neck, [x + 42, y - 136], [x + 54, y - 174]], 9, '#2b2c30', 5); for (const d of [-9, 14]) { g.fillStyle = '#fff'; g.beginPath(); g.arc(x + d, y - 152, 8, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = '#2b2c30'; g.stroke(); g.fillStyle = '#2b2c30'; g.beginPath(); g.arc(x + d + 1, y - 149, 3.6, 0, 7); g.fill() } pen(ring(x + 4, y - 132, 5, 8), 4, '#2b2c30', 6) }
+    else { pen([[x + 3, y - 108], [x - 24 * s + 10, y - 88], [x - 32 * s + 26, y - 92]], 9, '#2b2c30', 4); pen([[x + 3, y - 108], [x + 24 * s + 10, y - 88], [x + 32 * s + 26, y - 96]], 9, '#2b2c30', 5); g.fillStyle = '#2b2c30'; for (const d of [6, 20]) { g.beginPath(); g.arc(x + d, y - 152, 4, 0, 7); g.fill() } pen([[x + 4, y - 138], [x + 13, y - 133], [x + 22, y - 139]], 5, '#2b2c30', 6) } };
+  // a proper pencil lying at angle r, working end at 0,0. rub: eraser first
+  const pencil = (x, y, r, rub) => { g.save(); g.translate(x, y); g.rotate(r); g.save(); g.translate(20, 26); g.fillStyle = '#3a342030'; g.filter = 'blur(7px)'; g.beginPath(); g.roundRect(6, -40, 760, 80, 20); g.fill(); g.restore();
+    const face = (a, b, q, y0 = 44) => { g.fillStyle = q; g.fillRect(a, -y0, b - a, y0 * .62); return 0 }, three = (a, b, q) => { [[-44, 26], [-18, 40], [22, 22]].forEach(([o, h], i) => { g.fillStyle = q[i]; g.fillRect(a, o, b - a, h) }) };
+    if (rub) { const e = g.createLinearGradient(0, -42, 0, 44); e.addColorStop(0, '#ffc3c0'); e.addColorStop(.45, '#f28b8a'); e.addColorStop(1, '#c95f66'); g.fillStyle = e; g.beginPath(); g.roundRect(0, -42, 90, 84, [26, 0, 0, 26]); g.fill(); g.fillStyle = '#8a4a5055'; g.beginPath(); g.roundRect(0, -42, 16, 84, [26, 0, 0, 26]); g.fill();
+      const m = g.createLinearGradient(0, -46, 0, 46); m.addColorStop(0, '#8d9399'); m.addColorStop(.25, '#fff'); m.addColorStop(.5, '#b9bfc6'); m.addColorStop(1, '#5d636b'); g.fillStyle = m; g.fillRect(74, -46, 78, 92); g.fillStyle = '#0003'; for (const q of [84, 96, 130, 142]) g.fillRect(q, -46, 4, 92); three(152, 900, ['#ffd65c', '#f7b21c', '#cf8508']); g.fillStyle = '#fff8'; g.fillRect(152, -36, 748, 5) }
+    else { g.fillStyle = '#f0d3a4'; g.beginPath(); g.moveTo(0, 0); g.lineTo(112, -44); g.lineTo(112, 44); g.fill(); g.fillStyle = '#d9b27c'; g.beginPath(); g.moveTo(0, 0); g.lineTo(112, 22); g.lineTo(112, 44); g.fill(); g.fillStyle = '#26262a'; g.beginPath(); g.moveTo(0, 0); g.lineTo(38, -15); g.lineTo(38, 15); g.fill(); three(110, 900, ['#ffd65c', '#f7b21c', '#cf8508']); g.fillStyle = '#fff8'; g.fillRect(110, -36, 790, 5) }
+    g.restore() };
+  const photo = me(S, 'display:none');
+  return t => {
+    f = Math.floor(t * 3); g.drawImage(page, 0, 0);
+    const rub = cl((t - .75) / .6), falling = Math.max(0, t - 2.05), left = mix(EDGE[1], EDGE[0], rub);
+    // his photo, taped to the page
+    g.save(); g.translate(134, 74); g.rotate(-.07); g.scale(.84, .84); g.fillStyle = '#0002'; g.fillRect(-77, -61, 164, 134); g.fillStyle = '#fff'; g.fillRect(-82, -68, 164, 134); g.fillStyle = '#7fb3e6'; g.fillRect(-73, -59, 146, 116); g.beginPath(); g.rect(-73, -59, 146, 116); g.clip(); g.drawImage(photo, -72, -52, 150, 152); g.restore(); g.save(); g.translate(134, 17); g.rotate(.05); g.fillStyle = '#eadf9fd0'; g.fillRect(-38, -12, 76, 26); g.restore();
+    // ledges, bridge, smears
+    for (const [a, b, d] of [[-10, EDGE[0], 1], [EDGE[1], 810, -1]]) { const e = d > 0 ? b : a; pen([[a, Y], [b, Y]], 9, '#2b2c30', 11); pen([[e, Y], [e - 6 * d, 380], [e + 3 * d, 460]], 9, '#2b2c30', 12); for (let i = 0; i < 5; i++) pen([[e - d * (18 + i * 48), Y + 12], [e - d * (46 + i * 48), Y + 46]], 4, '#2b2c30', 30 + i) }
+    if (rub < 1) { pen([[EDGE[0], Y], [left, Y]], 9, '#2b2c30', 13); pen([[EDGE[0], Y + 24], [left, Y + 24]], 7, '#2b2c30', 14); for (let x = EDGE[0] + 20; x < left; x += 34) pen([[x, Y], [x, Y + 24]], 6, '#2b2c30', x) }
+    g.lineCap = 'round'; for (let i = 0; i < 9; i++) { const x = 262 + i * 34; if (x + 20 > left) { g.strokeStyle = i % 2 ? '#8d8f9640' : '#8d8f9626'; g.lineWidth = 20; g.beginPath(); g.moveTo(x - 10, Y + 24 + rnd(i) * 10); g.lineTo(x + 38, Y - 6 + rnd(i + 4) * 8); g.stroke(); g.fillStyle = '#d98586'; for (let q = 0; q < 3; q++) g.fillRect(x + rnd(i * 3 + q) * 36, Y + 26 + rnd(i * 5 + q) * 40, 8, 4) } }
+    // the want: one box
+    const by = Y - 8; g.fillStyle = '#3f8ff0'; g.globalAlpha = .9; g.fillRect(626, by - 104, 138, 104); g.globalAlpha = .35; g.fillStyle = '#fff'; for (let i = 0; i < 9; i++) g.fillRect(630 + i * 15, by - 102, 4, 100); g.globalAlpha = 1; pen([[626, by - 104], [764, by - 104], [764, by], [626, by], [626, by - 104]], 9, '#2b2c30', 40); pen([[616, by - 106], [630, by - 136], [760, by - 136], [774, by - 106], [616, by - 106]], 9, '#2b2c30', 41); g.fillStyle = '#fff'; g.font = '700 68px "Bradley Hand","Chalkboard SE",Outfit'; g.textAlign = 'center'; g.fillText('1', 695, by - 28);
+    const x = mix(128, 410, cl(t / 1.35)), air = t > 1.35; if (falling < .5) man(x, Y - 6 + falling * falling * 1500 + (air && !falling ? Math.sin(t * 20) * 2 : 0), t * (air ? 24 : 15), t > 1.45, t);
+    // the pencil
+    if (t < 2.2) { const inn = k(t, .3, .4), wob = rub > 0 && rub < 1 ? Math.sin(t * 34) * 18 : 0, away = k(t, 1.35, .35); pencil(mix(mix(720, 548, inn), mix(left + 20, 510, away), rub > 0 ? 1 : 0) + wob, mix(-260, Y - 14, inn) - away * 120, -.95, true) }
+    else { const q = cl((t - 2.35) / .5), n = 'Nope'; g.font = '700 128px "Bradley Hand","Chalkboard SE",Outfit'; g.textAlign = 'left'; g.save(); g.beginPath(); g.rect(280, 100, 330 * q, 220); g.clip(); g.fillStyle = '#ff5f52'; g.strokeStyle = '#ff5f52'; g.lineWidth = 4; g.fillText(n, 284, 266); g.strokeText(n, 284, 266); g.restore(); const o = k(t, 2.88, .3); pencil(mix(290, 610, q) + o * 160, 240 + Math.sin(q * 25) * 34 - o * 260 - (1 - k(t, 2.2, .2)) * 260, -.95, false) }
+  };
+};

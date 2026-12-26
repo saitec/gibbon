@@ -1,0 +1,29 @@
+// best 2.85
+// Pull back from one door to forty. Ask why. Then every door opens on the same warm room.
+PREVIEWS['what-gives'] = () => {
+  const I = '#33263f'; add('inset:0;background:linear-gradient(#4a3a86,#9a5fa6 58%,#f29a86)');
+  const st = svg([...Array(22)].map((_, i) => `<circle cx="${i * 173 % 800}" cy="${i * 61 % 190}" r="2.500" fill="#fff" opacity=".7"/>`).join('') + '<circle cx="716" cy="66" r="34" fill="#fff1cf"/><path d="M0 450V330h60v-40h70v50h60V250h50v200zM800 450V310h-60v-50h-64v80h-50v110z" fill="#5a3f86" opacity=".8"/>');
+  const W = add('left:0;top:0;width:800px;height:450px;transform-origin:0 0'), fx = 116, fw = 568, fy = 66, fh = 72, cw = fw / 9; // 9 columns: 8 doors and the lift
+  const col = i => fx + (i < 4 ? i : i + 1) * cw, body = svg(`<path d="M${fx - 16} 450V${fy - 6}h${fw + 32}v390z" fill="#dcc79c"/><path d="M${fx - 26} ${fy - 20}h${fw + 52}v16h${-fw - 52}z" fill="#c96a54"/><path d="M${fx} ${fy}h${fw}v${fh * 5}h${-fw}z" fill="#f8ebcb"/>` + [0, 1, 2, 3, 4].map(f => `<path d="M${fx} ${fy + f * fh}h${fw}v13h${-fw}z" fill="#c9a877" opacity=".55"/>`).join('') + `<path d="M${fx + 4 * cw} ${fy}h${cw}v${fh * 5}h${-cw}z" fill="#3b3058"/><path d="M${fx + 4.5 * cw} ${fy}v${fh * 5}" stroke="#6d5f92" stroke-width="3"/>`, 'left:0;top:0;width:800px;height:450px;overflow:visible', W);
+  const doors = svg([...Array(40)].map((_, n) => { const f = Math.floor(n / 8), x = col(n % 8) + 12, y = fy + f * fh + 17, w = cw - 24, h = fh - 24; return `<g><rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 4}" fill="#8a4a44"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffd257"/><path d="M${x + 7} ${y + h}v-17l${w / 2 - 7}-13 ${w / 2 - 7} 13v17z" fill="#fff6dc"/><path d="M${x + w / 2 - 4} ${y + h}v-11h8v11z" fill="#e8674f"/><path d="M${x - 8} ${y + h + 7}l8-7h${w}l8 7z" fill="#ffdf7e" class="l"/><g class="d" style="transform-origin:${x}px ${y}px"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e8674f"/><path d="M${x + 5} ${y + 5}h${w - 10}v14h${10 - w}zM${x + 5} ${y + 24}h${w - 10}v${h - 29}h${10 - w}z" fill="#cf5442"/><circle cx="${x + w - 7}" cy="${y + 23}" r="2.600" fill="#ffe08a"/></g></g>` }).join(''), 'left:0;top:0;width:800px;height:450px;overflow:visible', W), D = [...doors.querySelectorAll('.d')], Lt = [...doors.querySelectorAll('.l')];
+  // railings, floors, lift
+  const lift = add(`left:${fx + 4 * cw + 3}px;top:0;width:${cw - 6}px;height:${fh - 8}px;background:#ffe3a0;border:3px solid #e8674f;border-radius:4px;overflow:hidden`, '', W), m = me(lift, `left:-14px;top:6px;width:80px`);
+  svg([0, 1, 2, 3, 4].map(f => { const y = fy + (f + 1) * fh; let s = `<path d="M${fx - 8} ${y - 6}h${fw + 16}v8h${-fw - 16}z" fill="#b98f62"/>`; for (const [a, b] of [[fx, 4 * cw], [fx + 5 * cw, 4 * cw]]) { s += `<path d="M${a} ${y - 23}h${b}" stroke="#1f8f8c" stroke-width="4"/>`; for (let i = 0; i <= 14; i++) s += `<path d="M${a + i * b / 14} ${y - 23}v18" stroke="#2aa39e" stroke-width="1.800"/>` } return s }).join(''), 'left:0;top:0;width:800px;height:450px;overflow:visible', W);
+  // little people at the doors
+  [[0, 2, '#2f5fa8'], [1, 6, '#e0a52c'], [3, 1, '#5a8a4a'], [4, 7, '#7a4aa0'], [2, 3, '#2f5fa8']].forEach(([f, c, q]) => { const x = col(c) + cw - 4, y = fy + (f + 1) * fh - 6; svg(`<path d="M${x - 9} ${y}v-24q0-10 9-10t9 10v24z" fill="${q}"/><circle cx="${x}" cy="${y - 41}" r="8.500" fill="#7a4a34"/><path d="M${x - 9} ${y - 42}q0-10 9-10t9 10z" fill="${I}"/>`, 'left:0;top:0;width:800px;height:450px;overflow:visible', W) });
+  const num = add(`left:${col(2) + 12}px;top:0;width:40px;text-align:center;font-weight:800;font-size:13px;color:#fff6dc`, '', W);
+  const night = add('inset:0;background:#2b1f5e;mix-blend-mode:multiply');
+  const plant = svg('<g fill="#174f52"><path d="M-60 460Q40 250 10 90Q90 230 60 460z"/><path d="M20 460Q90 280 190 210Q150 340 100 460z"/><path d="M-80 460Q-60 300-120 200Q0 300 10 460z"/></g><path d="M-400 420H1200M-400 470H1200" stroke="#1f8f8c" stroke-width="22"/>', 'inset:0;width:800px;height:450px;overflow:visible;filter:blur(9px)');
+  const who = me(S, 'left:190px;top:178px;width:420px');
+  const lab = add(`left:0;right:0;margin:auto;top:120px;width:max-content;background:#fffaf0;${H}font-size:96px;line-height:1;color:${I};padding:16px 34px 24px;clip-path:polygon(0 4%,22% 0,48% 3%,76% 0,100% 5%,98.500% 50%,100% 96%,71% 100%,44% 96%,18% 100%,1% 95%,1.500% 48%)`), wrap = add('inset:0;filter:drop-shadow(0 12px 12px #0007)'); wrap.append(lab);
+  return t => {
+    // frame: one door (floor 3, door 3) -> whole building -> a little closer for the proof
+    const a = io(t, .35, .65), b = io(t, 1.95, .6), z = mix(mix(5.6, 1.1, a), 1.1, b), x = mix(mix(col(2) + cw * .62, 400, a), 400, b), y = mix(mix(fy + 2.550 * fh, 246, a), 246, b); W.style.transform = `translate(${400 - x * z}px,${225 - y * z}px) scale(${z})`; st.style.transform = `scale(${mix(1.5, 1, a)})`;
+    plant.style.transform = `translate(${mix(-420, 1100, cl((t - .35) / .7))}px,0)`; show(plant, t > .35 && t < 1.05 ? .95 : 0);
+    lift.style.transform = `translateY(${fy + 4 + fh * mix(3.950, 2, io(t, .7, 1.2))}px)`;
+    D.forEach((d, n) => { const f = Math.floor(n / 8), q = io(t, 2 + Math.hypot(n % 8 - 3.5, (f - 2) * 1.3) * .07, .28); d.style.transform = `scaleX(${mix(1, .16, q)})`; Lt[n].style.opacity = q * .9 });
+    show(night, mix(.12, .62, io(t, 1.15, .2)) * (1 - io(t, 2, .2)));
+    who.style.transform = `translateY(${(1 - k(t, 1.2, .3) + io(t, 1.9, .2)) * 300}px)`; show(who, t > 1.2 && t < 2.1 ? 1 : 0);
+    const two = t > 2.5, on = t > 1.2 && t < 2 || two; lab.textContent = two ? 'One room' : 'Why 40 doors?'; const q = k(t, two ? 2.5 : 1.2, .25); show(wrap, on ? cl(q * 2) : 0); lab.style.top = two ? '300px' : '34px'; wrap.style.transform = `rotate(${two ? -3 : 3}deg) scale(${mix(1.3, 1, q)})`;
+  };
+};
