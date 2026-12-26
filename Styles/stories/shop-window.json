@@ -1,0 +1,131 @@
+{
+ "id": "shop-window",
+ "group": "stories",
+ "name": "Shop Window Tale",
+ "line": "One object, many years go by",
+ "pace": "fast",
+ "shot": 1.3,
+ "best": "How a product, habit or idea went from ignored to normal, told around one object.",
+ "grammar": [
+  "Measured on a 79 s wide film: 59 shots, median 1.3 s, longest 2.6 s, 54 hard cuts, 56 shots locked off, about 142 words a minute with speech over 73% of it.",
+  "Open wide on a building, jump to an extreme close view of one object, then shrink it to 40% of its size alone in a beam of light. All inside 4 s.",
+  "Cut on every clause and swap scale each time: room, hand, object, crowd. Never two pictures of the same size in a row.",
+  "Keep the camera still. Move one thing per picture: a hand lifting, a lid opening, a trolley crossing.",
+  "When an idea catches on, cut to a grid of 8 small tiles, 4 by 2, showing the same action by different people. Three or four grids, under 1 s each.",
+  "Near the end, lock the object on its stand and pass see-through scenes over it, five or six in 5 s, so years go by and it stays put."
+ ],
+ "stage": {
+  "speaker": "The real face takes one tile in every grid and the full frame at the objection and at the payoff. Give it the same warm light and thin ink edge as the drawings. A screen recording is the object: stand it in the window on a plinth, first dusty and ignored, later lit.",
+  "captions": "Slanted sentence fragments, one per clause, 4 to 5% of frame height, centred at 84% down with a soft shadow. They change on the cut.",
+  "graphics": "Painted period style drawings with ink edges and matte shadow. Small glints on the object only. Hands, coats, counters, windows.",
+  "colour": "Cold blue grey while nobody cares, coral and gold once they do, black behind the object when it is alone.",
+  "wide": "Object dead centre so it matches from scene to scene. People enter from the sides.",
+  "tall": "Object in the middle third, fragment under it at 72% down, grids become 2 by 4."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "the prize",
+   "cut": "Building, close object, object alone in a beam",
+   "in": "hard cuts, one soft white flash",
+   "out": "hard cut",
+   "sound": "jewel box click"
+  },
+  {
+   "from": 0.05,
+   "to": 0.1,
+   "job": "before",
+   "cut": "Where it came from: a hand, a load, a trolley",
+   "in": "one move per picture",
+   "out": "hard cut",
+   "sound": "sack set down"
+  },
+  {
+   "from": 0.1,
+   "to": 0.24,
+   "job": "nobody cared",
+   "cut": "Dark window, people walking past, the face saying why",
+   "in": "colder light on the cut",
+   "out": "hard cut",
+   "sound": "shop bell"
+  },
+  {
+   "from": 0.24,
+   "to": 0.37,
+   "job": "the plan",
+   "cut": "A table, a handshake, a pencil, the idea in one line",
+   "in": "hard cut into daylight",
+   "out": "hard cut",
+   "sound": "pencil on paper"
+  },
+  {
+   "from": 0.37,
+   "to": 0.5,
+   "job": "the new habit",
+   "cut": "One person does it, then grids of eight",
+   "in": "warm light on the cut",
+   "out": "grids flick by",
+   "sound": "camera shutter"
+  },
+  {
+   "from": 0.5,
+   "to": 0.68,
+   "job": "it spreads",
+   "cut": "Posters, screens, a queue, a counter, all with the object in them",
+   "in": "new setting each clause",
+   "out": "hard cut",
+   "sound": "film projector tick"
+  },
+  {
+   "from": 0.68,
+   "to": 0.86,
+   "job": "what it means",
+   "cut": "Slower: quiet faces and hands around the object",
+   "in": "hold near 1.7 s each",
+   "out": "focus softens over a second",
+   "sound": "none"
+  },
+  {
+   "from": 0.86,
+   "to": 0.97,
+   "job": "years pass",
+   "cut": "Object fixed on its stand while see-through scenes cross it",
+   "in": "no cut, layers fade through",
+   "out": "last layer clears",
+   "sound": "slow clock tick"
+  },
+  {
+   "from": 0.97,
+   "to": 1,
+   "job": "close",
+   "cut": "Object alone, light goes down",
+   "in": "two frame flash",
+   "out": "fade to black",
+   "sound": "none"
+  }
+ ],
+ "sound": "Felt piano and a low bowed note, warmer once people start to care. Never on top of a stressed word.",
+ "avoid": [
+  "Turning the object or moving the camera around it",
+  "Invented adverts, slogans or shop signs",
+  "A grid with fewer than six tiles",
+  "The object shifting even slightly between years"
+ ],
+ "look": "marble",
+ "depth": "layered",
+ "references": [
+  {
+   "id": "ig-DcgHinlgKFO",
+   "title": "How Diamonds Became a Symbol of Forever",
+   "by": "@2511.studio",
+   "source": "https://www.instagram.com/reel/DcgHinlgKFO/",
+   "refs": "https://refs.video/channels/2511-studio",
+   "measured": {
+    "seconds": 79,
+    "shots": 59,
+    "wpm": 142
+   }
+  }
+ ]
+}

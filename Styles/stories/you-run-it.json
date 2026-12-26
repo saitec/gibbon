@@ -1,0 +1,131 @@
+{
+ "id": "you-run-it",
+ "group": "stories",
+ "name": "You Run It",
+ "line": "You own it now, room by room",
+ "pace": "fast",
+ "shot": 1.87,
+ "best": "Explaining how a company, job or tool gets strong, by handing the viewer the keys.",
+ "grammar": [
+  "Measured on a 113 s tall film: 39 shots, median 1.87 s, one 36.8 s shot in the middle, 26 hard cuts, about 187 words a minute with speech over 85% of it.",
+  "Say you, never they. Each thing you own gets its own small toy room, with one big prop and one small figure for size.",
+  "Open with the bad verdict in bad weather, then clear the sky over the same building once the good news lands. Four pictures in 7 s.",
+  "Put one long scene in the middle, about a third of the film, with no cuts. A figure stands on a round stage and each thing named floats in on its own card, joined to the figure by a thin line.",
+  "In that scene only one card is large at a time, beside the head. The others shrink into a fan behind it and stay there.",
+  "Push in slowly on every room, about 10 to 30% bigger by the cut, quickest in the last few frames."
+ ],
+ "stage": {
+  "speaker": "The real face is the figure on the round stage: cut out from the chest up, standing on a short toy body, about 30% of frame height. It also shows up small in the rooms. A screen recording is what sits on the large card, one cropped piece per card.",
+  "captions": "One to four words at a time, white and heavy with a dark edge, 2 to 3% of frame height, centred 69% down. One big number, 9% of frame height, saved for the largest fact that was really said.",
+  "graphics": "Rounded toy sets with thick dark edges: depot, library, lab, desk, race track. Cards with soft corners, thin joining lines, rings of light on the floor.",
+  "colour": "Night violet for the main stage, warm wood and pale teal for the side rooms. One bright colour per card.",
+  "wide": "Stage in the middle, cards fanned to both sides in a half circle, large card to the right of the head.",
+  "tall": "Stage at 80% down, figure above it, fan of cards across the top third, words just over the stage."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.04,
+   "job": "bad news",
+   "cut": "Small building in the rain with the doubt said out loud",
+   "in": "slow push in",
+   "out": "hard cut",
+   "sound": "rain on a tin roof"
+  },
+  {
+   "from": 0.04,
+   "to": 0.07,
+   "job": "good news",
+   "cut": "The proof on a card, then the same building in sunshine",
+   "in": "hard cut, light jumps up",
+   "out": "hard cut",
+   "sound": "light switch"
+  },
+  {
+   "from": 0.07,
+   "to": 0.18,
+   "job": "what you need",
+   "cut": "One prop per room: the missing thing, who sells it, where you make it",
+   "in": "fast 2 frame zoom between rooms",
+   "out": "quick dissolve",
+   "sound": "roller door"
+  },
+  {
+   "from": 0.18,
+   "to": 0.24,
+   "job": "how much",
+   "cut": "A long aisle with one sign counting to a real number",
+   "in": "push down the aisle",
+   "out": "hard cut",
+   "sound": "flip clock digits"
+  },
+  {
+   "from": 0.24,
+   "to": 0.56,
+   "job": "all yours",
+   "cut": "The long stage scene, cards joining one by one",
+   "in": "figure small, then the view closes in",
+   "out": "hard cut on the last card",
+   "sound": "card slotted in"
+  },
+  {
+   "from": 0.56,
+   "to": 0.74,
+   "job": "how far",
+   "cut": "Bedroom to globe to a shelf of phones, small to huge",
+   "in": "hard cut per step",
+   "out": "hard cut",
+   "sound": "globe spun by hand"
+  },
+  {
+   "from": 0.74,
+   "to": 0.88,
+   "job": "look back",
+   "cut": "A desk calendar goes back to a true earlier date, then the things from that day",
+   "in": "slide along one desk",
+   "out": "quick dissolve",
+   "sound": "page torn off"
+  },
+  {
+   "from": 0.88,
+   "to": 0.95,
+   "job": "the finish",
+   "cut": "One odd machine, then a finish line",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.95,
+   "to": 1,
+   "job": "it was you",
+   "cut": "Back to the stage, then the view pulls out of a tablet in a living room",
+   "in": "3 frame zoom out",
+   "out": "stops on the last word",
+   "sound": "none"
+  }
+ ],
+ "sound": "A soft plucky bed with room for quick speech. It thins to one held note in the long stage scene.",
+ "avoid": [
+  "Real company logos the person does not own",
+  "Cutting inside the long stage scene",
+  "Making the viewer own something the person never mentioned",
+  "More than one large card at once"
+ ],
+ "look": "midnight",
+ "depth": "mix",
+ "references": [
+  {
+   "id": "ig-Dfj4y8RvsRU",
+   "title": "How Google will win the AI race?",
+   "by": "@afterhourtheories",
+   "source": "https://www.instagram.com/reel/Dfj4y8RvsRU/",
+   "refs": "https://refs.video/channels/afterhourtheories",
+   "measured": {
+    "seconds": 113,
+    "shots": 39,
+    "wpm": 187
+   }
+  }
+ ]
+}

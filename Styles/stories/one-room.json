@@ -1,0 +1,121 @@
+{
+ "id": "one-room",
+ "group": "stories",
+ "name": "One Small Room",
+ "line": "Big tries, tiny thing works",
+ "pace": "medium",
+ "shot": 1.9,
+ "look": "voxel",
+ "depth": "flat",
+ "best": "A story about trying lots of things before a small one finally worked.",
+ "grammar": [
+  "Measured on a 51.65 s film with no speech: 12 shots, median 1.90 s, but one room holds for 23.69 s while the action changes inside it. Only one true hard cut.",
+  "Build one side-on room from square tiles, like a doll's house with the front off. The stubborn problem sits in the same spot, lower left, about 65% of the width, in every room shot.",
+  "Bring each thing the person tried in from the right edge, let it act for 3 to 4 s, then send it back out. Each new prop is bigger than the last, and the problem does not move.",
+  "Lock the camera during a try. Between places, slide along one long connected set for about 1.5 s so the trip reads as travel and not as a new slide.",
+  "Leave the room once, near the middle, for a bright wide world where the subject runs left to right past three obstacles the person really named. Then return to the exact same room framing.",
+  "Save the only big reaction for the smallest object on screen. Clear everything else away and leave about 1 s of quiet before it lands."
+ ],
+ "stage": {
+  "speaker": "The face take hangs on the room's back wall as a square picture, about 28% of frame width, eyes level with the action. For the hook and the last line it fills the frame.",
+  "captions": "Two to five words on a plain sign above the room, cap height about 4% of frame height. One sign per try, naming it in the person's own words. Off during the quiet second.",
+  "graphics": "Flat round-headed figures in solid colours with no faces, square tiles, chunky props. A screen recording becomes the stubborn object itself: a monitor standing on the room's floor, showing the real clip.",
+  "colour": "Warm brown wall, grey stone floor, dark blue under the floor. Each helper gets one bright flat colour and keeps it. The outside world is pale stone and clear blue.",
+  "wide": "Room fills the full width, problem on the left third, tries enter from the right, face picture in the middle of the wall.",
+  "tall": "Room takes the lower 65%, floor line about 80% down. Face picture and sign sit in the top third."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "hook",
+   "cut": "Track across the room behind a prop that is too big for it, face take reading the first line on the wall",
+   "in": "already moving",
+   "out": "camera settles on the problem",
+   "sound": "wooden prop knocking a door frame"
+  },
+  {
+   "from": 0.06,
+   "to": 0.16,
+   "job": "the problem",
+   "cut": "Hold the room; the stubborn thing sits there while the sign names it",
+   "in": "zoom out over 4 frames",
+   "out": "sign flips over",
+   "sound": "none"
+  },
+  {
+   "from": 0.16,
+   "to": 0.28,
+   "job": "first try",
+   "cut": "A small prop goes to work on the problem, nothing changes",
+   "in": "figure walks in from the right",
+   "out": "figure walks off",
+   "sound": "small bell"
+  },
+  {
+   "from": 0.28,
+   "to": 0.42,
+   "job": "bigger try",
+   "cut": "A larger prop does the same job harder, same framing, same result",
+   "in": "figure drags it in",
+   "out": "prop is left leaning on the wall",
+   "sound": "heavy crate set down"
+  },
+  {
+   "from": 0.42,
+   "to": 0.52,
+   "job": "biggest try",
+   "cut": "The huge prop fills half the room and shakes it by a few pixels",
+   "in": "floor tiles jump once",
+   "out": "4 frame white flash",
+   "sound": "metal pan clang"
+  },
+  {
+   "from": 0.52,
+   "to": 0.74,
+   "job": "the detour",
+   "cut": "Bright outside world; the subject travels past three obstacles that match what was said",
+   "in": "lands from the flash",
+   "out": "slides back into the room",
+   "sound": "feet on stone steps"
+  },
+  {
+   "from": 0.74,
+   "to": 0.88,
+   "job": "quiet",
+   "cut": "Same room, same framing, everyone waits; the face picture carries the line",
+   "in": "zoom in over 6 frames",
+   "out": "stillness for 1 s",
+   "sound": "none"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "the small thing",
+   "cut": "A tiny object drops and the problem finally reacts, then the face take fills the frame for the last line",
+   "in": "hard cut on the drop",
+   "out": "rests on the pose",
+   "sound": "pin on a stone floor"
+  }
+ ],
+ "sound": "Voice up front over a sparse low marimba that thins to almost nothing before the small thing lands. Each try has its own dry sound.",
+ "avoid": [
+  "Moving the problem to a new spot between tries, which breaks the joke",
+  "Showing a failed try the person never mentioned",
+  "Known game blocks or well-known stick figure casts",
+  "Cutting around inside the room"
+ ],
+ "references": [
+  {
+   "id": "yt-ajMW2JGJh2U",
+   "title": "Mission Impossible - An Actual Short",
+   "by": "Alan Becker",
+   "source": "https://www.youtube.com/shorts/ajMW2JGJh2U",
+   "refs": "https://refs.video/channels/alan-becker",
+   "measured": {
+    "seconds": 51.65,
+    "shots": 12
+   }
+  }
+ ]
+}

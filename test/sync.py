@@ -12,11 +12,16 @@ def same(name, a, b):
 
 looks = re.findall(r'\.init\(id: "([a-z]+)", name:', read("App/Cut/Director.swift"))
 same("looks: Director.swift and templates.js", looks, re.findall(r"^  ([a-z]+): \{$", read("Film/templates.js"), re.M))
+said = re.findall(r'\.init\(id: "([a-z]+)", name:', read("App/Cut/Shelves.swift"))
+same("captions: Shelves.swift and captions.js", said, re.findall(r"^  ([a-z]+): \{ name:", read("Film/captions.js"), re.M))
+same("captions: every one has a moving card", said + ["pick"], [f.stem for f in (ROOT / "Previews/captions").glob("*.webp")])
+same("captions: every look names a real one", re.findall(r"^    say: '(\w+)'", read("Film/templates.js"), re.M) + said, said)
+same("music: every look names a real bed", [b for b in re.findall(r"^    bed: '(\w+)'", read("Film/templates.js"), re.M) if not (ROOT / f"Sound/bed-{b}.m4a").exists()], [])
 kinds = re.search(r"case (words[^\n]+)", read("App/Cut/Schema.swift")).group(1).split(", ")
 drawn = re.findall(r"^\s*([a-z]+)\s*\((?:s|own),\s*T", read("Film/film.js"), re.M)
 same("scene kinds: Schema.swift and film.js", kinds, drawn)
 sounds = {f.stem for f in (ROOT / "Sound").glob("*.m4a")}
-for group in ("talking", "channels"):
+for group in ("stories", "films", "talking", "channels"):
     styles = {f.stem: json.loads(f.read_text()) for f in (ROOT / "Styles" / group).glob("*.json")}
     same(f"{group}: every style has a moving card", styles, [f.stem for f in (ROOT / "Previews" / group).glob("*.webp")])
 same("looks: every look has a moving card", looks + ["pick"], [f.stem for f in (ROOT / "Previews/looks").glob("*.webp")])

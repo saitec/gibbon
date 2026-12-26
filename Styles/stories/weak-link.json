@@ -1,0 +1,122 @@
+{
+ "id": "weak-link",
+ "group": "stories",
+ "name": "The Weak Link",
+ "line": "One part goes, the rest follow",
+ "pace": "fast",
+ "shot": 1.17,
+ "look": "dusk",
+ "depth": "layered",
+ "best": "A plan, a launch or a system where one thing quietly depends on another.",
+ "grammar": [
+  "Measured on a 61.01 s film: 44 shots, median 1.17 s, from 0.67 s to 3.93 s, about 185 words a minute with words over 83% of it.",
+  "Start with an ordinary moment for under 2 s, then a warning on an object someone is holding. The narrator names the obvious move and says not to make it.",
+  "Go scene, map, object, scene. Any time the person says one thing needs another, cut to a plan view or a cutaway with thin lines and pill labels, and light the parts in the order they are said.",
+  "When a part fails, cross out its tile and take the light out of everything downstream, one tile per spoken phrase. The next scene has to open on that darkness.",
+  "Lock the backgrounds and move one layer: the figure, the prop or the line. Put a blurred object in front at the bottom edge so flat drawings get some depth.",
+  "Around 80% in, pin up a checklist where everything looks fine. Then slow down, drop the picture close to black and reveal the one thing the list missed."
+ ],
+ "stage": {
+  "speaker": "The face take is the voice on a small screen in the story: a phone or monitor held or standing in the scene, about 35% of frame width. Full frame twice, on the warning and on the last line.",
+  "captions": "Two to five words in heavy condensed capitals, white with a dark edge, one word in amber or red. Cap height 3 to 4.4% of frame height, always 62 to 66% down.",
+  "graphics": "Flat matte scenery, simple round-headed figure with one recognisable hat or jacket, plan-view maps, cutaways, pill labels, a taped-up checklist. A screen recording appears as the warning or as one part in the chain.",
+  "colour": "Soft greens and browns while things are fine, red only for danger, amber for amounts, blue for the thing being protected. Brightness drops as the chain breaks.",
+  "wide": "Scene fills the width, map labels stay inside the middle 70%, captions low centre.",
+  "tall": "Subject between 20 and 58% down, caption band under it, blurred foreground object along the bottom 15%."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.03,
+   "job": "normal",
+   "cut": "Ordinary scene, one figure, everything calm",
+   "in": "already moving",
+   "out": "hard cut",
+   "sound": "spoon in a cup"
+  },
+  {
+   "from": 0.03,
+   "to": 0.06,
+   "job": "the warning",
+   "cut": "Face take on a held phone gives the warning over a red screen",
+   "in": "cut closer",
+   "out": "zoom through over 3 frames",
+   "sound": "phone buzz on wood"
+  },
+  {
+   "from": 0.06,
+   "to": 0.16,
+   "job": "what you have",
+   "cut": "Pull back to a plan view and label each thing that seems to help",
+   "in": "4 frame dissolve",
+   "out": "labels hold for 1 s",
+   "sound": "map pin pressed in"
+  },
+  {
+   "from": 0.16,
+   "to": 0.31,
+   "job": "the wrong move",
+   "cut": "Figure heads for the obvious answer, then colour drains and one word stops it",
+   "in": "six cuts near 1 s each",
+   "out": "plan view shows why",
+   "sound": "engine that will not start"
+  },
+  {
+   "from": 0.31,
+   "to": 0.47,
+   "job": "first link breaks",
+   "cut": "Cutaway of the chain, tiles go dark one at a time",
+   "in": "cut to the cutaway",
+   "out": "last light goes out",
+   "sound": "relay clicking off"
+  },
+  {
+   "from": 0.47,
+   "to": 0.73,
+   "job": "the fix costs",
+   "cut": "The backup works, then a ring on the map shows the new problem it makes",
+   "in": "figure switches it on",
+   "out": "ring reaches the edge of the map",
+   "sound": "dog bark, far off"
+  },
+  {
+   "from": 0.73,
+   "to": 0.89,
+   "job": "all good",
+   "cut": "Locks, ticks and a taped checklist: only items and amounts the person said",
+   "in": "items tick on the words",
+   "out": "hold for 2 s",
+   "sound": "padlock shutting"
+  },
+  {
+   "from": 0.89,
+   "to": 1,
+   "job": "the one it missed",
+   "cut": "Slow, near-dark picture; the missed thing is already inside, then the face take ends it",
+   "in": "brightness falls over 1 s",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Low, close, quick voice over one held dark tone. The tone thins under the diagrams and stops for a breath before the last reveal.",
+ "avoid": [
+  "Made-up counts on the checklist",
+  "A disaster the person did not describe: the danger is their real risk, drawn plainly",
+  "Red used for decoration",
+  "Labels under the caption band"
+ ],
+ "references": [
+  {
+   "ref": "REF-13528",
+   "title": "The Last Farm: Day One",
+   "by": "@stickocalypse_shorts",
+   "source": "https://www.instagram.com/reel/DeZye2XR9ls/",
+   "refs": "https://refs.video/v/ig-DeZye2XR9ls",
+   "measured": {
+    "seconds": 61.01,
+    "shots": 44,
+    "wpm": 185
+   }
+  }
+ ]
+}

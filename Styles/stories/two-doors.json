@@ -1,0 +1,46 @@
+{
+ "id": "two-doors",
+ "group": "stories",
+ "name": "Two doors",
+ "line": "You're there. Now you choose",
+ "pace": "medium",
+ "shot": 2.13,
+ "best": "A real decision you had to make, told so the viewer has to pick before you say what you did.",
+ "grammar": [
+  "Measured on a 98.6 s story: 40 shots, a median of 2.13 s, 32 straight cuts, at 159 words a minute with speech over 77% of the time. 26 of the 40 cameras hold still while something in the room moves.",
+  "Shut the way out inside the first 5 s, so staying put is no longer free. Use a two frame flash on the moment it closes.",
+  "Answer every spoken fact with one object you can read: a sign, a phone, a clock, an empty bench. Wide view first, object second.",
+  "Put the rule on one sheet of paper and stay with it for about 10 s, creeping down and growing 1.3 times. Leave the last line torn off if the person hadn't known it yet.",
+  "Drop the lights when the rule breaks. Go from a grey room to almost black in one cut, then let the only bright thing be the tempting option.",
+  "Finish with two small labels joined by thin lines to two real places in the scene. Keep both up for the last 10 s, ask, and pause before the answer."
+ ],
+ "stage": {
+  "speaker": "Voice leads through the empty place. Their real face comes in close, filling 70% of the width, for the doubt, the moment it goes wrong and the question. They stand between the two doors as a cutout at the end. A screen recording is the phone in hand or the sign on the wall.",
+  "captions": "One to four words, capitals, bold white with a soft dark shadow, centred at 68 to 70% down, cap height near 3% of frame height. Swap on the phrase.",
+  "graphics": "One place in 3D: station, corridor or lobby, with strip lights and a shiny floor. Signs, clock and notice carry only words and times the person gave. Choice labels are small rounded tags with a 1 and a 2.",
+  "colour": "Grey walls and warm paper before the turn, blue black after it. One cold light for door one, crimson for door two.",
+  "wide": "Corridor runs to a point in the middle, door one at the left third, door two at the right third, captions low and centred.",
+  "tall": "Corridor climbs to a point about 40% down, door tags near 16%, captions at 69%."
+ },
+ "beats": [
+  {"from": 0, "to": 0.06, "job": "trapped", "cut": "Small figure in a long empty place as the way out leaves, then the gate shut", "in": "voice starts on frame one", "out": "two frame flash", "sound": "metal gate locking"},
+  {"from": 0.06, "to": 0.24, "job": "what you have", "cut": "Three or four real limits, each as one object or sign, with a wide between", "in": "straight cut on the noun", "out": "straight cut", "sound": "none"},
+  {"from": 0.24, "to": 0.41, "job": "the rule", "cut": "One notice, read slowly from top to torn bottom edge", "in": "short dissolve into the paper", "out": "one jump down to the torn edge", "sound": "paper pinned to a board"},
+  {"from": 0.41, "to": 0.49, "job": "shrug it off", "cut": "Speaker's face close, then a clock filling 65% of the width", "in": "straight cut", "out": "lights drop to near black", "sound": "strip light going out"},
+  {"from": 0.49, "to": 0.71, "job": "the easy way", "cut": "A light far off grows into door one, bright and a bit wrong", "in": "two frames up from black", "out": "straight cut back to the notice", "sound": "sliding door on its rail"},
+  {"from": 0.71, "to": 0.9, "job": "no staying", "cut": "The cost of waiting comes closer behind the speaker, seen only in part", "in": "locked view with one thing moving", "out": "door one starts to close", "sound": "slow shoe on tile"},
+  {"from": 0.9, "to": 0.95, "job": "pick one", "cut": "Both doors tagged, speaker between them, the question asked", "in": "straight cut", "out": "one second with no words", "sound": "none"},
+  {"from": 0.95, "to": 1, "job": "what I did", "cut": "Speaker full frame with their real choice, the other door goes dark. If they never said it, end on the question", "in": "straight cut", "out": "hard stop", "sound": "single clock tick"}
+ ],
+ "sound": "A low airy drone with no beat, close calm voice. The bed drops out for the question.",
+ "avoid": [
+  "A made-up third option",
+  "Written rules the person never mentioned",
+  "Showing the thing in the dark in full"
+ ],
+ "look": "noir",
+ "depth": "solid",
+ "references": [
+  {"id": "ig-DfIjwMcN-XQ", "title": "A Midnight Subway Choice", "by": "@play.malo", "source": "https://www.instagram.com/reel/DfIjwMcN-XQ/", "refs": "https://refs.video/channels/play-malo", "measured": {"seconds": 98.64, "shots": 40, "wpm": 159}}
+ ]
+}

@@ -2,11 +2,11 @@
 
 ## Works today
 
-- One key to record screen or camera, a hand editor, a 23 MB DMG
+- One key to record screen or camera, a hand editor, a 37 MB DMG
 - Quick Edit, Motion Video and Immersive Video, in wide, tall and square
-- After a recording: three choices, 21 templates, a clay gibbon at a cutting desk to wait with, and a link at the end if you want one
-- 163 test cases, from a pulled cable to forty presses in a row
-- 16 looks, 10 talking styles, 8 channels, and any skill file or video you drop in
+- After a recording: three choices, 168 styles, a clay gibbon at a cutting desk to wait with, and a link at the end if you want one
+- 313 test cases, plus 68 that draw every look and caption style twice and compare them. From a pulled cable to forty presses in a row
+- 168 styles with moving cards and a search: 46 looks, 48 stories, 28 ads and launches, 10 talking styles, 8 channels, 22 caption styles, 6 worlds. Plus any skill file or video you drop in
 - Gibbon as an MCP, tested end to end with a stand-in for the chat
 
 ## Needs a human to try it
@@ -17,7 +17,7 @@ These are built. Nobody has done them for real yet.
 - [ ] The same in the ChatGPT Mac app
 - [ ] Record with the real keys and a real camera on a clean Mac, permissions and all
 - [ ] Update a signed build and see that macOS still remembers the permissions
-- [ ] Listen to ten films on good speakers and tune the mix
+- [ ] Listen to ten films on good speakers and tune the mix. The eight newer music tracks and nine small sounds have been measured, not heard
 - [ ] Share a link through your own Cloudflare
 - [ ] Press **Sum it up** on a recording, with Claude Code or Codex signed in
 

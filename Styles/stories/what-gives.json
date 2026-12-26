@@ -1,0 +1,124 @@
+{
+ "id": "what-gives",
+ "group": "stories",
+ "name": "What Gives?",
+ "line": "A true puzzle, then the proof",
+ "pace": "medium",
+ "shot": 1.93,
+ "best": "Something odd that really happened: a strange bug, a weird habit, a number that made no sense.",
+ "grammar": [
+  "Measured on a 74 s tall film: 24 framings, median 1.93 s, but just one hard cut in the whole thing, about 205 words a minute.",
+  "Build one tall drawn set, a building with its front open, and move the frame around it. Each move blends into the next over about 0.4 to 0.8 s.",
+  "Say the odd thing and its exception in the first 10 s while the view pulls back from one door to the whole building.",
+  "Show the rule by counting: a floor sign or counter changes inside the set while the frame follows.",
+  "Ask the question on a paper label at 44% of the film and leave about 12 s before the first answer, with the clue already in view.",
+  "Answer twice. First the short reason on a label, then a slow close look, near a third of the film, where the thing itself proves it."
+ ],
+ "stage": {
+  "speaker": "The real face looks out of a window in the building and is the witness who noticed. It leans in large, about 45% of frame width, when the question is asked. A screen recording is the control panel in the close look, with a drawn hand pointing at the real button or line.",
+  "captions": "No running captions. Paper labels only for the question, the answer and the goodbye: 7% of frame height for the one big word, 2.5 to 3.7% for the rest, in the top quarter.",
+  "graphics": "Flat drawn building with floor signs, stairs and a lift. Small people. Railings and plants pass close to the frame, blurred, during fast moves.",
+  "colour": "Cream walls, teal railings, coral doors, violet evening sky. The clue goes darker, the proof gets the one warm light.",
+  "wide": "Building turned into a long side view, two floors high, and the frame travels sideways. Labels top left.",
+  "tall": "Building stands tall and the frame travels up and down. Labels at 14 to 30% down, off centre."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.14,
+   "job": "odd thing",
+   "cut": "One door, one person, then the whole building as the view pulls back",
+   "in": "close and already moving",
+   "out": "blends into travel",
+   "sound": "lift bell"
+  },
+  {
+   "from": 0.14,
+   "to": 0.29,
+   "job": "the rule",
+   "cut": "Follow the same trip twice, counter changing each time",
+   "in": "frame rides along",
+   "out": "blends on",
+   "sound": "counter clicking over"
+  },
+  {
+   "from": 0.29,
+   "to": 0.44,
+   "job": "the exception",
+   "cut": "The one hard cut: a darker view with the clue sitting in plain sight",
+   "in": "hard cut",
+   "out": "drift outward",
+   "sound": "umbrella shaken"
+  },
+  {
+   "from": 0.44,
+   "to": 0.6,
+   "job": "your guess",
+   "cut": "Whole building, question on a paper label, face in the window",
+   "in": "label lands in 8 frames",
+   "out": "slow move toward the panel",
+   "sound": "none"
+  },
+  {
+   "from": 0.6,
+   "to": 0.7,
+   "job": "short answer",
+   "cut": "Close on the panel, answer label above it",
+   "in": "settles over a second",
+   "out": "no cut, label leaves",
+   "sound": "one button press"
+  },
+  {
+   "from": 0.7,
+   "to": 0.83,
+   "job": "try it",
+   "cut": "The hand tries both ways, number changes each time",
+   "in": "stays on the same view",
+   "out": "slow tilt",
+   "sound": "spring clunk"
+  },
+  {
+   "from": 0.83,
+   "to": 0.92,
+   "job": "the proof",
+   "cut": "The clue from earlier used on the panel, light comes on",
+   "in": "object enters from its own side",
+   "out": "hold a beat",
+   "sound": "bulb hum"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "back home",
+   "cut": "Up through the building to the first door",
+   "in": "frame travels back",
+   "out": "hard stop on the door",
+   "sound": "none"
+  }
+ ],
+ "sound": "A quiet low bed that thins out before each answer. Only the building makes noise.",
+ "avoid": [
+  "A twist the person did not actually tell",
+  "Extra cuts, which break the feeling of one place",
+  "Hiding the clue so nobody could have guessed",
+  "Torn paper all over: labels are for three moments only"
+ ],
+ "look": "dusk",
+ "depth": "layered",
+ "references": [
+  {
+   "ref": "REF-13515",
+   "id": "ig-DfC3SyeIxfi",
+   "title": "The Elevator Riddle",
+   "by": "Grand Detective",
+   "source": "https://www.instagram.com/reel/DfC3SyeIxfi/",
+   "refs": "https://refs.video/v/ig-DfC3SyeIxfi",
+   "measured": {
+    "seconds": 74,
+    "shots": 24,
+    "cuts_per_min": 0.8,
+    "wpm": 205
+   }
+  }
+ ]
+}

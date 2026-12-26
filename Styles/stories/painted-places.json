@@ -1,0 +1,121 @@
+{
+ "id": "painted-places",
+ "group": "stories",
+ "name": "Painted Places",
+ "line": "Small figure, big painted sky",
+ "pace": "slow",
+ "shot": 3.46,
+ "best": "A personal story, a promise or a hard choice, when you want people to feel it more than learn it.",
+ "grammar": [
+  "Measured on a 33.5 s film: 10 painted places, median 3.46 s each, the last one longest at 5.17 s, 8 hard cuts and one hidden join, drawn at 12 pictures a second.",
+  "One place per thought. Pick it for its light: warm wood for the promise, blue dusk or rain for the cost, open pink sky for the relief, a warm path for the end.",
+  "Draw one small plain figure, 10 to 35% of the frame height, always in the lower half. It does one thing per place: walk, sit, wait, lean, wave.",
+  "Lock the camera. Only the figure, the rain or the leaves move, at 12 pictures a second. Allow one shaky shot, drifting 2% and rolling up to 4 degrees, on the worst moment.",
+  "Write the whole thought on screen the moment the place appears: 3 to 9 hand-lettered capitals over one to three lines, at 26 to 38% down. It stays still until the cut.",
+  "Change place only when the speaker starts a new thought. If a pause runs long, stay in the painting and let the figure finish its move."
+ ],
+ "stage": {
+  "speaker": "The voice leads. The face shows once, in the middle, as a soft-edged picture in a window or doorway of the painting, about 30% of the width. A screen recording hangs in a place as a lit window or sign, for one or two places at most.",
+  "captions": "Hand-lettered capitals, off-white, centred, cap height 2 to 3% of frame height. The short thought only, taken from what was said, never the full transcript.",
+  "graphics": "Four layers per place: sky, land, figure, dark foreground such as a trunk or grass. Soft brush edges and light grain. The far layer is blurred about 3 px.",
+  "colour": "Brown and amber to open, slate blue for the low point, coral and plum as it lifts, amber again to close. Average brightness stays near a third.",
+  "wide": "Words upper middle, figure on the lower left or right third, land running past both edges.",
+  "tall": "Words at 26 to 38% down, figure between 55 and 90% down, sky filling the top."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.11,
+   "job": "promise",
+   "cut": "A tiny figure crosses a tall warm place; the first thought is already written above",
+   "in": "starts on the place",
+   "out": "hard cut",
+   "sound": "soft footsteps on leaves"
+  },
+  {
+   "from": 0.11,
+   "to": 0.28,
+   "job": "cost",
+   "cut": "Two darker places, a house at dusk and a cramped room, figure larger in frame",
+   "in": "colour turns cold on the cut",
+   "out": "hard cut",
+   "sound": "a door latch"
+  },
+  {
+   "from": 0.28,
+   "to": 0.35,
+   "job": "low point",
+   "cut": "Rain street, figure close, small camera shake",
+   "in": "camera starts moving",
+   "out": "hard cut",
+   "sound": "light rain"
+  },
+  {
+   "from": 0.35,
+   "to": 0.44,
+   "job": "quiet",
+   "cut": "One figure sitting under something huge, nothing moves",
+   "in": "sudden stillness",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.44,
+   "to": 0.55,
+   "job": "the person",
+   "cut": "The speaker shows inside a window in the painting while the sky warms",
+   "in": "window lights up",
+   "out": "foreground shape passes and hides the join",
+   "sound": "none"
+  },
+  {
+   "from": 0.55,
+   "to": 0.74,
+   "job": "shared time",
+   "cut": "Two wide open places, bright sky, figure moving freely",
+   "in": "hidden join, then hard cut",
+   "out": "hard cut",
+   "sound": "a distant bird"
+  },
+  {
+   "from": 0.74,
+   "to": 0.85,
+   "job": "ready",
+   "cut": "Figure waits by one big tree",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.85,
+   "to": 1,
+   "job": "start again",
+   "cut": "Figure walks away down a warm path with the closing thought above",
+   "in": "hard cut",
+   "out": "holds to the last frame, no fade",
+   "sound": "last piano note"
+  }
+ ],
+ "sound": "Slow felt piano and low strings with no strong beat, about 18 dB under the voice. A few real place sounds.",
+ "avoid": [
+  "Text appearing word by word",
+  "More than one action in a place",
+  "A sad place for every thought, which leaves nowhere to go",
+  "Skeletons, or any figure people know from somewhere"
+ ],
+ "look": "dusk",
+ "depth": "layered",
+ "references": [
+  {
+   "id": "ig-DfhI5mET3CX",
+   "title": "A Hand-Lettered Film About Choosing Love",
+   "by": "@1924us",
+   "source": "https://www.instagram.com/reel/DfhI5mET3CX/",
+   "refs": "https://refs.video/channels/1924us",
+   "measured": {
+    "seconds": 33.5,
+    "shots": 10
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "id": "pencil-joke",
+ "group": "stories",
+ "name": "Naughty Pencil",
+ "line": "The page keeps changing on you",
+ "pace": "medium",
+ "shot": 1.42,
+ "look": "notebook",
+ "depth": "flat",
+ "best": "A chase after something simple that kept going wrong in silly ways.",
+ "grammar": [
+  "Measured on a 1200.04 s film: 129 shots, median 1.42 s, but from 0.25 s to 155.67 s. Long acted scenes hold on one page, then crises arrive as runs of very short shots.",
+  "Show the want and the figure on one ruled page in the first second, with empty paper between them. That gap is the whole story.",
+  "Let a real-looking pencil, bigger than the figure, come in from the top edge and change the rules: draw a door, rub out a bridge, add a lock. Each change is a snag the person really described.",
+  "Keep the page flat and the camera locked for at least 4 s while a rule holds. The joke comes from the drawing changing, so the viewer needs to know where everything was.",
+  "For the crash, run one thick black pencil streak through eight or nine shots of 0.25 to 0.5 s, always leaving one edge and entering at the matching edge of the next.",
+  "After the crash, turn to a clean page with a new pencil colour. Keep the figure and the want the same so the restart is clear."
+ ],
+ "stage": {
+  "speaker": "A small photo-style print of the face take, about 22% of frame width, taped to the top left of the page and still talking. At the crash it goes full frame for one line, then returns to its corner.",
+  "captions": "Hand-drawn titles only, 10 to 14% of frame height for one or two words. Regular captions sit on the bottom ruled lines in pencil lettering, 4% of frame height.",
+  "graphics": "Thin uneven pencil figures, one oversized pencil and rubber, loose scribbles, eraser smears that stay on the page. A screen recording is a sheet taped flat on the page, and the pencil draws arrows and boxes over the real clip.",
+  "colour": "Near-white paper with pale blue rules, graphite black. One crayon colour per page: blue, then coral, then yellow.",
+  "wide": "Figure on the left third, want on the right third, pencil works in the gap between them.",
+  "tall": "Want at the top, figure at the bottom, and the gap runs up the page like a climb."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.04,
+   "job": "the want",
+   "cut": "Figure and goal on one page with a two-word drawn title",
+   "in": "page opens from black in 6 frames",
+   "out": "title is rubbed out",
+   "sound": "rubber on paper"
+  },
+  {
+   "from": 0.04,
+   "to": 0.2,
+   "job": "the run",
+   "cut": "Figure heads for the goal in one held shot",
+   "in": "figure sets off",
+   "out": "it stops at a gap",
+   "sound": "light foot taps"
+  },
+  {
+   "from": 0.2,
+   "to": 0.36,
+   "job": "pencil steps in",
+   "cut": "The pencil draws a way across, and it looks solved",
+   "in": "pencil tip comes in from the top",
+   "out": "line finishes on the last word",
+   "sound": "pencil line on rough paper"
+  },
+  {
+   "from": 0.36,
+   "to": 0.5,
+   "job": "rule change",
+   "cut": "The pencil adds the snag the person named: a lock, a wall, a wrong sign",
+   "in": "cut to a tighter page",
+   "out": "face of the figure, close",
+   "sound": "wood ruler twang"
+  },
+  {
+   "from": 0.5,
+   "to": 0.58,
+   "job": "crash",
+   "cut": "A black streak runs through eight or nine tiny shots and fills the page",
+   "in": "streak starts at the figure",
+   "out": "solid black for 8 frames",
+   "sound": "pencil lead snapping"
+  },
+  {
+   "from": 0.58,
+   "to": 0.64,
+   "job": "one honest line",
+   "cut": "Face take full frame says what went wrong",
+   "in": "cut out of black",
+   "out": "page turn",
+   "sound": "none"
+  },
+  {
+   "from": 0.64,
+   "to": 0.88,
+   "job": "new page",
+   "cut": "Clean sheet, new crayon colour, same figure and goal; this time the fix is drawn",
+   "in": "page lands flat",
+   "out": "figure reaches the goal",
+   "sound": "page turned over"
+  },
+  {
+   "from": 0.88,
+   "to": 1,
+   "job": "last laugh",
+   "cut": "Wide hold on the solved page while the pencil adds one small extra problem or signs off",
+   "in": "camera locked",
+   "out": "stops on a finished drawing",
+   "sound": "pencil laid down"
+  }
+ ],
+ "sound": "Voice up front. Light plucked strings and one small woodwind, which stop dead at the crash.",
+ "avoid": [
+  "A smooth digital line: strokes wobble and vary in weight",
+  "Moving the camera while the page is changing",
+  "A snag the person did not have"
+ ],
+ "references": [
+  {
+   "id": "yt-mH_2iYhZmcE",
+   "title": "Pencilmate Needs A Bathroom!",
+   "by": "Pencilmation",
+   "source": "https://www.youtube.com/watch?v=mH_2iYhZmcE",
+   "refs": "https://refs.video/channels/pencilmation",
+   "measured": {
+    "seconds": 1200.04,
+    "shots": 129
+   }
+  }
+ ]
+}

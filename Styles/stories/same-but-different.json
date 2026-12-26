@@ -1,0 +1,121 @@
+{
+ "id": "same-but-different",
+ "group": "stories",
+ "name": "Same But Different",
+ "line": "Two people, two outcomes, why?",
+ "pace": "medium",
+ "shot": 4.67,
+ "look": "lab",
+ "depth": "flat",
+ "best": "Explaining why something works for one person and not another.",
+ "grammar": [
+  "Measured on a 69.52 s film: 14 shots, median 4.67 s, longest 10.37 s, 212 words a minute with words over 88% of it. Five more cuts happen inside the shots.",
+  "Open on two near-identical figures side by side in one dark setting. One has the problem and the other is fine, so the puzzle reads with the sound off in the first second.",
+  "Cut from the dark scene to a pale empty field at about 7% of the film, right on the word why. That jump in brightness is the start of the explanation.",
+  "Give each reason one shot of 4 to 7 s and one new picture type: dotted paths, then a slice through a surface, then a two-column more and less panel, then a big single symbol.",
+  "Bring the same two figures back at least three times. Change only the thing being explained, so the eye goes straight to the difference.",
+  "After the last reason, stack all the clue symbols round one figure in a ring. Finish on a question with only the options the person gave, held for at least 5 s."
+ ],
+ "stage": {
+  "speaker": "A round picture of the face take, about 24% of frame width, tucked in a top corner during the clues. Full frame for the question and again at the end.",
+  "captions": "One to four words, upper case, swapped on each spoken chunk. Cap height about 1.8% of frame height in tall, 78% down, light text with a dark edge and one coloured word.",
+  "graphics": "Two plain round-headed figures, dotted paths, cross sections, two-column panels, one named label per clue at about twice caption size. A screen recording fits in one column of a more and less panel when it is the evidence.",
+  "colour": "Night blue for the opening scene. Pale grey for the clues with charcoal lines and one mid blue. One warm yellow marks the live clue.",
+  "wide": "The two figures stand at 30% and 70% across. Labels sit above the head they belong to, captions centred low.",
+  "tall": "Figures share the middle band, clue symbol above them in the top third, captions below at 78%."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.07,
+   "job": "the odd pair",
+   "cut": "Two figures in one dark scene, one bothered and one calm",
+   "in": "already going wrong for one of them",
+   "out": "hard cut to a pale field",
+   "sound": "none"
+  },
+  {
+   "from": 0.07,
+   "to": 0.18,
+   "job": "why",
+   "cut": "Face take asks the question, then a circle holds the pair small in the middle",
+   "in": "brightness jumps on the word why",
+   "out": "circle opens out",
+   "sound": "soft marimba note"
+  },
+  {
+   "from": 0.18,
+   "to": 0.27,
+   "job": "clue one",
+   "cut": "Dotted paths run from one figure and barely from the other",
+   "in": "slides across in 9 frames",
+   "out": "label stays, drawing goes",
+   "sound": "felt pen dot"
+  },
+  {
+   "from": 0.27,
+   "to": 0.42,
+   "job": "clue two",
+   "cut": "A slice through the surface shows what differs, then a more and less panel",
+   "in": "cut closer, then pull back",
+   "out": "hard cut",
+   "sound": "small glass tap"
+  },
+  {
+   "from": 0.42,
+   "to": 0.61,
+   "job": "the surprise",
+   "cut": "One big symbol fills the width for the reason nobody expects, then the pair again",
+   "in": "symbol pops from 94% to full size",
+   "out": "drawing continues into the next",
+   "sound": "cork pulled from a bottle"
+  },
+  {
+   "from": 0.61,
+   "to": 0.73,
+   "job": "the exception",
+   "cut": "The special case, with the calm figure now affected too",
+   "in": "hard cut",
+   "out": "figure turns to plain outline",
+   "sound": "none"
+  },
+  {
+   "from": 0.73,
+   "to": 0.85,
+   "job": "all together",
+   "cut": "Every clue symbol sits in a ring round one figure",
+   "in": "symbols place one per spoken word",
+   "out": "ring closes",
+   "sound": "counting beads"
+  },
+  {
+   "from": 0.85,
+   "to": 1,
+   "job": "which one are you",
+   "cut": "Two or three plain cards ask the question, then the full face take gives the last line",
+   "in": "cards land with 3 frames between them",
+   "out": "hard stop",
+   "sound": "card set on a table"
+  }
+ ],
+ "sound": "Almost dry voice, close and quick. A faint held tone at most. Small ticks sit in the gaps between phrases.",
+ "avoid": [
+  "Presenting a guess as science: if the person said maybe, the label says maybe",
+  "Two figures who differ in lots of ways at once",
+  "Adding a clue the person did not give"
+ ],
+ "references": [
+  {
+   "id": "ig-DbSzjOrMv10",
+   "title": "Why Mosquitoes Pick Some People",
+   "by": "Why Explained",
+   "source": "https://www.instagram.com/reel/DbSzjOrMv10/",
+   "refs": "https://refs.video/channels/why-explained1",
+   "measured": {
+    "seconds": 69.52,
+    "shots": 14,
+    "wpm": 212
+   }
+  }
+ ]
+}

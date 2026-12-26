@@ -1,0 +1,46 @@
+{
+ "id": "kind-giant",
+ "group": "stories",
+ "name": "Kind giant",
+ "line": "The scary thing was helping",
+ "pace": "fast",
+ "shot": 0.7,
+ "best": "Something you were scared of or avoided, and then found out it was on your side.",
+ "grammar": [
+  "Measured on a 169 s story: 204 shots, a median of 0.7 s, the longest only 2.8 s, 174 straight cuts, at 245 words a minute. Nearly every phrase gets its own picture.",
+  "Show the big thing next to the small person inside the first second, before the sentence explains it.",
+  "Cut between outside and inside, far and close. Come back to a wide view each time the place changes, so quick cuts never get confusing.",
+  "Give the big thing one clear outline and never redesign it. When the story turns, the same shape does a kind thing and only the light changes.",
+  "Speed up through the panic with 0.3 to 0.6 s views, then slow to about 1.5 s after the turn so faces can react.",
+  "Show the person's reaction first and the thing they see second. Do it again near the end for the next open question, if there really is one."
+ ],
+ "stage": {
+  "speaker": "Their real cutout is the small person in the scene. Stand them 25 to 35% of frame height beside the giant shape, then cut to their full-frame face for every reaction. A screen recording is a lit window in the toy house, then full frame when the detail counts.",
+  "captions": "One word at a time at 70% down, bold sans, white with a dark outline, cap height 4 to 5% of frame height, changed on the spoken word and not on the cut. The word for the fear takes the one accent colour.",
+  "graphics": "Matte toy houses, lawns, halls and doors with rounded edges. The giant stands for the real thing the person named, with a plain label on it if the shape alone doesn't say it.",
+  "colour": "Teal evening outside and amber light in the windows. After the turn the amber spreads over the giant too.",
+  "wide": "Giant on one side filling the full height, speaker small on the other, house between them.",
+  "tall": "Giant fills the top two thirds behind the house, speaker and caption in the lower third."
+ },
+ "beats": [
+  {"from": 0, "to": 0.04, "job": "the fear", "cut": "Giant outside the lit house, speaker in the window, low view up at the giant, both together", "in": "already mid-push", "out": "straight cut", "sound": "one heavy footstep"},
+  {"from": 0.04, "to": 0.13, "job": "how it felt", "cut": "Quick real examples the person gives, one picture each", "in": "straight cut per phrase", "out": "straight cut", "sound": "none"},
+  {"from": 0.13, "to": 0.32, "job": "where it began", "cut": "Slower look back at the first time, one object that stays with the story", "in": "three frame flash", "out": "straight cut on the object", "sound": "toy music box note"},
+  {"from": 0.32, "to": 0.56, "job": "running", "cut": "The person avoiding it: door, hall, stairs, dead end, with the giant always one room behind", "in": "views get shorter", "out": "stops on a blocked door", "sound": "door handle rattle"},
+  {"from": 0.56, "to": 0.69, "job": "the turn", "cut": "The big hand comes down, wide view shows it was holding something back", "in": "close view first, so it looks bad", "out": "hold the wide for 1.5 s or more", "sound": "beam creaking, then still"},
+  {"from": 0.69, "to": 0.8, "job": "new light", "cut": "Speaker full frame, then side by side with the giant, both in amber", "in": "straight cut", "out": "straight cut", "sound": "none"},
+  {"from": 0.8, "to": 0.92, "job": "what it means", "cut": "The earlier examples again, same framing, with the giant now helping", "in": "matches the first version", "out": "straight cut", "sound": "porch light click"},
+  {"from": 0.92, "to": 1, "job": "last look", "cut": "Speaker's face as the last line lands, giant standing guard behind", "in": "slow push", "out": "hard stop", "sound": "none"}
+ ],
+ "sound": "One low synth note and a few piano keys under quick clear speech. Take the bed away completely at the turn.",
+ "avoid": [
+  "Making a real person the monster",
+  "Changing the giant's shape at the turn",
+  "A cliffhanger about something the person never said"
+ ],
+ "look": "dusk",
+ "depth": "solid",
+ "references": [
+  {"id": "tt-7705549791127702798", "title": "The Fear Monster Was Protecting Her", "by": "@laotiefilm", "source": "https://www.tiktok.com/@laotiefilm/video/7705549791127702798", "refs": "https://refs.video/channels/laotiefilm", "measured": {"seconds": 169.13, "shots": 204, "wpm": 245}}
+ ]
+}

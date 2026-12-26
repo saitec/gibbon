@@ -1,0 +1,29 @@
+// best 1.55
+// Everything is locked but the paper. A new wobbly drawing for every word.
+PREVIEWS['little-stage'] = () => {
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
+  let sd = 11; const R = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const bg = mk(800, 450); bg.style.cssText = 'position:absolute;inset:0'; S.append(bg); const q = bg.getContext('2d'); q.fillStyle = '#4a2e1f'; q.fillRect(0, 0, 800, 450);
+  for (let i = 0; i < 5200; i++) { const x = R() * 800, y = R() * 450, a = R() * 6.3, l = 4 + R() * 12; q.strokeStyle = R() > .5 ? '#ffd9a812' : '#1a0c0528'; q.lineWidth = 1.5; q.beginPath(); q.moveTo(x, y); q.quadraticCurveTo(x + l, y + 4, x + Math.cos(a) * l, y + Math.sin(a) * l); q.stroke() }
+  const X = 24, Y = 26, W = 548, Hh = 398; add(`left:${X}px;top:${Y}px;width:${W}px;height:${Hh}px;background:#f7edd6;box-shadow:0 0 0 7px #2c190f,inset 0 0 26px #a8804a59,0 12px 22px #0008`);
+  const pp = mk(W, Hh); pp.style.cssText = `position:absolute;left:${X}px;top:${Y}px;opacity:.5`; S.append(pp); const pq = pp.getContext('2d'); for (let i = 0; i < 1500; i++) { pq.fillStyle = `rgba(120,86,40,${R() * .28})`; pq.fillRect(R() * W, R() * Hh, 1 + R() * 5, 1) }
+  const c = mk(W * 2, Hh * 2); c.style.cssText = `position:absolute;left:${X}px;top:${Y}px;width:${W}px;height:${Hh}px`; S.append(c); const g = c.getContext('2d'); g.scale(2, 2);
+  // face hole and the pill
+  const pill = add('left:598px;top:32px;width:178px;height:66px;border-radius:33px;background:#f7edd6;color:#2c190f;font-weight:800;font-size:40px;line-height:64px;text-align:center;letter-spacing:-.02em', '40 tabs'), hole = add('left:593px;top:134px;width:188px;height:188px;border-radius:50%;overflow:hidden;background:#241309;box-shadow:0 0 0 8px #2c190f'), m = me(hole, 'left:-40px;top:18px;width:268px'); add('left:593px;top:134px;width:188px;height:188px;border-radius:50%;box-shadow:inset 0 10px 18px #000b');
+  add('left:598px;top:352px;width:178px;text-align:center;color:#e9c79a;font-weight:700;font-size:46px;letter-spacing:.02em', 'Part 1');
+  const I = '#1b1512', SAL = '#f58a72'; let n = 0, step = 0;
+  const j = a => { n++; const v = Math.sin(n * 91.7 + step * 47.3) * 43758.5; return (v - Math.floor(v) - .5) * a };
+  const line = (p, w = 6, fill) => { g.beginPath(); const e = p.map(([x, y]) => [x + j(4), y + j(4)]); g.moveTo(...e[0]); for (let i = 1; i < e.length; i++) { const [a, b] = e[i - 1], [x, y] = e[i]; g.quadraticCurveTo((a + x) / 2 + j(6), (b + y) / 2 + j(6), x, y) } if (fill) { g.fillStyle = fill; g.fill() } g.strokeStyle = I; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.stroke() };
+  const circ = (x, y, r, w = 6, fill) => line([...Array(13)].map((_, i) => [x + Math.cos(i * .524) * r, y + Math.sin(i * .524) * r]), w, fill);
+  const tab = (x, y, w, h, r = 0, fill = '#fffaf0', lw = 5) => { g.save(); g.translate(x, y); g.rotate(r); line([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2], [-w / 2, -h / 2]], lw, fill); line([[-w / 2, -h / 2 + h * .27], [w / 2, -h / 2 + h * .27]], lw * .8); g.fillStyle = I; [0, 1].forEach(i => { g.beginPath(); g.arc(-w / 2 + w * (.12 + i * .13), -h / 2 + h * .14, w * .03, 0, 7); g.fill() }); g.restore() };
+  const man = (x, y, s, arms, mood = 0, lean = 0) => { const P = (a, b) => [x + a * s + (-b) * lean * s, y + b * s]; const [hx, hy] = P(0, -150); circ(hx, hy, 32 * s, 6.500, '#fffaf0'); g.fillStyle = I; [-11, 11].forEach(d => { g.beginPath(); g.arc(hx + d * s, hy - 4 * s, 4.200 * s, 0, 7); g.fill() }); if (mood === 2) circ(hx, hy + 13 * s, 7 * s, 4); else line([[hx - 11 * s, hy + (mood ? 15 : 11) * s], [hx, hy + (mood ? 9 : 17) * s], [hx + 11 * s, hy + (mood ? 15 : 11) * s]], 4.500); line([P(0, -118), P(0, -50)], 7); line([P(0, -50), P(-26, 0)], 7); line([P(0, -50), P(26, 0)], 7); arms.forEach(a => line([P(0, -102), P(a[0], a[1]), P(a[2], a[3])], 7)) };
+  const word = (s, y = 376, z = 58, col = I) => { g.save(); g.translate(W / 2, y); g.rotate(-.025 + j(.012)); g.font = `800 ${z}px Outfit`; g.textAlign = 'center'; g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = '#f7edd6'; g.strokeText(s, 0, 0); g.fillStyle = col; g.fillText(s, 0, 0); g.restore() };
+  const floor = () => line([[30, 310], [180, 313], [360, 309], [518, 312]], 5);
+  const D = [
+    [0, () => { floor(); man(170, 308, 1.18, [[40, -112, 92, -132], [-34, -76, -16, -52]]); tab(350, 158, 176, 138); word('ONE') }],
+    [.6, () => { floor(); man(120, 308, 1.1, [[38, -116, 84, -150], [34, -92, 82, -104]], 0, .08); [0, 1, 2].forEach(i => tab(330 + [0, 14, -10][i], 262 - i * 88, 150, 82, [0, .05, -.07][i])); word('MORE') }],
+    [1.15, () => { floor(); const s = step % 2 ? .012 : -.012; g.save(); g.translate(274, 160); g.rotate(s); for (let i = 0; i < 13; i++) { const r = Math.floor(i / 5), k2 = i % 5; tab(74 - 274 + k2 * 99 + r * 40, 134 - 160 - r * 52 + (k2 % 2) * 10, 104, 66, [-.09, .06, -.04, .1, -.06][(i * 3) % 5], i === 7 ? SAL : '#fffaf0') } g.restore(); man(274, 308, .98, [[-46, -118, -62, -168], [46, -118, 62, -168]], 2); line([[222, 176], [208, 196]], 4); line([[330, 178], [344, 196]], 4); word('FORTY', 372, 64) }],
+    [2, () => { for (let i = 0; i < 22; i++) tab(40 + (i * 137) % 480, 300 - ((i * 89) % 74), 92, 60, (i * 1.7) % 2 - 1); g.save(); g.translate(274, 150); g.restore(); word('OOPS', 176, 190, I) }],
+    [2.45, () => { floor(); man(130, 308, 1.18, [[36, -120, 74, -164], [-36, -120, -56, -166]]); line([[240, 310], [240, 170], [368, 66], [496, 170], [496, 310]], 7, SAL); line([[212, 190], [368, 60], [524, 190]], 8); tab(368, 232, 150, 112, 0, '#fffaf0', 6); word('HOME') }]];
+  return t => { let d = D[0]; D.forEach(e => { if (t >= e[0]) d = e }); step = Math.floor(t * 4); n = 0; g.clearRect(0, 0, W, Hh); d[1](); m.style.transform = nod(t) };
+};

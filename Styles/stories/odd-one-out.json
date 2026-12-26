@@ -1,0 +1,41 @@
+{
+ "id": "odd-one-out",
+ "group": "stories",
+ "name": "Odd one out",
+ "line": "A puzzle, a map, then why",
+ "pace": "medium",
+ "shot": 2.1,
+ "best": "You're explaining why something is the way it is, and there's one case that breaks the rule.",
+ "grammar": [
+  "Measured on a 63 s vertical film: 18 shots, middle length 2.1 s, about 185 words a minute, with two long collage passages of 9 to 11 s where the parts move instead of the cut.",
+  "Open on the pattern as a list: flat white shapes stacked down the left, a thin arrow from each, and its label popping in on the right as the word is said.",
+  "Leave one row with no arrow. That gap is the question, and it stays open until the last 20% of the film.",
+  "Go to the cause by travelling over one big map: about two frame widths in the first second, slowing down, with place names painted on the land so they move with it.",
+  "Then switch from map to paper people and objects, two groups facing each other, sliding sideways on their own while the background stays put.",
+  "Bring back the odd one enormous on a hard cut, test it against both groups, then finish on it alone in an empty frame for 2 s."
+ ],
+ "stage": {
+  "speaker": "The speaker is a paper cutout with a printed edge, standing at the bottom edge of the list and of the map like someone giving a tour. Screen recordings go in as printed plates pinned to the map. They're full frame only when the odd one is asked about.",
+  "captions": "Two to four words at a time, about 70% down, cap height 2% of frame height, light type with a soft shadow. Swap by phrase, 2 to 4 frames to fade in.",
+  "graphics": "White silhouettes, thin arrows, paired labels in two colours, land filled with a flat tint per side, painted cut-out figures with a faint ground shadow. Use a real place map only if the story has a real place; otherwise the map is a plan of the parts the person named.",
+  "colour": "Parchment land, cool water, one strong colour for each side of the story. The odd one gets neither, it stays white.",
+  "wide": "List on the left 45%, speaker right. On the map, the speaker shrinks to the lower right corner at 35% height.",
+  "tall": "List fills the middle 60%, speaker's head and shoulders below it, captions between them. Map place names can run up to 8% cap height and tilt with the land."
+ },
+ "beats": [
+  {"from": 0, "to": 0.1, "job": "pattern", "cut": "Push from a wide map to the first shape, then the list stacks up one spoken noun at a time", "in": "already moving on the first word", "out": "list holds", "sound": "ink stamp"},
+  {"from": 0.1, "to": 0.17, "job": "the gap", "cut": "Every row has an arrow except one; the list stops there", "in": "last row fades up", "out": "view lifts off the list", "sound": "single plucked string"},
+  {"from": 0.17, "to": 0.32, "job": "go to the cause", "cut": "Long travel over the map to where it began, two sides tinted", "in": "carries on from the list without a cut", "out": "push into one figure or plate", "sound": "map unfolding"},
+  {"from": 0.32, "to": 0.47, "job": "what changed", "cut": "Pull back to see one side cross into the other, then hard cuts to the people it touched", "in": "quick pull out", "out": "short dissolve of 3 frames", "sound": "wooden gate latch"},
+  {"from": 0.47, "to": 0.8, "job": "two sides", "cut": "Paper groups left and right, the paired words from the list build up between them", "in": "figures slide in separately", "out": "hard cut", "sound": "pencil tick on each pair"},
+  {"from": 0.8, "to": 0.9, "job": "ask again", "cut": "The odd one fills the frame, then sits with one group, then the other", "in": "hard cut at huge size", "out": "push past the groups", "sound": "none"},
+  {"from": 0.9, "to": 1, "job": "plain answer", "cut": "The odd one alone on empty paper with one word", "in": "push in for a quarter second", "out": "stop on the word", "sound": "small brass bell"}
+ ],
+ "sound": "A quiet held string tone with no beat, thinned out under the paired words. Small desk sounds only where something lands.",
+ "avoid": ["A made-up origin story", "Answering the odd one early", "Real borders for a story with no place in it"],
+ "look": "parchment",
+ "depth": "layered",
+ "references": [
+  {"id": "ig-DaA2UeFMcNR", "title": "Why Animal and Meat Names Diverged", "by": "@geoglobe_tales", "source": "https://www.instagram.com/reel/DaA2UeFMcNR/", "refs": "https://refs.video/channels/geoglobe-tales", "measured": {"seconds": 63.27, "shots": 18, "wpm": 185}}
+ ]
+}

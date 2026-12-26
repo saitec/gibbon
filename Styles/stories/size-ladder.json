@@ -1,0 +1,41 @@
+{
+ "id": "size-ladder",
+ "group": "stories",
+ "name": "Size ladder",
+ "line": "Small to huge, on one floor",
+ "pace": "medium",
+ "shot": 4.0,
+ "best": "You're comparing three or more things by one number: price, height, time, users.",
+ "grammar": [
+  "Measured on a 20 minute film: only 13 broad shots, middle length 72.2 s, but the picture inside keeps stepping. In the quickest ranking the next item slides in about every 4 s, at roughly 132 words a minute.",
+  "Stand everything on one floor line at the same scale, smallest first. Work out every height from the one real number, never by eye.",
+  "Say the name, then the value, then one short fact. The name sits top centre at 10 to 14% of frame height; the bracket and value appear only when the number is spoken.",
+  "Move sideways to the next item in 0.4 to 0.9 s, easing at both ends, then hold dead still until its facts are done. Shrink the whole row as it moves if the next one won't fit.",
+  "Keep at least two earlier items in view at 40% brightness, so there's always something to measure against.",
+  "When the thing being measured changes, cut hard, change the background shade and start a new floor line from the smallest again."
+ ],
+ "stage": {
+  "speaker": "The speaker is cut out and stands on the floor line at the left as the first rung, about 30% of frame height, no matter what is beside them. They're a host, not a measurement, so no bracket goes on them. Full frame face only for the opening line and the last one.",
+  "captions": "No running captions. Item name top centre, cap height 10 to 14% of the frame. Value beside the bracket at 5 to 7%. One fact line under the value at 4%.",
+  "graphics": "One floor line, cut-out objects or crops of the real recording standing on it, a thin height bracket with end ticks, small place or type icon beside the value. Screens stand up as tall panels sized by their number.",
+  "colour": "Dark neutral ground, older items dimmed, the current one in full colour with the accent on its bracket only. Each new measure gets a slightly lighter or darker ground.",
+  "wide": "Floor line at 84% down, row runs left to right, current item just right of centre, name across the top.",
+  "tall": "Floor line at 72% down, only two older items kept, name in the top 15%, value beside the bracket, speaker bottom left below the floor line."
+ },
+ "beats": [
+  {"from": 0, "to": 0.08, "job": "show the spread", "cut": "The whole row as dark shapes, tiny to huge, with the category name on top", "in": "starts on the full row, already standing", "out": "pushes in to the smallest one", "sound": "one low piano note"},
+  {"from": 0.08, "to": 0.2, "job": "first rung", "cut": "Speaker beside the smallest item; name, then bracket, then value", "in": "light comes up on that item only", "out": "row slides left", "sound": "wood block tap"},
+  {"from": 0.2, "to": 0.45, "job": "climb", "cut": "One new item about every 4 s, older ones dim and shrink behind it", "in": "slides in from the right in under 0.9 s", "out": "row slides left", "sound": "tape measure click on the value"},
+  {"from": 0.45, "to": 0.52, "job": "change measure", "cut": "New ground shade, new category name, empty floor line", "in": "hard cut", "out": "first item lands", "sound": "none"},
+  {"from": 0.52, "to": 0.78, "job": "climb again", "cut": "The second row, same steps, bigger jumps between items", "in": "slides in from the right", "out": "row shrinks to make room", "sound": "small bell on the largest jump"},
+  {"from": 0.78, "to": 0.92, "job": "the giant", "cut": "The biggest item goes past the top of the frame, then the view pulls back until it fits", "in": "only its base is visible", "out": "holds on the full row", "sound": "heavy block set down"},
+  {"from": 0.92, "to": 1, "job": "point", "cut": "Speaker full frame, says what the gap means, one value left on screen", "in": "hard cut", "out": "hold still for half a second", "sound": "none"}
+ ],
+ "sound": "A jaunty upright piano and bass bed near 117 beats a minute, dipped under the voice, with a dry tap when a value lands.",
+ "avoid": ["Heights that don't match the real numbers", "Two different units on one floor line", "Faces drawn on the objects", "Sliding while a number is being read"],
+ "look": "cutaway",
+ "depth": "layered",
+ "references": [
+  {"id": "yt-p6EfrgOAEE4", "title": "Singing Size Comparisons Across Earth", "by": "KLT", "source": "https://www.youtube.com/watch?v=p6EfrgOAEE4", "refs": "https://refs.video/channels/klt", "measured": {"seconds": 1200.03, "shots": 13, "wpm": 132}}
+ ]
+}

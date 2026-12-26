@@ -1,0 +1,113 @@
+{
+ "id": "rough-polygons",
+ "group": "stories",
+ "name": "Rough Polygons",
+ "line": "Nice wish. Here is the bill.",
+ "pace": "fast",
+ "shot": 2.03,
+ "best": "What-ifs and trade-offs with a dry sense of humour, where a good idea has costs people forget.",
+ "grammar": [
+  "Measured on a 61 s film: 19 shots, median 2.03 s, 16 hard cuts, one 12.8 s shot near the middle, 202 words a minute with the voice over 94% of it.",
+  "Grant the wish in the first line and put a counter over it. Run a second counter beside it that keeps going the wrong way.",
+  "Build everything from few, flat faces with blurry stretched textures, like an early home console. Hard edges, no smoothing, everything in focus.",
+  "One cost per scene. Show it as a dumb literal object first, then what it does to the same character.",
+  "Change the world colour on every hard cut: orange dusk, purple night, black void, flat green field. The character's clothes never change.",
+  "Land on a pile you could count, then undercut the whole thing with one flat, ordinary line."
+ ],
+ "stage": {
+  "speaker": "The real face is pasted flat onto a blocky head for the first 3 s and the last line, with the real mouth moving. The voice carries the rest. Screens from the recording appear at low resolution on chunky monitors in the scene, then once full size so people can read them.",
+  "captions": "Up to six words on one line at 69% down, small bold yellow with a hard dark outline, cap height 2% of frame height. One word may blow up to 7% for half a second.",
+  "graphics": "One blocky character, one literal prop per cost, floating counters pinned to heads, one absurd pile near the end.",
+  "colour": "Skin and clothes stay put. Skies are loud single colours. Captions are acid yellow all the way through.",
+  "wide": "Character on the left third, the prop of the moment on the right two thirds.",
+  "tall": "Character centred from the chest up, prop in front of or beside the head."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "the wish",
+   "cut": "Two blocky heads, two counters, one stops and the other runs on",
+   "in": "starts mid sentence",
+   "out": "hard cut",
+   "sound": "counter beeps"
+  },
+  {
+   "from": 0.05,
+   "to": 0.21,
+   "job": "the rule",
+   "cut": "Close on the character while the deal is explained plainly",
+   "in": "hard cut, new sky",
+   "out": "sideways pan",
+   "sound": "none"
+  },
+  {
+   "from": 0.21,
+   "to": 0.4,
+   "job": "first cost",
+   "cut": "A literal object, then the character using it until it wears out",
+   "in": "hard cut",
+   "out": "push into the damage",
+   "sound": "chewing crunch"
+  },
+  {
+   "from": 0.4,
+   "to": 0.59,
+   "job": "it piles up",
+   "cut": "See through the character as the leftovers collect inside",
+   "in": "hard cut, black world",
+   "out": "pull back and hold",
+   "sound": "marbles in a tin"
+  },
+  {
+   "from": 0.59,
+   "to": 0.8,
+   "job": "one long walk",
+   "cut": "A single long shot as three more costs land on the same body",
+   "in": "hard cut to the feet",
+   "out": "drift up to the face",
+   "sound": "heavy footsteps"
+  },
+  {
+   "from": 0.8,
+   "to": 0.93,
+   "job": "the pile",
+   "cut": "Everything lost or spent, stacked in a field, then pictures dropping away one by one",
+   "in": "hard cut, bright field",
+   "out": "last picture falls",
+   "sound": "plastic clatter"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "never mind",
+   "cut": "Plain street, plain face, one dry line that lets the air out",
+   "in": "hard cut",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "A thin, slightly wrong synth bed that never builds. Cheap crunchy prop sounds, and nothing at all under the last line.",
+ "avoid": [
+  "Smooth shading or soft light",
+  "Real people as the butt of the joke",
+  "Costs stated as fact when the speaker was guessing",
+  "Gore"
+ ],
+ "look": "voxel",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "tt-7678711995499023629",
+   "title": "The Cost of Never Aging",
+   "by": "@lowpolyshorts",
+   "source": "https://www.tiktok.com/@lowpolyshorts/video/7678711995499023629",
+   "refs": "https://refs.video/channels/lowpolyshorts",
+   "measured": {
+    "seconds": 61.13,
+    "shots": 19,
+    "wpm": 202
+   }
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "monument-road",
+ "group": "stories",
+ "name": "Monument road",
+ "line": "Your list as giant statues",
+ "pace": "medium",
+ "shot": 3.2,
+ "best": "A ranked list or a run of milestones that deserves some weight, ending on the biggest one.",
+ "grammar": [
+  "Measured on a 111 s film: 17 shots, middle length 3.2 s, with two unbroken travelling passages of 28 and 22 s doing most of the work. Joins inside the walk don't show.",
+  "Start on a person-sized figure in the dark, and lift the light in two small steps over about 2 s. That figure is the ruler for everything after.",
+  "Turn each point into one statue on a plinth: a single clear object, carved in one material (stone, bronze or steel), standing beside the same road.",
+  "Keep the camera low, near head height, looking three-quarters down the road. The next statue comes in at the frame edge while the earlier ones stay behind it in perspective.",
+  "Put a plaque at each foot that always turns to face the camera: number first, then the name. Cap height at least 4% of frame height.",
+  "End by backing off until the full line fits in one frame, with the largest at the near end and the little figure still there at its foot."
+ ],
+ "stage": {
+  "speaker": "Their cutout is the person-sized figure: they stand on the road at real scale and walk the camera from one plinth to the next, a new cutout pose at each stop. Screen recordings are hung as a tall banner on the plinth. Head and shoulders only, full frame, for the first line.",
+  "captions": "No running captions. Plaques carry number and name. The film's title is laid flat on the road in huge letters, 11 to 14% cap height, and the camera passes over it.",
+  "graphics": "Paved ground with an even grid, a road edge running to the horizon, plinths, statues with real shadows, a parked bike or a lamp post for scale. If there are no true sizes, make every statue the same height and let the order do the talking.",
+  "colour": "Pale stone and white sky, dark plaques with light numbers, one bronze or blue statue kept for the winner.",
+  "wide": "Horizon at 60% down, road from lower left to upper right, current statue on the right third, speaker at its foot.",
+  "tall": "Low camera looking up, one statue fills the height, plaque across the lower fifth, speaker bottom left, the earlier ones small along the road behind."
+ },
+ "beats": [
+  {"from": 0, "to": 0.04, "job": "the ruler", "cut": "Dark frame, the speaker's figure and their height or role on a small plaque", "in": "light lifts in two steps", "out": "dissolve of 22 frames", "sound": "heavy switch thrown"},
+  {"from": 0.04, "to": 0.12, "job": "the promise", "cut": "Camera backs away over the title lying on the road", "in": "slow dissolve", "out": "no cut, camera turns down the road", "sound": "none"},
+  {"from": 0.12, "to": 0.2, "job": "small one, then a jump", "cut": "A knee-high statue, then a far bigger one steps into the frame edge", "in": "camera drops low", "out": "keeps travelling", "sound": "chisel on stone"},
+  {"from": 0.2, "to": 0.65, "job": "walk the row", "cut": "One long walk, a slow-down at each plinth while its point is said, plaque turns to face us", "in": "no cut", "out": "keeps travelling", "sound": "footsteps on gravel"},
+  {"from": 0.65, "to": 0.78, "job": "last climb", "cut": "Only plinth and feet in view, the camera tilts up and up", "in": "slows to walking pace", "out": "stops at the top", "sound": "low bronze bell"},
+  {"from": 0.78, "to": 0.94, "job": "the whole line", "cut": "Wide view of every statue in order, plaques readable on the last three", "in": "backs away smoothly", "out": "light starts to fall", "sound": "none"},
+  {"from": 0.94, "to": 1, "job": "leave", "cut": "Speaker at the foot of the biggest one says the last line", "in": "dissolve", "out": "fade to dark", "sound": "distant birds"}
+ ],
+ "sound": "A steady orchestral bed near 86 beats a minute, thin at the start, full on the walk, quiet again for the last line.",
+ "avoid": ["Statues of real people", "Making something taller because it feels important", "Flying the camera like a drone", "Plaques seen edge-on"],
+ "look": "marble",
+ "depth": "solid",
+ "references": [
+  {"id": "yt-YEPJDkZRdJU", "title": "Statues Growing From Human Scale to 182 Metres", "by": "Real Data", "source": "https://www.youtube.com/watch?v=YEPJDkZRdJU", "refs": "https://refs.video/channels/real-data", "measured": {"seconds": 110.67, "shots": 17}}
+ ]
+}

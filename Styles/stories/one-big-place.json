@@ -1,0 +1,121 @@
+{
+ "id": "one-big-place",
+ "group": "stories",
+ "name": "One Big Place",
+ "line": "Tour one drawn place",
+ "pace": "medium",
+ "shot": 3.48,
+ "best": "Explaining how a system, a team or a day works, when every part lives in the same place.",
+ "grammar": [
+  "Measured on a 486 s film: 100 shots, median 3.48 s, longest hold 35.6 s, about 151 words a minute with speech over 72% of the runtime, 68 shots locked off.",
+  "Draw one wide place that holds every part of the story, about three frames wide. Show all of it first and hold it 6 to 12 s before the first cut.",
+  "Travel by sliding the drawing sideways at a steady 5 to 6% of frame width a second. No push, no easing.",
+  "Hard cut to a close drawing when a new person, tool or job is named. Hold it 2 to 5 s and let only one hand, wheel or animal move.",
+  "Come back to the same wide place at least three times, so people always know where they are.",
+  "At the turn, change the place itself: empty a field, close a door, drop the light by a third. Then finish on a long quiet hold of the changed place."
+ ],
+ "stage": {
+  "speaker": "Their face sits in a drawn window or doorway inside the place, about 22% of frame width, and shows up again each time the wide view returns. A screen recording becomes a sign board or notice in the street, cropped to the part being named.",
+  "captions": "No running captions. One title over the opening view, cap height 13 to 15% of frame height, on for about a second of reading and gone. After that only short place labels, 4% of frame height.",
+  "graphics": "Clean flat cutouts in layers: sky, trees, buildings, path, people. Side-on views. Everything in focus. No charts and no panels.",
+  "colour": "Pale sky blue, straw, timber brown and field green. The turn drains the green and warms the sky.",
+  "wide": "The place runs edge to edge and slides sideways. Window with the face on the left or right third, never over the path.",
+  "tall": "Stack the place in three streets, top to bottom, and slide each one. Face window in the middle street, title in the top quarter."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "see it all",
+   "cut": "Whole place in one view, title over the middle",
+   "in": "already on screen, title fades up over 12 frames",
+   "out": "title fades, view holds",
+   "sound": "a distant bell"
+  },
+  {
+   "from": 0.05,
+   "to": 0.16,
+   "job": "set off",
+   "cut": "The view slides sideways past the first buildings",
+   "in": "starts moving on the first question",
+   "out": "keeps sliding into a hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.16,
+   "to": 0.33,
+   "job": "who is here",
+   "cut": "Close drawings of each person or part as it is named",
+   "in": "hard cut on the noun",
+   "out": "hard cut",
+   "sound": "wooden latch"
+  },
+  {
+   "from": 0.33,
+   "to": 0.55,
+   "job": "the work",
+   "cut": "Wide place again, then tight views of the tools",
+   "in": "hard cut back to a view already seen",
+   "out": "hard cut",
+   "sound": "hammer on a peg"
+  },
+  {
+   "from": 0.55,
+   "to": 0.74,
+   "job": "small jobs",
+   "cut": "Quicker run of portraits, about 3 s each",
+   "in": "hard cut per name",
+   "out": "hard cut",
+   "sound": "millstone turning once"
+  },
+  {
+   "from": 0.74,
+   "to": 0.86,
+   "job": "the turn",
+   "cut": "The same wide place, now emptier and darker",
+   "in": "hard cut, light already lower",
+   "out": "slow half-second dissolve",
+   "sound": "wind through a gap"
+  },
+  {
+   "from": 0.86,
+   "to": 0.95,
+   "job": "what is left",
+   "cut": "One long slide across the changed place",
+   "in": "dissolve over about half a second",
+   "out": "settles to a still",
+   "sound": "none"
+  },
+  {
+   "from": 0.95,
+   "to": 1,
+   "job": "rest",
+   "cut": "The place alone, voice done",
+   "in": "no cut",
+   "out": "hard stop, no fade",
+   "sound": "none"
+  }
+ ],
+ "sound": "Plucked strings and a low drone, very quiet, no beat. A small sound only when a drawn thing moves.",
+ "avoid": [
+  "A new background for every sentence, which loses the place",
+  "Panels, icons and charts laid over the drawing",
+  "Camera zooms that break the flat side-on view"
+ ],
+ "look": "parchment",
+ "depth": "flat",
+ "references": [
+  {
+   "id": "yt-yq3q7KMlvw0",
+   "title": "Life in a Medieval Village",
+   "by": "Simple History",
+   "source": "https://www.youtube.com/watch?v=yq3q7KMlvw0",
+   "refs": "https://refs.video/channels/simple-history",
+   "measured": {
+    "seconds": 486,
+    "shots": 100,
+    "wpm": 151
+   }
+  }
+ ]
+}

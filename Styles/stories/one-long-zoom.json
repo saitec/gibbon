@@ -1,0 +1,122 @@
+{
+ "id": "one-long-zoom",
+ "group": "stories",
+ "name": "One Long Zoom",
+ "line": "Far away, down to the spot",
+ "pace": "fast",
+ "shot": 3.87,
+ "best": "A story about a real place or a real number, where size and distance are the point.",
+ "grammar": [
+  "Measured on a 106 s tall film: 25 shots, median 3.87 s, only 6 hard cuts against 11 fast zooms, about 197 words a minute with speech over 85% of it.",
+  "Treat the whole film as one overhead picture. Get around it by zooming in or out, never by cutting to a new place.",
+  "Each trip takes 0.6 to 1.2 s, quick at the start and soft at the stop. Then drift in at about 1.5% a second while the voice explains.",
+  "Nothing new to read appears until the picture has landed. Tags and dates come in over 6 to 8 frames after that.",
+  "Hang the number on a tag tied to the exact spot by a thin line, tilted 3 or 4 degrees. Count it up only if it is a real number that was said.",
+  "After the first big number, go right down to the ground and show how ordinary the spot looks. Hold that for 5 s."
+ ],
+ "stage": {
+  "speaker": "Before the zoom starts, the face fills the frame for a second, then shrinks to a round pin about 14% of frame width stuck on the spot. It rides along on every trip. A screen recording is the ground at the closest zoom, laid flat, with the exact button or row tagged.",
+  "captions": "White phrases of 2 to 6 words, 2.5% of frame height, about 72% of the way down, with a soft dark shadow. Tags at 2.5 to 4%, dates up to 7%.",
+  "graphics": "One overhead picture at three sizes: region, town, spot. Flat colour fills for areas, a ruler for distance, two standing stacks to compare amounts.",
+  "colour": "Deep blue and sand with one strong yellow for tags. Dates in green, nothing else in green.",
+  "wide": "Spot sits right of centre, tags in the left third, phrases low and centred.",
+  "tall": "Spot in the middle, tag at 18% down, phrase at 72%. Keep the bottom 12% clear."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.08,
+   "job": "where",
+   "cut": "Straight from far away down to one exact spot, number hanging off it",
+   "in": "already zooming on the first word",
+   "out": "slow drift",
+   "sound": "luggage tag flick"
+  },
+  {
+   "from": 0.08,
+   "to": 0.13,
+   "job": "how plain",
+   "cut": "Down again to ground level: what is really there",
+   "in": "fast zoom in, soft landing",
+   "out": "drift",
+   "sound": "gravel step"
+  },
+  {
+   "from": 0.13,
+   "to": 0.33,
+   "job": "the squeeze",
+   "cut": "Back out, area filled in, two tags side by side",
+   "in": "fast zoom out",
+   "out": "one hard cut",
+   "sound": "till drawer"
+  },
+  {
+   "from": 0.33,
+   "to": 0.49,
+   "job": "how it works",
+   "cut": "Follow the thing from one place to the other, one tag per step",
+   "in": "slide along the route",
+   "out": "zoom in",
+   "sound": "ruler tapped on a table"
+  },
+  {
+   "from": 0.49,
+   "to": 0.65,
+   "job": "how big",
+   "cut": "Camera parked, two stacks grow next to each other",
+   "in": "stacks rise in under a second",
+   "out": "hold 5 s",
+   "sound": "coins stacked"
+  },
+  {
+   "from": 0.65,
+   "to": 0.8,
+   "job": "the fair bit",
+   "cut": "Slow look at the spot with the part people argue about",
+   "in": "no cut, just a slide",
+   "out": "slow drift",
+   "sound": "none"
+  },
+  {
+   "from": 0.8,
+   "to": 0.92,
+   "job": "next door",
+   "cut": "A second spot with its own tag and a ruler",
+   "in": "fast zoom out then in",
+   "out": "zoom out",
+   "sound": "map pin pushed in"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "still open",
+   "cut": "The widest view, all the tags left hanging",
+   "in": "fast zoom out",
+   "out": "still for 3 s",
+   "sound": "none"
+  }
+ ],
+ "sound": "One low held note and a few soft piano notes. Small desk sounds when a tag or pin lands. The zooms themselves are silent.",
+ "avoid": [
+  "Hard cuts between places",
+  "Text that appears while the picture is still moving",
+  "A place, border or price nobody checked",
+  "Zooming a small picture until it goes soft"
+ ],
+ "look": "atlas",
+ "depth": "layered",
+ "references": [
+  {
+   "id": "yt-QXXt3jTe5qU",
+   "title": "Did Egypt Sell This Coast to the UAE?",
+   "by": "Stalemate State",
+   "source": "https://youtube.com/shorts/QXXt3jTe5qU",
+   "refs": "https://refs.video/channels/stalemate-state",
+   "measured": {
+    "seconds": 106,
+    "shots": 25,
+    "wpm": 197
+   }
+  }
+ ]
+}

@@ -5,6 +5,7 @@
 
 uv run test/film.py kinds LOOK [16:9|9:16|1:1]     every kind of scene in one look
 uv run test/film.py looks [0,5,7]                  a few scenes in every look
+uv run test/film.py says [9:16]                    every caption style, on a light and a dark look
 uv run test/film.py overflow                       every look in every shape: no word may leave the frame
 uv run test/film.py made LOOK SHAPE a.js b.js      drawn scenes from test/scenes
 uv run test/film.py plan agentic                   a whole film from test/answers, three stills a scene
@@ -50,6 +51,12 @@ async def main(mode, *rest):
                 for s in r["scenes"]: await snap(page, s["at"] + s["dur"] * .7)
                 await page.close()
             columns = 6
+        elif mode == "says":
+            page, _ = await film(dict(template="stage", scenes=SCENES[:1]), W); names = await page.evaluate("Object.keys(FILM.CAPTIONS)"); await page.close(); columns = 6
+            for name in names:
+                for look in ("midnight", "daylight"):
+                    page, r = await film(dict(template=look, say=name, captions=True, aspect=(*rest, "16:9")[0], scenes=[dict(kind="screen", say=[[10, 20]], face=True), dict(kind="end", text="Done", hold=1)]), W)
+                    await snap(page, r["scenes"][0]["at"] + 1.75); await page.close()
         elif mode == "overflow":
             bad = 0
             for name in looks():

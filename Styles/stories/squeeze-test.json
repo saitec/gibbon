@@ -1,0 +1,112 @@
+{
+ "id": "squeeze-test",
+ "group": "stories",
+ "name": "Squeeze Test",
+ "line": "Same test, five tries",
+ "pace": "slow",
+ "shot": 5.0,
+ "best": "Getting better one version at a time, or showing what happens as you turn one thing up.",
+ "grammar": [
+  "Measured on a 27 s film: 5 tries of 1.5, 3, 5, 9 and 8.5 s, median 5 s, camera locked in all of them.",
+  "Build one obstacle course and never move it: three stone rings in a line, each smaller than the last, above a block with a hole. Same lens, same light, every try.",
+  "Change one thing per try and write it at the top in two or three words. Use the steps the speaker named, with a number only if they said that number.",
+  "Send the same glassy object down each time. It stops at ring one, then two, then squeezes all the way through on the fourth try. Give that try the most time.",
+  "Stop and go: a drop of about a second, then a still hold while it presses on the ring, then a sudden give. Bulge above the ring, pinch inside it.",
+  "Reset in under half a second with a short dissolve or a wipe in the background colour, so the rings look like they never left."
+ ],
+ "stage": {
+  "speaker": "Face in a rounded card at the top for the first line, then it shrinks to a small square on the front of the block and stays there talking. A screen recording can be printed on the front of the block, 80% of its width.",
+  "captions": "One label per try, centred at 15 to 18% down, cap height about 3% of frame height, medium sans, white with a soft shadow. It changes only when the try changes.",
+  "graphics": "Clear glass object about 14% of the frame width, rough grey rings, pale stone block. Real shadows, everything in focus.",
+  "colour": "Pale warm grey for most of the frame, dark grey rings, one thin metal trim. Bright all the way through, no dark scenes.",
+  "wide": "Course on the right half, label and the face card stacked on the left.",
+  "tall": "Rings between 33 and 60% down, block across the bottom 30%, label at the top."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.07,
+   "job": "first try",
+   "cut": "Object already dropping, touches ring one and stops dead",
+   "in": "starts mid drop",
+   "out": "half second dissolve",
+   "sound": "glass tick on stone"
+  },
+  {
+   "from": 0.07,
+   "to": 0.18,
+   "job": "second try",
+   "cut": "Label changes; it gets a little further and jams",
+   "in": "quick reset",
+   "out": "fast side wipe",
+   "sound": "dull stone knock"
+  },
+  {
+   "from": 0.18,
+   "to": 0.35,
+   "job": "third try",
+   "cut": "Through ring one, slow press on ring two",
+   "in": "drop, then hold",
+   "out": "up and down wipe",
+   "sound": "rubbery squeak"
+  },
+  {
+   "from": 0.35,
+   "to": 0.6,
+   "job": "it works",
+   "cut": "Squeezes past ring two and three with long pauses",
+   "in": "drop, press, give",
+   "out": "keeps running",
+   "sound": "wet pop"
+  },
+  {
+   "from": 0.6,
+   "to": 0.68,
+   "job": "home",
+   "cut": "Object slides into the hole in the block",
+   "in": "speeds up at the end",
+   "out": "label changes in place",
+   "sound": "deep thud in a box"
+  },
+  {
+   "from": 0.68,
+   "to": 0.9,
+   "job": "too far",
+   "cut": "The last setting: it sags and spreads over the rings",
+   "in": "drops again",
+   "out": "slow spread",
+   "sound": "slow ice creak"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "which one",
+   "cut": "Final shape holds, the setting the speaker picked goes back on the label",
+   "in": "label swaps",
+   "out": "holds, no fade",
+   "sound": "none"
+  }
+ ],
+ "sound": "Nearly silent room with contact sounds only, each from a different material. No beat.",
+ "avoid": [
+  "Moving the camera to make it exciting",
+  "Made-up percentages when the speaker gave none",
+  "Making every try the same length",
+  "Changing two things at once"
+ ],
+ "look": "cutaway",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "ig-DWT89rbj3aw",
+   "title": "Five Levels of Softness",
+   "by": "@thelumenxstudio",
+   "source": "https://www.instagram.com/reel/DWT89rbj3aw/",
+   "refs": "https://refs.video/channels/thelumenxstudio",
+   "measured": {
+    "seconds": 27,
+    "shots": 5
+   }
+  }
+ ]
+}

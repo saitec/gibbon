@@ -1,0 +1,46 @@
+{
+ "id": "storm-watch",
+ "group": "stories",
+ "name": "Storm watch",
+ "line": "One lamp, shapes in the dark",
+ "pace": "slow",
+ "shot": 2.31,
+ "best": "A problem that crept up on you, told from the first small sign to the moment it was in the room.",
+ "grammar": [
+  "Measured on a 299 s animated film: 86 shots, a median of 2.31 s, but the range runs from 0.25 s to 22 s, and more than half the joins have no visible cut. So hold one moving view, then break it with a few quick frames.",
+  "The reference barely speaks: words cover 10% of it. Your voice does more here, so let it run over long dark views and leave a full second of quiet picture before each reveal.",
+  "Keep about 85% of the frame near black. One warm lamp marks the safe spot, and it stays in the same place all film so people always know where they are.",
+  "Light shows the thing, the camera doesn't. Flash the scene bright for 1 to 5 frames, let one plain shape be seen, then go dark again. One new shape per named problem.",
+  "After three or four single shapes, show them all together in one wide view held for at least 2 s.",
+  "Move at eye height, as if walking backwards through a house: slow pushes of 5% a second, doors and walls hiding the next thing. End with one shape filling the frame."
+ ],
+ "stage": {
+  "speaker": "Their face plays on an old television in the dark room, about 30% of frame width, with its glow on the wall. It comes forward to full frame twice: when they name the problem, and at the end with the lamp on. A screen recording plays on the same television, pushed in until it fills 80% of the width.",
+  "captions": "Almost none. Three or four short lines in the whole film, light capitals with wide spacing, cap height 5% of frame height, low in the dark part of the picture. The opening title is the one huge line, near 20% of frame height.",
+  "graphics": "A small house or room built from simple blocks, rain on a window, a lamp, a door, a staircase. Problems are plain dark shapes with no face, each a different outline: tall, wide, many, crooked.",
+  "colour": "Near black with a cold blue-grey fill. The lamp and the television are the only warm light. White appears only in a flash.",
+  "wide": "Lamp and television on the left third, window or doorway on the right, empty dark between them so there is somewhere to search.",
+  "tall": "Window or doorway in the top half, television and lamp in the bottom third, the floor joining them."
+ },
+ "beats": [
+  {"from": 0, "to": 0.06, "job": "title", "cut": "Black, then two or three words from the person's own first line, then the small lit room seen from outside", "in": "opens on black for one second", "out": "straight cut to the room", "sound": "rain starting on a roof"},
+  {"from": 0.06, "to": 0.26, "job": "normal day", "cut": "The room, the lamp, the window, then a slow push to the television where the speaker is already talking", "in": "push of about 5% a second", "out": "continuous move to the window", "sound": "radio dial settling"},
+  {"from": 0.26, "to": 0.33, "job": "first sign", "cut": "Dark window. A flash shows one shape far away as the first problem is named", "in": "flash of 1 to 5 frames", "out": "back to dark", "sound": "one thunder crack"},
+  {"from": 0.33, "to": 0.5, "job": "more signs", "cut": "One view per named problem, each with its own outline, each a little closer", "in": "dissolve of about half a second", "out": "camera drifts on behind a wall", "sound": "a floorboard"},
+  {"from": 0.5, "to": 0.56, "job": "all at once", "cut": "Every shape so far in one wide view, held", "in": "straight cut", "out": "camera backs away from it", "sound": "none"},
+  {"from": 0.56, "to": 0.87, "job": "backing up", "cut": "Eye-height walk through doorway, stairs and hall while the speaker says what they tried", "in": "continuous move", "out": "a door shuts and the frame goes black", "sound": "door latch"},
+  {"from": 0.87, "to": 0.97, "job": "face it", "cut": "Dark wait, then the biggest shape fills the lens on the key word, then the lamp comes on and it is just the ordinary thing the person described", "in": "flash, then the picture is already there", "out": "lamp light spreads across the room", "sound": "lamp switch"},
+  {"from": 0.97, "to": 1, "job": "last word", "cut": "Speaker full frame in warm light, finishing the sentence", "in": "straight cut", "out": "fade to black over half a second", "sound": "none"}
+ ],
+ "sound": "One low bowed note under steady rain, thinned to almost nothing before each flash. Voice stays close and dry on top.",
+ "avoid": [
+  "Monsters with faces, blood or gore",
+  "Turning a small gripe into a disaster",
+  "More than one sudden loud moment"
+ ],
+ "look": "amber",
+ "depth": "solid",
+ "references": [
+  {"id": "yt-Yof9_WnQCKY", "title": "Storm Warning Turns Into a Creature Siege", "by": "LIGHTS ARE OFF", "source": "https://www.youtube.com/watch?v=Yof9_WnQCKY", "refs": "https://refs.video/channels/lights-are-off", "measured": {"seconds": 299.04, "shots": 86}}
+ ]
+}

@@ -19,7 +19,7 @@ From one key to a finished film, in 21 seconds.
 </tr>
 <tr>
 <td valign="top"><img src="show/flow-5.webp" alt="The six Quick Edit cards, with Clean picked"><br><b>5. Pick a look</b><br>Clean, Just you, Keynote, Loud, Front page or Scrapbook. Then <b>Make it</b>.</td>
-<td valign="top"><img src="show/flow-6.webp" alt="A clay gibbon hangs about while a bar fills up"><br><b>6. Hang on a sec</b><br>He waits with you. All six looks are drawn on your Mac's graphics chip, so it isn't long.</td>
+<td valign="top"><img src="show/flow-6.webp" alt="A clay gibbon hangs about while a bar fills up"><br><b>6. Hang on a sec</b><br>He waits with you. Nearly every look is drawn on your Mac's graphics chip, so it isn't long.</td>
 </tr>
 <tr>
 <td valign="top"><img src="show/flow-7.webp" alt="The finished film, playing, with Share and Copy video under it"><br><b>7. Watch it</b><br>The ums are gone and the captions are on.</td>

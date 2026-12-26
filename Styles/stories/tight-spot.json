@@ -1,0 +1,122 @@
+{
+ "id": "tight-spot",
+ "group": "stories",
+ "name": "Tight Spot",
+ "line": "Your close call, as a big film",
+ "pace": "fast",
+ "shot": 1.92,
+ "best": "A true story with a deadline, a hard choice and a clear moment where it went right or wrong.",
+ "grammar": [
+  "Measured on a 1200 s stretch: 526 shots, median 1.92 s, longest hold 14 s, about 158 words a minute with speech over 82% of it, 284 hard cuts.",
+  "Open with one title fixed dead centre while four different pictures cut behind it in the first 3.5 s.",
+  "Run every danger in the same order: wide view with a clear horizon, the face deciding, the dial or clock that matters, then the action.",
+  "After each hit, go back to the wide view and hold it at least 3 s so the result can be read.",
+  "Give each real person one name card, lower left, for about 3 s: name at 8% of frame height, role above it at 5%.",
+  "Halfway through, close the first story and open a second with a fresh title, a new place and warmer light."
+ ],
+ "stage": {
+  "speaker": "The real face is the one deciding. Crop it tight, eyes on the upper third, light it from one side and cut to it before every action. A screen recording plays on a metal instrument panel, with the one number or button that matters lit.",
+  "captions": "No running captions. Title at 11 to 15% of frame height, capitals. Place and date at 6%. A sentence the person really said can sit top left at 4% while the action plays under it.",
+  "graphics": "Solid models in haze: vehicles, desks, corridors, weather, whatever the true story had. Scratched metal, deep sea or dark floor, one warm light source. Focus pulls of about 8 to 16 frames.",
+  "colour": "Blue grey and olive, with orange only where something is at stake.",
+  "wide": "Wide views use the full width with the horizon a third up. Name cards lower left.",
+  "tall": "Horizon across the middle, subject in the lower half, sky above for the title. Name cards at 70% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.04,
+   "job": "title",
+   "cut": "One fixed title, four fast pictures behind it",
+   "in": "rises from black in under a second",
+   "out": "title drops out on a hard cut",
+   "sound": "low drum, once"
+  },
+  {
+   "from": 0.04,
+   "to": 0.12,
+   "job": "the place",
+   "cut": "Slow wide view with place and date",
+   "in": "hard cut into calm",
+   "out": "hard cut",
+   "sound": "far off engine"
+  },
+  {
+   "from": 0.12,
+   "to": 0.3,
+   "job": "the danger",
+   "cut": "Wide, face, dial, wide again, about 2 s each",
+   "in": "hard cut on each clause",
+   "out": "hard cut",
+   "sound": "radio crackle"
+  },
+  {
+   "from": 0.3,
+   "to": 0.45,
+   "job": "the choice",
+   "cut": "Two options shown as two routes in the same scene",
+   "in": "face first, then the view they see",
+   "out": "focus pull to the dial",
+   "sound": "needle ticking"
+  },
+  {
+   "from": 0.45,
+   "to": 0.55,
+   "job": "the act",
+   "cut": "Fastest run, cuts near 1 s, always one clear subject",
+   "in": "cut on the verb",
+   "out": "one white frame, then the wide",
+   "sound": "a single heavy thud"
+  },
+  {
+   "from": 0.55,
+   "to": 0.7,
+   "job": "the result",
+   "cut": "Wide view held, voice slows down",
+   "in": "hard cut to stillness",
+   "out": "slow dissolve",
+   "sound": "none"
+  },
+  {
+   "from": 0.7,
+   "to": 0.92,
+   "job": "again",
+   "cut": "A smaller, harder try with less left",
+   "in": "new title, warmer light",
+   "out": "hard cut",
+   "sound": "metal creak"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "landing",
+   "cut": "The person at rest, then the wide view alone",
+   "in": "focus comes in over 12 frames",
+   "out": "hold and stop",
+   "sound": "cooling metal ping"
+  }
+ ],
+ "sound": "Low strings under the voice, dropping away just before a result. Effects sit at the distance of the thing on screen.",
+ "avoid": [
+  "Drama the person did not describe",
+  "Impact after impact with no wide view between",
+  "Shaking the camera to fake tension",
+  "Real footage of harm to people"
+ ],
+ "look": "amber",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "yt-ybQGC1mkXSM",
+   "title": "War in the Pacific!",
+   "by": "Yarnhub",
+   "source": "https://www.youtube.com/watch?v=ybQGC1mkXSM",
+   "refs": "https://refs.video/channels/yarnhub",
+   "measured": {
+    "seconds": 1200,
+    "shots": 526,
+    "wpm": 158
+   }
+  }
+ ]
+}

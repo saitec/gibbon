@@ -14,7 +14,7 @@ Gibbon is a tiny Mac app that records you and then edits the recording. You pres
 
 It's for people who explain things: founders showing a product, designers walking through a change, engineers reporting a bug, teachers, and anyone who has ever said "I'll just record it again". If you like how fast Loom is but want the result to look like somebody cared, this is for you.
 
-You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is MIT, and the app is a 23 MB DMG you [build with one command](install.md).
+You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is MIT, and the app is a 37 MB DMG you [build with one command](install.md).
 
 ---
 
@@ -79,7 +79,7 @@ Each choice opens its templates. Hover on a card and it plays. Then set the shap
 
 <a href="show/quick.mp4"><img src="show/quick.gif" alt="The ums and repeats in a transcript turn red and vanish, the silences in the sound close up, and 0:34 becomes 0:27"></a>
 
-This one happens on your Mac, with no account and no internet. All six looks are drawn on the graphics chip, so our 34-second demo is done in about 8 seconds on a quiet Mac.
+This one happens on your Mac, with no account and no internet. Nearly every look is drawn on the graphics chip, so our 34-second demo is done in about 8 seconds on a quiet Mac.
 
 - **Ums, repeats and dead air go.** Our demo take went from 34 seconds to 27. It leaves a little room round each cut, so you still sound like a person.
 - **It zooms where you clicked.** Nobody has to squint at a button.
@@ -123,7 +123,9 @@ This is the only edit that spends credits. You choose the most it may use, but t
 
 <a href="show/styles.mp4"><img src="show/styles.gif" alt="A wall of moving style cards, with one coming forward at a time"></a>
 
-There are 16 looks, 10 ways to be a talking head and 8 cuts borrowed from the pace of well-known channels. They stack, so you can use a look and a talking style together.
+There are 168: 46 looks, 48 ways to tell a story, 28 ads and launches, 10 ways to be a talking head, 8 channel paces, 22 caption styles and 6 worlds. They sit on shelves, and each has a moving card.
+
+Press **⌘F** and type what the film is about. "money", "map", "funny". They stack, so one story, one look and one caption style go together. Music has a button of its own, with twelve tracks and a **No music**.
 
 Got something else in mind? Press **Add a style** and drop in:
 

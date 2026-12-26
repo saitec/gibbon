@@ -45,6 +45,7 @@ class Server(http.server.SimpleHTTPRequestHandler):
         if url.path.startswith("/media/"): return self.send((self.media / name).read_bytes(), "image/" + name.rsplit(".")[-1].replace("jpg", "jpeg"))
         if url.path == "/font.ttf": return self.send((ROOT / "Fonts/Outfit.ttf").read_bytes(), "font/ttf")
         if url.path == "/styles.html": return self.send((ROOT / "tools/previews/styles.html").read_bytes(), "text/html")
+        if url.path.startswith("/cards/"): return self.send((ROOT / "tools/previews/cards" / name).read_bytes(), "text/javascript")
         if url.path == "/screen.html": return self.send((FIXTURE / "screen.html").read_bytes(), "text/html")
         if url.path != "/frame": return super().do_GET()
         q = dict(urllib.parse.parse_qsl(url.query)); t = round(float(q["t"]) * 12) / 12; track = q["k"]
@@ -69,7 +70,11 @@ async def studio():
         async def film(film, words, made=None, sizes=None, scale=1):
             w, h = SIZES[film.get("aspect", "16:9")]; page = await browser.new_page(viewport=dict(width=w, height=h), device_scale_factor=scale)
             page.on("pageerror", lambda e: print("page error:", e)); page.on("console", lambda m: m.type == "error" and print("console:", m.text))
-            await page.goto(home + "/index.html"); await page.wait_for_function("window.FILM")
+            await page.goto(home + "/index.html")
+            # Not wait_for_function: when the page is slow it asks again with eval, and a sealed page says no.
+            for _ in range(600):
+                if await page.evaluate("!!window.FILM"): break
+                await page.wait_for_timeout(50)
             said = await page.evaluate("([film, words, size, made]) => FILM.load(film, words, {size, made, frame: (k, t) => `/frame?k=${k}&t=${t.toFixed(3)}`}).then(r => ({...r, problems: FILM.check(film, words, r)}))", [film, words, sizes or dict(screen=[1920, 1080], camera=[1920, 1080]), made or {}])
             return page, said
         film.browser, film.home = browser, home

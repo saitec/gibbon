@@ -1,0 +1,113 @@
+{
+ "id": "side-by-side-fable",
+ "group": "stories",
+ "name": "Side By Side Fable",
+ "line": "Two choices, one stage",
+ "pace": "slow",
+ "shot": 11.7,
+ "best": "A comparison: the careful way and the quick way, before and after, doing it now or doing it later.",
+ "grammar": [
+  "Measured on an 11.7 s film: one single shot, no cuts, locked camera, 30 pictures a second, first big change of light at about 2.9 s.",
+  "Stand two plain figures on one patch of ground and keep both in view the whole time. One is white and stands for the choice the speaker backs, the other mid grey, each about a third of the frame height.",
+  "Give both the same object and let them use it differently from the first second. The object stands for the thing the speaker is talking about.",
+  "Change the conditions once, in place: light, sky and ground swap over about a second while the figures keep moving. That change is the \"but then\" in the story.",
+  "Let the grey figure pay for its choice in one big body shape, bent or kneeling, while the white one stays calm. Then give grey a late fix: it turns the object to a new use.",
+  "Keep the frame about 70% near black and the figures white and grey. The one colour covers about 1% of the frame and shows only after the change."
+ ],
+ "stage": {
+  "speaker": "Face first in a soft round spotlight on the same dark ground for the opening line, then the light moves to the two figures. For a screen take, each figure carries a small lit panel showing the matching part of the recording.",
+  "captions": "Almost none. One short label under each figure when it is named, cap height 2.5% of frame height, white and grey to match, then gone. The voice explains the rest.",
+  "graphics": "Flat jointed figures with thin dark outlines, one shared object, a lit oval of ground with soft falloff. Weather or floor texture is the only background.",
+  "colour": "Near black, charcoal ground, white and mid grey figures, one red signal in the upper middle after the change.",
+  "wide": "Figures at 35% and 65% across, feet at 80% down, signal high in the middle between them.",
+  "tall": "Pair in the band from 35 to 75% down, signal at about 28% down, empty dark above and below."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "who is talking",
+   "cut": "Speaker in a round spotlight; the light slides down to the ground",
+   "in": "light already on",
+   "out": "spotlight moves, no cut",
+   "sound": "lamp switch"
+  },
+  {
+   "from": 0.1,
+   "to": 0.32,
+   "job": "two choices",
+   "cut": "Both figures walk or work with the same object, each their own way",
+   "in": "figures step into the light",
+   "out": "keeps running",
+   "sound": "soft paired footsteps"
+  },
+  {
+   "from": 0.32,
+   "to": 0.44,
+   "job": "it changes",
+   "cut": "Ground and sky swap in place; the red signal fades up",
+   "in": "light lifts for a quarter second",
+   "out": "keeps running",
+   "sound": "one low bell"
+  },
+  {
+   "from": 0.44,
+   "to": 0.7,
+   "job": "the cost",
+   "cut": "White carries on; grey slows and tries things that fail",
+   "in": "grey drops behind",
+   "out": "keeps running",
+   "sound": "none"
+  },
+  {
+   "from": 0.7,
+   "to": 0.8,
+   "job": "low point",
+   "cut": "Grey folds to the ground, white holds still",
+   "in": "one big change of shape",
+   "out": "hold",
+   "sound": "a single drum tap"
+  },
+  {
+   "from": 0.8,
+   "to": 0.94,
+   "job": "the lesson",
+   "cut": "Grey turns the object over and uses it the new way",
+   "in": "object pivots in the hand",
+   "out": "settles",
+   "sound": "wooden click"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "rest",
+   "cut": "Both stand level under the signal",
+   "in": "nothing new",
+   "out": "fade to black over 0.4 s",
+   "sound": "none"
+  }
+ ],
+ "sound": "A low drone and a few muted plucks, quieter through the middle. Small sounds only when a body or object moves.",
+ "avoid": [
+  "Cutting to a close-up, which breaks the comparison",
+  "Explaining the point in captions as well as showing it",
+  "A second bright colour",
+  "Making the grey figure a joke or an insult"
+ ],
+ "look": "stare",
+ "depth": "flat",
+ "references": [
+  {
+   "id": "ig-DeS-h4RxteU",
+   "title": "Two Walkers and a Changing Sky",
+   "by": "@neuronvisuals",
+   "source": "https://www.instagram.com/reel/DeS-h4RxteU/",
+   "refs": "https://refs.video/channels/neuronvisuals",
+   "measured": {
+    "seconds": 11.7,
+    "shots": 1,
+    "cuts_per_min": 0
+   }
+  }
+ ]
+}

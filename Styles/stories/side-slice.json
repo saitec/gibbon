@@ -1,0 +1,131 @@
+{
+ "id": "side-slice",
+ "group": "stories",
+ "name": "Side Slice",
+ "line": "One full turn, sliced open",
+ "pace": "slow",
+ "shot": 4.87,
+ "best": "Explaining how one thing works from start to finish, when the order of the steps is the point.",
+ "grammar": [
+  "Measured on a 174 s film: 22 shots, median 4.87 s, longest 33.2 s, only 3 hard cuts, about 144 words a minute across the film with long gaps between points.",
+  "Slice the object straight down the middle and look at it from the side. Keep it facing the same way for the whole first turn, so left always means the same thing.",
+  "Colour the cut faces one flat red. Everything else stays grey metal, so anyone can tell what was opened and what was always there.",
+  "Move one part at a time. It moves when its name is said, its label fades in over 6 frames, and the label is gone before the next part starts.",
+  "Run the whole turn once without stopping to explain extras. Then go back for the reset, the safety bits and the odd case, one close view each.",
+  "Pull back to the whole object before each new close view, over about 2 s, so nobody loses their place."
+ ],
+ "stage": {
+  "speaker": "The voice runs over the model. The face takes the full frame for the first line and the last one, about 4 s each. If a screen was recorded, it is the object: a thick slab cut open down its side, with the real recording still playing on its front.",
+  "captions": "No running captions. Part names only, capitals, cap height about 4% of frame height, with a thin line to the part. The film's title is the one big line, about 10% of frame height, low in the frame at 7 s.",
+  "graphics": "One sliced model with 4 to 7 parts, thin leader lines, a soft shadow on the floor. One plain flat drawing near 70% of the film for the bit solid parts can't show.",
+  "colour": "Charcoal to mid grey field, steel parts, one red for cut faces. A small orange mark only on the part being talked about.",
+  "wide": "Object fills 75% of the width, side on, slightly above centre. Labels sit in the empty strip above and below it.",
+  "tall": "Turn the slice to stand upright if it can. If not, fill the middle half of the frame and put the label under it at 72% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "tease",
+   "cut": "Very close on one surface, too close to name, then ease back until it is clear",
+   "in": "starts soft, focus lands in 0.6 s",
+   "out": "continuous pull back",
+   "sound": "metal tick"
+  },
+  {
+   "from": 0.06,
+   "to": 0.1,
+   "job": "ask",
+   "cut": "Speaker, full frame, says what the film will explain",
+   "in": "hard cut",
+   "out": "hard cut to the sliced model",
+   "sound": "none"
+  },
+  {
+   "from": 0.1,
+   "to": 0.3,
+   "job": "one full turn",
+   "cut": "Side slice held still while each part moves in order, one label at a time",
+   "in": "the near half lifts away",
+   "out": "last part comes to rest",
+   "sound": "latch closing"
+  },
+  {
+   "from": 0.3,
+   "to": 0.42,
+   "job": "result",
+   "cut": "Close on what comes out, then back to the whole object",
+   "in": "slow push",
+   "out": "slow pull back",
+   "sound": "none"
+  },
+  {
+   "from": 0.42,
+   "to": 0.55,
+   "job": "reset",
+   "cut": "Follow the parts home to where they started",
+   "in": "camera slides along the slice",
+   "out": "parts settle",
+   "sound": "spring settling"
+  },
+  {
+   "from": 0.55,
+   "to": 0.72,
+   "job": "what stops it going wrong",
+   "cut": "One close view for each safeguard the speaker named",
+   "in": "push from the whole object",
+   "out": "pull back to it",
+   "sound": "small switch"
+  },
+  {
+   "from": 0.72,
+   "to": 0.82,
+   "job": "the hidden bit",
+   "cut": "Solid model gives way to one flat line drawing",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "pencil line"
+  },
+  {
+   "from": 0.82,
+   "to": 0.94,
+   "job": "odd case",
+   "cut": "Model again, parts pulled apart in a row",
+   "in": "parts slide out 10%",
+   "out": "parts close up",
+   "sound": "none"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "close",
+   "cut": "Speaker gives the short version",
+   "in": "hard cut",
+   "out": "hold half a second",
+   "sound": "none"
+  }
+ ],
+ "sound": "A low steady tone well under the voice, with small mechanical ticks only when a part touches another part.",
+ "avoid": [
+  "Flipping the object to its other side halfway through a turn",
+  "Two parts moving at once",
+  "Labels for parts nobody mentions",
+  "Making up a mechanism the speaker didn't describe"
+ ],
+ "look": "cutaway",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "yt-V2RDitgCaD0",
+   "title": "How a Glock Works",
+   "by": "Matt Rittman",
+   "source": "https://www.youtube.com/watch?v=V2RDitgCaD0",
+   "refs": "https://refs.video/channels/matt-rittman",
+   "measured": {
+    "seconds": 174.01,
+    "shots": 22,
+    "wpm": 144
+   }
+  }
+ ]
+}

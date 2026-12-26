@@ -1,0 +1,121 @@
+{
+ "id": "this-or-that",
+ "group": "stories",
+ "name": "This Or That",
+ "line": "Two choices, one moving needle",
+ "pace": "medium",
+ "shot": 3.54,
+ "look": "toon",
+ "depth": "flat",
+ "best": "A take where the person weighs options, picks sides or changes their mind.",
+ "grammar": [
+  "Measured on a 699 s film: 110 shots, median 3.54 s, from 0.25 s up to 47.25 s, with more pose changes inside the long ones. About 177 words a minute overall, words over 76% of the film.",
+  "Put every choice on the same drawn laptop in the same framing: two equal panels, split down the middle, three words or fewer in each. Coming back to it is the anchor of the film.",
+  "Between laptops, act out each option as a tiny cartoon on an empty white field. One noun gets one drawable object, one change of mind gets one new pose.",
+  "Fake the camera by swapping drawings. Hold the frame still and change the pose, or cut straight to a face that fills 80% of the height. No drifting zooms.",
+  "Keep one half-round gauge for the whole film. After each choice it comes back full frame and the needle moves one notch toward the side the person picked, then sticks there.",
+  "Bunch the quick cuts. Around each decision use four to six shots of 0.3 to 1.2 s, then go back to a hold of 5 s or longer."
+ ],
+ "stage": {
+  "speaker": "A head and shoulders cutout with a thick uneven dark outline, standing on the white field about 60% of frame height. It takes the side of whichever option is being argued. Fills the frame at each decision.",
+  "captions": "No running subtitles. Key words are hand-lettered on props and panels, cap height 7 to 11% of frame height for a heading and at least 4% on the gauge.",
+  "graphics": "Drawn laptop with two panels, half-round gauge with one needle, loose props with wobbly outlines. A screen recording plays inside the laptop when the choice is about something on screen.",
+  "colour": "White field, near-black outlines. One blue for the first side and one coral for the second, used on the panels, the props and the gauge.",
+  "wide": "Speaker cutout on the left 40%, acted cartoon on the right 55%. Laptop and gauge sit centred, 70% of the width.",
+  "tall": "Laptop panels stack top and bottom. Cutout stands on the bottom edge with the cartoon above it, gauge across the full width."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "hook",
+   "cut": "Cutout on white says the belief being tested, and one prop lands next to it",
+   "in": "starts mid sentence",
+   "out": "hard cut",
+   "sound": "pencil tapped on a table"
+  },
+  {
+   "from": 0.05,
+   "to": 0.1,
+   "job": "the gauge",
+   "cut": "The gauge fills the frame with the needle dead centre and both ends labelled",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "loose spring"
+  },
+  {
+   "from": 0.1,
+   "to": 0.28,
+   "job": "first choice",
+   "cut": "Laptop shows both options, then each gets a small acted cartoon",
+   "in": "laptop lid opens",
+   "out": "close-up of the speaker deciding",
+   "sound": "laptop lid click"
+  },
+  {
+   "from": 0.28,
+   "to": 0.34,
+   "job": "first pick",
+   "cut": "Quick cluster: panel, eyes, hand, panel; the needle moves one notch",
+   "in": "four cuts in 3 s",
+   "out": "needle settles",
+   "sound": "one clock tick"
+  },
+  {
+   "from": 0.34,
+   "to": 0.58,
+   "job": "harder choice",
+   "cut": "Same laptop, same framing, new pair; the losing side gets a fair cartoon too",
+   "in": "straight cut to the laptop",
+   "out": "close-up of the speaker",
+   "sound": "rubber ball bounce"
+  },
+  {
+   "from": 0.58,
+   "to": 0.76,
+   "job": "change of mind",
+   "cut": "The pose flips, the cartoon is redrawn from the other side and the needle swings back",
+   "in": "new drawing on the word that turns it",
+   "out": "hold on the gauge for 1 s",
+   "sound": "page torn from a pad"
+  },
+  {
+   "from": 0.76,
+   "to": 0.92,
+   "job": "where it landed",
+   "cut": "Gauge full frame, with the props from each round lined up under it",
+   "in": "props drop in one by one",
+   "out": "hold",
+   "sound": "none"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "over to you",
+   "cut": "Real face take fills the frame and puts the last choice to the viewer",
+   "in": "hard cut from the gauge",
+   "out": "stops on the question",
+   "sound": "none"
+  }
+ ],
+ "sound": "Bright, close voice over a thin plucked bed that drops out before each pick. Props get small wooden and paper sounds.",
+ "avoid": [
+  "Made-up poll results or percentages; the needle only follows what the person said",
+  "Making one option look silly before the pick",
+  "Different laptop framing from round to round"
+ ],
+ "references": [
+  {
+   "id": "yt-TaLM8C-_M5E",
+   "title": "Do I Agree With the World?",
+   "by": "Ice Cream Sandwich",
+   "source": "https://www.youtube.com/watch?v=TaLM8C-_M5E",
+   "refs": "https://refs.video/channels/ice-cream-sandwich",
+   "measured": {
+    "seconds": 699,
+    "shots": 110,
+    "wpm": 177
+   }
+  }
+ ]
+}

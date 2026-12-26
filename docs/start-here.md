@@ -42,7 +42,7 @@ Working with an agent? Open the folder in Claude Code or Codex. It reads [AGENTS
 
 | Run this | What it does | Takes |
 |---|---|---|
-| `zsh test/checks.sh` | 163 cases, with a camera that misbehaves on purpose | 40 seconds |
+| `zsh test/checks.sh` | 313 cases, with a camera that misbehaves on purpose | A few minutes |
 | `zsh test/checks.sh 5` | The same, five times over. A case that fails once in ten is a failing case | 3 minutes |
 | `zsh test/run.sh` | Everything, including whole films | 10 minutes |
 

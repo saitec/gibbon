@@ -1,0 +1,46 @@
+{
+ "id": "storybook-stage",
+ "group": "stories",
+ "name": "Storybook stage",
+ "line": "Paper people on an open book",
+ "pace": "medium",
+ "shot": 2.5,
+ "best": "A story where someone or something was misjudged, and the real version is kinder.",
+ "grammar": [
+  "Measured on a 156.7 s film: 54 shots, a median of 2.5 s, 51 straight cuts, one flash and one dissolve, at 125 words a minute with speech over 74% of the time. Slow talk, plain cuts.",
+  "Open on the bad version of the subject for 2 s, then cut to the true version and hold it for 6 s while the sentence turns.",
+  "A torn paper card sits across the top, 14 to 19% down, with two or three lines that sum up what is being said. It stays put while three or four pictures change below it.",
+  "The open book is the door between places. Pull back to see it on the desk, then push 1.5 times closer over one second until the page becomes the scene.",
+  "Figures are flat paper with ink outlines and joints. Only one part moves at a time: eyes, an arm, a strand of hair. About 15 new pictures a second, each pose held for two frames.",
+  "Seven shots in ten keep the camera locked. Alternate a big portrait with a small figure in a wide place, so lonely moments look lonely."
+ ],
+ "stage": {
+  "speaker": "The storyteller at the desk. Their real cutout, with a thin paper edge, sits behind the book from the chest up for the opening and the closing question. In between, the voice carries on without them. A screen recording is a page pasted into the book, filling 75% of the frame width when it matters.",
+  "captions": "No word-by-word text. One paper card with a short version of the clause, book serif, sentence case, cap height at least 2% of frame height, dark ink on cream. The chapter title is one line at 5% of frame height, on the page itself.",
+  "graphics": "Jointed paper figures, paper sea, trees, doors and lamps, ribbons for place names. Thin stacked shadows, a little paper grain, everything in focus.",
+  "colour": "Cream paper, brown desk and dark ink. Day scenes use soft blue and sand, trouble turns the paper navy and charcoal, one colour belongs to the subject only.",
+  "wide": "Card across the top third, scene across the lower two thirds, book edges showing left and right.",
+  "tall": "Card near 16% down, figures from 25% to the bottom edge, one low foreground shape in a corner for depth."
+ },
+ "beats": [
+  {"from": 0, "to": 0.05, "job": "turn it over", "cut": "The feared or wrong picture of the subject, then the true one, same size and place", "in": "already on screen", "out": "straight cut", "sound": "none"},
+  {"from": 0.05, "to": 0.1, "job": "open the book", "cut": "Pull back to the book on the desk with the speaker behind it, chapter title on the page, then push into the page", "in": "one second pull", "out": "page edge passes the frame", "sound": "book cover opening"},
+  {"from": 0.1, "to": 0.26, "job": "ordinary life", "cut": "The subject among others, then hands at work, then a wide place", "in": "straight cut on each clause", "out": "straight cut", "sound": "small bell"},
+  {"from": 0.26, "to": 0.48, "job": "trouble", "cut": "Paper turns dark. The other side shown as a big portrait, the subject small", "in": "straight cut to the night palette", "out": "four frame flash on the worst word", "sound": "low drum tap"},
+  {"from": 0.48, "to": 0.56, "job": "it changes", "cut": "One part of the subject turns into something new while the rest stays still", "in": "locked frame", "out": "straight cut", "sound": "scissors through card"},
+  {"from": 0.56, "to": 0.79, "job": "what followed", "cut": "A journey in wides, then a crowd or pile that grows one paper piece at a time", "in": "five frame dissolve", "out": "straight cut", "sound": "paper piece set down"},
+  {"from": 0.79, "to": 0.84, "job": "the question", "cut": "Both sides next to each other, equal size, the person's own question on the card", "in": "straight cut", "out": "hold until the voice stops", "sound": "none"},
+  {"from": 0.84, "to": 1, "job": "close it", "cut": "Back out of the page to the desk, speaker finishing the thought, book closes", "in": "two small jumps back", "out": "ends on the closed book, no fade", "sound": "book set on wood"}
+ ],
+ "sound": "Soft felt piano with a lot of space, warm at the start and lower in the trouble. The room goes quiet for the question.",
+ "avoid": [
+  "Smooth puppet motion that hides the paper joints",
+  "Making up a quote or a villain",
+  "Card text that repeats every spoken word"
+ ],
+ "look": "ink",
+ "depth": "layered",
+ "references": [
+  {"id": "ig-DeNl62qqR8z", "title": "Medusa: The Curse in an Illustrated Storybook", "by": "@mythospaths", "source": "https://www.instagram.com/reel/DeNl62qqR8z/", "refs": "https://refs.video/channels/mythospaths", "measured": {"seconds": 156.67, "shots": 54, "wpm": 125}}
+ ]
+}

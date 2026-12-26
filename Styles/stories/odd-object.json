@@ -1,0 +1,121 @@
+{
+ "id": "odd-object",
+ "group": "stories",
+ "name": "One Odd Object",
+ "line": "A strange prop explains it all",
+ "pace": "fast",
+ "shot": 4.9,
+ "look": "ink",
+ "depth": "mix",
+ "best": "An invisible idea, like focus or memory, that needs something you can hold.",
+ "grammar": [
+  "Measured on a 39.13 s film at 225 words a minute, words over 90% of it. The tool could not split the shots; its frame sheets show about seven scene changes, so a new scene roughly every 4.9 s.",
+  "Start on a close face, then pull back in under 2 s to show the person doing something odd with one plain object. The first sentence says what they might get from it.",
+  "Show how it works like instructions: one wide view, one straight down from above, one from the side. Each view gets one short clause.",
+  "At the key moment turn the body or the machine see-through, light one path inside it, and let the object drop. The drop has to make sense with the sound off.",
+  "Go from the real thing to the idea through a hole in the picture: push into an eye, a lens or a dial until it fills the frame, and open the next scene inside it. No hard cuts anywhere.",
+  "End in the first room, same framing, with the odd object swapped for the thing it was standing for."
+ ],
+ "stage": {
+  "speaker": "The face take opens and closes the film, lit like the room by one warm lamp above. In the middle it is a round lens-shaped picture, about 26% of frame width, near the object.",
+  "captions": "One to three words, heavy sans in sentence case, white with a dark outline. Cap height 2.6 to 3.2% of frame height, 69% down, with a 2 frame pop from 96%.",
+  "graphics": "One solid 3D object, a flat storybook figure and room, a see-through blue view of the inside, a depth scale with real labels, a pin board joining the person's ideas with string. A screen recording is what the push goes into.",
+  "colour": "Dark brown room with one warm lamp. Clear blue for anything inside or unseen. The brightest picture of the film is the push into the idea, at about 70%.",
+  "wide": "Figure and object on the left half, see-through view or scale on the right.",
+  "tall": "Figure centred, object at hand height near the middle, lamp at the top edge, captions under the seat."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "odd claim",
+   "cut": "Face take close, then pull back to the person holding the object",
+   "in": "voice starts on frame one",
+   "out": "slow push toward the object",
+   "sound": "lamp chain pull"
+  },
+  {
+   "from": 0.1,
+   "to": 0.3,
+   "job": "how you do it",
+   "cut": "Wide, overhead, side: three views, three short clauses",
+   "in": "camera tips up and over",
+   "out": "side view turns see-through",
+   "sound": "object set in a palm"
+  },
+  {
+   "from": 0.3,
+   "to": 0.49,
+   "job": "the drop",
+   "cut": "One lit path inside goes dark and the object falls",
+   "in": "8 frame blend to the see-through view",
+   "out": "rings spread from where it lands",
+   "sound": "steel ball on a plate"
+  },
+  {
+   "from": 0.49,
+   "to": 0.61,
+   "job": "fair doubt",
+   "cut": "Face take says why this sounds silly, then where the idea really came from, if they said",
+   "in": "room light warms",
+   "out": "sinks below the floor line",
+   "sound": "none"
+  },
+  {
+   "from": 0.61,
+   "to": 0.73,
+   "job": "the hidden part",
+   "cut": "A depth scale shows where the useful bit sits, then push into the eye or lens",
+   "in": "camera moves down the scale",
+   "out": "lens fills the frame",
+   "sound": "water drop"
+  },
+  {
+   "from": 0.73,
+   "to": 0.8,
+   "job": "ideas meet",
+   "cut": "Inside the lens, a pin board links two things the person named",
+   "in": "board opens from the middle",
+   "out": "light falls by half",
+   "sound": "string pulled tight"
+  },
+  {
+   "from": 0.8,
+   "to": 0.93,
+   "job": "how it gets lost",
+   "cut": "A doorway goes dark and takes the idea, then a jolt brings it back",
+   "in": "10 frame change of light",
+   "out": "light returns",
+   "sound": "lift gate rattle"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "the swap",
+   "cut": "First room, same framing, the object is now the idea itself, over the last words of the face take",
+   "in": "matches the first wide",
+   "out": "hard stop, no fade",
+   "sound": "none"
+  }
+ ],
+ "sound": "Quick, curious voice over a soft low drone and felt piano. The drone holds alone for a third of a second before the idea gets lost.",
+ "avoid": [
+  "Presenting the trick as proven when it is a comparison",
+  "A second odd object",
+  "Naming a famous person the speaker did not name",
+  "Hard cuts, which break the one-long-look feeling"
+ ],
+ "references": [
+  {
+   "id": "ig-DfFM4MXzF5E",
+   "title": "Can you actually become genius by holding steel balls?",
+   "by": "@stickmans.explain",
+   "source": "https://www.instagram.com/reel/DfFM4MXzF5E/",
+   "refs": "https://refs.video/channels/stickmans-explain",
+   "measured": {
+    "seconds": 39.13,
+    "wpm": 225
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "patch-by-patch",
+ "group": "stories",
+ "name": "Patch by patch",
+ "line": "It leaks. You fix it. Repeat",
+ "pace": "fast",
+ "shot": 2.12,
+ "best": "How something got good: every version broke in a new way, and each break taught you the next fix.",
+ "grammar": [
+  "Measured on a 66 s build: 28 shots, a median of 2.12 s, only 17 hard cuts and 10 joins where the picture just keeps changing, at 237 words a minute.",
+  "Build one thing in one place. The ground, the background and the thing's position never change between versions, so every fix is easy to compare.",
+  "Show the failure before the fix, every time. Something visible gets through the gap, like rain, cold air or a rolling ball, then the new part goes on and stops it.",
+  "Parts arrive one by one, 8 to 14 frames each, from the bottom up. Change angle only when a new weak side is being shown.",
+  "Cut the thing open once, about 55% in. Lock the front view, hold it 5 to 8 s, and draw what can't normally be seen inside.",
+  "Save the full wide view for the last 5%, with a person beside it for size."
+ ],
+ "stage": {
+  "speaker": "Starts full frame for the first line, then becomes a small cutout standing on the ground next to the build, about 20% of frame height, still talking. Comes back large for each 'but then'. A screen recording is a flat panel fixed onto the build as one of its real parts, then full frame for the detail.",
+  "captions": "One word at a time, dead centre at 51% down, rounded heavy sans, white with a dark outline, cap height 2.3 to 3% of frame height. Part names are capitals up to 3.8%, shown only while that part is moving.",
+  "graphics": "Matte 3D pieces: poles, sheets, blocks, padding. Each piece stands for a fix the person named. Sizes and measures appear only if they said them.",
+  "colour": "Warm sand ground and brown parts. The thing getting through is pale and cool, and the new part is a shade brighter until the next one arrives.",
+  "wide": "Build fills the right two thirds, speaker stands at the left, words sit across the middle.",
+  "tall": "Build fills 85% of the width in the middle, open ground below for the speaker, sky above for part names."
+ },
+ "beats": [
+  {"from": 0, "to": 0.1, "job": "quick first go", "cut": "The obvious first version goes up as the speaker explains the situation", "in": "first part already falling into place", "out": "straight cut on the first failure", "sound": "sticks stacking"},
+  {"from": 0.1, "to": 0.25, "job": "leak one", "cut": "Close on the gap, trouble gets through, layers go on from the bottom, trouble runs off", "in": "closer angle", "out": "same view keeps changing", "sound": "water drip on a tin"},
+  {"from": 0.25, "to": 0.44, "job": "weak side", "cut": "Move round to the open side, take it apart, rebuild with a stronger frame, part names shown", "in": "straight cut to a new angle", "out": "straight cut", "sound": "mallet on a peg"},
+  {"from": 0.44, "to": 0.61, "job": "look inside", "cut": "Small gaps get filled, then the thing opens in half and shows why it works", "in": "locked front view", "out": "straight cut", "sound": "none"},
+  {"from": 0.61, "to": 0.72, "job": "the one you missed", "cut": "View from above on the part nobody checked, then the padding goes in", "in": "straight cut to high angle", "out": "straight cut", "sound": "straw pressed flat"},
+  {"from": 0.72, "to": 0.85, "job": "just enough", "cut": "Back to the open view, the right size beside the too-big one", "in": "locked front view", "out": "straight cut", "sound": "none"},
+  {"from": 0.85, "to": 0.95, "job": "last bits", "cut": "Two small finishing parts, close up", "in": "straight cut", "out": "straight cut", "sound": "latch closing"},
+  {"from": 0.95, "to": 1, "job": "there it is", "cut": "Wide view of the finished thing, speaker standing beside it for the last line", "in": "straight cut", "out": "hard stop", "sound": "none"}
+ ],
+ "sound": "Quiet warm strings with no drums, thinner while the thing is cut open.",
+ "avoid": [
+  "Skipping straight to the working version",
+  "Failures the person didn't describe",
+  "Moving the background between versions"
+ ],
+ "look": "clay",
+ "depth": "solid",
+ "references": [
+  {"id": "tt-7703375912875625741", "title": "A Shelter Built Through Problems and Fixes", "by": "@youbuiltit", "source": "https://www.tiktok.com/@youbuiltit/video/7703375912875625741", "refs": "https://refs.video/channels/youbuiltit", "measured": {"seconds": 66.13, "shots": 28, "wpm": 237}}
+ ]
+}

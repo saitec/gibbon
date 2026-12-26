@@ -1,0 +1,45 @@
+{
+ "id": "one-fix-too-far",
+ "group": "stories",
+ "name": "One fix too far",
+ "line": "Small problem, silly machine",
+ "pace": "medium",
+ "shot": 2.37,
+ "best": "A funny story about overdoing it: extra tools, extra steps, and the small problem still sitting there.",
+ "grammar": [
+  "Measured on a 71 s cartoon: 23 shots, a median of 2.37 s, every join a hard cut, at 163 words a minute with 26 short pauses.",
+  "Show the small problem in the first 2.4 s so people see it before you ask about it.",
+  "Each fix works for one sentence. Then comes a short breath, the word that turns it, and the new problem the fix caused.",
+  "Never remove an earlier add-on. Everything stays bolted to the first object, in the same colour, so it grows from hand size to filling 90% of the frame.",
+  "Make two big jumps in size, near 40% and 72% of the way in. For the second, lock the camera and let the parts slide in over about 5 s.",
+  "Give the win 4 s of calm, then undo it with one ordinary action. End on a half second wide view and stop."
+ ],
+ "stage": {
+  "speaker": "Rides inside the machine. Their cutout stands behind the first object, then sits in the seat as it grows, always at the same height so the machine is the joke. Full-frame face for the calm win and the last line. If they show a screen, it is mounted on the machine and each extra tool they name is bolted beside it.",
+  "captions": "Short phrases of two to five words at 73% down, heavy sans, sentence case, white with a dark outline, cap height 3 to 4% of frame height. One-word reactions go to 4.7%.",
+  "graphics": "Smooth toy-plastic 3D: wheels, domes, rails, levers. Each add-on is a thing the person really tried, with its name on it as a small plate.",
+  "colour": "One strong colour for the machine, about a quarter of the frame. Everything around it is plain grey, green or pale sky.",
+  "wide": "Machine grows from the centre outwards to both edges, captions along the bottom.",
+  "tall": "Machine grows upwards from the lower third, captions over its base, a little sky always left at the top."
+ },
+ "beats": [
+  {"from": 0, "to": 0.09, "job": "small problem", "cut": "The object and the bit it doesn't cover, closer view, then the speaker", "in": "problem visible on frame one", "out": "straight cut", "sound": "single drip"},
+  {"from": 0.09, "to": 0.29, "job": "first fix", "cut": "Add-on one goes on, works, then gets in the way, so a tiny helper is added", "in": "close on the join", "out": "straight cut", "sound": "ratchet click"},
+  {"from": 0.29, "to": 0.51, "job": "side effect", "cut": "It glides along nicely, meets something ordinary, so a big cover goes over everything", "in": "side view, moving", "out": "straight cut as the cover shuts", "sound": "suction cup"},
+  {"from": 0.51, "to": 0.72, "job": "fix the fix", "cut": "View from inside where the cover causes trouble, then more parts, then the small helper gives up", "in": "straight cut to the inside view", "out": "straight cut to a huge part", "sound": "small motor stalling"},
+  {"from": 0.72, "to": 0.88, "job": "full machine", "cut": "Locked wide view, frame and body arrive around the speaker, comforts added one per phrase", "in": "straight cut", "out": "straight cut", "sound": "heavy bolt dropping in"},
+  {"from": 0.88, "to": 0.94, "job": "calm win", "cut": "Speaker full frame, pleased, then the machine from far away", "in": "straight cut", "out": "one breath of quiet", "sound": "none"},
+  {"from": 0.94, "to": 1, "job": "back to start", "cut": "One normal action brings the first problem back, face, then a quick far view", "in": "straight cut", "out": "hard stop", "sound": "car door"}
+ ],
+ "sound": "Low soft marimba that gains one part with each add-on, then drops to nothing before the last line.",
+ "avoid": [
+  "Add-ons the person never tried",
+  "Laughing at the joke in the captions",
+  "Melting one shape into another instead of bolting parts on"
+ ],
+ "look": "blocks",
+ "depth": "solid",
+ "references": [
+  {"id": "tt-7702894571469966625", "title": "The Raincoat That Becomes a Car", "by": "@unnecessaryengineering", "source": "https://www.tiktok.com/@unnecessaryengineering/video/7702894571469966625", "refs": "https://refs.video/channels/unnecessaryengineering", "measured": {"seconds": 71.07, "shots": 23, "wpm": 163}}
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "through-the-wall",
+ "group": "stories",
+ "name": "Through The Wall",
+ "line": "One room, taken step by step",
+ "pace": "medium",
+ "shot": 3.4,
+ "best": "Explaining how something hidden works, when each step hands its result to the next one.",
+ "grammar": [
+  "Measured on a 55 s film: 15 changes of view at a median of 3.4 s, only one hard cut (38 s in), about 197 words a minute, 88% of it talking.",
+  "Start outside the house and push through the wall into the room in the first 2.5 s. The picture grows about four and a half times.",
+  "Stay in that one room. When the speaker names a new step, slide the camera a little and turn the old drawing into the new one over 16 to 22 frames: rays into bars, bars into a stack, stack into a flat map.",
+  "Each step has a shape of its own and a cause you can see. Never drop in a diagram that did not grow out of the last one.",
+  "Write captions as \"if this\" on one card and \"you get that\" on the next. Colour one word in each, the word for the new thing.",
+  "Save the only hard cut for the proof: go dark, take one helper out of the room and show the result still stands. Then pull back outside to see it all."
+ ],
+ "stage": {
+  "speaker": "The voice runs all through. The face is on the TV on the back wall, about 25% of frame width, and fills the frame for a second when the proof lands. A screen recording takes over that same TV, or floats as the flat panel in the middle step.",
+  "captions": "Two short lines at the lower left, 74 to 80% down, starting 8% in, cap height about 1.8% of frame height, white sentence case with one coloured word. New card per clause.",
+  "graphics": "A simple 3D room with a lamp, sofa and table. Plain grey figures. Thin glowing rays, thin sheets that stack, a wire grid over whatever has been found.",
+  "colour": "Warm browns and tan walls inside, dark blue night outside. Pale blue rays, amber when something changes, green for the found thing, soft violet for the caption word.",
+  "wide": "Room fills the frame, captions bottom left, stack or panel on the right half.",
+  "tall": "Room in the top 70%, captions under it, main object kept between 22 and 60% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "the claim",
+   "cut": "From the street, straight through the wall into the room",
+   "in": "already moving",
+   "out": "fast eight frame push",
+   "sound": "brick thud"
+  },
+  {
+   "from": 0.06,
+   "to": 0.25,
+   "job": "what goes in",
+   "cut": "Lines run from a box on the table to every corner; they line up into bars",
+   "in": "camera settles to the side",
+   "out": "drawing changes in place",
+   "sound": "thin wire pluck"
+  },
+  {
+   "from": 0.25,
+   "to": 0.46,
+   "job": "what changes",
+   "cut": "A figure moves, some lines turn amber; copies pile into a stack",
+   "in": "slow slide round the sofa",
+   "out": "stack drops and flattens",
+   "sound": "sheets of card stacking"
+  },
+  {
+   "from": 0.46,
+   "to": 0.69,
+   "job": "what you can read",
+   "cut": "The stack turns into a map on a panel; the helper stands next to it",
+   "in": "panel turns to face us",
+   "out": "keeps running",
+   "sound": "none"
+  },
+  {
+   "from": 0.69,
+   "to": 0.77,
+   "job": "the proof",
+   "cut": "Dark version of the room, helper gone, the found figure still lit",
+   "in": "the only hard cut",
+   "out": "three frame pull back",
+   "sound": "light switch off"
+  },
+  {
+   "from": 0.77,
+   "to": 0.86,
+   "job": "the whole house",
+   "cut": "Outside at night, a glowing grid on the wall shows what is inside",
+   "in": "pull back slows",
+   "out": "slides back in",
+   "sound": "none"
+  },
+  {
+   "from": 0.86,
+   "to": 0.94,
+   "job": "one small thing",
+   "cut": "Close on a still figure, one single line gently moving",
+   "in": "zoom to the small part",
+   "out": "two frame zoom out",
+   "sound": "slow soft breath"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "wrap",
+   "cut": "The room shrinks to a tile beside two or three of the steps, closing words under it",
+   "in": "tiles land together",
+   "out": "hard stop",
+   "sound": "none"
+  }
+ ],
+ "sound": "Very quiet low tone, no beat. The voice carries it, with one small real sound per new shape.",
+ "avoid": [
+  "Cutting to a new place for each step",
+  "Showing a step the speaker did not explain",
+  "More than one coloured word per caption",
+  "Fake readings on the bars or the map"
+ ],
+ "look": "amber",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "ig-DfXrDfNT223",
+   "title": "How Invisible Signals Become Body Pose",
+   "by": "@embodied.dev",
+   "source": "https://www.instagram.com/reel/DfXrDfNT223/",
+   "refs": "https://refs.video/channels/embodied-dev",
+   "measured": {
+    "seconds": 55.01,
+    "shots": 15,
+    "wpm": 197
+   }
+  }
+ ]
+}

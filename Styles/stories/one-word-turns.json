@@ -1,0 +1,122 @@
+{
+ "id": "one-word-turns",
+ "group": "stories",
+ "name": "One Word Turns",
+ "line": "Cards that flip the argument",
+ "pace": "fast",
+ "shot": 2.8,
+ "best": "A why or when question with a two part answer, told at speed with a dry sense of humour.",
+ "grammar": [
+  "Measured on a 237 s film: 69 shots, median 2.8 s, every one of the 68 changes a hard cut, about 203 words a minute, 66 of the 69 shots locked off.",
+  "Start on one cutout crossing the whole frame in about 2.7 s at a steady speed, with the voice already going.",
+  "Ask the question in two halves by 15% of the film, then answer the first half in the middle and the second half at the end.",
+  "Every time the argument turns, cut to a plain card with one word (Yet, First, However) for 0.4 to 1.2 s. The word fills up to 37% of frame height.",
+  "Between cards, change one thing on the same board: recolour an area, swap a figure, add a held sign. The board outline never moves.",
+  "Put the joke on a small sign a figure is holding, 2 to 4 words, while the voice stays serious."
+ ],
+ "stage": {
+  "speaker": "Their face, cut out with a thin dark outline, sits on a plain square body about 45% of frame height and stands beside the board. It leaves for the word cards. A screen recording is pinned flat on the board and the changed area is recoloured on top.",
+  "captions": "No running captions. Headline names across the top at 15 to 20% of frame height, in a plain serif. Turn words dead centre.",
+  "graphics": "Flat shapes, hard edges, 2 px dark outline, no shadow, no gradient. One board, a few square figures, white signs on sticks.",
+  "colour": "Dark card colour for turns, cream board, one mid blue ground, one yellow for whoever is winning.",
+  "wide": "Board fills the frame, figure on the left or right quarter, headline along the top.",
+  "tall": "Figure below, board above it, headline in the top fifth. Turn word across 80% of the width."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "crossing",
+   "cut": "One cutout slides across an empty ground",
+   "in": "enters from the right at once, comes into focus",
+   "out": "hard cut",
+   "sound": "a wooden toy wheel"
+  },
+  {
+   "from": 0.05,
+   "to": 0.14,
+   "job": "how it was",
+   "cut": "The board with everything going well",
+   "in": "hard cut",
+   "out": "hard cut on the turn",
+   "sound": "paper laid flat"
+  },
+  {
+   "from": 0.14,
+   "to": 0.22,
+   "job": "the question",
+   "cut": "One turn word, then a card with both halves of the question",
+   "in": "instant, no movement",
+   "out": "hard cut",
+   "sound": "desk bell"
+  },
+  {
+   "from": 0.22,
+   "to": 0.45,
+   "job": "two causes",
+   "cut": "Card with a number word, then the board changing, twice",
+   "in": "card lands on the count",
+   "out": "hard cut",
+   "sound": "pencil tick"
+  },
+  {
+   "from": 0.45,
+   "to": 0.52,
+   "job": "first answer",
+   "cut": "Board redrawn, the first half of the question ticked off",
+   "in": "recolour in one frame",
+   "out": "hold 4 s, hard cut",
+   "sound": "ink stamp"
+  },
+  {
+   "from": 0.52,
+   "to": 0.7,
+   "job": "it recovers",
+   "cut": "A portrait swap and a However card",
+   "in": "instant swap",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.7,
+   "to": 0.93,
+   "job": "second answer",
+   "cut": "Quick losses, 2 s each, then the last board",
+   "in": "one area changes per line",
+   "out": "hold 5 s",
+   "sound": "box lid closing"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "sign off",
+   "cut": "Figure holds a small sign with the short version",
+   "in": "hard cut",
+   "out": "hold still",
+   "sound": "none"
+  }
+ ],
+ "sound": "A quiet plucked bed with no strong beat. Tiny desk sounds, never on top of a stressed word.",
+ "avoid": [
+  "More than one word on a turn card",
+  "Zooming or tilting the board",
+  "Jokes in the voice as well as on the sign",
+  "A border or figure on the board that nobody checked"
+ ],
+ "look": "toon",
+ "depth": "flat",
+ "references": [
+  {
+   "id": "yt-wZbrwnP5XRQ",
+   "title": "Why did Spain Decline?",
+   "by": "History Matters",
+   "source": "https://www.youtube.com/watch?v=wZbrwnP5XRQ",
+   "refs": "https://refs.video/channels/history-matters",
+   "measured": {
+    "seconds": 237,
+    "shots": 69,
+    "wpm": 203
+   }
+  }
+ ]
+}

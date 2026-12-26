@@ -1,0 +1,20 @@
+// best 1.17
+// "No time to tidy." A paper plane flies through one word, and what's left is the opposite. One warm moment, then the new line.
+PREVIEWS['crossed-out-excuse'] = () => {
+  const tbl = 'background:#b8682f;overflow:hidden', a = shot(tbl), crd = add('left:22px;top:20px;width:756px;height:410px;border-radius:8px;background:#fffdf8;box-shadow:0 14px 30px #4a1c0088', '', a);
+  const LN = `position:absolute;left:0;right:0;top:132px;text-align:center;${H}font-size:132px;color:#15110f;line-height:.98;letter-spacing:-.045em`, wd = add(LN, '<b id="no" style="display:inline-block">No</b> <b id="ti">time</b><br>to tidy', a); wd.style.top = '94px';
+  // the afternoon sun through a window, over everything
+  const sun = svg('<defs><filter id="sf"><feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#sf)" fill="#9a4a12" opacity=".2"><path d="M-40-40H880V500H-40zM60-20L330-20 250 200 -30 200zM370-20L640-20 560 200 290 200zM236 236L-46 236 -130 480 146 480zM276 236L546 236 456 480 186 480z" fill-rule="evenodd"/><ellipse cx="716" cy="120" rx="96" ry="26" transform="rotate(-36 716 120)"/><ellipse cx="744" cy="220" rx="100" ry="25" transform="rotate(14 744 220)"/><ellipse cx="690" cy="60" rx="80" ry="22" transform="rotate(-70 690 60)"/></g>', 'inset:0;width:800px;height:450px;mix-blend-mode:multiply', a);
+  const st = svg('<path pathLength="1" fill="none" stroke="#f2541b" stroke-width="17" stroke-linecap="round"/>', 'inset:0;width:800px;height:450px', a), L = st.firstChild;
+  const PL = '<path d="M0 0L-196-66-150-8z" fill="#ffb27a"/><path d="M0 0L-150-8-136 44-112 10z" fill="#c9420f"/><path d="M0 0L-112 10-196 62z" fill="#ff8a45"/><path d="M0 0L-150-8-112 10z" fill="#e25a1c"/>', sh = svg(`<defs><filter id="pf"><feGaussianBlur stdDeviation="7"/></filter></defs><g filter="url(#pf)" fill="#5a2400" opacity=".38"><path d="M0 0L-196-66-150-8-136 44-112 10-196 62z"/></g>`, 'inset:0;width:800px;height:450px;overflow:visible', a), pl = svg(`<g>${PL}</g>`, 'inset:0;width:800px;height:450px;overflow:visible', a), shg = sh.querySelector('g'), plg = pl.firstChild;
+  const b = shot('overflow:hidden;background:#7a3a14'), r = room(b, 'filter:sepia(.35) saturate(1.7) brightness(1.04);transform-origin:46% 40%'); add('inset:0;background:radial-gradient(circle at 88% 34%,#ffc46cdd,#ff8a3055 34%,#5a1e0099 90%);mix-blend-mode:soft-light', '', b); add('left:-90px;bottom:-120px;width:420px;height:300px;border-radius:50%;background:#3a1504;filter:blur(24px);opacity:.75', '', b); const tw = add('left:0;right:0;bottom:30px;text-align:center;color:#fff;font-weight:700;font-size:60px;letter-spacing:-.02em;text-shadow:0 3px 18px #3a1200', 'time to tidy', b);
+  // steady through the word, then a lift and away
+  const at = u => u < .5 ? [mix(-40, 380, u / .5), mix(196, 158, u / .5)] : (v => [380 + v * 620, 158 - v * 190 - v * v * 60])((u - .5) / .5);
+  return t => {
+    const mid = t > 1.62 && t < 2.36; a.style.display = mid ? 'none' : ''; b.style.display = mid ? '' : 'none'; if (mid) { r.style.transform = `scale(${1.62 + .1 * (t - 1.62)}) translateX(3%) ${nod(t)}`; return }
+    const end = t >= 2.36, u = cl((t - .3) / 1.15), p = at(u), q = at(Math.min(1, u + .01)), an = Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.3, no = wd.querySelector('#no'), ti = wd.querySelector('#ti');
+    no.style.display = end ? 'none' : 'inline-block'; ti.textContent = end ? 'Time' : 'time'; const s = cl((p[0] - 178 - 62) / 210); no.style.color = `rgba(21,17,15,${1 - .72 * s})`;
+    const x1 = 128, x2 = 318; L.setAttribute('d', `M${x1} 170C190 156 250 166 ${x2} 152`); L.style.strokeDasharray = '1 2'; const w = cl((p[0] - 150 - x1) / (x2 - x1)); L.style.strokeDashoffset = 1 - w; st.style.opacity = end || w <= 0 ? 0 : 1;
+    const h = .86 + Math.max(0, u - .5) * 1.4; plg.setAttribute('transform', `translate(${p}) rotate(${an + Math.sin(t * 9) * 2}) scale(${h})`); shg.setAttribute('transform', `translate(${p[0] + 26 * h * h},${p[1] + 44 * h * h}) rotate(${an}) scale(${h})`); sh.style.opacity = pl.style.opacity = end ? 0 : 1; a.style.transform = end ? `scale(${1 + .012 * (t - 2.36)})` : '';
+  };
+};

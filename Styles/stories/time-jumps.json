@@ -1,0 +1,121 @@
+{
+ "id": "time-jumps",
+ "group": "stories",
+ "name": "Time Jumps",
+ "line": "One change, then years go by",
+ "pace": "medium",
+ "shot": 4.0,
+ "best": "What happens after one decision: a launch, a habit, a rule change, or leaving something alone.",
+ "grammar": [
+  "Measured on a 76 s film: 20 shots, median 4 s, 16 hard cuts, most of them exactly 4 s apart, and the camera locked in 16 of the 20.",
+  "Open high above a model town with the question in the sky and a real countdown on the left. The change lands at zero, about 8 s in on a film this long.",
+  "Make the change in one place. Show the normal street, flash to white for 4 frames, then fade back over 11 frames to the same street from the same spot with one thing different.",
+  "After that every shot is a jump forward, and the gaps keep growing: seconds, minutes, a day, a month, years. Use the times the speaker gave, or plain words like \"later\" if they gave none.",
+  "Print the time on the left edge, 48% down, in the same spot in every shot. Only the number changes.",
+  "Give each shot one place and one small sign of the change: an empty chair, a ringing phone, a queue. Swap between big public places and small private ones."
+ ],
+ "stage": {
+  "speaker": "The voice runs under every jump. The face is on a billboard in the opening street and comes back at the end on a plain dark card, 60% of frame width. A screen recording shows on a phone or monitor standing in one of the rooms, large enough to read.",
+  "captions": "Three spots only: time on the left at 48% down, one slanted serif line at 68% down, and a big number at 20% down only when the speaker said that number. Cap height 2 to 2.5% of frame height.",
+  "graphics": "Simple block-built towers with window grids, box trees, plain stiff people. Soft daylight, pale indoor rooms, one night scene lit orange. Light blur behind close-up objects.",
+  "colour": "Grey blue and concrete with some green. One dusty pink word or number at a time. The last shot is nearly black.",
+  "wide": "Time on the left edge, scene centred right, line under the middle.",
+  "tall": "Street or room fills the frame; question at 21% down, time left at 48%, line at 68%."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.06,
+   "job": "the question",
+   "cut": "View drops between towers, question above, countdown on the left",
+   "in": "camera already falling",
+   "out": "hard cut",
+   "sound": "soft clock tick"
+  },
+  {
+   "from": 0.06,
+   "to": 0.16,
+   "job": "the change",
+   "cut": "Normal street at eye level, white flash, same street with one thing changed",
+   "in": "counter hits zero",
+   "out": "quick fade",
+   "sound": "deep single thump"
+  },
+  {
+   "from": 0.16,
+   "to": 0.26,
+   "job": "right away",
+   "cut": "A slow look across the street, then the first room",
+   "in": "time label appears",
+   "out": "hard cut",
+   "sound": "car rolling to a stop"
+  },
+  {
+   "from": 0.26,
+   "to": 0.42,
+   "job": "close to home",
+   "cut": "Phone, classroom, a small room, one each",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "phone buzzing on a table"
+  },
+  {
+   "from": 0.42,
+   "to": 0.58,
+   "job": "everyone",
+   "cut": "Bigger public places; a queue, a sign, a dark office",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.58,
+   "to": 0.74,
+   "job": "it sets in",
+   "cut": "One night scene, then a very pale still room",
+   "in": "light flips from orange to white",
+   "out": "hard cut",
+   "sound": "distant crowd"
+  },
+  {
+   "from": 0.74,
+   "to": 0.9,
+   "job": "years on",
+   "cut": "Overgrown street, then a slow push over the empty town",
+   "in": "time label makes its largest jump",
+   "out": "hard cut",
+   "sound": "wind in leaves"
+  },
+  {
+   "from": 0.9,
+   "to": 1,
+   "job": "so what",
+   "cut": "Whole view shrinks into the dark; the speaker returns with one closing question",
+   "in": "dips to dark for a few frames",
+   "out": "fade to black over half a second",
+   "sound": "none"
+  }
+ ],
+ "sound": "Low quiet tone with a little glass and muted piano. One real place sound per scene, never one on every cut.",
+ "avoid": [
+  "Made-up facts about the future: say it is a guess, in the speaker's own words",
+  "Moving the time label around",
+  "Several things changing in one shot",
+  "Turning a group of people into the thing that vanishes"
+ ],
+ "look": "lab",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "tt-7695199069089631502",
+   "title": "The Disappearance Timeline",
+   "by": "@simplysimulated",
+   "source": "https://www.tiktok.com/@simplysimulated/video/7695199069089631502",
+   "refs": "https://refs.video/channels/simplysimulated",
+   "measured": {
+    "seconds": 76,
+    "shots": 20
+   }
+  }
+ ]
+}

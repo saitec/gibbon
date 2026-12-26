@@ -1,0 +1,113 @@
+{
+ "id": "tiny-loophole",
+ "group": "stories",
+ "name": "The Loophole",
+ "line": "A rule, a page, a way round it",
+ "pace": "medium",
+ "shot": 2.54,
+ "look": "clay",
+ "depth": "solid",
+ "best": "A true story where a rule or a small detail in the paperwork changed everything.",
+ "grammar": [
+  "Measured on a 30.51 s film: 13 shots, median 2.54 s, from 0.60 s to 5.11 s, about 176 words a minute with words over 93% of it. Seven of the twelve joins have no visible cut.",
+  "Build it as a small 3D world with soft model people and real-feeling props. Start low to the ground, already in trouble, with the camera still and the people moving.",
+  "Carry the same person through each join. Let a body, a boat side or a door edge pass close to the lens and hide the change of place over about half a second.",
+  "State the limit in time or distance by the 15% mark, if the person gave one, and show it as a long empty road or a far-off building.",
+  "Put the rule on a real page. Push in about 4 times over 0.7 s, then hold for 1.5 s or longer so it can be read.",
+  "Solve it with a hand and an object: a pen signs, a stamp lands, a key turns. Then pull back fast to the same person, now fine."
+ ],
+ "stage": {
+  "speaker": "The face take opens the film full frame for one line and returns full frame for the last. In between it is a small framed photo standing on the desk beside the page.",
+  "captions": "Two to four words, sentence case, white with a thin dark edge, 3% of frame height, 76% down in tall. They clear off while the page is being read.",
+  "graphics": "Model people with simple faces, one vehicle or path, one readable page with the real rule set as type, one hand with a pen. A screen recording becomes the page: the push goes into the real setting or line of text.",
+  "colour": "Warm brown ground against clean blue sky, cream paper. One outfit colour marks the main person from start to end.",
+  "wide": "People on the left half facing right toward the goal, page fills 60% of the width when it arrives.",
+  "tall": "People between 25 and 75% of the height, page fills the width and tilts by about 6 degrees."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.14,
+   "job": "trouble",
+   "cut": "Face take says the first line, then drop to ground level where it is already going wrong",
+   "in": "starts mid action",
+   "out": "short dip to dark",
+   "sound": "stumble on gravel"
+  },
+  {
+   "from": 0.14,
+   "to": 0.31,
+   "job": "the limit",
+   "cut": "A figure sets off along a long empty stretch; the help is far away",
+   "in": "fade up over 3 frames",
+   "out": "body passes the lens",
+   "sound": "none"
+  },
+  {
+   "from": 0.31,
+   "to": 0.51,
+   "job": "the long way",
+   "cut": "Three short moves in one direction with the same person in each",
+   "in": "hidden joins behind foreground edges",
+   "out": "the place they need fills the frame",
+   "sound": "oars in water"
+  },
+  {
+   "from": 0.51,
+   "to": 0.65,
+   "job": "the rule",
+   "cut": "Someone opens the page; the camera pushes in and holds on the line that says no",
+   "in": "3 frame zoom into the page",
+   "out": "finger lifts off the line",
+   "sound": "thumb on thick paper"
+  },
+  {
+   "from": 0.65,
+   "to": 0.82,
+   "job": "the way round",
+   "cut": "Second page, a pen, and the small act that changes the answer",
+   "in": "2 frame flash",
+   "out": "pen lifts",
+   "sound": "fountain pen nib"
+  },
+  {
+   "from": 0.82,
+   "to": 0.92,
+   "job": "allowed",
+   "cut": "Fast pull back to the same person, now on the right side of the rule",
+   "in": "pull out that slows down",
+   "out": "calm wide shot",
+   "sound": "heavy door latch"
+  },
+  {
+   "from": 0.92,
+   "to": 1,
+   "job": "what it meant",
+   "cut": "Face take full frame, one plain sentence",
+   "in": "hard cut",
+   "out": "stops on the last word",
+   "sound": "none"
+  }
+ ],
+ "sound": "Close, quick storytelling voice with almost no gaps, over low soft piano notes. The piano stops while the rule is read.",
+ "avoid": [
+  "Setting a rule on the page that is not real or not in the person's words",
+  "Graphic injury",
+  "A new outfit or new model for the same person",
+  "Fake letterheads or official seals"
+ ],
+ "references": [
+  {
+   "id": "ig-DfX8rd4FLMB",
+   "title": "The Girl Who Joined The Navy To Survive",
+   "by": "Zack D. Films",
+   "source": "https://www.instagram.com/reel/DfX8rd4FLMB/",
+   "refs": "https://refs.video/channels/zackdfilms",
+   "measured": {
+    "seconds": 30.51,
+    "shots": 13,
+    "wpm": 176
+   }
+  }
+ ]
+}

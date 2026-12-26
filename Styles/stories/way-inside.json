@@ -1,0 +1,122 @@
+{
+ "id": "way-inside",
+ "group": "stories",
+ "name": "Way Inside",
+ "line": "Whole thing, down to the speck",
+ "pace": "medium",
+ "shot": 1.43,
+ "best": "A big topic with layers, where the real answer sits a few levels down from what people see.",
+ "grammar": [
+  "Measured on an 855 s lesson: 176 shots, median 1.43 s, but 143 of the joins are one continuous move and only one is a clear hard cut. About 94 words a minute across the film, with a third of it left quiet.",
+  "Set four sizes before you start: the whole thing, one piece of it, the skin of that piece, the speck that does the work. Every picture belongs to one of them.",
+  "Only move one size at a time. Push until the target fills the frame, let its surface become the next room, then stop and talk.",
+  "Send one warm coloured marker down the route and keep it in view at every size. It is how people know where they are.",
+  "Name a thing the first time it is close, in dark capitals on a white bar, then clear the bar before the next push.",
+  "Come back up to the whole thing at least three times, and light the part of the route already covered."
+ ],
+ "stage": {
+  "speaker": "The voice guides the trip. The face shows at the start and at each return to the whole thing, in a round window about 18% of frame width. A screen recording can be the top size: push into one real panel, then one real line, and build the small sizes under it.",
+  "captions": "No running captions. White bars with dark text, cap height 4 to 5% of frame height, one at a time, joined to the part by a thin line that draws in 8 frames.",
+  "graphics": "A see-through blue outer shell, solid warm insides, one marker that travels. A small four step ladder at the edge shows the current size.",
+  "colour": "Near black with a cold blue shell. Orange and gold for whatever is active. Nothing else gets a warm colour.",
+  "wide": "Subject in the centre two thirds, size ladder down the right edge, label bars on the left.",
+  "tall": "Route runs top to bottom so the trip goes down the phone. Size ladder on the right edge, label bars at 25% down."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "the whole thing",
+   "cut": "Slow push on the full see-through model, title bar lands at 2.5 s",
+   "in": "already moving",
+   "out": "push goes on",
+   "sound": "low hum"
+  },
+  {
+   "from": 0.05,
+   "to": 0.16,
+   "job": "one piece",
+   "cut": "Enter the first piece, the marker arrives with us",
+   "in": "surface opens into a room",
+   "out": "marker leaves by the far side",
+   "sound": "soft pop"
+  },
+  {
+   "from": 0.16,
+   "to": 0.36,
+   "job": "the skin",
+   "cut": "Close along the surface, one detail named at a time",
+   "in": "push through the wall",
+   "out": "push goes on",
+   "sound": "small bubble"
+  },
+  {
+   "from": 0.36,
+   "to": 0.52,
+   "job": "the speck",
+   "cut": "The smallest size, where the thing actually happens",
+   "in": "surface breaks into separate bits",
+   "out": "bits join up again",
+   "sound": "glass tap"
+  },
+  {
+   "from": 0.52,
+   "to": 0.62,
+   "job": "back up",
+   "cut": "Pull all the way out in one move, the covered route now lit, face in its window",
+   "in": "pull out over 2 s",
+   "out": "hold",
+   "sound": "none"
+  },
+  {
+   "from": 0.62,
+   "to": 0.78,
+   "job": "two ways it moves",
+   "cut": "Plain side view of a tube, first way then second way, same marker",
+   "in": "hard cut",
+   "out": "hard cut",
+   "sound": "wooden knock"
+  },
+  {
+   "from": 0.78,
+   "to": 0.93,
+   "job": "last leg",
+   "cut": "Follow the marker to the end of the route",
+   "in": "push back in",
+   "out": "marker stops",
+   "sound": "none"
+  },
+  {
+   "from": 0.93,
+   "to": 1,
+   "job": "whole again",
+   "cut": "Full model, full route lit, face says the takeaway",
+   "in": "slow pull out",
+   "out": "hold still",
+   "sound": "single warm chord"
+  }
+ ],
+ "sound": "A quiet held tone with a few soft wooden notes. Let it be heard alone when the voice rests.",
+ "avoid": [
+  "Skipping a size, which loses people",
+  "Inventing tiny detail the speaker never described",
+  "More than one marker",
+  "Flying around with nothing being said"
+ ],
+ "look": "gold",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "yt-X3TAROotFfM",
+   "title": "Human digestive system - How it works! (Animation)",
+   "by": "Thomas Schwenke",
+   "source": "https://www.youtube.com/watch?v=X3TAROotFfM",
+   "refs": "https://refs.video/channels/thomas-schwenke",
+   "measured": {
+    "seconds": 855,
+    "shots": 176,
+    "wpm": 94
+   }
+  }
+ ]
+}

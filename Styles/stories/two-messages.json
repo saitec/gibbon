@@ -1,0 +1,46 @@
+{
+ "id": "two-messages",
+ "group": "stories",
+ "name": "Two messages",
+ "line": "They can't both be right",
+ "pace": "medium",
+ "shot": 3.33,
+ "best": "Two sources told you opposite things and you had to work out which one to believe.",
+ "grammar": [
+  "Measured on an 83 s story: 18 shots, a median of 3.33 s and one of 14.5 s, at 139 words a minute. 17 of the 18 cameras are locked, and most scenes come up from black in 2 to 5 frames.",
+  "Draw one flat dark room and keep using it. The bed, the phone and the door stay where they are, so any small change gets noticed.",
+  "Give each source its own side and light: cool screen light for one, a warm line under the door for the other. Never swap them.",
+  "Test each claim with something you can see. Spend one long shot of 10 s or more moving light and detail inside a single drawing, not cutting.",
+  "Put what each side said on a card with one small object beside it, two to four words, one card at a time.",
+  "Hold both sources in the same frame for the last fifth of the film, and only then say which was right, if the person did."
+ ],
+ "stage": {
+  "speaker": "The one in the room. Their real face appears on the phone screen as a call, or lit from one side as a cutout at the foot of the bed. When they read one message out, the light on them turns cool, and for the other it turns warm. A screen recording fills the phone, and the real message is shown there if they recorded it.",
+  "captions": "Two to four words, capitals, at 62 to 63% down, cap height 3 to 4.5% of frame height. The word that clashes takes the accent. A tiny place or day label stays top left if the person gave one.",
+  "graphics": "Flat outlined room with three props, plain message bubbles set in real type, a window with a distant light, a strip of light with a shadow crossing it.",
+  "colour": "Dark navy over 70% of the frame, slate for furniture, one cool white and one warm amber. Nothing else is bright.",
+  "wide": "Phone on the left third, door on the right third, bed between them, captions under the gap.",
+  "tall": "Door in the upper half, phone large in the lower half, the caption line where they meet."
+ },
+ "beats": [
+  {"from": 0, "to": 0.04, "job": "woken up", "cut": "Dark room, one figure sits up as the phone lights, the first line already being said", "in": "locked room from frame one", "out": "straight into the screen", "sound": "phone buzz on wood"},
+  {"from": 0.04, "to": 0.15, "job": "first message", "cut": "The phone fills the frame, what it said builds up line by line", "in": "two frame zoom", "out": "dips to black", "sound": "none"},
+  {"from": 0.15, "to": 0.38, "job": "go and look", "cut": "One long view out of the window. Lights change, then one odd detail stays", "in": "up from black in 4 frames", "out": "dips to black", "sound": "curtain rings"},
+  {"from": 0.38, "to": 0.55, "job": "what it asks", "cut": "One card per thing the first source told them, each with its object", "in": "up from black", "out": "dips to black", "sound": "pencil tick"},
+  {"from": 0.55, "to": 0.7, "job": "second voice", "cut": "Warm light under the door, a shadow stops there, the other side says the opposite", "in": "locked view, only the light moves", "out": "holds a beat of quiet", "sound": "two knocks"},
+  {"from": 0.7, "to": 0.82, "job": "proof", "cut": "Back to the phone with the one real detail that made it hard to dismiss either", "in": "short dissolve", "out": "dips to black", "sound": "none"},
+  {"from": 0.82, "to": 0.94, "job": "side by side", "cut": "Phone and door in one frame, equal size, speaker lit half cool and half warm", "in": "up from black", "out": "hold after the question", "sound": "clock spring winding"},
+  {"from": 0.94, "to": 1, "job": "the answer", "cut": "One light goes out. Speaker's face in the light that is left, last line", "in": "locked view", "out": "hard stop", "sound": "none"}
+ ],
+ "sound": "One quiet held low note, close voice, and real silence before the second voice arrives.",
+ "avoid": [
+  "Made-up messages or sender names",
+  "Copying a real chat app's design",
+  "Camera moves that give the answer away"
+ ],
+ "look": "midnight",
+ "depth": "flat",
+ "references": [
+  {"id": "tt-7697478318781713670", "title": "The 3:07 AM Phone-or-Door Dilemma", "by": "@inkwell.dilemmas", "source": "https://www.tiktok.com/@inkwell.dilemmas/video/7697478318781713670", "refs": "https://refs.video/channels/inkwell-dilemmas", "measured": {"seconds": 83.13, "shots": 18, "wpm": 139}}
+ ]
+}

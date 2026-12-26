@@ -1,5 +1,5 @@
 #!/bin/zsh
-# More than 150 cases, away from everything of the person's: ./test/checks.sh [rounds] [group]
+# More than 300 cases, away from everything of the person's: ./test/checks.sh [rounds] [group]
 # Runs a copy of the app with a home folder and a name of its own, because macOS keeps settings by name, not by home folder.
 # No camera, microphone, screen or internet is used. GIBBON is the app to test, the debug build by default.
 cd "$(dirname "$0")/.."; APP=${GIBBON:-build/debug/Gibbon.app}

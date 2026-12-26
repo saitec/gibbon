@@ -1,0 +1,122 @@
+{
+ "id": "little-stage",
+ "group": "stories",
+ "name": "Little Drawn Stage",
+ "line": "A doodle for every phrase",
+ "pace": "fast",
+ "shot": 2,
+ "best": "One fix that caused the next problem, and the next. Long chains told quickly.",
+ "grammar": [
+  "Measured on a 225 s tall film: 13 locked shots, median 12.6 s, 12 hard cuts, about 214 words a minute with speech over 90% of it. Inside those shots the drawing changes about every two seconds.",
+  "Lock a frame for the whole film: a textured surround, a small title pill above and a part number below. None of it ever moves.",
+  "Only the middle strip changes. In a tall film it is the full width and about 31% of the height.",
+  "Swap the whole drawing on a spoken noun or cause. No fade, no slide. Move drawn things in steps, one new picture every 3 frames.",
+  "Show one spoken word at a time along the bottom edge of the strip, 4% of frame height, landing with the voice.",
+  "When the same mistake comes back, reuse the same drawing layout and stamp the same two word line over it."
+ ],
+ "stage": {
+  "speaker": "The face plays in a round hole in the surround under the strip, about 24% of frame width, for the whole film. A screen recording takes the strip for a phrase at a time, traced with one ink line around the part that matters.",
+  "captions": "One word at a time at the foot of the strip, hand lettered, capitals. A pivot word can fill 94% of the width for half a second.",
+  "graphics": "Thin wobbly ink lines, stick people, coins, notes, arrows, simple plots. One or two things per drawing, lots of empty paper.",
+  "colour": "Dark brown surround, cream strip, ink black, one salmon fill for whatever is being changed.",
+  "wide": "Strip in the centre at 60% of the width, title pill to its left, face hole to its right.",
+  "tall": "Title pill at 25% down, strip from 33 to 64%, part number at 70%, face hole below it."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.09,
+   "job": "odd object",
+   "cut": "One drawn thing, already mid action",
+   "in": "on screen from frame one",
+   "out": "drawing swaps",
+   "sound": "pencil scratch"
+  },
+  {
+   "from": 0.09,
+   "to": 0.3,
+   "job": "the cost",
+   "cut": "Three drawings in a row: do it, enjoy it, pay for it",
+   "in": "swap per clause",
+   "out": "hard cut",
+   "sound": "coin on wood"
+  },
+  {
+   "from": 0.3,
+   "to": 0.33,
+   "job": "looks like magic",
+   "cut": "One line sum in big letters, two things and an arrow",
+   "in": "lands on the phrase, holds 2.4 s",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.33,
+   "to": 0.5,
+   "job": "same flaw",
+   "cut": "The earlier drawing again with new parts and the repeat line",
+   "in": "same layout, new object",
+   "out": "drawing swaps",
+   "sound": "ink stamp"
+  },
+  {
+   "from": 0.5,
+   "to": 0.7,
+   "job": "the promise",
+   "cut": "Two people and one thing passing between them",
+   "in": "figures step in",
+   "out": "hard cut",
+   "sound": "folded paper"
+  },
+  {
+   "from": 0.7,
+   "to": 0.9,
+   "job": "it cracks",
+   "cut": "Simple plot or pile that grows too tall",
+   "in": "grows in 3 frame steps",
+   "out": "hard cut",
+   "sound": "stack of plates wobbling"
+  },
+  {
+   "from": 0.9,
+   "to": 0.96,
+   "job": "recap",
+   "cut": "Three small drawings side by side, one repeat line",
+   "in": "one per beat of speech",
+   "out": "swap",
+   "sound": "none"
+  },
+  {
+   "from": 0.96,
+   "to": 1,
+   "job": "open door",
+   "cut": "A half open door and the next question",
+   "in": "drawing swaps",
+   "out": "cut on the last word",
+   "sound": "door handle click"
+  }
+ ],
+ "sound": "Soft felt piano notes and a warm hum, no beat to cut to. Small sounds of the drawn thing only.",
+ "avoid": [
+  "Moving or restyling the surround",
+  "Smooth motion inside the strip",
+  "More than one caption word at a time",
+  "Numbers on a plot that were never said"
+ ],
+ "look": "notebook",
+ "depth": "flat",
+ "references": [
+  {
+   "id": "tt-7674810938595249438",
+   "title": "The ENTIRE History of MONEY",
+   "by": "@philippat3",
+   "source": "https://www.tiktok.com/@philippat3/video/7674810938595249438",
+   "refs": "https://refs.video/channels/philippat3",
+   "measured": {
+    "seconds": 225,
+    "shots": 13,
+    "wpm": 214
+   }
+  }
+ ]
+}

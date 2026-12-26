@@ -1,0 +1,122 @@
+{
+ "id": "lit-trail",
+ "group": "stories",
+ "name": "Lit Trail",
+ "line": "One lit line through the dark",
+ "pace": "medium",
+ "shot": 4.97,
+ "best": "How something really happened or how a thing travels through a system, step by step, with a surprise at the start.",
+ "grammar": [
+  "Measured on a 139.5 s film: 19 shots at a median of 4.97 s, 14 more cuts hidden inside the long ones, camera still in most of them, about 170 words a minute.",
+  "Say the surprising result first, show two wrong suspects for about 2 s each, then light up the real one. Hold the answer back until roughly 7 s in on a film this long.",
+  "Draw one glowing line through the whole film. It leaves the object, goes under the floor, into a socket, inside the cable and out. At each cut it enters where it left, at the same angle.",
+  "Build a dark 3D place for every stop and use only the stops the speaker named. Print the name of the place small at top left so nobody gets lost.",
+  "Point with a thin line ending in a small ring, label of one to three words. Up to three labels, each appearing as it is said, older ones dimming.",
+  "Line colour carries the story: cool while all is normal, warm when it goes wrong, green walls when it is fixed. Never swap those meanings."
+ ],
+ "stage": {
+  "speaker": "The voice runs all the way. The face comes in as a lit monitor standing in the first room and again at the close, about 40% of frame width. A screen recording is the lit panel where the line ends, square to the viewer when it has to be read.",
+  "captions": "Four to six words in one strip at 76% down, cap height about 2% of frame height, white on a dark see-through bar. The word being said is underlined and the ones still to come are dim.",
+  "graphics": "Plain dark 3D rooms, one big glowing object about 65% of frame height, a line with a bright core and soft glow, thin pointer labels. Mark it as an illustration in small type when it stands for a real event.",
+  "colour": "About three quarters near black navy. Cyan for normal, orange for trouble, mint for the fix, brass edges on furniture.",
+  "wide": "Glowing object left of centre, labels on the right third, caption strip bottom middle.",
+  "tall": "Object in the middle from 13 to 75% down, place name at 12%, big single word at 22% on the left, caption at 76%."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.05,
+   "job": "odd result",
+   "cut": "Dark room, the glowing object, a warm line already leaving it",
+   "in": "object grows by a quarter",
+   "out": "hard cut",
+   "sound": "low electric hum"
+  },
+  {
+   "from": 0.05,
+   "to": 0.12,
+   "job": "wrong suspects",
+   "cut": "Two ordinary things pointed at, then left dark; the camera backs off the real one",
+   "in": "pointer lands on each",
+   "out": "hard cut",
+   "sound": "two dry switch clicks"
+  },
+  {
+   "from": 0.12,
+   "to": 0.21,
+   "job": "its normal job",
+   "cut": "Close on the object; labels say what it does all day",
+   "in": "moves inside the object",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.21,
+   "to": 0.38,
+   "job": "the path",
+   "cut": "Under the floor, into the socket, inside the cable, out into the open",
+   "in": "line leads every cut",
+   "out": "hard cut on the matched line",
+   "sound": "plug seating in a socket"
+  },
+  {
+   "from": 0.38,
+   "to": 0.57,
+   "job": "why it worked",
+   "cut": "Socket and long corridor; one big word, three labels",
+   "in": "camera still, line moves",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.57,
+   "to": 0.79,
+   "job": "the fix",
+   "cut": "High view of the whole place; mint walls rise round the object and the line stops",
+   "in": "walls draw from the corners",
+   "out": "hard cut",
+   "sound": "a gate latch"
+  },
+  {
+   "from": 0.79,
+   "to": 0.94,
+   "job": "the wider point",
+   "cut": "Back to the first room, more things light up, then a slow slide sideways",
+   "in": "rings of light on the floor",
+   "out": "hard cut",
+   "sound": "small relay ticks"
+  },
+  {
+   "from": 0.94,
+   "to": 1,
+   "job": "last question",
+   "cut": "Wide still room with the speaker on the monitor",
+   "in": "everything calm",
+   "out": "holds, no fade",
+   "sound": "hum switches off"
+  }
+ ],
+ "sound": "Low steady tone under the voice, about 20 dB down, thinner at the end. Small electric and mechanical sounds, off the stressed words.",
+ "avoid": [
+  "Letting the line jump to a new spot at a cut",
+  "Claiming a real incident the speaker did not describe",
+  "Glow on everything, which hides the one line that matters",
+  "Tiny labels nobody can read on a phone"
+ ],
+ "look": "midnight",
+ "depth": "solid",
+ "references": [
+  {
+   "id": "ig-DekexxAS0fl",
+   "title": "The Fish Tank That Opened a Network",
+   "by": "@scroll.engineer",
+   "source": "https://www.instagram.com/reel/DekexxAS0fl/",
+   "refs": "https://refs.video/channels/scroll-engineer",
+   "measured": {
+    "seconds": 139.5,
+    "shots": 19,
+    "wpm": 170
+   }
+  }
+ ]
+}

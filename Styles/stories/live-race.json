@@ -1,0 +1,41 @@
+{
+ "id": "live-race",
+ "group": "stories",
+ "name": "Live race",
+ "line": "Bars overtake as years tick by",
+ "pace": "slow",
+ "shot": 12,
+ "best": "You have real numbers for a few rivals over time and the order keeps changing.",
+ "grammar": [
+  "Measured on a 6 minute stretch: 2 shots and one hard cut at 0.7 s, then a single locked board for 359 s. Nothing cuts, the data does the moving. Here we drop back to the speaker about every 12 s because there's a voice to follow.",
+  "Put the whole board up at once, already moving: ranked bars on the left, a picture of where or what in the middle, a thin line of history along the bottom, the date top right.",
+  "One clock drives everything. When the date moves, every bar, dot and line moves with it on every frame, never one after the other.",
+  "Each rival gets one colour and keeps it in all three places. When one passes another, the two rows swap over 0.4 s while the bars keep growing.",
+  "The date is the biggest type on the board, cap height 7% of frame height, pinned to the same corner all film. Run the clock fast through quiet years and slow it down when somebody's about to pass.",
+  "Stop the clock when the speaker explains something. Everyone else drops to grey, and it starts again on their next sentence."
+ ],
+ "stage": {
+  "speaker": "A small framed window of their face in the empty lower right of the board, about 18% of frame width, like a match commentator. When the clock stops they grow to a third of the frame, then shrink back. A screen recording takes the middle slot where the map would be.",
+  "captions": "One plain sentence at a time under the bars, cap height 4%, only when the clock is stopped. While it runs, the names and values are the only words.",
+  "graphics": "Up to eight flat bars with name and value at the end, dots whose area matches the value, thin history lines, a small source line that never leaves. Use a map only if place matters. No shadows, no tilt.",
+  "colour": "Near white board, light grey for the map and quiet lines, one solid colour per rival, dark grey numbers.",
+  "wide": "Bars on the left 38%, map or screen from 40 to 98%, history strip along the bottom 20%, date top right.",
+  "tall": "Date and total across the top, bars over the next 45%, map or screen under them, history strip, then the speaker window above the bottom edge."
+ },
+ "beats": [
+  {"from": 0, "to": 0.02, "job": "what's counted", "cut": "The unit and the two dates on a pale card, under a second", "in": "starts on the card", "out": "hard cut", "sound": "stopwatch press"},
+  {"from": 0.02, "to": 0.15, "job": "they're off", "cut": "Full board already running fast through the early dates", "in": "bars are mid-growth on the first frame", "out": "clock slows", "sound": "soft split-flap clicks"},
+  {"from": 0.15, "to": 0.35, "job": "first overtake", "cut": "Clock stops just after two rows swap; the rest turn grey while the speaker says why", "in": "speaker window grows", "out": "window shrinks, clock starts", "sound": "wooden bead slid on a rail"},
+  {"from": 0.35, "to": 0.6, "job": "it gets crowded", "cut": "Longer run, dots and lines grow, two rows trade places more than once", "in": "colour comes back", "out": "clock slows", "sound": "none"},
+  {"from": 0.6, "to": 0.75, "job": "the year that matters", "cut": "Clock stopped on one date; that date and one bar stay in colour, one sentence beside them", "in": "everything else fades to grey", "out": "clock starts", "sound": "single snare rim"},
+  {"from": 0.75, "to": 0.92, "job": "run to the end", "cut": "Straight through to the last date with no stops", "in": "full colour", "out": "clock lands on the last real date", "sound": "none"},
+  {"from": 0.92, "to": 1, "job": "final order", "cut": "Finished board holds, the speaker reads the top line and the gap", "in": "no cut", "out": "still for 2 s", "sound": "quiet piano chord"}
+ ],
+ "sound": "Slow strings and felt piano that thin out whenever the clock stops, so the voice is alone with the number.",
+ "avoid": ["Filling missing years with guesses", "Changing a rival's colour", "Moving the camera", "More than eight bars"],
+ "look": "daylight",
+ "depth": "flat",
+ "references": [
+  {"id": "yt-3CWCHEnscfw", "title": "World Population: History & Projection (10,000 BC to 2100)", "by": "Global Stats", "source": "https://www.youtube.com/watch?v=3CWCHEnscfw", "refs": "https://refs.video/channels/global-stats", "measured": {"seconds": 360.06, "shots": 2}}
+ ]
+}

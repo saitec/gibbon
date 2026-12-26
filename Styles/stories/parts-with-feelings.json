@@ -1,0 +1,122 @@
+{
+ "id": "parts-with-feelings",
+ "group": "stories",
+ "name": "Parts With Feelings",
+ "line": "Tiny cast acts out the cause",
+ "pace": "fast",
+ "shot": 2.79,
+ "best": "Answering a \"but why does that happen?\" question about a body, a machine, a team or a piece of software.",
+ "grammar": [
+  "Measured on a 37.1 s film: 13 shots at a median of 2.79 s, 10 hard cuts, 3 more hidden inside, two 3-frame flashes, about 220 words a minute with talking over 89% of it.",
+  "Turn each part of the problem into a small character with one job and one mood. Three kinds at most: the thing in trouble, the thing that pushes, the thing that complains.",
+  "Put them all in one made-up place that works like the real thing, so a pull on one side is felt on the other. Go back to that place in at least half the shots.",
+  "Swap between that place and ordinary life: a person at a desk does something, then we see what it does down there. Cut on the new sentence.",
+  "Go in close when the change is small, growing the picture about one and a half times over 3 s. Pull out when the result spreads to the others.",
+  "About two thirds in, drop the cartoon for a 2 s blue plan drawing of the same scene with plain labels. That is the answer. Then go straight back to the characters."
+ ],
+ "stage": {
+  "speaker": "The person at the desk is the real speaker, cut out with a thick ink edge and a paper grain, about half the frame height. A screen recording plays on the monitor beside them, or fills one shot when the screen is the cause.",
+  "captions": "One to three capitals at a time in a very heavy sans, white with a thick black outline, 67 to 74% down, cap height 3.5 to 4.5% of frame height. The word that does the damage turns red.",
+  "graphics": "Wobbly ink outlines, flat colour with one soft shade, light paper grain. Simple arms and legs, big readable faces. One small dial or clock in a corner when time or amount was mentioned.",
+  "colour": "Cream and warm tan world, pale teal, one strong red, mustard for the complainers. The plan drawing is all deep blue and white.",
+  "wide": "Characters across the middle, captions low in the centre, the real person on the left third at their desk.",
+  "tall": "Characters between 30 and 65% down, captions under them, open wall above."
+ },
+ "beats": [
+  {
+   "from": 0,
+   "to": 0.1,
+   "job": "odd fact",
+   "cut": "Someone pokes the main character and it does not care; pull back to show the whole place",
+   "in": "already close up",
+   "out": "hard cut",
+   "sound": "rubbery boop"
+  },
+  {
+   "from": 0.1,
+   "to": 0.17,
+   "job": "but why",
+   "cut": "The real speaker at the desk with the everyday problem",
+   "in": "push in on the face",
+   "out": "3-frame white flash",
+   "sound": "chair creak"
+  },
+  {
+   "from": 0.17,
+   "to": 0.33,
+   "job": "meet the parts",
+   "cut": "Slow travel through the place, each part shown as it is named",
+   "in": "camera lands on the first one",
+   "out": "hard cut",
+   "sound": "small splash"
+  },
+  {
+   "from": 0.33,
+   "to": 0.5,
+   "job": "what sets it off",
+   "cut": "Desk again, then the pushers get to work down below",
+   "in": "everyday action first",
+   "out": "hard cut",
+   "sound": "thick bubbling"
+  },
+  {
+   "from": 0.5,
+   "to": 0.68,
+   "job": "one thing pulls another",
+   "cut": "Close on a small change, then wide as every line goes tight",
+   "in": "slow grow, then tilt up",
+   "out": "hard cut",
+   "sound": "rope going tight"
+  },
+  {
+   "from": 0.68,
+   "to": 0.74,
+   "job": "the answer",
+   "cut": "Blue plan drawing of the same scene with three labels",
+   "in": "colours flip",
+   "out": "hard cut",
+   "sound": "pencil on paper"
+  },
+  {
+   "from": 0.74,
+   "to": 0.82,
+   "job": "so that is it",
+   "cut": "Main character relaxed, the complainers still loud",
+   "in": "wide pull back",
+   "out": "hard cut",
+   "sound": "none"
+  },
+  {
+   "from": 0.82,
+   "to": 1,
+   "job": "the fix",
+   "cut": "The speaker does the simple thing, the place settles, slow push to the calm face",
+   "in": "hard cut",
+   "out": "holds, no fade",
+   "sound": "water poured in a glass"
+  }
+ ],
+ "sound": "Light plucked mallets very low under a quick voice. Funny sounds are short, dry and land between words.",
+ "avoid": [
+  "More than three kinds of character",
+  "A body or health claim the speaker did not make",
+  "Copying a known cartoon mascot",
+  "Keeping the plan drawing up so long it turns into a lecture"
+ ],
+ "look": "toon",
+ "depth": "layered",
+ "references": [
+  {
+   "id": "ig-DfiLoyIxs1P",
+   "title": "A Cartoon Tour of Headache Pain",
+   "by": "@kubikotv",
+   "source": "https://www.instagram.com/reel/DfiLoyIxs1P/",
+   "refs": "https://refs.video/channels/kubikotv",
+   "measured": {
+    "seconds": 37.06,
+    "shots": 13,
+    "wpm": 220
+   }
+  }
+ ]
+}
