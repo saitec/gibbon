@@ -2,7 +2,7 @@
 
 ## Works today
 
-- One key to record screen or camera, a hand editor, a 16 MB DMG
+- One key to record screen or camera, a hand editor, a 23 MB DMG
 - Quick Edit, Motion Video and Immersive Video, in wide, tall and square
 - After a recording: three choices, 21 templates, a clay gibbon at a cutting desk to wait with, and a link at the end if you want one
 - 163 test cases, from a pulled cable to forty presses in a row

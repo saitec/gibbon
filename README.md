@@ -6,7 +6,7 @@
 
 **Gibbon is a monkey that is your video editor,<br>so that you never make a boring recording ever again.**
 
-![macOS](https://img.shields.io/badge/macOS-26.4%2B-FECC15?labelColor=0A0A0A) ![Apple silicon](https://img.shields.io/badge/Apple-silicon-FECC15?labelColor=0A0A0A) ![DMG](https://img.shields.io/badge/DMG-16%20MB-FECC15?labelColor=0A0A0A) ![Works with](https://img.shields.io/badge/works%20with-Claude%20%26%20ChatGPT-FECC15?labelColor=0A0A0A) ![Licence](https://img.shields.io/badge/licence-MIT-FECC15?labelColor=0A0A0A) ![Bananas](https://img.shields.io/badge/bananas-required-FECC15?labelColor=0A0A0A)
+![macOS](https://img.shields.io/badge/macOS-26.4%2B-FECC15?labelColor=0A0A0A) ![Apple silicon](https://img.shields.io/badge/Apple-silicon-FECC15?labelColor=0A0A0A) ![DMG](https://img.shields.io/badge/DMG-23%20MB-FECC15?labelColor=0A0A0A) ![Works with](https://img.shields.io/badge/works%20with-Claude%20%26%20ChatGPT-FECC15?labelColor=0A0A0A) ![Licence](https://img.shields.io/badge/licence-MIT-FECC15?labelColor=0A0A0A) ![Bananas](https://img.shields.io/badge/bananas-required-FECC15?labelColor=0A0A0A)
 
 [Watch the films](#three-ways-to-swing) · [Read the guide](docs/guide.md) · [Install](#get-it-on-your-mac) · [Start coding](docs/start-here.md) · [Add it to Claude or ChatGPT](#hand-it-to-your-favourite-agent) · [How it works](docs/how-it-works.md) · [What's next](docs/roadmap.md)
 
@@ -55,13 +55,15 @@ Your film opens on its cuts, one at a time. Cut one out, hold it longer, bring b
 
 ## Get it on your Mac
 
+<a href="docs/install.md"><img src="docs/show/install.png" alt="Gibbon's install window: his arm swings out of the icon and points at the Applications folder"></a>
+
 You need a Mac with Apple silicon on macOS 26.4 or newer. Build the DMG with Apple's Command Line Tools. No Xcode.
 
 ```bash
 zsh package.sh
 ```
 
-Open `dist/Gibbon.dmg` and drag the monkey into Applications. It isn't signed with a paid Apple ID yet, so the first time you'll have to allow it in System Settings, under Privacy & Security.
+Open `dist/Gibbon.dmg` and swing him over to Applications. If macOS won't open him the first time, [the install guide](docs/install.md) shows you what to press.
 
 ## Hand it to your favourite agent
 

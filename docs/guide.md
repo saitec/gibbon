@@ -2,7 +2,7 @@
 
 What Gibbon is, what it's good for, and how to use every part of it. About a ten minute read, or skip to the bit you need.
 
-**On this page:** [The short version](#the-short-version) · [The whole trip](flow.md) · [Record](#1-record) · [Pick an edit](#2-pick-an-edit) · [Quick Edit](#3-quick-edit) · [Motion Video](#4-motion-video) · [Immersive Video](#5-immersive-video) · [Styles](#6-styles) · [From a chat](#7-edit-from-claude-or-chatgpt) · [Share](#8-share-and-tidy-up) · [Terminal](#9-the-terminal) · [Privacy](#10-what-leaves-your-mac) · [When it sulks](#11-when-it-sulks) · [All the pictures](#12-pictures-you-can-use)
+**On this page:** [The short version](#the-short-version) · [Install](install.md) · [The whole trip](flow.md) · [Record](#1-record) · [Pick an edit](#2-pick-an-edit) · [Quick Edit](#3-quick-edit) · [Motion Video](#4-motion-video) · [Immersive Video](#5-immersive-video) · [Styles](#6-styles) · [From a chat](#7-edit-from-claude-or-chatgpt) · [Share](#8-share-and-tidy-up) · [Terminal](#9-the-terminal) · [Privacy](#10-what-leaves-your-mac) · [When it sulks](#11-when-it-sulks) · [All the pictures](#12-pictures-you-can-use)
 
 <a href="show/make.mp4"><img src="show/make.gif" alt="A finished recording gets a style, a gibbon hangs about while the film is made, then the film plays"></a>
 
@@ -14,7 +14,7 @@ Gibbon is a tiny Mac app that records you and then edits the recording. You pres
 
 It's for people who explain things: founders showing a product, designers walking through a change, engineers reporting a bug, teachers, and anyone who has ever said "I'll just record it again". If you like how fast Loom is but want the result to look like somebody cared, this is for you.
 
-You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is MIT, and the app is a 16 MB DMG you [build with one command](../README.md#get-it-on-your-mac).
+You need a Mac with Apple silicon on macOS 26.4 or newer. It's free, the code is MIT, and the app is a 23 MB DMG you [build with one command](install.md).
 
 ---
 

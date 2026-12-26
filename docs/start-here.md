@@ -54,7 +54,7 @@ The cases run in a copy of the app with an empty home, so your own recordings ar
 zsh package.sh
 ```
 
-That makes `dist/Gibbon.dmg`. Open it and drag the monkey into Applications.
+That makes `dist/Gibbon.dmg`. Open it and swing him over to Applications. [The install guide](install.md) has the rest.
 
 ### Stop macOS asking for permission every time
 
